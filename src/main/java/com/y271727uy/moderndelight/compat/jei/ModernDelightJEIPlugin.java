@@ -78,7 +78,7 @@ public class ModernDelightJEIPlugin implements IModPlugin {
 
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
-        registration.addRecipeClickArea(ElectriciansDeskScreen.class, 112, 24, 20, 20, AssemblyRecipeCategory.TYPE);
+        registration.addRecipeClickArea(ElectriciansDeskScreen.class, 84, 26, 22, 15, AssemblyRecipeCategory.TYPE);
         registration.addRecipeClickArea(CuisineTableScreen.class, 75, 31, 24, 17, CuisineRecipeCategory.TYPE);
         registration.addRecipeClickArea(FreezerScreen.class, 154, 34, 12, 16, FreezingRecipeCategory.TYPE);
         registration.addRecipeClickArea(OvenScreen.class, 95, 21, 24, 17, BakingRecipeCategory.TYPE);
