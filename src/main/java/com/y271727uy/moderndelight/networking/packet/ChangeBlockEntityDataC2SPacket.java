@@ -1,40 +1,42 @@
 package com.y271727uy.moderndelight.networking.packet;
 
-import com.y271727uy.moderndelight.networking.NetworkHandler;
+import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.power.ElectriciansDeskBlockEntity;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraftforge.network.NetworkEvent;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-import java.util.function.Supplier;
+import java.util.Arrays;
+import java.util.List;
 
-public class ChangeBlockEntityDataC2SPacket {
-    private final BlockPos pos;
-    private final int[] array;
+public record ChangeBlockEntityDataC2SPacket(BlockPos pos, int[] array) implements CustomPacketPayload {
+    public static final Type<ChangeBlockEntityDataC2SPacket> TYPE =
+            new Type<>(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "change_be_data"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, ChangeBlockEntityDataC2SPacket> STREAM_CODEC = StreamCodec.composite(
+            BlockPos.STREAM_CODEC, ChangeBlockEntityDataC2SPacket::pos,
+            ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()).map(
+                    list -> list.stream().mapToInt(Integer::intValue).toArray(),
+                    array -> Arrays.stream(array).boxed().toList()
+            ), ChangeBlockEntityDataC2SPacket::array,
+            ChangeBlockEntityDataC2SPacket::new
+    );
 
-    public ChangeBlockEntityDataC2SPacket(BlockPos pos, int[] array) {
-        this.pos = pos;
-        this.array = array;
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
     }
 
-    public static void encode(ChangeBlockEntityDataC2SPacket msg, FriendlyByteBuf buf) {
-        buf.writeBlockPos(msg.pos);
-        buf.writeVarIntArray(msg.array);
-    }
-
-    public static ChangeBlockEntityDataC2SPacket decode(FriendlyByteBuf buf) {
-        return new ChangeBlockEntityDataC2SPacket(buf.readBlockPos(), buf.readVarIntArray());
-    }
-
-    public static void handle(ChangeBlockEntityDataC2SPacket msg, Supplier<NetworkEvent.Context> ctxSupplier) {
-        NetworkEvent.Context ctx = ctxSupplier.get();
+    public static void handle(ChangeBlockEntityDataC2SPacket msg, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
-            var player = ctx.getSender();
-            if (player == null) {
+            if (!(ctx.player() instanceof ServerPlayer player)) {
                 return;
             }
             BlockEntity blockEntity = player.level().getBlockEntity(msg.pos);
@@ -43,46 +45,45 @@ public class ChangeBlockEntityDataC2SPacket {
             }
             if (blockEntity instanceof ElectriciansDeskBlockEntity electriciansDesk) {
                 handleElectriciansDesk(player, msg.pos, msg.array, electriciansDesk);
-            } else {
-                String simpleName = blockEntity.getClass().getSimpleName();
-                if ("TeslaCoilBlockEntity".equals(simpleName)) {
-                    if (msg.array[0] == 1) {
-                        invoke(blockEntity, "setShowParticle", false);
-                    } else if (msg.array[0] == 2) {
-                        invoke(blockEntity, "setShowParticle", true);
-                    }
-                } else if ("ACDCConverterBlockEntity".equals(simpleName)) {
-                    if (msg.array[0] == 1) {
-                        invoke(blockEntity, "addWorkSpeed", 1);
-                    } else if (msg.array[0] == 2) {
-                        invoke(blockEntity, "reduceWorkSpeed", 1);
-                    } else if (msg.array[0] == 3) {
-                        invoke(blockEntity, "addWorkSpeed", 5);
-                    } else if (msg.array[0] == 4) {
-                        invoke(blockEntity, "reduceWorkSpeed", 5);
-                    }
+                return;
+            }
+            String simpleName = blockEntity.getClass().getSimpleName();
+            if ("TeslaCoilBlockEntity".equals(simpleName)) {
+                if (msg.array[0] == 1) {
+                    invoke(blockEntity, "setShowParticle", false);
+                } else if (msg.array[0] == 2) {
+                    invoke(blockEntity, "setShowParticle", true);
+                }
+            } else if ("ACDCConverterBlockEntity".equals(simpleName)) {
+                if (msg.array[0] == 1) {
+                    invoke(blockEntity, "addWorkSpeed", 1);
+                } else if (msg.array[0] == 2) {
+                    invoke(blockEntity, "reduceWorkSpeed", 1);
+                } else if (msg.array[0] == 3) {
+                    invoke(blockEntity, "addWorkSpeed", 5);
+                } else if (msg.array[0] == 4) {
+                    invoke(blockEntity, "reduceWorkSpeed", 5);
+                }
+                if (msg.array.length > 1) {
                     if (msg.array[1] == 1) {
                         invoke(blockEntity, "setACMode", false);
                     } else if (msg.array[1] == 2) {
                         invoke(blockEntity, "setACMode", true);
                     }
-                    blockEntity.setChanged();
-                } else if ("IceCreamMakerBlockEntity".equals(simpleName)) {
-                    if (msg.array[0] == 1) {
-                        invoke(blockEntity, "changeIceCream1");
-                    } else if (msg.array[0] == 2) {
-                        invoke(blockEntity, "changeIceCream2");
-                    } else if (msg.array[0] == 3) {
-                        invoke(blockEntity, "changeIceCream3");
-                    }
-                } else if ("CuisineTableBlockEntity".equals(simpleName)) {
-                    if (msg.array[0] == 1) {
-                        invoke(blockEntity, "setCanOpen", true);
-                    }
                 }
+                blockEntity.setChanged();
+            } else if ("IceCreamMakerBlockEntity".equals(simpleName)) {
+                if (msg.array[0] == 1) {
+                    invoke(blockEntity, "changeIceCream1");
+                } else if (msg.array[0] == 2) {
+                    invoke(blockEntity, "changeIceCream2");
+                } else if (msg.array[0] == 3) {
+                    invoke(blockEntity, "changeIceCream3");
+                }
+            } else if ("CuisineTableBlockEntity".equals(simpleName) && msg.array[0] == 1) {
+                invoke(blockEntity, "setCanOpen", true);
             }
         });
-        ctx.setPacketHandled(true);
     }
 
     private static void handleElectriciansDesk(ServerPlayer player, BlockPos pos, int[] array,
@@ -125,6 +126,6 @@ public class ChangeBlockEntityDataC2SPacket {
     }
 
     public static void send(BlockPos pos, int[] array) {
-        NetworkHandler.CHANNEL.sendToServer(new ChangeBlockEntityDataC2SPacket(pos, array));
+        ;
     }
 }

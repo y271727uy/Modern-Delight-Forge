@@ -1,7 +1,7 @@
 package com.y271727uy.moderndelight.util.energy;
 
 import net.minecraft.util.Mth;
-import net.minecraftforge.energy.EnergyStorage;
+import net.neoforged.neoforge.energy.EnergyStorage;
 
 public class ModEnergyStorage extends EnergyStorage {
     private final Runnable onChange;
@@ -15,7 +15,6 @@ public class ModEnergyStorage extends EnergyStorage {
         this.onChange = onChange;
     }
 
-    @Override
     public int receiveEnergy(int maxReceive, boolean simulate) {
         int received = super.receiveEnergy(maxReceive, simulate);
         if (received > 0 && !simulate) {
@@ -24,7 +23,6 @@ public class ModEnergyStorage extends EnergyStorage {
         return received;
     }
 
-    @Override
     public int extractEnergy(int maxExtract, boolean simulate) {
         int extracted = super.extractEnergy(maxExtract, simulate);
         if (extracted > 0 && !simulate) {

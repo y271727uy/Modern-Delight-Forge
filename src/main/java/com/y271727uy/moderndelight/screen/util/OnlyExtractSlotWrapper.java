@@ -13,12 +13,10 @@ public class OnlyExtractSlotWrapper extends Slot {
         super(inventory, index, x, y);
     }
 
-    @Override
     public boolean mayPlace(ItemStack stack) {
         return false;
     }
 
-    @Override
     public boolean mayPickup(Player player) {
         return true;
     }

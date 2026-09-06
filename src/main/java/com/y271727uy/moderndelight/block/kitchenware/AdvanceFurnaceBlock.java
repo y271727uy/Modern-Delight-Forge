@@ -26,14 +26,18 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nullable;
 
 public class AdvanceFurnaceBlock extends BaseEntityBlock {
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty BURNING = BooleanProperty.create("burning");
 
     public AdvanceFurnaceBlock(BlockBehaviour.Properties properties) {
@@ -41,61 +45,38 @@ public class AdvanceFurnaceBlock extends BaseEntityBlock {
     }
 
     public AdvanceFurnaceBlock() {
-        this(BlockBehaviour.Properties.copy(Blocks.BRICKS).lightLevel(state -> state.getValue(BURNING) ? 15 : 0));
+        this(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).lightLevel(state -> state.getValue(BURNING) ? 15 : 0));
     }
 
     @Nullable
-    @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite())
                 .setValue(BURNING, false);
     }
 
-    @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.setValue(FACING, mirror.mirror(state.getValue(FACING)));
     }
 
-    @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, BURNING);
     }
 
-    @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Nullable
-    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new AdvanceFurnaceBlockEntity(pos, state);
     }
-
-    @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
-        if (state.getBlock() != newState.getBlock()){
-            BlockEntity blockEntity = world.getBlockEntity(pos);
-            if (blockEntity instanceof AdvanceFurnaceBlockEntity furnaceBE){
-                Containers.dropContents(world ,pos, furnaceBE);
-                if (furnaceBE.getExperience() != 0){
-                    ExperienceOrb xp =
-                            new ExperienceOrb(world,pos.getX(),pos.getY(),pos.getZ(),
-                                    furnaceBE.getExperience());
-                    world.addFreshEntity(xp);
-                    world.updateNeighbourForOutputSignal(pos,this);
-                }
-            }
-        }
-        super.onRemove(state, world, pos, newState, moved);
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
-
-    @Override
     public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         if (state.getValue(BURNING)){
             double d = (double)pos.getX() + 0.5;
@@ -116,9 +97,8 @@ public class AdvanceFurnaceBlock extends BaseEntityBlock {
         }
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!world.isClientSide){
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!world.isClientSide()){
             BlockEntity be = world.getBlockEntity(pos);
             if (be instanceof AdvanceFurnaceBlockEntity furnaceBE){
                 if (isBakingTrayBlock(player)){
@@ -127,10 +107,12 @@ public class AdvanceFurnaceBlock extends BaseEntityBlock {
                 } else if (MiscUtil.isPlayerHoldingCrowbar(player)){
                     Direction dir = state.getValue(FACING);
                     world.setBlock(pos, state.setValue(FACING, dir.getClockWise()), 3);
-                    world.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0f, world.random.nextFloat() + 0.8f, false);
+                    world.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0f, world.getRandom().nextFloat() + 0.8f, false);
                     return InteractionResult.SUCCESS;
                 } else {
-                    NetworkHooks.openScreen((ServerPlayer) player, furnaceBE, pos);
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        serverPlayer.openMenu(furnaceBE, pos);
+                    }
                 }
             }
         }
@@ -147,7 +129,6 @@ public class AdvanceFurnaceBlock extends BaseEntityBlock {
     }
 
     @Nullable
-    @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.ADVANCE_FURNACE_BLOCK_ENTITY.get(),
                 AdvanceFurnaceBlockEntity::tick);

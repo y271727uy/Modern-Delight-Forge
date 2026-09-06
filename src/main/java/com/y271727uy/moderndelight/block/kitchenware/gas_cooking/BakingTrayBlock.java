@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.block.kitchenware.gas_cooking;
 
+
+import net.minecraft.world.level.ScheduledTickAccess;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.kitchenware.gas_cooking.gas_cooking_stove.BurningGasCookingStoveBlockEntity;
 import com.y271727uy.moderndelight.util.TextUtil;
@@ -10,6 +12,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -40,78 +43,62 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
 
 public class BakingTrayBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     
     public BakingTrayBlock() {
-        super(Properties.copy(Blocks.IRON_TRAPDOOR));
+        super(Properties.ofFullCopy(Blocks.IRON_TRAPDOOR));
         this.registerDefaultState(this.getStateDefinition().any().setValue(WATERLOGGED, false));
     }
 
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(WATERLOGGED);
     }
 
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 4, 16);
 
-    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
     @Nullable
-    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BakingTrayBlockEntity(pos, state);
     }
     
-    @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
-    
-    @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
-        if (state.getBlock() != newState.getBlock()){
-            BlockEntity blockEntity = world.getBlockEntity(pos);
-            if (blockEntity instanceof BakingTrayBlockEntity){
-                net.minecraft.world.Containers.dropContents(world, pos, (BakingTrayBlockEntity)blockEntity);
-                world.updateNeighbourForOutputSignal(pos, this);
-            }
-        }
-        super.onRemove(state, world, pos, newState, moved);
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
-    
-    @Override
     public FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
     
     @Nullable
-    @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
         return this.defaultBlockState().setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
     }
     
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable BlockGetter world, List<Component> tooltip, TooltipFlag options) {
-        if(Screen.hasShiftDown()){
-            tooltip.add(TextUtil.getShiftText(true));
-            tooltip.add(Component.literal(" "));
-            tooltip.addAll(TextUtil.generateToolTip(Component.translatable(TextUtil.BAKING_TRAY)));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
+            tooltip.accept(TextUtil.getShiftText(true));
+            tooltip.accept(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.BAKING_TRAY)).forEach(tooltip);
         } else {
-            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.accept(TextUtil.getShiftText(false));
         }
-        super.appendHoverText(stack, world, tooltip, options);
     }
     
-    @Override
     public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         if (world.getBlockEntity(pos) instanceof BakingTrayBlockEntity entity &&
         world.getBlockEntity(pos.below()) instanceof BurningGasCookingStoveBlockEntity){
@@ -131,7 +118,6 @@ public class BakingTrayBlock extends BaseEntityBlock implements SimpleWaterlogge
         super.animateTick(state, world, pos, random);
     }
 
-    @Override
     public void stepOn(Level world, BlockPos pos, BlockState state, Entity entity) {
         if (world.getBlockEntity(pos.below()) instanceof BurningGasCookingStoveBlockEntity){
             entity.hurt(world.damageSources().inFire(), 1.5f);
@@ -139,17 +125,15 @@ public class BakingTrayBlock extends BaseEntityBlock implements SimpleWaterlogge
         super.stepOn(world, pos, state, entity);
     }
 
-    @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState newState, LevelAccessor world, BlockPos pos, BlockPos posFrom) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos posFrom, BlockState newState, net.minecraft.util.RandomSource random) {
         if (state.getValue(WATERLOGGED)) {
-            world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
+            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
         }
         return direction == Direction.DOWN && !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState()
-                : super.updateShape(state, direction, newState, world, pos, posFrom);
+                : super.updateShape(state, world, ticks, pos, direction, posFrom, newState, random);
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (world.getBlockEntity(pos) instanceof BakingTrayBlockEntity container) {
             container.use(player, world);
             return InteractionResult.SUCCESS;
@@ -158,7 +142,6 @@ public class BakingTrayBlock extends BaseEntityBlock implements SimpleWaterlogge
     }
 
     @Nullable
-    @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.BAKING_TRAY_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, pos));

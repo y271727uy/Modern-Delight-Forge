@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -23,63 +24,49 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.network.NetworkHooks;
 import javax.annotation.Nullable;
 
 import java.util.List;
 
 public class BiogasDigesterControllerBlock extends BaseEntityBlock {
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
     public BiogasDigesterControllerBlock() {
-        super(BlockBehaviour.Properties.copy(Blocks.LAPIS_BLOCK));
+        super(BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK));
     }
     @Nullable
-    @Override
     public BiogasDigesterControllerBlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BiogasDigesterControllerBlockEntity(pos,state);
     }
-
-    @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
-        if (state.getBlock() != newState.getBlock()) {
-            if (world.getBlockEntity(pos) instanceof BiogasDigesterControllerBlockEntity blockEntity){
-                if (blockEntity.getGasValue() > 1000){
-                    blockEntity.createExplode(world);
-                } else if (blockEntity.getGasValue() > 500){
-                    world.setBlock(pos.below(), ModBlocks.LIQUEFIED_BIOGAS_FLUID_BLOCK.get().defaultBlockState(), 3);
-                }
-            }
-        }
-        super.onRemove(state, world, pos, newState, moved);
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
-
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable BlockGetter world, List<Component> tooltip, TooltipFlag options) {
-        if (Screen.hasShiftDown()){
-            tooltip.add(TextUtil.getShiftText(true));
-            tooltip.add(Component.literal(" "));
-            tooltip.addAll(TextUtil.generateToolTip(Component.translatable(TextUtil.BDC)));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
+        if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
+            tooltip.accept(TextUtil.getShiftText(true));
+            tooltip.accept(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.BDC)).forEach(tooltip);
         } else {
-            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.accept(TextUtil.getShiftText(false));
         }
     }
 
-    @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!world.isClientSide) {
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!world.isClientSide()) {
             if (world.getBlockEntity(pos) instanceof BiogasDigesterControllerBlockEntity blockEntity && player instanceof ServerPlayer serverPlayer) {
-                NetworkHooks.openScreen(serverPlayer, blockEntity, pos);
+                serverPlayer.openMenu(blockEntity, pos);
             }
         }
         return InteractionResult.SUCCESS;
     }
 
     @Nullable
-    @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.BIOGAS_DIGESTER_CONTROLLER_BLOCK_ENTITY.get(),
                 (world1, pos1, state1, blockEntity) -> blockEntity.tick(world1, pos1));

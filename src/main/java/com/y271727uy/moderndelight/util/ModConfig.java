@@ -1,30 +1,30 @@
 package com.y271727uy.moderndelight.util;
 
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.fml.ModLoadingContext;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.fml.ModContainer;
 
 public final class ModConfig {
-    public static final ForgeConfigSpec SPEC;
+    public static final ModConfigSpec SPEC;
     
     // Biogas System
-    public static final ForgeConfigSpec.ConfigValue<String> DIGESTATE;
-    public static final ForgeConfigSpec.BooleanValue ALLOW_GAS_CANISTER_EXPLODE;
-    public static final ForgeConfigSpec.BooleanValue ALLOW_GAS_CANISTER_IN_NETHER;
-    public static final ForgeConfigSpec.IntValue GAS_CANISTER_VOLUME;
+    public static final ModConfigSpec.ConfigValue<String> DIGESTATE;
+    public static final ModConfigSpec.BooleanValue ALLOW_GAS_CANISTER_EXPLODE;
+    public static final ModConfigSpec.BooleanValue ALLOW_GAS_CANISTER_IN_NETHER;
+    public static final ModConfigSpec.IntValue GAS_CANISTER_VOLUME;
     
     // Power System
-    public static final ForgeConfigSpec.IntValue ACDC_CONVERTER_MAX_WORK_SPEED;
-    public static final ForgeConfigSpec.IntValue ENERGY_GENERATED_BY_FARADAY_GENERATOR;
-    public static final ForgeConfigSpec.DoubleValue PHOTOVOLTAIC_GENERATOR_MULTIPLIER;
-    public static final ForgeConfigSpec.DoubleValue WIND_TURBINE_MULTIPLIER;
-    public static final ForgeConfigSpec.DoubleValue TESLA_COIL_CONVERSION_EFFICIENCY;
-    public static final ForgeConfigSpec.DoubleValue CHARGING_POST_EFFICIENCY;
+    public static final ModConfigSpec.IntValue ACDC_CONVERTER_MAX_WORK_SPEED;
+    public static final ModConfigSpec.IntValue ENERGY_GENERATED_BY_FARADAY_GENERATOR;
+    public static final ModConfigSpec.DoubleValue PHOTOVOLTAIC_GENERATOR_MULTIPLIER;
+    public static final ModConfigSpec.DoubleValue WIND_TURBINE_MULTIPLIER;
+    public static final ModConfigSpec.DoubleValue TESLA_COIL_CONVERSION_EFFICIENCY;
+    public static final ModConfigSpec.DoubleValue CHARGING_POST_EFFICIENCY;
     
     // Seasoning
-    public static final ForgeConfigSpec.IntValue MAX_SEASONINGS;
+    public static final ModConfigSpec.IntValue MAX_SEASONINGS;
     
     static {
-        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         
         builder.push("biogas_system");
         
@@ -117,7 +117,7 @@ public final class ModConfig {
         return MAX_SEASONINGS.get();
     }
     
-    public static void register() {
-        ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.COMMON, SPEC, "moderndelight-config.toml");
+    public static void register(ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, SPEC, "moderndelight-config.toml");
     }
 }

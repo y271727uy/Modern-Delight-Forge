@@ -1,13 +1,13 @@
 package com.y271727uy.moderndelight.item.food;
 
 import com.y271727uy.moderndelight.util.enums.CreamFlavor;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
 public class CreamItem extends PackagedItem {
     public CreamItem(CreamFlavor creamFlavor, Item.Properties properties) {
-        super(new ResourceLocation("minecraft", "bowl"), properties);
+        super(Identifier.fromNamespaceAndPath("minecraft", "bowl"), properties);
         this.creamFlavor = creamFlavor;
     }
 

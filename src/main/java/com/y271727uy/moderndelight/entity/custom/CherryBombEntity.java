@@ -6,7 +6,7 @@ import com.y271727uy.moderndelight.sound.ModSounds;
 import com.y271727uy.moderndelight.util.registry_util.ModDamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -21,24 +21,22 @@ public class CherryBombEntity extends ThrowableItemProjectile {
     }
 
     public CherryBombEntity(Level level, LivingEntity entity) {
-        super(ModEntities.CHERRY_BOMB.get(), entity, level);
+        super(ModEntities.CHERRY_BOMB.get(), entity, level, net.minecraft.world.item.ItemStack.EMPTY);
     }
 
     public CherryBombEntity(Level level, double x, double y, double z) {
-        super(ModEntities.CHERRY_BOMB.get(), x, y, z, level);
+        super(ModEntities.CHERRY_BOMB.get(), x, y, z, level, net.minecraft.world.item.ItemStack.EMPTY);
     }
     
-    @Override
     protected Item getDefaultItem() {
         return ModItems.CHERRY_BOMB.get();
     }
     
-    @Override
     public void handleEntityEvent(byte status) {
         ItemStack entityStack = new ItemStack(this.getDefaultItem());
         if (status == 3) {
             for (int i = 0; i < 12; ++i) {
-                this.level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, entityStack),
+                this.level().addParticle(ParticleTypes.CRIT,
                         this.getX(), this.getY(), this.getZ(),
                         ((double) this.random.nextFloat() * 2.0D - 1.0D) * 0.1F,
                         ((double) this.random.nextFloat() * 2.0D - 1.0D) * 0.1F + 0.1F,
@@ -47,9 +45,8 @@ public class CherryBombEntity extends ThrowableItemProjectile {
         }
     }
     
-    @Override
     protected void onHit(HitResult hitResult) {
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             this.level().explode(this, this.getX(), this.getY(), this.getZ(), 1.2f, Level.ExplosionInteraction.MOB);
             this.playSound(ModSounds.ENTITY_CHERRY_BOMB_EXPLOSION.get(), 4.0f, (this.random.nextFloat() - this.random.nextFloat()) * 2.f + 1.f);
             this.discard();
@@ -57,7 +54,6 @@ public class CherryBombEntity extends ThrowableItemProjectile {
         super.onHit(hitResult);
     }
     
-    @Override
     protected void onHitEntity(EntityHitResult entityHitResult) {
         super.onHitEntity(entityHitResult);
         Entity entity = entityHitResult.getEntity();

@@ -19,10 +19,10 @@ public class BurningGasCookingStoveBlockEntity extends BlockEntity {
         super(ModBlockEntities.BURNING_GAS_COOKING_STOVE_BLOCK_ENTITY.get(), pos, state);
     }
     public void tick(Level world, BlockPos pos,BlockState state) {
-        if (world.isClientSide){
+        if (world.isClientSide()){
             return;
         }
-        if (world.random.nextFloat() < 0.15f && world.getGameTime() % 240L == 0L){
+        if (world.getRandom().nextFloat() < 0.15f && world.getGameTime() % 240L == 0L){
             if (world.getBlockState(pos.above()).getBlock() instanceof LayeredCauldronBlock){
                 int level = world.getBlockState(pos.above()).getValue(LayeredCauldronBlock.LEVEL);
                 if (level > 1){
@@ -34,7 +34,7 @@ public class BurningGasCookingStoveBlockEntity extends BlockEntity {
         if (world.getGameTime() % 20L == 0L){
             world.playSound(null, pos.getX() + .5f, pos.getY() + .5f, pos.getZ() + .5f,
                     net.minecraft.sounds.SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS,
-                    1.0f, world.random.nextFloat()+0.5f);
+                    1.0f, world.getRandom().nextFloat()+0.5f);
         }
         boolean hasGas = false;
         Direction[] directions = {Direction.EAST, Direction.SOUTH, Direction.WEST, Direction.NORTH};
@@ -57,7 +57,7 @@ public class BurningGasCookingStoveBlockEntity extends BlockEntity {
             world.playSound(null,
                     pos.getX() + .5f, pos.getY() + .5f, pos.getZ() + .5f,
                     net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS,
-                    1.0f, world.random.nextFloat()+0.5f);
+                    1.0f, world.getRandom().nextFloat()+0.5f);
             if (state.getValue(BurningGasCookingStoveBlock.HAS_BRACKET)){
                 world.setBlock(pos, ModBlocks.GAS_COOKING_STOVE.get().defaultBlockState().setValue(GasCookingStoveBlock.HAS_BRACKET,true), 3);
             } else {

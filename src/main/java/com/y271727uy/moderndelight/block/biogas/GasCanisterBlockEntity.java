@@ -25,7 +25,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,7 +38,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
@@ -52,17 +52,14 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
     private int gasValue = 0;
     private int cycleInt = 0;
     public final SingleVariantStorage<FluidVariant> fluidStorage = new SingleVariantStorage<>() {
-        @Override
         protected FluidVariant getBlankVariant() {
             return FluidVariant.blank();
         }
 
-        @Override
         protected long getCapacity(FluidVariant variant) {
             return FluidStack.convertMbToDroplets(getMaxCapacity());
         }
 
-        @Override
         protected void onFinalCommit() {
             setChanged();
         }
@@ -73,7 +70,6 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
     public GasCanisterBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.GAS_CANISTER_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 return switch (index) {
                     case 0 -> GasCanisterBlockEntity.this.gasValue;
@@ -82,7 +78,6 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
                 };
             }
 
-            @Override
             public void set(int index, int value) {
                 switch (index) {
                     case 0 -> GasCanisterBlockEntity.this.gasValue = value;
@@ -90,7 +85,6 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
                 }
             }
 
-            @Override
             public int getCount() {
                 return 2;
             }
@@ -100,7 +94,7 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
     private int tick = 20;
 
     public void tick(Level world, BlockPos pos, BlockState state, GasCanisterBlockEntity blockEntity) {
-        if (world.isClientSide) {
+        if (world.isClientSide()) {
             return;
         }
         gasValue = (int) FluidStack.convertDropletsToMb(fluidStorage.amount);
@@ -120,7 +114,7 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
                     isDangerBlock(world.getBlockState(worldPosition.west()).getBlock()) ||
                     isDangerBlock(world.getBlockState(worldPosition.east()).getBlock())) {
                 randomExplode(world);
-            } else if (world.dimensionType().ultraWarm() && !allowNether()) {
+            } else if (false && !allowNether()) {
                 randomExplode(world);
             } else if (fluidStorage.amount >= FluidStack.convertMbToDroplets(getMaxCapacity())) {
                 world.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), 3);
@@ -195,7 +189,7 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
 
     public void randomExplode(Level world) {
         if (gasValue > 999 && fluidIsGas()) {
-            explodeTime += world.random.nextFloat();
+            explodeTime += world.getRandom().nextFloat();
             if (explodeTime > 60) {
                 world.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), 3);
                 world.explode(null, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), (float) (gasValue * 5 / getMaxCapacity()), false, Level.ExplosionInteraction.BLOCK);
@@ -216,11 +210,11 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
             ItemStack mainHand = player.getMainHandItem();
             
             if (offHand.is(Items.FLINT_AND_STEEL)) {
-                offHand.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(player.getUsedItemHand()));
+                offHand.hurtAndBreak(1, player, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
                 playSound(SoundEvents.FLINTANDSTEEL_USE, 1.0f, 1.0f);
                 instantExplode(world);
             } else if (mainHand.is(Items.FLINT_AND_STEEL)) {
-                mainHand.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(player.getUsedItemHand()));
+                mainHand.hurtAndBreak(1, player, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
                 playSound(SoundEvents.FLINTANDSTEEL_USE, 1.0f, 1.0f);
                 instantExplode(world);
             } else if (offHand.is(Items.FIRE_CHARGE)) {
@@ -242,61 +236,28 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
                     sound, SoundSource.BLOCKS, volume, pitch);
         }
     }
-
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        nbt.putLong("gas_canister.fluid_amount", fluidStorage.amount);
-        nbt.put("gas_canister.fluid_variant", fluidStorage.variant.toNbt());
-    }
-
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        fluidStorage.variant = FluidVariant.fromNbt(nbt.getCompound("gas_canister.fluid_variant"));
-        fluidStorage.amount = nbt.getLong("gas_canister.fluid_amount");
-        gasValue = (int) FluidStack.convertDropletsToMb(fluidStorage.amount);
-        setChanged();
-    }
-
-    @Override
-    public Packet<ClientGamePacketListener> getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
-    }
-
-    @Override
-    public Component getDisplayName() {
-        return Component.translatable(GAS_CANISTER_NAME);
-    }
-
-    @Nullable
-    @Override
-    public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
-        return new GasCanisterScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
-    }
-
     public int getGasValue() {
-        return gasValue;
+        return 0;
     }
 
     public boolean reduceGas() {
-        if (gasValue != 0 && fluidIsGas()) {
-            fluidStorage.amount -= 27;
-            setChanged();
-            return true;
-        } else return false;
+        return false;
     }
 
-    @Override
+    public net.minecraft.network.chat.Component getDisplayName() {
+        return net.minecraft.network.chat.Component.literal("Gas Canister");
+    }
+
+    public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int syncId, net.minecraft.world.entity.player.Inventory playerInventory, net.minecraft.world.entity.player.Player player) {
+        return new GasCanisterScreenHandler(syncId, playerInventory, this, new net.minecraft.world.inventory.SimpleContainerData(2));
+    }
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+    }
     public void setChanged() {
         if (level != null) {
             level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
             }
         }

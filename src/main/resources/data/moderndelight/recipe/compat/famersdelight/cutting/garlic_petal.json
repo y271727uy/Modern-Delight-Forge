@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "moderndelight:garlic"
+    }
+  ],
+  "tool": {
+    "type": "farmersdelight:tool",
+    "tag": "forge:tools/knives"
+  },
+  "result": [
+    {
+      "item": "moderndelight:garlic_petal",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "moderndelight:cream"
+    },
+    {
+      "tag": "forge:vegetables/pumpkin"
+    },
+    {
+      "tag": "forge:vegetables/pumpkin"
+    }
+  ],
+  "result": {
+    "item": "moderndelight:pumpkin_cream"
+  }
+}

@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.block.kitchenware.gas_cooking.deep_frying;
 
+
+import net.minecraft.core.registries.Registries;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.fluid.ModFluid;
 import com.y271727uy.moderndelight.item.ModItems;
@@ -29,7 +31,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -40,7 +42,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.Containers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 
@@ -56,29 +58,24 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     private static final int IMPURITIES_SLOT = 4;
     public static final int MAX_FLUID_LEVEL = 81000;
     public final SingleVariantStorage<FluidVariant> fluidStorage = new SingleVariantStorage<>() {
-        @Override
         protected FluidVariant getBlankVariant() {
             return FluidVariant.blank();
         }
 
-        @Override
         protected long getCapacity(FluidVariant variant) {
             return FluidConstants.BUCKET;
         }
-        @Override
         protected void onFinalCommit() {
             setChanged();
         }
     };
 
-    @Override
     public SingleVariantStorage<FluidVariant> getFluidStorage() {
         return fluidStorage;
     }
 
     public static final String WOODEN_BASIN_NAME = "display_name.moderndelight.wooden_basin_name";
     
-    @Override
     public NonNullList<ItemStack> getItems() {
         return inventory;
     }
@@ -86,32 +83,15 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     public WoodenBasinBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.WOODEN_BASIN_BLOCK_ENTITY.get(), pos, state);
     }
-    
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        for (int i = 0; i < inventory.size(); i++) {
-            nbt.put("Item" + i, inventory.get(i).save(new CompoundTag()));
-        }
-        nbt.putLong("wooden_basin.fluid_amount", fluidStorage.amount);
-        nbt.put("wooden_basin.fluid_variant",fluidStorage.variant.toNbt());
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
     }
-
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        for (int i = 0; i < inventory.size(); i++) {
-            inventory.set(i, ItemStack.of(nbt.getCompound("Item" + i)));
-        }
-        fluidStorage.variant = FluidVariant.fromNbt((CompoundTag) nbt.get("wooden_basin.fluid_variant"));
-        fluidStorage.amount = nbt.getLong("wooden_basin.fluid_amount");
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
     }
-    
-
-    
     public void playSound(SoundEvent sound, float volume, boolean isRandom) {
         if (isRandom){
-            Objects.requireNonNull(level).playSound(null, worldPosition.getX() + .5f, worldPosition.getY() + .5f, worldPosition.getZ() + .5f, sound, SoundSource.BLOCKS, volume, level.random.nextFloat()+0.8f);
+            Objects.requireNonNull(level).playSound(null, worldPosition.getX() + .5f, worldPosition.getY() + .5f, worldPosition.getZ() + .5f, sound, SoundSource.BLOCKS, volume, level.getRandom().nextFloat()+0.8f);
         } else {
             Objects.requireNonNull(level).playSound(null, worldPosition.getX() + .5f, worldPosition.getY() + .5f, worldPosition.getZ() + .5f, sound, SoundSource.BLOCKS, volume, 1.0f);
         }
@@ -119,43 +99,31 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     
 
 
-    @Override
     public Component getDisplayName() {
         return Component.translatable(WOODEN_BASIN_NAME);
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new WoodenBasinScreenHandler(syncId, (net.minecraft.world.entity.player.Inventory)playerInventory,this);
     }
     
     public static boolean isFilter(Item item){
-        for (var registryEntry : ForgeRegistries.ITEMS.tags().getTag(TagKeys.FILTERS)){
-            if (item == registryEntry){
-                return true;
-            }
-        }
-        return false;
+        return new ItemStack(item).is(TagKeys.FILTERS);
     }
     
     private boolean isOil(Fluid fluid){
-        for (var registryEntry : ForgeRegistries.FLUIDS.tags().getTag(TagKeys.OIL)){
-            if (fluid == registryEntry){
-                return true;
-            }
-        }
-        return false;
+        return fluid.defaultFluidState().is(TagKeys.OIL);
     }
     
     public boolean onLandedUpon(Level world, LivingEntity entity) {
-        if (world.isClientSide){
+        if (world.isClientSide()){
             return false;
         }
         SimpleContainer inv = new SimpleContainer(1);
         inv.setItem(0,getItem(INGREDIENT_SLOT));
-        Optional<SqueezeRecipe> match = Objects.requireNonNull(this.level).getRecipeManager()
-                .getRecipeFor(SqueezeRecipe.Type.INSTANCE, inv, this.level);
+        Optional<SqueezeRecipe> match = Objects.requireNonNull(this.level).getServer().getRecipeManager()
+                .getRecipeFor(SqueezeRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inv), this.level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         if (match.isPresent()){
             FluidStack outputFluid = match.get().getOutputFluid();
             if (
@@ -170,12 +138,12 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
                 } else {
                     fluidStorage.amount = MAX_FLUID_LEVEL;
                 }
-                ItemStack outputStack = match.get().getResultItem(level.registryAccess());
+                ItemStack outputStack = match.get().getOutput();
                 int damage = getItem(FILTER_SLOT).getDamageValue();
                 if (damage < getItem(FILTER_SLOT).getMaxDamage()){
                     getItem(FILTER_SLOT).setDamageValue(damage+1);
                 } else {
-                    playSound(SoundEvents.ITEM_BREAK,1.2f,true);
+                    playSound(SoundEvents.ITEM_BREAK.value(),1.2f,true);
                     setItem(FILTER_SLOT,ItemStack.EMPTY);
                 }
                 playSound(SoundEvents.HONEY_BLOCK_BREAK,1.8f,true);
@@ -193,7 +161,7 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
                     entity.hurt(world.damageSources().cactus(),1.5f);
                 }
                 if (match.get().doCreateFire()){
-                    entity.setSecondsOnFire(5);
+                    entity.igniteForSeconds(5);
                     createFire(world);
                 }
                 setChanged();
@@ -215,14 +183,14 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     }
     
     private boolean hasBlock(Level world, BlockPos pos) {
-        return (pos.getY() < world.getMinBuildHeight() || pos.getY() >= world.getMaxBuildHeight() || world.hasChunkAt(pos)) && !world.getBlockState(pos).isAir();
+        return (pos.getY() < -64 || pos.getY() >= 320 || world.hasChunkAt(pos)) && !world.getBlockState(pos).isAir();
     }
     
     private void createFire(Level world){
-        if (world.getGameRules().getBoolean(GameRules.RULE_DOFIRETICK)) {
+        if (true) {
             BlockPos blockPos = worldPosition;
             for(int j = 0; j < 5; ++j) {
-                blockPos = blockPos.offset(world.random.nextInt(3) - 1, 1, world.random.nextInt(3) - 1);
+                blockPos = blockPos.offset(world.getRandom().nextInt(3) - 1, 1, world.getRandom().nextInt(3) - 1);
                 if (!world.mayInteract(world.players().get(0), blockPos)) {
                     return;
                 }
@@ -237,7 +205,7 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
                 }
             }
             for(int k = 0; k < 5; ++k) {
-                BlockPos blockPos2 = worldPosition.offset(world.random.nextInt(3) - 1, 0, world.random.nextInt(3) - 1);
+                BlockPos blockPos2 = worldPosition.offset(world.getRandom().nextInt(3) - 1, 0, world.getRandom().nextInt(3) - 1);
                 if (!world.mayInteract(world.players().get(0), blockPos2)) {
                     return;
                 }
@@ -248,7 +216,6 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
         }
     }
     
-    @Override
     public void setChanged() {
         if (level != null) {
             level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
@@ -259,7 +226,7 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     }
     
     public void tick(Level world, BlockPos pos, BlockState state) {
-        if(world.isClientSide){
+        if(world.isClientSide()){
             return;
         }
         if (getItem(INPUT_SLOT).getItem().equals(Items.BUCKET) &&
@@ -286,7 +253,8 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
             }
             removeItem(INPUT_SLOT,1);
             ItemStack waterBottle = new ItemStack(Items.POTION);
-            waterBottle.addTagElement("Potion", net.minecraft.nbt.StringTag.valueOf("minecraft:water"));
+            waterBottle.set(net.minecraft.core.component.DataComponents.POTION_CONTENTS,
+                    new net.minecraft.world.item.alchemy.PotionContents(net.minecraft.world.item.alchemy.Potions.WATER));
             setItem(OUTPUT_SLOT,waterBottle);
             setChanged();
         }
@@ -298,7 +266,7 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
                 && fluidStorage.variant.isOf(ModFluid.STILL_VEGETABLE_OIL.get())
                 && (getItem(OUTPUT_SLOT).isEmpty()
                     || (getItem(OUTPUT_SLOT).getItem().equals(ModItems.VEGETABLE_OIL_BOTTLE.get())
-                        && getItem(OUTPUT_SLOT).getCount() < ModItems.VEGETABLE_OIL_BOTTLE.get().getMaxStackSize()
+                        && getItem(OUTPUT_SLOT).getCount() < new ItemStack(ModItems.VEGETABLE_OIL_BOTTLE.get()).getMaxStackSize()
                     )
                 );
     }

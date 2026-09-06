@@ -24,44 +24,44 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nullable;
 
 public class ChargingPostBlock extends BaseEntityBlock {
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final VoxelShape TYPE_Z = Block.box(3, 0, 0, 13, 16, 16);
     private static final VoxelShape TYPE_X = Block.box(0, 0, 3, 16, 16, 13);
 
     public ChargingPostBlock() {
-        super(BlockBehaviour.Properties.copy(Blocks.IRON_BARS).noOcclusion());
+        super(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS).noOcclusion());
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
     }
 
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         Direction direction = state.getValue(FACING);
         return direction == Direction.WEST || direction == Direction.EAST ? TYPE_X : TYPE_Z;
     }
 
-    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         Direction direction = state.getValue(FACING);
         return direction == Direction.WEST || direction == Direction.EAST ? TYPE_X : TYPE_Z;
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (level.isClientSide) {
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
         if (MiscUtil.isPlayerHoldingCrowbar(player)) {
@@ -75,39 +75,33 @@ public class ChargingPostBlock extends BaseEntityBlock {
             return InteractionResult.CONSUME;
         }
         if (level.getBlockEntity(pos) instanceof ChargingPostBlockEntity blockEntity && player instanceof ServerPlayer serverPlayer) {
-            NetworkHooks.openScreen(serverPlayer, blockEntity, pos);
+            serverPlayer.openMenu(blockEntity, pos);
         }
         return InteractionResult.CONSUME;
     }
 
-    @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
 
-    @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
-    @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Nullable
-    @Override
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ChargingPostBlockEntity(pos, state);
     }
 
     @Nullable
-    @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.CHARGING_POST_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> blockEntity.tick(world1));

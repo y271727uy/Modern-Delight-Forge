@@ -23,7 +23,6 @@ public class WindTurbineControllerBlockEntity extends BlockEntity implements Men
     public WindTurbineControllerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.WIND_TURBINE_CONTROLLER_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 return switch (index){
                     case 0 -> WindTurbineControllerBlockEntity.this.isWorking;
@@ -33,7 +32,6 @@ public class WindTurbineControllerBlockEntity extends BlockEntity implements Men
                 };
             }
 
-            @Override
             public void set(int index, int value) {
                 switch (index){
                     case 0 -> WindTurbineControllerBlockEntity.this.isWorking = value;
@@ -41,7 +39,6 @@ public class WindTurbineControllerBlockEntity extends BlockEntity implements Men
                 }
             }
 
-            @Override
             public int getCount() {
                 return 3;
             }
@@ -53,13 +50,12 @@ public class WindTurbineControllerBlockEntity extends BlockEntity implements Men
     private int efficiency = 0;
     private BlockPos facingBlock = getBlockPos();
     
-    @Override
     public long getEfficiency() {
         return efficiency;
     }
 
     public void tick(Level world, BlockPos pos, BlockState state) {
-        if (world.isClientSide){
+        if (world.isClientSide()){
             return;
         }
         switch (state.getValue(WindTurbineControllerBlock.FACING)){
@@ -85,27 +81,23 @@ public class WindTurbineControllerBlockEntity extends BlockEntity implements Men
         this.efficiency = 0;
     }
     
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        nbt.putInt("wind_turbine_controller.isWorking", this.isWorking);
-        nbt.putInt("wind_turbine_controller.efficiency", this.efficiency);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("wind_turbine_controller.isWorking", this.isWorking);
+        output.putInt("wind_turbine_controller.efficiency", this.efficiency);
     }
 
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        this.isWorking = nbt.getInt("wind_turbine_controller.isWorking");
-        this.efficiency = nbt.getInt("wind_turbine_controller.efficiency");
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+        this.isWorking = input.getIntOr("wind_turbine_controller.isWorking", 0);
+        this.efficiency = input.getIntOr("wind_turbine_controller.efficiency", 0);
     }
 
-    @Override
     public Component getDisplayName() {
         return ModBlocks.WIND_TURBINE_CONTROLLER.get().getName();
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new WindTurbineControllerScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
     }

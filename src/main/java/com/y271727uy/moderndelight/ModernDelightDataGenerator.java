@@ -10,11 +10,12 @@ import com.y271727uy.moderndelight.gen.ModLangGenerator;
 import com.y271727uy.moderndelight.gen.ModModelGenerator;
 import com.y271727uy.moderndelight.gen.ModRecipeGenerator;
 import com.y271727uy.moderndelight.gen.ModWorldGenerator;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.data.event.GatherDataEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = ModernDelightMain.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = ModernDelightMain.MOD_ID)
 public class ModernDelightDataGenerator {
 	private ModernDelightDataGenerator() {
 	}
@@ -22,15 +23,15 @@ public class ModernDelightDataGenerator {
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent event) {
 		ModernDelightMain.LOGGER.info("Forge data generation hook registered for {}", ModernDelightMain.MOD_ID);
-		event.getGenerator().addProvider(event.includeClient(), new ModModelGenerator());
-		event.getGenerator().addProvider(event.includeClient(), new ModLangGenerator());
-		event.getGenerator().addProvider(event.includeClient(), new ModLangCNGenerator());
-		event.getGenerator().addProvider(event.includeServer(), new ModItemTagGenerator());
-		event.getGenerator().addProvider(event.includeServer(), new ModFluidTagGenerator());
-		event.getGenerator().addProvider(event.includeServer(), new ModBlockTagGenerator());
-		event.getGenerator().addProvider(event.includeServer(), new ModBlockLootGenerator(event.getGenerator().getPackOutput()));
-		event.getGenerator().addProvider(event.includeServer(), new ModAdvancementGenerator());
-		event.getGenerator().addProvider(event.includeServer(), new ModWorldGenerator());
-		event.getGenerator().addProvider(event.includeServer(), new ModRecipeGenerator(event.getGenerator().getPackOutput()));
+		event.getGenerator().addProvider(true, new ModModelGenerator());
+		event.getGenerator().addProvider(true, new ModLangGenerator());
+		event.getGenerator().addProvider(true, new ModLangCNGenerator());
+		event.getGenerator().addProvider(true, new ModItemTagGenerator());
+		event.getGenerator().addProvider(true, new ModFluidTagGenerator());
+		event.getGenerator().addProvider(true, new ModBlockTagGenerator());
+		event.getGenerator().addProvider(true, new ModBlockLootGenerator(event.getGenerator().getPackOutput()));
+		event.getGenerator().addProvider(true, new ModAdvancementGenerator());
+		event.getGenerator().addProvider(true, new ModWorldGenerator());
+		event.getGenerator().addProvider(true, new ModRecipeGenerator(event.getGenerator().getPackOutput()));
 	}
 }

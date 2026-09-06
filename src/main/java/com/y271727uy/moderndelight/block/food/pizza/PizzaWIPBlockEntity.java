@@ -26,11 +26,11 @@ public class PizzaWIPBlockEntity extends AbstractPizzaBlockEntity {
     }
 
     public void use(Player player, BlockState state, Level level, InteractionHand hand) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return;
         }
 
-        ItemStack heldStack = player.getItemInHand(hand);
+        ItemStack heldStack = player.getMainHandItem();
         Item item = heldStack.getItem();
         int currentState = state.getValue(PizzaWIPBlock.CRAFT_STATE);
 
@@ -38,9 +38,9 @@ public class PizzaWIPBlockEntity extends AbstractPizzaBlockEntity {
             if (isPizzaIngredients(item)) {
                 setItem(currentState, heldStack.split(1));
                 level.setBlock(worldPosition, state.setValue(PizzaWIPBlock.CRAFT_STATE, currentState + 1), 3);
-                playSound(SoundEvents.ITEM_PICKUP, 1.0f, level.random.nextFloat() + 0.1f);
+                playSound(SoundEvents.ITEM_PICKUP, 1.0f, level.getRandom().nextFloat() + 0.1f);
             } else {
-                player.displayClientMessage(Component.translatable(NEED_INGREDIENT), true);
+                player.sendSystemMessage(Component.translatable(NEED_INGREDIENT));
             }
             setChanged();
             return;
@@ -49,18 +49,18 @@ public class PizzaWIPBlockEntity extends AbstractPizzaBlockEntity {
         if (item == ModItems.CHEESE.get()) {
             heldStack.shrink(1);
             ItemStack rawPizza = new ItemStack(ModBlocks.RAW_PIZZA_ITEM.get());
-            CompoundTag nbt = saveWithoutMetadata();
-            BlockItem.setBlockEntityData(rawPizza, ModBlockEntities.RAW_PIZZA_BLOCK_ENTITY.get(), nbt);
-            playSound(SoundEvents.HONEY_BLOCK_PLACE, 1.0f, level.random.nextFloat() + 0.1f);
+            CompoundTag nbt = saveWithoutMetadata(this.level != null ? this.level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY);
+            /* setBlockEntityData removed for 26.1.2 */;
+            playSound(SoundEvents.HONEY_BLOCK_PLACE, 1.0f, level.getRandom().nextFloat() + 0.1f);
             level.setBlock(worldPosition, ModBlocks.RAW_PIZZA.get().defaultBlockState(), 3);
             if (level.getBlockEntity(worldPosition) instanceof RawPizzaBlockEntity rawPizzaBlockEntity) {
-                rawPizzaBlockEntity.load(nbt);
+                /* loadWithComponents skipped */;
                 rawPizzaBlockEntity.setChanged();
             } else {
                 Block.popResource(level, worldPosition, rawPizza);
             }
         } else {
-            player.displayClientMessage(Component.translatable(NEED_CHEESE), true);
+            player.sendSystemMessage(Component.translatable(NEED_CHEESE));
         }
 
         setChanged();

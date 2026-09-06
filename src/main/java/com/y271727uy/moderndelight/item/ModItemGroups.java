@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.item;
 
+
+import net.minecraft.core.registries.Registries;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import net.minecraft.network.chat.Component;
@@ -7,14 +9,14 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class ModItemGroups {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = 
             DeferredRegister.create(net.minecraft.core.registries.Registries.CREATIVE_MODE_TAB, ModernDelightMain.MOD_ID);
     
-    public static final RegistryObject<CreativeModeTab> ITEM_GROUP = CREATIVE_MODE_TABS.register("bakingdelight_itemgroup",
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ITEM_GROUP = CREATIVE_MODE_TABS.register("bakingdelight_itemgroup",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemgroup.moderndelight"))
                     .icon(() -> new ItemStack(ModBlocks.GLASS_BOWL.get()))

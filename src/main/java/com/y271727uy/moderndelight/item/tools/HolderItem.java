@@ -1,12 +1,9 @@
 package com.y271727uy.moderndelight.item.tools;
 
-import com.y271727uy.moderndelight.client.render.ModernDelightItemRenderer;
 import com.y271727uy.moderndelight.tag.TagKeys;
 import com.y271727uy.moderndelight.util.TextUtil;
-import net.minecraft.client.Minecraft;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -15,7 +12,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -24,7 +21,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -34,10 +31,9 @@ public class HolderItem extends Item {
         super(new Item.Properties().stacksTo(1));
     }
 
-    @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
-        if (level.isClientSide){
+        if (level.isClientSide()){
             return InteractionResult.SUCCESS;
         }
         BlockPos blockPos = context.getClickedPos();
@@ -57,7 +53,7 @@ public class HolderItem extends Item {
                         setHoldingStack(stack.copy(), holder);
                         container.setItem(i, ItemStack.EMPTY);
                         container.setChanged();
-                        level.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 1.0f, level.random.nextFloat() + 0.8f);
+                        level.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 1.0f, level.getRandom().nextFloat() + 0.8f);
                         break;
                     }
                 }
@@ -68,10 +64,10 @@ public class HolderItem extends Item {
                         container.setItem(i, holdingStack);
                         removeHoldingStack(holder);
                         container.setChanged();
-                        level.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 1.0f, level.random.nextFloat() + 0.3f);
+                        level.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 1.0f, level.getRandom().nextFloat() + 0.3f);
                         break;
                     }
-                    if (holdingStack.is(stack.getItem()) && !stack.hasTag()) {
+                    if (holdingStack.is(stack.getItem()) && !com.y271727uy.moderndelight.util.ItemNbt.has(stack)) {
                         int maxStackSize = stack.getMaxStackSize();
                         int space = maxStackSize - stack.getCount();
                         if (space > 0) {
@@ -84,7 +80,7 @@ public class HolderItem extends Item {
                                 setHoldingStack(holdingStack, holder);
                             }
                             container.setChanged();
-                            level.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 1.0f, level.random.nextFloat() + 0.3f);
+                            level.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 1.0f, level.getRandom().nextFloat() + 0.3f);
                             return InteractionResult.CONSUME;
                         }
                     }
@@ -95,25 +91,24 @@ public class HolderItem extends Item {
     }
 
     public static ItemStack getHoldingStack(ItemStack holder) {
-        CompoundTag nbt = holder.getTagElement("holding_stack");
+        CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.getElement(holder, "holding_stack");
         if (nbt != null){
-            return ItemStack.of(nbt);
+            return net.minecraft.world.item.ItemStack.EMPTY;
         }
         return ItemStack.EMPTY;
     }
     public static void setHoldingStack(ItemStack holdingStack, ItemStack holder){
-        CompoundTag nbt = holder.getOrCreateTagElement("holding_stack");
-        holdingStack.save(nbt);
+        CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.getOrCreateElement(holder, "holding_stack");
+        ;
     }
     public static void removeHoldingStack(ItemStack holder){
-        holder.removeTagKey("holding_stack");
+        com.y271727uy.moderndelight.util.ItemNbt.update(holder, tag -> tag.remove("holding_stack"));
     }
 
-    @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player user, InteractionHand hand) {
+    public InteractionResult use(Level level, Player user, InteractionHand hand) {
         ItemStack holder = user.getItemInHand(hand);
-        if (level.isClientSide){
-            return InteractionResultHolder.sidedSuccess(holder, true);
+        if (level.isClientSide()){
+            return InteractionResult.SUCCESS;
         }
         ItemStack otherStack;
         if (hand == InteractionHand.MAIN_HAND){
@@ -125,54 +120,39 @@ public class HolderItem extends Item {
         if (!holdingStack.isEmpty()){
             user.getInventory().add(holdingStack);
             removeHoldingStack(holder);
-            level.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS,1.0f,level.random.nextFloat()+0.8f);
+            level.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS,1.0f,level.getRandom().nextFloat()+0.8f);
         } else if (!otherStack.isEmpty()){
-            CompoundTag nbtCompound = BlockItem.getBlockEntityData(otherStack);
+            CompoundTag nbtCompound = com.y271727uy.moderndelight.util.ItemNbt.getBlockEntityData(otherStack);
             if (otherStack.getItem() == this){
                 ItemStack otherStackHolding = getHoldingStack(otherStack);
                 if (otherStackHolding.getItem() == this){
-                    user.displayClientMessage(Component.translatable("moderndelight.tooltips.prohibit_unlimited_nesting"), true);
-                    return InteractionResultHolder.consume(holder);
+                    user.sendSystemMessage(Component.translatable("moderndelight.tooltips.prohibit_unlimited_nesting"));
+                    return InteractionResult.SUCCESS;
                 }
             }
             if (nbtCompound != null) {
-                if (nbtCompound.contains("Items", 9)) {
-                    user.displayClientMessage(Component.translatable("moderndelight.tooltips.prohibit_unlimited_nesting"), true);
-                    return InteractionResultHolder.consume(holder);
+                if (nbtCompound.contains("Items")) {
+                    user.sendSystemMessage(Component.translatable("moderndelight.tooltips.prohibit_unlimited_nesting"));
+                    return InteractionResult.SUCCESS;
                 }
             }
             setHoldingStack(otherStack.copy(),holder);
             otherStack.shrink(otherStack.getCount());
-            level.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS,1.0f,level.random.nextFloat()+0.8f);
+            level.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS,1.0f,level.getRandom().nextFloat()+0.8f);
         }
-        return InteractionResultHolder.consume(holder);
+        return InteractionResult.SUCCESS;
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag options) {
-        if(Screen.hasShiftDown()){
-            tooltip.add(TextUtil.getShiftText(true));
-            tooltip.add(Component.literal(" "));
-            tooltip.add(Component.translatable("moderndelight.tooltips.holder").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
+            tooltip.accept(TextUtil.getShiftText(true));
+            tooltip.accept(Component.literal(" "));
+            tooltip.accept(Component.translatable("moderndelight.tooltips.holder").withStyle(ChatFormatting.GRAY));
 
         } else {
-            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.accept(TextUtil.getShiftText(false));
         }
-        super.appendHoverText(stack, level, tooltip, options);
+        super.appendHoverText(stack, level, display, tooltip, options);
     }
 
-    @Override
-    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        consumer.accept(new IClientItemExtensions() {
-            private final BlockEntityWithoutLevelRenderer renderer = new ModernDelightItemRenderer(
-                    Minecraft.getInstance().getBlockEntityRenderDispatcher(),
-                    Minecraft.getInstance().getEntityModels()
-            );
-
-            @Override
-            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                return renderer;
-            }
-        });
-    }
 }

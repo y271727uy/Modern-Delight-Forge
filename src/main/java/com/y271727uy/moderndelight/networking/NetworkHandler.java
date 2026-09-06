@@ -1,67 +1,33 @@
 package com.y271727uy.moderndelight.networking;
 
 import com.y271727uy.moderndelight.ModernDelightMain;
-import com.y271727uy.moderndelight.networking.packet.*;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.network.NetworkDirection;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.simple.SimpleChannel;
+import com.y271727uy.moderndelight.networking.packet.ChangeBlockEntityDataC2SPacket;
+import com.y271727uy.moderndelight.networking.packet.FluidSyncS2CPacket;
+import com.y271727uy.moderndelight.networking.packet.IntegerSyncS2CPacket;
+import com.y271727uy.moderndelight.networking.packet.ItemStackSyncS2CPacket;
+import com.y271727uy.moderndelight.networking.packet.SpawnXPC2SPacket;
+import com.y271727uy.moderndelight.networking.packet.UpdateInventoryC2SPacket;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
+@EventBusSubscriber(modid = ModernDelightMain.MOD_ID)
 public class NetworkHandler {
-    private static final String PROTOCOL_VERSION = "1";
-    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(ModernDelightMain.MOD_ID, "main"),
-            () -> PROTOCOL_VERSION,
-            PROTOCOL_VERSION::equals,
-            PROTOCOL_VERSION::equals
-    );
-    private static boolean registered;
-
-    public static void registerC2SPacket(){
-        registerPackets();
-    }
-    public static void registerS2CPacket(){
-        registerPackets();
+    @SubscribeEvent
+    public static void register(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar("1");
+        registrar.playToServer(UpdateInventoryC2SPacket.TYPE, UpdateInventoryC2SPacket.STREAM_CODEC, UpdateInventoryC2SPacket::handle);
+        registrar.playToServer(SpawnXPC2SPacket.TYPE, SpawnXPC2SPacket.STREAM_CODEC, SpawnXPC2SPacket::handle);
+        registrar.playToServer(ChangeBlockEntityDataC2SPacket.TYPE, ChangeBlockEntityDataC2SPacket.STREAM_CODEC, ChangeBlockEntityDataC2SPacket::handle);
+        registrar.playToClient(ItemStackSyncS2CPacket.TYPE, ItemStackSyncS2CPacket.STREAM_CODEC, ItemStackSyncS2CPacket::handle);
+        registrar.playToClient(IntegerSyncS2CPacket.TYPE, IntegerSyncS2CPacket.STREAM_CODEC, IntegerSyncS2CPacket::handle);
+        registrar.playToClient(FluidSyncS2CPacket.TYPE, FluidSyncS2CPacket.STREAM_CODEC, FluidSyncS2CPacket::handle);
     }
 
-    private static void registerPackets() {
-        if (registered) {
-            return;
-        }
-        registered = true;
+    public static void registerC2SPacket() {
+    }
 
-        ModernDelightMain.LOGGER.info("Registering network packets for {}", ModernDelightMain.MOD_ID);
-
-        int id = 0;
-        CHANNEL.messageBuilder(UpdateInventoryC2SPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(UpdateInventoryC2SPacket::encode)
-                .decoder(UpdateInventoryC2SPacket::decode)
-                .consumerMainThread(UpdateInventoryC2SPacket::handle)
-                .add();
-        CHANNEL.messageBuilder(SpawnXPC2SPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(SpawnXPC2SPacket::encode)
-                .decoder(SpawnXPC2SPacket::decode)
-                .consumerMainThread(SpawnXPC2SPacket::handle)
-                .add();
-        CHANNEL.messageBuilder(ChangeBlockEntityDataC2SPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(ChangeBlockEntityDataC2SPacket::encode)
-                .decoder(ChangeBlockEntityDataC2SPacket::decode)
-                .consumerMainThread(ChangeBlockEntityDataC2SPacket::handle)
-                .add();
-        CHANNEL.messageBuilder(ItemStackSyncS2CPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
-                .encoder(ItemStackSyncS2CPacket::encode)
-                .decoder(ItemStackSyncS2CPacket::decode)
-                .consumerMainThread(ItemStackSyncS2CPacket::handle)
-                .add();
-        CHANNEL.messageBuilder(IntegerSyncS2CPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
-                .encoder(IntegerSyncS2CPacket::encode)
-                .decoder(IntegerSyncS2CPacket::decode)
-                .consumerMainThread(IntegerSyncS2CPacket::handle)
-                .add();
-        CHANNEL.messageBuilder(FluidSyncS2CPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
-                .encoder(FluidSyncS2CPacket::encode)
-                .decoder(FluidSyncS2CPacket::decode)
-                .consumerMainThread(FluidSyncS2CPacket::handle)
-                .add();
+    public static void registerS2CPacket() {
     }
 }

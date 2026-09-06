@@ -23,17 +23,14 @@ public class FaradayGeneratorBlockEntity extends BlockEntity implements MenuProv
     public FaradayGeneratorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FARADAY_GENERATOR_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 return FaradayGeneratorBlockEntity.this.isWorking;
             }
 
-            @Override
             public void set(int index, int value) {
                 FaradayGeneratorBlockEntity.this.isWorking = value;
             }
 
-            @Override
             public int getCount() {
                 return 1;
             }
@@ -44,7 +41,7 @@ public class FaradayGeneratorBlockEntity extends BlockEntity implements MenuProv
     private int isWorking = 0;
     
     public void tick(Level world, BlockPos pos, BlockState state) {
-        if (world.isClientSide){
+        if (world.isClientSide()){
             return;
         }
         if (world.getGameTime() % 20L == 0L){
@@ -87,13 +84,11 @@ public class FaradayGeneratorBlockEntity extends BlockEntity implements MenuProv
         }
     }
 
-    @Override
     public Component getDisplayName() {
         return ModBlocks.FARADAY_GENERATOR.get().getName();
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new FaradayGeneratorScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
     }
@@ -109,7 +104,6 @@ public class FaradayGeneratorBlockEntity extends BlockEntity implements MenuProv
         }
     }
     
-    @Override
     public long getEfficiency() {
         if (isWorking != 0){
             return getEnergyEfficiency();

@@ -28,24 +28,20 @@ public abstract class AbstractPizzaBlockEntity extends BlockEntity implements Im
         }
     }
 
-    @Override
     public NonNullList<ItemStack> getItems() {
         return pizzaInv;
     }
 
-    @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        ContainerHelper.saveAllItems(tag, pizzaInv);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+        ContainerHelper.saveAllItems(output, pizzaInv);
     }
 
-    @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
-        ContainerHelper.loadAllItems(tag, pizzaInv);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+        ContainerHelper.loadAllItems(input, pizzaInv);
     }
 
-    @Override
     public void setChanged() {
         super.setChanged();
         if (level != null) {
@@ -53,13 +49,11 @@ public abstract class AbstractPizzaBlockEntity extends BlockEntity implements Im
         }
     }
 
-    @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 }

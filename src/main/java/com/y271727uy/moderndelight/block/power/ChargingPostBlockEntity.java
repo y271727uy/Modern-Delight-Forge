@@ -23,10 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -35,7 +32,6 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
     public ChargingPostBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CHARGING_POST_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 return switch (index) {
                     case 0 -> ChargingPostBlockEntity.this.isWorking;
@@ -46,11 +42,9 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
                 };
             }
 
-            @Override
             public void set(int index, int value) {
             }
 
-            @Override
             public int getCount() {
                 return 4;
             }
@@ -59,7 +53,6 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
 
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(3, ItemStack.EMPTY);
     public final ModEnergyStorage energyStorage = new ModEnergyStorage(10000, 1000, 1000, this::setChanged);
-    private final LazyOptional<IEnergyStorage> energyHandler = LazyOptional.of(() -> energyStorage);
     private final ContainerData propertyDelegate;
     private int isWorking = 0;
     private int ticker = 0;
@@ -77,12 +70,10 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
         }
     }
 
-    @Override
     public int getContainerSize() {
         return inventory.size();
     }
 
-    @Override
     public boolean isEmpty() {
         for (ItemStack stack : inventory) {
             if (!stack.isEmpty()) {
@@ -92,40 +83,34 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
         return true;
     }
 
-    @Override
     public ItemStack getItem(int slot) {
         return inventory.get(slot);
     }
 
-    @Override
     public ItemStack removeItem(int slot, int amount) {
         return ContainerHelper.removeItem(inventory, slot, amount);
     }
 
-    @Override
     public ItemStack removeItemNoUpdate(int slot) {
         return ContainerHelper.takeItem(inventory, slot);
     }
 
-    @Override
     public void setItem(int slot, ItemStack stack) {
         inventory.set(slot, stack);
         setChanged();
     }
 
-    @Override
     public boolean stillValid(Player player) {
         return net.minecraft.world.Container.stillValidBlockEntity(this, player);
     }
 
-    @Override
     public void clearContent() {
         inventory.clear();
         setChanged();
     }
 
     public void tick(Level world) {
-        if (world.isClientSide) {
+        if (world.isClientSide()) {
             return;
         }
         if (world.getGameTime() % 20L == 0) {
@@ -154,41 +139,17 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
         }
     }
 
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
-
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        ContainerHelper.saveAllItems(nbt, inventory);
-        nbt.putInt("charging_post.energy", this.energyStorage.getEnergyStored());
-        nbt.putLong("charging_post.power", this.energyStorage.getEnergyStored() / 10L);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
     }
-
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        this.inventory.clear();
-        ContainerHelper.loadAllItems(nbt, inventory);
-        if (nbt.contains("charging_post.energy")) {
-            this.energyStorage.setEnergyStored(nbt.getInt("charging_post.energy"));
-        } else if (nbt.contains("charging_post.power")) {
-            this.energyStorage.setEnergyStored((int) Math.min(Integer.MAX_VALUE, nbt.getLong("charging_post.power") * 10L));
-        } else {
-            this.energyStorage.setEnergyStored(0);
-        }
-        setChanged();
-    }
-
-    @Override
     public Component getDisplayName() {
         return Component.literal(ModBlocks.CHARGING_POST.get().getName().getString());
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new ChargingPostScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
     }
@@ -201,26 +162,16 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
         return inventory;
     }
 
-    @Override
     public void setChanged() {
-        if (level != null && !level.isClientSide) {
+        if (level != null && !level.isClientSide()) {
             ItemStackSyncS2CPacket.send(worldPosition, inventory, level);
         }
         super.setChanged();
     }
 
-    @Override
-    public <T> @Nonnull LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
-        if (!this.remove && cap == ForgeCapabilities.ENERGY) {
-            return this.energyHandler.cast();
-        }
-        return super.getCapability(cap, side);
-    }
 
-    @Override
     public void setRemoved() {
         super.setRemoved();
-        this.energyHandler.invalidate();
     }
 
     private boolean drainBatterySlot(int slot) {
@@ -234,7 +185,7 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
             return false;
         }
 
-        IEnergyStorage itemEnergy = stack.getCapability(ForgeCapabilities.ENERGY).resolve().orElse(null);
+        IEnergyStorage itemEnergy = null;
         if (itemEnergy != null && itemEnergy.canExtract()) {
             int received = this.energyStorage.receiveEnergy(itemEnergy.extractEnergy(transfer, true), false);
             if (received > 0) {
@@ -267,7 +218,7 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
             return true;
         }
 
-        IEnergyStorage itemEnergy = stack.getCapability(ForgeCapabilities.ENERGY).resolve().orElse(null);
+        IEnergyStorage itemEnergy = null;
         if (itemEnergy == null || !itemEnergy.canReceive()) {
             return false;
         }

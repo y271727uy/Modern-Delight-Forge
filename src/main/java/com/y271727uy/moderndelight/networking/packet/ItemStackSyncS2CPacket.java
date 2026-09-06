@@ -1,65 +1,61 @@
 package com.y271727uy.moderndelight.networking.packet;
 
-import com.y271727uy.moderndelight.networking.NetworkHandler;
+import com.y271727uy.moderndelight.ModernDelightMain;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-import java.util.function.Supplier;
+import java.util.ArrayList;
+import java.util.List;
 
-public class ItemStackSyncS2CPacket {
-    private final ItemStack[] list;
-    private final BlockPos pos;
+public record ItemStackSyncS2CPacket(BlockPos pos, List<ItemStack> items) implements CustomPacketPayload {
+    public static final Type<ItemStackSyncS2CPacket> TYPE =
+            new Type<>(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "item_sync"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, ItemStackSyncS2CPacket> STREAM_CODEC = StreamCodec.composite(
+            BlockPos.STREAM_CODEC, ItemStackSyncS2CPacket::pos,
+            ItemStack.OPTIONAL_LIST_STREAM_CODEC, ItemStackSyncS2CPacket::items,
+            ItemStackSyncS2CPacket::new
+    );
 
-    public ItemStackSyncS2CPacket(ItemStack[] list, BlockPos pos) {
-        this.list = list;
-        this.pos = pos;
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
     }
 
-    public static void encode(ItemStackSyncS2CPacket msg, FriendlyByteBuf buf) {
-        buf.writeInt(msg.list.length);
-        for (ItemStack itemStack : msg.list) {
-            buf.writeItem(itemStack);
-        }
-        buf.writeBlockPos(msg.pos);
-    }
-
-    public static ItemStackSyncS2CPacket decode(FriendlyByteBuf buf) {
-        int size = buf.readInt();
-        ItemStack[] list = new ItemStack[size];
-        for (int i = 0; i < size; i++) {
-            list[i] = buf.readItem();
-        }
-        return new ItemStackSyncS2CPacket(list, buf.readBlockPos());
-    }
-
-    public static void handle(ItemStackSyncS2CPacket msg, Supplier<NetworkEvent.Context> ctxSupplier) {
-        NetworkEvent.Context ctx = ctxSupplier.get();
+    public static void handle(ItemStackSyncS2CPacket msg, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
-            if (Minecraft.getInstance().level != null) {
-                Object blockEntity = Minecraft.getInstance().level.getBlockEntity(msg.pos);
-                if (blockEntity != null) {
-                    try {
-                        Object items = blockEntity.getClass().getMethod("getItems").invoke(blockEntity);
-                        if (items instanceof java.util.List list) {
-                            for (int i = 0; i < msg.list.length && i < list.size(); i++) {
-                                list.set(i, msg.list[i]);
-                            }
-                        }
-                    } catch (ReflectiveOperationException ignored) {
+            if (Minecraft.getInstance().level == null) {
+                return;
+            }
+            Object blockEntity = Minecraft.getInstance().level.getBlockEntity(msg.pos);
+            if (blockEntity == null) {
+                return;
+            }
+            try {
+                Object items = blockEntity.getClass().getMethod("getItems").invoke(blockEntity);
+                if (items instanceof List<?> list) {
+                    @SuppressWarnings("unchecked")
+                    List<ItemStack> stacks = (List<ItemStack>) list;
+                    for (int i = 0; i < msg.items.size() && i < stacks.size(); i++) {
+                        stacks.set(i, msg.items.get(i));
                     }
                 }
+            } catch (ReflectiveOperationException ignored) {
             }
         });
-        ctx.setPacketHandled(true);
     }
-    public static void send(BlockPos pos, java.util.List<ItemStack> list, Level world) {
-        if (!world.isClientSide) {
-            NetworkHandler.CHANNEL.send(PacketDistributor.ALL.noArg(), new ItemStackSyncS2CPacket(list.toArray(ItemStack[]::new), pos));
+
+    public static void send(BlockPos pos, List<ItemStack> list, Level world) {
+        if (!world.isClientSide()) {
+            PacketDistributor.sendToAllPlayers(new ItemStackSyncS2CPacket(pos, new ArrayList<>(list)));
         }
     }
 }

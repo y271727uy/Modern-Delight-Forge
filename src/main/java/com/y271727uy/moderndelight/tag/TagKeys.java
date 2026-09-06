@@ -2,7 +2,7 @@ package com.y271727uy.moderndelight.tag;
 
 import com.y271727uy.moderndelight.ModernDelightMain;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.Registry;
 import net.minecraft.tags.TagKey;
@@ -113,12 +113,12 @@ public class TagKeys {
 
 
     private static TagKey<Item> commonItemTag(String path) {
-        return TagKey.create(Registries.ITEM, new ResourceLocation("c", path));
+        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", path));
     }
     public static <E> TagKey<E> create(String pathName, ResourceKey<? extends Registry<E>> registry) {
-        return TagKey.create(registry, new ResourceLocation(ModernDelightMain.MOD_ID, pathName));
+        return TagKey.create(registry, Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, pathName));
     }
     public static <E> TagKey<E> create(String pathName, ResourceKey<? extends Registry<E>> registry, String mod_id) {
-        return TagKey.create(registry, new ResourceLocation(mod_id, pathName));
+        return TagKey.create(registry, Identifier.fromNamespaceAndPath(mod_id, pathName));
     }
 }

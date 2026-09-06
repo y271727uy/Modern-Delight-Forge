@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "moderndelight:potato_starch"
+    },
+    {
+      "item": "moderndelight:sausage"
+    }
+  ],
+  "result": {
+    "item": "moderndelight:starch_sausage",
+    "count": 1
+  }
+}

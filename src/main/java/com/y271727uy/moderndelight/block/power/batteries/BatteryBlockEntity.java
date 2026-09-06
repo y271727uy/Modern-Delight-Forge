@@ -8,10 +8,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -21,7 +18,6 @@ public class BatteryBlockEntity extends BlockEntity {
     public BatteryBlockEntity(BlockPos pos, BlockState state, long maxPower) {
         super(ModBlockEntities.BATTERY_BLOCK_ENTITY.get(), pos, state);
         this.energyStorage = new ModEnergyStorage(toEnergy(maxPower), 1000, 1000, this::setChanged);
-        this.energyHandler = LazyOptional.of(() -> energyStorage);
     }
     
     public BatteryBlockEntity(BlockPos pos, BlockState state) {
@@ -29,35 +25,19 @@ public class BatteryBlockEntity extends BlockEntity {
     }
     
     public final ModEnergyStorage energyStorage;
-    private final LazyOptional<IEnergyStorage> energyHandler;
 
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        nbt.putLong("battery.maxPower", getMaxPowerFromState(getBlockState()));
-        nbt.putLong("battery.power", this.energyStorage.getEnergyStored() / 10L);
-        nbt.putInt("battery.energy", this.energyStorage.getEnergyStored());
+    public IEnergyStorage getEnergyStorage() {
+        return this.energyStorage;
     }
-
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        if (nbt.contains("battery.energy")) {
-            this.energyStorage.setEnergyStored(nbt.getInt("battery.energy"));
-        } else if (nbt.contains("battery.power")) {
-            this.energyStorage.setEnergyStored((int) Math.min(Integer.MAX_VALUE, nbt.getLong("battery.power") * 10L));
-        } else {
-            this.energyStorage.setEnergyStored(0);
-        }
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
     }
-
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
     public void tick(Level world, BlockPos pos) {
-        if (!world.isClientSide){
+        if (!world.isClientSide()){
             return;
         }
         AbstractBatteryBlock self = (AbstractBatteryBlock) world.getBlockState(pos).getBlock();
@@ -67,18 +47,9 @@ public class BatteryBlockEntity extends BlockEntity {
         }
     }
 
-    @Override
-    public <T> @Nonnull LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
-        if (!this.remove && cap == ForgeCapabilities.ENERGY) {
-            return this.energyHandler.cast();
-        }
-        return super.getCapability(cap, side);
-    }
 
-    @Override
     public void setRemoved() {
         super.setRemoved();
-        this.energyHandler.invalidate();
     }
 
     private static long getMaxPowerFromState(BlockState state) {

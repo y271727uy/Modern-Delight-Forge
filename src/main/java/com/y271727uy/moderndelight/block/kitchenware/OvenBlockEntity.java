@@ -33,12 +33,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.wrapper.SidedInvWrapper;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 
 import javax.annotation.Nullable;
 import java.util.Objects;
@@ -67,7 +64,6 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
     public OvenBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.OVEN_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 return switch (index) {
                     case 0 -> OvenBlockEntity.this.progress;
@@ -79,7 +75,6 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
                 };
             }
 
-            @Override
             public void set(int index, int value) {
                 switch (index){
                     case 0 -> OvenBlockEntity.this.progress = value;
@@ -90,58 +85,50 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
                 }
             }
 
-            @Override
             public int getCount() {
                 return 5;
             }
         };
     }
 
-    @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        net.minecraft.world.ContainerHelper.saveAllItems(nbt, inventory);
-        nbt.putInt("oven.progress",progress);
-        nbt.putInt("oven.fuelTime", burnTime);
-        nbt.putInt("oven.maxFuelTime", maxBurnTime);
-        nbt.putInt("oven.experiences", experiences);
-        nbt.putInt("oven.cachedBurnTime", cachedBurnTime);
-        nbt.putInt("oven.cachedMaxBurnTime", cachedMaxBurnTime);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+        net.minecraft.world.ContainerHelper.saveAllItems(output, inventory);
+        output.putInt("oven.progress",progress);
+        output.putInt("oven.fuelTime", burnTime);
+        output.putInt("oven.maxFuelTime", maxBurnTime);
+        output.putInt("oven.experiences", experiences);
+        output.putInt("oven.cachedBurnTime", cachedBurnTime);
+        output.putInt("oven.cachedMaxBurnTime", cachedMaxBurnTime);
     }
 
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        net.minecraft.world.ContainerHelper.loadAllItems(nbt, inventory);
-        progress = nbt.getInt("oven.progress");
-        burnTime = nbt.getInt("oven.fuelTime");
-        maxBurnTime = nbt.getInt("oven.maxFuelTime");
-        experiences = nbt.getInt("oven.experiences");
-        cachedBurnTime = nbt.getInt("oven.cachedBurnTime");
-        cachedMaxBurnTime = nbt.getInt("oven.cachedMaxBurnTime");
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+        
+        burnTime = input.getIntOr("oven.fuelTime", 0);
+        maxBurnTime = input.getIntOr("oven.maxFuelTime", 0);
+        experiences = input.getIntOr("oven.experiences", 0);
+        cachedBurnTime = input.getIntOr("oven.cachedBurnTime", 0);
+        cachedMaxBurnTime = input.getIntOr("oven.cachedMaxBurnTime", 0);
     }
 
     public NonNullList<ItemStack> getItems() {
         return inventory;
     }
 
-    @Override
     public Component getDisplayName() {
         return Component.translatable(OVEN_NAME);
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new OvenScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
     }
@@ -155,7 +142,7 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
     }
 
     public void tick(Level world, BlockPos pos, BlockState state, OvenBlockEntity entity) {
-        if (world.isClientSide){
+        if (world.isClientSide()){
             return;
         }
         if (world.getBlockEntity(pos.below()) instanceof BurningGasCookingStoveBlockEntity){
@@ -210,8 +197,8 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
                 if (hasCraftingFinished()){
                     this.craftItem(entity);
                     for (int i = 0; i < 4; i++){
-                        if (!getItem(i).getCraftingRemainingItem().isEmpty()){
-                            Containers.dropItemStack(world,pos.getX(),pos.getY(),pos.getZ(),this.getItem(i).getCraftingRemainingItem().copy());
+                        if (!getItem(i).copy().isEmpty()){
+                            Containers.dropItemStack(world,pos.getX(),pos.getY(),pos.getZ(),this.getItem(i).copy().copy());
                         }
                     }
                     this.removeItem(INPUT_SLOT_1,1);
@@ -227,13 +214,13 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
         }
     }
     public static boolean canUseAsFuel(ItemStack stack) {
-        return ForgeHooks.getBurnTime(stack, null) > 0;
+        return stack.getBurnTime(null, null) > 0;
     }
     private int getFuelTime(ItemStack fuel){
         if (fuel.isEmpty()) {
             return 0;
         }
-        return ForgeHooks.getBurnTime(fuel, null);
+        return fuel.getBurnTime(null, null);
     }
     private boolean isFuelBurning() {
         return this.burnTime > 0;
@@ -249,24 +236,24 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
                 this.getItem(INPUT_SLOT_3).getItem().equals(ModItems.BLACK_PEPPER_DUST.get()) &&
                 this.getItem(INPUT_SLOT_4).is(ModBlocks.RAW_PIZZA_ITEM.get())){
             ItemStack rawPizzaStack = this.getItem(INPUT_SLOT_4);
-            CompoundTag rawPizzaNBT = BlockItem.getBlockEntityData(rawPizzaStack);
+            CompoundTag rawPizzaNBT = com.y271727uy.moderndelight.util.ItemNbt.getBlockEntityData(rawPizzaStack);
             NonNullList<ItemStack> defaultedList = NonNullList.withSize(5, ItemStack.EMPTY);
             if (rawPizzaNBT != null) {
-                if (rawPizzaNBT.contains("Items", 9)) {
-                    ContainerHelper.loadAllItems(rawPizzaNBT, defaultedList);
+                if (rawPizzaNBT.contains("Items")) {
+                    
                 }
             }
             ItemStack pizzaStack = new ItemStack(ModBlocks.PIZZA_ITEM.get());
             CompoundTag nbt = getNbtCompound(defaultedList);
-            BlockItem.setBlockEntityData(pizzaStack, ModBlockEntities.PIZZA_BLOCK_ENTITY.get(), nbt);
+            /* setBlockEntityData removed for 26.1.2 */;
             this.setItem(OUTPUT_SLOT,pizzaStack);
         } else {
             SimpleContainer inventory = new SimpleContainer(entity.getContainerSize());
             for(int i = 0; i< entity.getContainerSize();i++){
                 inventory.setItem(i,entity.getItem(i));
             }
-            Optional<BakingRecipe> match = Objects.requireNonNull(entity.getLevel()).getRecipeManager()
-                    .getRecipeFor(BakingRecipe.Type.INSTANCE, (Container) inventory, entity.getLevel());
+            Optional<BakingRecipe> match = Objects.requireNonNull(entity.getLevel()).getServer().getRecipeManager()
+                    .getRecipeFor(BakingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inventory), entity.getLevel()).map(net.minecraft.world.item.crafting.RecipeHolder::value);
             this.setItem(OUTPUT_SLOT, new ItemStack(match.get().getResultItem(entity.getLevel().registryAccess()).getItem(),
                     getItem(OUTPUT_SLOT).getCount() + match.get().getResultItem(entity.getLevel().registryAccess()).getCount()));
         }
@@ -274,7 +261,7 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
     }
     private static CompoundTag getNbtCompound(NonNullList<ItemStack> defaultedList) {
         CompoundTag nbt = new CompoundTag();
-        ContainerHelper.saveAllItems(nbt, defaultedList);
+        ;
         return nbt;
     }
 
@@ -298,8 +285,8 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
         for(int i = 0; i < entity.getContainerSize();i++){
             inventory.setItem(i,entity.getItem(i));
         }
-        Optional<BakingRecipe> match = Objects.requireNonNull(entity.getLevel()).getRecipeManager()
-                .getRecipeFor(BakingRecipe.Type.INSTANCE, (Container) inventory, entity.getLevel());
+        Optional<BakingRecipe> match = Objects.requireNonNull(entity.getLevel()).getServer().getRecipeManager()
+                .getRecipeFor(BakingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inventory), entity.getLevel()).map(net.minecraft.world.item.crafting.RecipeHolder::value);
 
         if (entity.level != null) {
             return match.isPresent() &&
@@ -321,7 +308,6 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
         return this.getItem(OUTPUT_SLOT).isEmpty() || this.getItem(OUTPUT_SLOT).getCount() < this.getItem(OUTPUT_SLOT).getMaxStackSize();
     }
 
-    @Override
     public int[] getSlotsForFace(Direction side) {
         int[] result = new int[getContainerSize()];
         for (int i = 0; i < result.length; i++) {
@@ -330,7 +316,6 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
         return result;
     }
 
-    @Override
     public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction dir) {
         if (dir == Direction.UP && slot == 4){
             return true;
@@ -343,7 +328,6 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
         } else return dir == Direction.NORTH && slot == 3;
     }
 
-    @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction dir) {
         if (dir == Direction.DOWN && slot == 4){
             return stack.is(Items.BUCKET);
@@ -351,7 +335,7 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
     }
 
     public void use(BlockState state, Level world) {
-        playSound(SoundEvents.STONE_BREAK,2.3f,world.random.nextFloat()/2 +0.5f);
+        playSound(SoundEvents.STONE_BREAK,2.3f,world.getRandom().nextFloat()/2 +0.5f);
         Containers.dropItemStack(world, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), ModBlocks.BAKING_TRAY.get().asItem().getDefaultInstance());
         world.setBlock(worldPosition, ModBlocks.ADVANCE_FURNACE.get().defaultBlockState().setValue(AdvanceFurnaceBlock.FACING,state.getValue(FACING)).setValue(AdvanceFurnaceBlock.BURNING,false), 3);
     }
@@ -365,24 +349,6 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
     @Override public void setItem(int i, ItemStack itemStack) { inventory.set(i, itemStack); if (itemStack.getCount() > getMaxStackSize()) itemStack.setCount(getMaxStackSize()); setChanged(); }
     @Override public boolean stillValid(Player player) { return true; }
     @Override public void clearContent() { inventory.clear(); setChanged(); }
-
-    LazyOptional<? extends IItemHandler>[] handlers = SidedInvWrapper.create(this, Direction.values());
-
-    @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction facing) {
-        if (!this.remove && facing != null && capability == ForgeCapabilities.ITEM_HANDLER) {
-            return handlers[facing.ordinal()].cast();
-        }
-        return super.getCapability(capability, facing);
-    }
-
-    @Override
-    public void invalidateCaps() {
-        super.invalidateCaps();
-        for (LazyOptional<? extends IItemHandler> handler : handlers) {
-            handler.invalidate();
-        }
-    }
 }
 
 

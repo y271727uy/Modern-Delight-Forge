@@ -5,12 +5,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import software.bernie.geckolib.animatable.GeoBlockEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
+import com.geckolib.animatable.GeoBlockEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animatable.manager.AnimatableManager;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
 
 import java.util.Objects;
 
@@ -22,14 +21,13 @@ public class FanBladeBlockEntity extends BlockEntity implements GeoBlockEntity {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     private static final RawAnimation IDLE_FAST = RawAnimation.begin().thenPlay("start").thenLoop("idle_fast");
 
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
+    private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     
-    @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, state -> {
-            if (state.getAnimatable().getBlockPos().getY() >= 200) {
-                state.setControllerSpeed((float) state.getAnimatable().getBlockPos().getY() / 100);
-                Level world = state.getAnimatable().getLevel();
+        controllers.add(new AnimationController<>("main", state -> {
+            if (this.getBlockPos().getY() >= 200) {
+                state.setControllerSpeed((float) this.getBlockPos().getY() / 100);
+                Level world = this.getLevel();
                 if (world != null && world.isThundering()){
                     state.setControllerSpeed(5);
                 } else if (world != null && world.isRaining()) {
@@ -37,7 +35,7 @@ public class FanBladeBlockEntity extends BlockEntity implements GeoBlockEntity {
                 }
                 return state.setAndContinue(IDLE_FAST);
             } else {
-                Level world = state.getAnimatable().getLevel();
+                Level world = this.getLevel();
                 if (world != null && world.isThundering()){
                     state.setControllerSpeed(5);
                 } else if (world != null && world.isRaining()) {
@@ -48,7 +46,6 @@ public class FanBladeBlockEntity extends BlockEntity implements GeoBlockEntity {
         }));
     }
 
-    @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
     }

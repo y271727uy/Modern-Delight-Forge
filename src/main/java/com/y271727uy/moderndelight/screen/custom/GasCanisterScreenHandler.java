@@ -42,7 +42,6 @@ public class GasCanisterScreenHandler extends AbstractContainerMenu {
         return this.propertyDelegate.get(1);
     }
     
-    @Override
     public ItemStack quickMoveStack(Player player, int slot) {
         ItemStack itemStack = ItemStack.EMPTY;
         Slot slot2 = this.slots.get(slot);
@@ -69,7 +68,6 @@ public class GasCanisterScreenHandler extends AbstractContainerMenu {
         return itemStack;
     }
 
-    @Override
     public boolean stillValid(Player player) {
         BlockPos pos = blockEntity.getBlockPos();
         Vec3 v = Vec3.atCenterOf(pos);

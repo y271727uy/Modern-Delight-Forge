@@ -14,43 +14,35 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 
 public abstract class ModAbstractFluid extends FlowingFluid {
-    @Override
     public boolean isSame(Fluid fluid) {
         return fluid == getSource() || fluid == getFlowing();
     }
 
-    @Override
-    protected boolean canConvertToSource(Level level) {
+    protected boolean canConvertToSource(net.minecraft.server.level.ServerLevel level) {
         return false;
     }
 
-    @Override
     protected void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) {
         final BlockEntity blockEntity = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
         Block.dropResources(state, level, pos, blockEntity);
     }
 
-    @Override
     protected int getSlopeFindDistance(LevelReader level) {
         return 3;
     }
 
-    @Override
     protected int getDropOff(LevelReader level) {
         return 1;
     }
 
-    @Override
     public int getTickDelay(LevelReader level) {
         return 5;
     }
 
-    @Override
     protected float getExplosionResistance() {
         return 100f;
     }
 
-    @Override
     protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid fluid, Direction direction) {
         return false;
     }

@@ -14,6 +14,7 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
@@ -30,101 +31,84 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
 public class ElectricSteamerBlock extends BaseEntityBlock {
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
     public ElectricSteamerBlock() {
-        super(Properties.copy(Blocks.IRON_BARS));
+        super(Properties.ofFullCopy(Blocks.IRON_BARS));
         this.registerDefaultState(this.stateDefinition.any().setValue(IS_WORKING,false));
     }
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty IS_WORKING = BooleanProperty.create("is_working");
     private static final VoxelShape SHAPED = Block.box(2,0,2,14,16,14);
     
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable BlockGetter world, List<Component> tooltip, TooltipFlag options) {
-        if(Screen.hasShiftDown()){
-            tooltip.add(TextUtil.getShiftText(true));
-            tooltip.add(TextUtil.getAltText(false));
-            tooltip.add(Component.literal(" "));
-            tooltip.addAll(TextUtil.generateToolTip(Component.translatable(TextUtil.ELECTRIC_STEAMER)));
-        } else if (Screen.hasAltDown()) {
-            tooltip.add(TextUtil.getShiftText(false));
-            tooltip.add(TextUtil.getAltText(true));
-            tooltip.add(Component.literal(" "));
-            tooltip.add(TextUtil.getACCom("10"));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
+            tooltip.accept(TextUtil.getShiftText(true));
+            tooltip.accept(TextUtil.getAltText(false));
+            tooltip.accept(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.ELECTRIC_STEAMER)).forEach(tooltip);
+        } else if (net.minecraft.client.Minecraft.getInstance().hasAltDown()) {
+            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.accept(TextUtil.getAltText(true));
+            tooltip.accept(Component.literal(" "));
+            tooltip.accept(TextUtil.getACCom("10"));
         } else {
-            tooltip.add(TextUtil.getShiftText(false));
-            tooltip.add(TextUtil.getAltText(false));
+            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.accept(TextUtil.getAltText(false));
         }
-        super.appendHoverText(stack, world, tooltip, options);
     }
 
-    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
 
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
     
     @Nullable
-    @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
     
-    @Override
     public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
     
-    @Override
     public BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
         return state.setValue(FACING,rotation.rotate(state.getValue(FACING)));
     }
     
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING,IS_WORKING);
     }
     
-    @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
-    
-    @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
-        if (state.getBlock() != newState.getBlock()){
-            BlockEntity blockEntity = world.getBlockEntity(pos);
-            if (blockEntity instanceof ElectricSteamerBlockEntity entity){
-                Containers.dropContents(world, pos, entity);
-                world.updateNeighbourForOutputSignal(pos,this);
-            }
-        }
-        super.onRemove(state, world, pos, newState, moved);
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
-    
     @Nullable
-    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ElectricSteamerBlockEntity(pos,state);
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (world.isClientSide){
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
+        if (world.isClientSide()){
             return InteractionResult.SUCCESS;
         }
         if (MiscUtil.isPlayerHoldingCrowbar(player)){
@@ -135,21 +119,20 @@ public class ElectricSteamerBlock extends BaseEntityBlock {
                 case WEST -> world.setBlock(pos,state.setValue(FACING,Direction.NORTH), 3);
                 case NORTH -> world.setBlock(pos,state.setValue(FACING,Direction.EAST), 3);
             }
-            world.playSound(null,pos, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS,1.0f,world.random.nextFloat()+0.8f);
+            world.playSound(null,pos, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat()+0.8f);
         } else if (world.getBlockEntity(pos) instanceof ElectricSteamerBlockEntity blockEntity){
-            if (player.getItemInHand(hand).getItem().equals(Items.WATER_BUCKET)){
+            if (player.getMainHandItem().getItem().equals(Items.WATER_BUCKET)){
                 if (blockEntity.fillWater(world,pos)){
-                    player.setItemInHand(hand,Items.BUCKET.getDefaultInstance());
+                    player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,Items.BUCKET.getDefaultInstance());
                 }
             } else if (player instanceof ServerPlayer serverPlayer) {
-                NetworkHooks.openScreen(serverPlayer, blockEntity, buf -> buf.writeBlockPos(pos));
+                serverPlayer.openMenu(blockEntity, buf -> buf.writeBlockPos(pos));
             }
         }
         return InteractionResult.CONSUME;
     }
     
     @Nullable
-    @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.ELECTRIC_STEAMER_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, pos, state1));

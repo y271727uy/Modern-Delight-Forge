@@ -4,13 +4,12 @@ import com.y271727uy.moderndelight.block.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import software.bernie.geckolib.animatable.GeoBlockEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.util.RenderUtils;
+import com.geckolib.animatable.GeoBlockEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animatable.manager.AnimatableManager;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.util.RenderUtil;
 
 public class FishAndChipsBlockEntity extends BlockEntity implements GeoBlockEntity {
     public FishAndChipsBlockEntity(BlockPos pos, BlockState state) {
@@ -20,14 +19,12 @@ public class FishAndChipsBlockEntity extends BlockEntity implements GeoBlockEnti
     private static final RawAnimation STATE_2 = RawAnimation.begin().thenLoop("state2");
     private static final RawAnimation STATE_3 = RawAnimation.begin().thenLoop("state3");
     private static final RawAnimation STATE_4 = RawAnimation.begin().thenLoop("state4");
-    @Override
     public double getTick(Object blockEntity) {
-        return RenderUtils.getCurrentTick();
+        return 0;
     }
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
-    @Override
+    private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, state -> {
+        controllers.add(new AnimationController<>("main", state -> {
             BlockState blockState = this.getBlockState();
             int i = blockState.getValue(FishAndChipsBlock.BITES);
             switch (i){
@@ -47,7 +44,6 @@ public class FishAndChipsBlockEntity extends BlockEntity implements GeoBlockEnti
         }));
     }
 
-    @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
     }

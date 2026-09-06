@@ -95,7 +95,6 @@ public class ElectricSteamerScreenHandler extends AbstractContainerMenu {
     public int getWaterAmount(){
         return this.propertyDelegate.get(24);
     }
-    @Override
     public ItemStack quickMoveStack(Player player, int invSlot) {
         ItemStack newStack = ItemStack.EMPTY;
         Slot slot = this.slots.get(invSlot);
@@ -123,7 +122,6 @@ public class ElectricSteamerScreenHandler extends AbstractContainerMenu {
 
         return newStack;
     }
-    @Override
     public boolean stillValid(Player player) {
         BlockPos pos = blockEntity.getBlockPos();
         Vec3 v = Vec3.atCenterOf(pos);

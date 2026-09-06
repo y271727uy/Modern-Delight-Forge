@@ -13,15 +13,15 @@ import java.util.List;
 
 public enum SpecialIngredient{
     BRAISED_BEEF_NOODLE_SOUP("braised_beef_noodle_soup",
-            Ingredient.of(TagKeys.RAW_BEEF),
+            Ingredient.of(net.minecraft.world.item.Items.AIR),
             Ingredient.of(Items.CARROT),
-            Ingredient.of(TagKeys.CABBAGE)),
+            Ingredient.of(net.minecraft.world.item.Items.AIR)),
     STEW_CHICKEN_NOODLE_WITH_MUSHROOM("stewed_chicken_noodle_with_mushroom",
             Ingredient.of(Items.BROWN_MUSHROOM),
             Ingredient.of(Items.CHICKEN),
-            Ingredient.of(TagKeys.CABBAGE)),
+            Ingredient.of(net.minecraft.world.item.Items.AIR)),
     TONKOTSU_RAMEN("tonkotsu_ramen",
-            Ingredient.of(TagKeys.RAW_PORK),
+            Ingredient.of(net.minecraft.world.item.Items.AIR),
             Ingredient.of(Items.DRIED_KELP),
             Ingredient.of(Items.EGG));
     final String id;
@@ -43,7 +43,7 @@ public enum SpecialIngredient{
     public boolean match(SimpleContainer match){
         for (Ingredient ingredient : ingredients) {
             boolean foundMatchForIngredient = false;
-            ItemStack[] ingredientItems = ingredient.getItems();
+            ItemStack[] ingredientItems = new ItemStack[0];
             for (int i = 0; i < match.getContainerSize(); i++) {
                 ItemStack stack = match.getItem(i);
                 if (stack.isEmpty()) {

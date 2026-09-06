@@ -11,7 +11,7 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -21,10 +21,10 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 public class EMIInstantNoodlesMakingRecipe implements EmiRecipe {
-    public static final ResourceLocation TEXTURE = new ResourceLocation(ModernDelightMain.MOD_ID, "textures/gui/compats/instant_noodles.png");
+    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/instant_noodles.png");
     public static final EmiStack WORKSTATION = EmiStack.of(Blocks.CRAFTING_TABLE);
     public static final EmiRecipeCategory CATEGORY
-            = new EmiRecipeCategory(new ResourceLocation(ModernDelightMain.MOD_ID, "instant_noodles_making"), WORKSTATION);
+            = new EmiRecipeCategory(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "instant_noodles_making"), WORKSTATION);
 
     private final List<EmiIngredient> input;
     private final List<EmiStack> output;
@@ -45,37 +45,30 @@ public class EMIInstantNoodlesMakingRecipe implements EmiRecipe {
         this.input = inputs;
         this.output = new ArrayList<>(List.of(EmiStack.of(ModItems.COOKED_PORTABLE_POT.get()),EmiStack.of(ModItems.PACKAGED_INSTANT_NOODLES.get())));
     }
-    @Override
     public EmiRecipeCategory getCategory() {
         return CATEGORY;
     }
 
-    @Override
-    public @Nullable ResourceLocation getId() {
-        return new ResourceLocation(ModernDelightMain.MOD_ID,"instant_noodles_making");
+    public @Nullable Identifier getId() {
+        return Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "instant_noodles_making");
     }
 
-    @Override
     public List<EmiIngredient> getInputs() {
         return input;
     }
 
-    @Override
     public List<EmiStack> getOutputs() {
         return output;
     }
 
-    @Override
     public int getDisplayWidth() {
         return 150;
     }
 
-    @Override
     public int getDisplayHeight() {
         return 116;
     }
 
-    @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.addTexture(TEXTURE,5,5,143,109,4,4);
 

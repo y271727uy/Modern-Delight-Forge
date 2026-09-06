@@ -25,24 +25,22 @@ public class PizzaBlock extends AbstractPizzaBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(BITES, 0));
     }
 
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BITES);
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.canEat(false)) {
             return InteractionResult.PASS;
         }
 
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             if (level.getBlockEntity(pos) instanceof PizzaBlockEntity entity) {
                 player.awardStat(Stats.EAT_CAKE_SLICE);
                 player.getFoodData().eat(entity.getHunger(), 0.3F);
                 int bites = state.getValue(BITES);
                 level.gameEvent(player, GameEvent.EAT, pos);
-                level.playSound(null, pos, SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 2.3F, level.random.nextFloat() + 0.6F);
+                level.playSound(null, pos, SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 2.3F, level.getRandom().nextFloat() + 0.6F);
                 if (bites < 6) {
                     level.setBlock(pos, state.setValue(BITES, bites + 1), 3);
                 } else {
@@ -55,7 +53,6 @@ public class PizzaBlock extends AbstractPizzaBlock {
     }
 
     @Nullable
-    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new PizzaBlockEntity(pos, state);
     }

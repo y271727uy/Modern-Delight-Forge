@@ -1,94 +1,78 @@
 package com.y271727uy.moderndelight.recipe.custom;
 
 import com.y271727uy.moderndelight.item.ModItems;
-import net.minecraft.core.RegistryAccess;
+import com.y271727uy.moderndelight.util.ItemNbt;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.registries.ForgeRegistries;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.network.codec.StreamCodec;
 
 public class InstantNoodlesRecipe extends CustomRecipe {
-    public InstantNoodlesRecipe(ResourceLocation id, CraftingBookCategory category) {
-        super(id, category);
+    public InstantNoodlesRecipe(CraftingBookCategory category) {
+        super();
     }
 
-    @Override
-    public boolean matches(CraftingContainer inv, Level world) {
+    public boolean matches(CraftingInput inv, Level world) {
         boolean hasPackage = false;
         boolean hasFriedNoodles = false;
-        
-        for (int i = 0; i < inv.getContainerSize(); i++) {
+        for (int i = 0; i < inv.size(); i++) {
             ItemStack stack = inv.getItem(i);
-            if (!stack.isEmpty()) {
-                if (stack.is(ModItems.MULTIFUNCTIONAL_WRAPPING_PAPER.get())) {
-                    hasPackage = true;
-                } else if (stack.is(ModItems.FRIED_NOODLES.get())) {
-                    hasFriedNoodles = true;
-                }
+            if (stack.isEmpty()) {
+                continue;
+            }
+            if (stack.is(ModItems.MULTIFUNCTIONAL_WRAPPING_PAPER.get())) {
+                hasPackage = true;
+            } else if (stack.is(ModItems.FRIED_NOODLES.get())) {
+                hasFriedNoodles = true;
             }
         }
-        
         return hasPackage && hasFriedNoodles;
     }
 
-    @Override
-    public ItemStack assemble(CraftingContainer inv, RegistryAccess registryAccess) {
+    public ItemStack assemble(CraftingInput inv) {
         ItemStack result = new ItemStack(ModItems.PACKAGED_INSTANT_NOODLES.get());
-        CompoundTag nbt = result.getOrCreateTagElement("instant_noodles_ingredients");
+        CompoundTag nbt = ItemNbt.getOrCreateElement(result, "instant_noodles_ingredients");
         int counter = 1;
         boolean hasPackage = false;
         boolean hasFriedNoodles = false;
-        
-        for (int i = 0; i < inv.getContainerSize(); i++) {
+        for (int i = 0; i < inv.size(); i++) {
             ItemStack stack = inv.getItem(i);
-            if (!stack.isEmpty()) {
-                if (stack.is(ModItems.MULTIFUNCTIONAL_WRAPPING_PAPER.get()) && !hasPackage) {
-                    hasPackage = true;
-                } else if (stack.is(ModItems.FRIED_NOODLES.get()) && !hasFriedNoodles) {
-                    hasFriedNoodles = true;
-                } else {
-                    String itemName = ForgeRegistries.ITEMS.getKey(stack.getItem()).toString();
-                    nbt.putString("ingredients_" + counter, itemName);
-                    counter++;
-                }
+            if (stack.isEmpty()) {
+                continue;
+            }
+            if (stack.is(ModItems.MULTIFUNCTIONAL_WRAPPING_PAPER.get()) && !hasPackage) {
+                hasPackage = true;
+            } else if (stack.is(ModItems.FRIED_NOODLES.get()) && !hasFriedNoodles) {
+                hasFriedNoodles = true;
+            } else {
+                nbt.putString("ingredients_" + counter, BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+                counter++;
             }
         }
-        
+        ItemNbt.update(result, tag -> tag.put("instant_noodles_ingredients", nbt));
         return result;
     }
 
-    @Override
     public boolean canCraftInDimensions(int width, int height) {
         return width * height >= 2;
     }
 
-    @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<InstantNoodlesRecipe> getSerializer() {
         return Serializer.INSTANCE;
     }
 
-    public static class Serializer implements RecipeSerializer<InstantNoodlesRecipe> {
-        public static final Serializer INSTANCE = new Serializer();
+    public static class Serializer {
+        public static final RecipeSerializer<InstantNoodlesRecipe> INSTANCE =
+                new RecipeSerializer<>(
+                        MapCodec.unit(() -> new InstantNoodlesRecipe(CraftingBookCategory.MISC)),
+                        StreamCodec.unit(new InstantNoodlesRecipe(CraftingBookCategory.MISC)));
         public static final String ID = "crafting_special_packaged_instant_noodles";
-
-        @Override
-        public InstantNoodlesRecipe fromJson(ResourceLocation id, com.google.gson.JsonObject json) {
-            return new InstantNoodlesRecipe(id, CraftingBookCategory.MISC);
-        }
-
-        @Override
-        public InstantNoodlesRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
-            return new InstantNoodlesRecipe(id, CraftingBookCategory.MISC);
-        }
-
-        @Override
-        public void toNetwork(FriendlyByteBuf buf, InstantNoodlesRecipe recipe) {
-        }
     }
 }

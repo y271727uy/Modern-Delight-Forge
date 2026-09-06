@@ -12,13 +12,12 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 public class JuiceExtractingRecipeCategory implements IRecipeCategory<JuiceExtractingRecipe> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation(ModernDelightMain.MOD_ID, "textures/gui/compats/juice_extracting.png");
+    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/juice_extracting.png");
     public static final RecipeType<JuiceExtractingRecipe> TYPE = RecipeType.create(ModernDelightMain.MOD_ID, "juice_extracting", JuiceExtractingRecipe.class);
     private final IDrawable background;
     private final IDrawable icon;
@@ -30,10 +29,9 @@ public class JuiceExtractingRecipeCategory implements IRecipeCategory<JuiceExtra
 
     @Override public RecipeType<JuiceExtractingRecipe> getRecipeType() { return TYPE; }
     @Override public Component getTitle() { return Component.translatable("emi.category.moderndelight.juice_extracting"); }
-    @Override public IDrawable getBackground() { return background; }
+    public IDrawable getBackground() { return background; }
     @Override public IDrawable getIcon() { return icon; }
 
-    @Override
     public void setRecipe(IRecipeLayoutBuilder builder, JuiceExtractingRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 13, 10)
                 .addIngredients(recipe.getIngredients().get(0));
@@ -44,11 +42,10 @@ public class JuiceExtractingRecipeCategory implements IRecipeCategory<JuiceExtra
         builder.addSlot(RecipeIngredientRole.INPUT, 31, 28)
                 .addIngredients(recipe.getIngredients().get(3));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 116, 19)
-                .addItemStack(recipe.getResultItem(null));
+                .addItemStack(recipe.getOutput());
     }
 
-    @Override
-    public void draw(JuiceExtractingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
-        guiGraphics.blit(TEXTURE, 50, 11, 49, 10, 63, 26);
-    }
+
+    @Override public int getWidth() { return 150; }
+    @Override public int getHeight() { return 55; }
 }

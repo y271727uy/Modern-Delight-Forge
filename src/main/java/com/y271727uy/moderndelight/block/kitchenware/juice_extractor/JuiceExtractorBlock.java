@@ -13,6 +13,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -28,7 +29,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -42,7 +44,11 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 public class JuiceExtractorBlock extends BaseEntityBlock {
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty IS_WORKING = BooleanProperty.create("is_working");
     public static final BooleanProperty IS_FULL = BooleanProperty.create("is_full");
 
@@ -56,26 +62,24 @@ public class JuiceExtractorBlock extends BaseEntityBlock {
                 .setValue(IS_WORKING, false));
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable BlockGetter world, List<Component> tooltip, TooltipFlag options) {
-        if(Screen.hasShiftDown()){
-            tooltip.add((MutableComponent)TextUtil.getShiftText(true));
-            tooltip.add((MutableComponent)TextUtil.getAltText(false));
-            tooltip.add(Component.literal(" "));
-            tooltip.addAll(TextUtil.generateToolTip(Component.translatable(TextUtil.JUICE_EXTRACTOR)));
-        } else if (Screen.hasAltDown()) {
-            tooltip.add((MutableComponent)TextUtil.getShiftText(false));
-            tooltip.add((MutableComponent)TextUtil.getAltText(true));
-            tooltip.add(Component.literal(" "));
-            tooltip.add((MutableComponent)TextUtil.getACCom("10"));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
+            tooltip.accept((MutableComponent)TextUtil.getShiftText(true));
+            tooltip.accept((MutableComponent)TextUtil.getAltText(false));
+            tooltip.accept(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.JUICE_EXTRACTOR)).forEach(tooltip);
+        } else if (net.minecraft.client.Minecraft.getInstance().hasAltDown()) {
+            tooltip.accept((MutableComponent)TextUtil.getShiftText(false));
+            tooltip.accept((MutableComponent)TextUtil.getAltText(true));
+            tooltip.accept(Component.literal(" "));
+            tooltip.accept((MutableComponent)TextUtil.getACCom("10"));
         } else {
-            tooltip.add((MutableComponent)TextUtil.getShiftText(false));
-            tooltip.add((MutableComponent)TextUtil.getAltText(false));
+            tooltip.accept((MutableComponent)TextUtil.getShiftText(false));
+            tooltip.accept((MutableComponent)TextUtil.getAltText(false));
         }
     }
 
     @Nullable
-    @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         BlockState blockState = this.defaultBlockState();
         LevelReader LevelReader = ctx.getLevel();
@@ -93,68 +97,49 @@ public class JuiceExtractorBlock extends BaseEntityBlock {
         return null;
     }
 
-    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
 
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
 
-    @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    @Override
     public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         if (state.getValue(IS_WORKING)){
             for (int i = 0; i < 16; i ++){
-                world.addParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.ORANGE_DYE)),
+                world.addParticle(ParticleTypes.CRIT,
                         pos.getX() + Math.random(), pos.getY() + .5, pos.getZ() + Math.random(),
                         (Math.random() - .5) / 4, Math.random() / 4, (Math.random() - .5) / 4);
             }
         }
     }
-
-    @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
-        if (state.getBlock() != newState.getBlock()){
-            BlockEntity blockEntity = world.getBlockEntity(pos);
-            if (blockEntity instanceof JuiceExtractorBlockEntity entity){
-                Containers.dropContents(world, pos, entity);
-                world.updateNeighbourForOutputSignal(pos, this);
-            }
-        }
-        super.onRemove(state, world, pos, newState, moved);
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
-
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, IS_FULL, IS_WORKING);
     }
 
-    @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
-    @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Nullable
-    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new JuiceExtractorBlockEntity(pos, state);
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (world.isClientSide){
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
+        if (world.isClientSide()){
             return InteractionResult.SUCCESS;
         }
         if (MiscUtil.isPlayerHoldingCrowbar(player)){
@@ -165,7 +150,7 @@ public class JuiceExtractorBlock extends BaseEntityBlock {
                 case WEST -> world.setBlock(pos, state.setValue(FACING, Direction.NORTH), 3);
                 case NORTH -> world.setBlock(pos, state.setValue(FACING, Direction.EAST), 3);
             }
-            world.playSound(null, pos, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0f, world.random.nextFloat() + 0.8f);
+            world.playSound(null, pos, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0f, world.getRandom().nextFloat() + 0.8f);
         } else if (world.getBlockEntity(pos) instanceof JuiceExtractorBlockEntity entity){
             entity.use(world, pos, player);
         }
@@ -173,7 +158,6 @@ public class JuiceExtractorBlock extends BaseEntityBlock {
     }
 
     @Nullable
-    @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.JUICE_EXTRACTOR_BLOCK_ENTITY.get(), JuiceExtractorBlockEntity::tick);
     }

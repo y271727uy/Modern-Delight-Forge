@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "moderndelight:garlic_petal"
+    }
+  ],
+  "processingTime": 30,
+  "results": [
+    {
+      "count": 1,
+      "item": "moderndelight:garlic_puree"
+    },{
+      "chance": 0.3,
+      "item": "moderndelight:garlic_puree"
+    }
+  ]
+}

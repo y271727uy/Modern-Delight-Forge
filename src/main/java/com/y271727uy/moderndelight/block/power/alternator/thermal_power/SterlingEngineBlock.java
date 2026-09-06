@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.block.power.alternator.thermal_power;
 
+
+import net.minecraft.world.level.ScheduledTickAccess;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.kitchenware.AdvanceFurnaceBlock;
 import com.y271727uy.moderndelight.block.kitchenware.OvenBlock;
@@ -16,6 +18,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
@@ -30,7 +33,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -39,29 +43,30 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 public class SterlingEngineBlock extends BaseEntityBlock {
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final VoxelShape SHAPED = Block.box(0,0,0,16,3,16);
     public static final BooleanProperty SMALL_SOUND = BooleanProperty.create("small_sound");
     public static final BooleanProperty IS_WORKING = BooleanProperty.create("is_working");
 
     public SterlingEngineBlock() {
-        super(BlockBehaviour.Properties.copy(Blocks.IRON_BARS));
+        super(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS));
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SMALL_SOUND, false).setValue(IS_WORKING, false));
     }
     
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable BlockGetter world, List<Component> tooltip, TooltipFlag options) {
-        if(Screen.hasShiftDown()){
-            tooltip.add(TextUtil.getShiftText(true));
-            tooltip.add(Component.literal(" "));
-            tooltip.addAll(TextUtil.generateToolTip(Component.translatable(TextUtil.STERLING_ENGINE)));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
+            tooltip.accept(TextUtil.getShiftText(true));
+            tooltip.accept(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.STERLING_ENGINE)).forEach(tooltip);
         } else {
-            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.accept(TextUtil.getShiftText(false));
         }
-        super.appendHoverText(stack, world, tooltip, options);
     }
 
-    @Override
     public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         if (state.getValue(SterlingEngineBlock.IS_WORKING)){
             Direction dir = state.getValue(SterlingEngineBlock.FACING);
@@ -98,9 +103,8 @@ public class SterlingEngineBlock extends BaseEntityBlock {
         super.animateTick(state, world, pos, random);
     }
 
-    @Override
     public void playerDestroy(Level world, Player player, BlockPos pos, BlockState state, @Nullable net.minecraft.world.level.block.entity.BlockEntity blockEntity, ItemStack tool) {
-        if (!world.isClientSide){
+        if (!world.isClientSide()){
             if (state.getValue(SMALL_SOUND)){
                 net.minecraft.world.Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(Items.SPONGE));
             }
@@ -109,22 +113,18 @@ public class SterlingEngineBlock extends BaseEntityBlock {
     }
 
     @Nullable
-    @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite()).setValue(SMALL_SOUND, false).setValue(IS_WORKING, false);
     }
     
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
     
-    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
     
-    @Override
     public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
         Block block = world.getBlockState(pos.below()).getBlock();
         return block instanceof AbstractFurnaceBlock ||
@@ -132,24 +132,21 @@ public class SterlingEngineBlock extends BaseEntityBlock {
                 block instanceof AdvanceFurnaceBlock;
     }
     
-    @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
         return direction == Direction.DOWN && !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState()
-                : super.updateShape(state, direction, neighborState, world, pos, neighborPos);
+                : super.updateShape(state, world, ticks, pos, direction, neighborPos, neighborState, random);
     }
     
-    @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (MiscUtil.isPlayerHoldingCrowbar(player)){
-            if (!world.isClientSide){
+            if (!world.isClientSide()){
                 if (state.getValue(SMALL_SOUND)){
                     world.setBlock(pos, state.setValue(SMALL_SOUND, false), 3);
-                    world.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundType.GRASS.getBreakSound(), SoundSource.BLOCKS, 1.0f, world.random.nextFloat()+0.8f);
+                    world.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundType.GRASS.getBreakSound(), SoundSource.BLOCKS, 1.0f, world.getRandom().nextFloat()+0.8f);
                     net.minecraft.world.Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), Items.SPONGE.getDefaultInstance());
                 } else {
                     Direction dir = state.getValue(FACING);
@@ -160,15 +157,15 @@ public class SterlingEngineBlock extends BaseEntityBlock {
                         case NORTH -> world.setBlock(pos, state.setValue(FACING, Direction.EAST), 3);
                     }
                 }
-                world.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0f, world.random.nextFloat()+0.8f);
+                world.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0f, world.getRandom().nextFloat()+0.8f);
                 return InteractionResult.CONSUME;
             }
             return InteractionResult.SUCCESS;
-        } else if (player.getItemInHand(hand).is(Items.SPONGE) && !state.getValue(SMALL_SOUND)) {
-            if (!world.isClientSide){
-                player.getItemInHand(hand).shrink(1);
+        } else if (player.getMainHandItem().is(Items.SPONGE) && !state.getValue(SMALL_SOUND)) {
+            if (!world.isClientSide()){
+                player.getMainHandItem().shrink(1);
                 world.setBlock(pos, state.setValue(SMALL_SOUND, true), 3);
-                world.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundType.GRASS.getPlaceSound(), SoundSource.BLOCKS, 1.0f, world.random.nextFloat()+0.8f);
+                world.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundType.GRASS.getPlaceSound(), SoundSource.BLOCKS, 1.0f, world.getRandom().nextFloat()+0.8f);
                 return InteractionResult.CONSUME;
             }
             return InteractionResult.SUCCESS;
@@ -176,29 +173,24 @@ public class SterlingEngineBlock extends BaseEntityBlock {
         return InteractionResult.PASS;
     }
 
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, SMALL_SOUND, IS_WORKING);
     }
     
-    @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
     
-    @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.ENTITYBLOCK_ANIMATED;
+        return RenderShape.MODEL;
     }
     
     @Nullable
-    @Override
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new SterlingEngineBlockEntity(pos, state);
     }
     
     @Nullable
-    @Override
     public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level world, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.STERLING_ENGINE_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, pos, state1));

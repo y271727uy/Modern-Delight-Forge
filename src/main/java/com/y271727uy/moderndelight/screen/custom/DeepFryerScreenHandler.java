@@ -64,7 +64,6 @@ public class DeepFryerScreenHandler extends AbstractContainerMenu {
         return progress > 0 && result == 0 ? 1 : result;
     }
 
-    @Override
     public ItemStack quickMoveStack(Player player, int slot) {
         ItemStack itemStack = ItemStack.EMPTY;
         Slot slot2 = this.slots.get(slot);
@@ -91,7 +90,6 @@ public class DeepFryerScreenHandler extends AbstractContainerMenu {
         return itemStack;
     }
 
-    @Override
     public boolean stillValid(Player player) {
         BlockPos pos = blockEntity.getBlockPos();
         return !blockEntity.isRemoved() && player.distanceToSqr(pos.getX()+0.5,pos.getY()+0.5,pos.getZ()+0.5) <= 64.0;

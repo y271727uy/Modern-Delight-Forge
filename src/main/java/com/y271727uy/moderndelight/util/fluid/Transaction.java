@@ -11,7 +11,6 @@ public final class Transaction implements AutoCloseable {
         // no-op; retained for source compatibility.
     }
 
-    @Override
     public void close() {
         // no-op; retained for try-with-resources compatibility.
     }

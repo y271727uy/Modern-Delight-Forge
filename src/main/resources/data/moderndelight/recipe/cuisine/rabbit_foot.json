@@ -1,0 +1,15 @@
+{
+  "type": "moderndelight:cuisine",
+  "ingredients": [
+    {
+      "item": "minecraft:rabbit"
+    },
+    {
+      "tag": "forge:tools/knives"
+    }
+  ],
+  "output": {
+    "item": "minecraft:rabbit_foot",
+    "count": 2
+  }
+}

@@ -45,12 +45,10 @@ public class MashedPotatoBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(LEVEL, 9));
     }
 
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(LEVEL);
     }
 
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return switch (state.getValue(LEVEL)) {
             case 8 -> LEVEL_8;
@@ -65,40 +63,35 @@ public class MashedPotatoBlock extends Block {
         };
     }
 
-    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return getShape(state, world, pos, context);
     }
 
-    @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
-    @Override
     public boolean hasAnalogOutputSignal(BlockState state) {
         return true;
     }
 
-    @Override
-    public int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos, net.minecraft.core.Direction direction) {
         return state.getValue(LEVEL);
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        ItemStack heldStack = player.getItemInHand(hand);
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        ItemStack heldStack = player.getMainHandItem();
         int bites = state.getValue(LEVEL);
 
         if (heldStack.is(Items.BOWL)) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 if (heldStack.getCount() == 1) {
-                    player.setItemInHand(hand, ModItems.MASHED_POTATO.get().getDefaultInstance());
+                    player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ModItems.MASHED_POTATO.get().getDefaultInstance());
                 } else {
                     heldStack.shrink(1);
                     player.getInventory().add(ModItems.MASHED_POTATO.get().getDefaultInstance());
                 }
-                level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 1.0F, level.random.nextFloat() + 0.5F);
+                level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 1.0F, level.getRandom().nextFloat() + 0.5F);
                 if (bites > 1) {
                     level.setBlock(pos, state.setValue(LEVEL, bites - 1), 3);
                 } else {
@@ -113,11 +106,11 @@ public class MashedPotatoBlock extends Block {
             return InteractionResult.PASS;
         }
 
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             player.awardStat(Stats.EAT_CAKE_SLICE);
             player.getFoodData().eat(1, 0.3F);
             level.gameEvent(player, GameEvent.EAT, pos);
-            level.playSound(null, pos, SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 2.3F, level.random.nextFloat() + 0.8F);
+            level.playSound(null, pos, SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 2.3F, level.getRandom().nextFloat() + 0.8F);
             if (bites > 1) {
                 level.setBlock(pos, state.setValue(LEVEL, bites - 1), 3);
             } else {

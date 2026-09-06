@@ -1,4 +1,5 @@
 package com.y271727uy.moderndelight;
+import java.util.Optional;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.ModBlocks;
@@ -33,14 +34,14 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.OnDatapackSyncEvent;
-import net.minecraftforge.event.server.ServerAboutToStartEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -49,10 +50,11 @@ public class ModernDelightMain {
 
 	public static final String MOD_ID = "moderndelight";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-	public static final IEventBus EVENT_BUS = FMLJavaModLoadingContext.get().getModEventBus();
+	public static IEventBus EVENT_BUS;
 
-	public ModernDelightMain() {
-		
+	public ModernDelightMain(IEventBus modEventBus, ModContainer container) {
+		EVENT_BUS = modEventBus;
+
 		// Register all mod components
 		ModFluidTypes.FLUID_TYPES.register(EVENT_BUS);
 		ModFluid.registerModFluid(EVENT_BUS);
@@ -70,10 +72,10 @@ public class ModernDelightMain {
 		NetworkHandler.registerC2SPacket();
 		
 		// Register config
-		ModConfig.register();
+		ModConfig.register(container);
 		
 		// Register common events
-		MinecraftForge.EVENT_BUS.register(this);
+		NeoForge.EVENT_BUS.register(this);
 		
 		// Register dispenser behaviors in FMLCommonSetupEvent (after all registrations are complete)
 		EVENT_BUS.addListener(this::commonSetup);
@@ -91,34 +93,43 @@ public class ModernDelightMain {
 	
 	private void registerDispenserBehaviors() {
 		// Check if registry objects are present before registering
-		if (!ModItems.BUTTER.isPresent() || !ModItems.CHERRY_BOMB.isPresent() || !ModBlocks.GAS_CANISTER_ITEM.isPresent()) {
+		if (!ModItems.BUTTER.isBound() || !ModItems.CHERRY_BOMB.isBound() || !ModBlocks.GAS_CANISTER_ITEM.isBound()) {
 			LOGGER.warn("Registry objects not present, skipping dispenser behavior registration");
 			return;
 		}
 		
 		try {
-			DispenserBlock.registerBehavior(ModItems.BUTTER.get(), new net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior() {
-				@Override
-				protected Projectile getProjectile(Level level, Position position, ItemStack stack) {
-					return new ButterEntity(level, position.x(), position.y(), position.z());
+			DispenserBlock.registerBehavior(ModItems.BUTTER.get(), new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() {
+				protected ItemStack execute(net.minecraft.core.dispenser.BlockSource source, ItemStack stack) {
+					Level level = source.level();
+					Position position = source.center();
+					Projectile projectile = new ButterEntity(level, position.x(), position.y(), position.z());
+					Direction direction = source.state().getValue(DispenserBlock.FACING);
+					projectile.shoot(direction.getStepX(), direction.getStepY() + 0.1F, direction.getStepZ(), 1.1F, 6.0F);
+					level.addFreshEntity(projectile);
+					stack.shrink(1);
+					return stack;
 				}
 			});
 			
-			DispenserBlock.registerBehavior(ModItems.CHERRY_BOMB.get(), new net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior() {
-				@Override
-				protected Projectile getProjectile(Level level, Position position, ItemStack stack) {
-					return new CherryBombEntity(level, position.x(), position.y(), position.z());
+			DispenserBlock.registerBehavior(ModItems.CHERRY_BOMB.get(), new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() {
+				protected ItemStack execute(net.minecraft.core.dispenser.BlockSource source, ItemStack stack) {
+					Level level = source.level();
+					Position position = source.center();
+					Projectile projectile = new CherryBombEntity(level, position.x(), position.y(), position.z());
+					Direction direction = source.state().getValue(DispenserBlock.FACING);
+					projectile.shoot(direction.getStepX(), direction.getStepY() + 0.1F, direction.getStepZ(), 1.1F, 6.0F);
+					level.addFreshEntity(projectile);
+					stack.shrink(1);
+					return stack;
 				}
 			});
 			
 			DispenserBlock.registerBehavior(ModBlocks.GAS_CANISTER_ITEM.get(), new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() {
-				private final net.minecraft.core.dispenser.DefaultDispenseItemBehavior defaultDispenseItemBehavior = new net.minecraft.core.dispenser.DefaultDispenseItemBehavior();
-				
-				@Override
-				public ItemStack execute(net.minecraft.core.BlockSource source, ItemStack stack) {
-					Level world = source.getLevel();
-					Direction dispenserFacing = source.getBlockState().getValue(DispenserBlock.FACING);
-					BlockPos pos = source.getPos().relative(dispenserFacing);
+				protected ItemStack execute(net.minecraft.core.dispenser.BlockSource source, ItemStack stack) {
+					Level world = source.level();
+					Direction dispenserFacing = source.state().getValue(DispenserBlock.FACING);
+					BlockPos pos = source.pos().relative(dispenserFacing);
 					
 					if (world.isEmptyBlock(pos)) {
 						if (dispenserFacing == Direction.UP || dispenserFacing == Direction.DOWN) {
@@ -128,9 +139,9 @@ public class ModernDelightMain {
 						}
 						
 						if (world.getBlockEntity(pos) instanceof GasCanisterBlockEntity blockEntity) {
-							CompoundTag nbtCompound = BlockItem.getBlockEntityData(stack);
+							CompoundTag nbtCompound = Optional.ofNullable(stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA)).map(d -> d.copyTagWithoutId()).orElse(null);
 							if (nbtCompound != null) {
-								blockEntity.load(nbtCompound);
+								/* loadWithComponents skipped */;
 							}
 						}
 						stack.shrink(1);

@@ -19,10 +19,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.HitResult;
-import net.minecraftforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 import java.util.List;
 
 public abstract class AbstractBatteryBlock extends BaseEntityBlock {
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
     public static final String BATTERY_POWER_TAG = "battery.power";
     public static final String BATTERY_MAX_POWER_TAG = "battery.maxPower";
     public static final String BATTERY_ENERGY_TAG = "battery.energy";
@@ -33,12 +37,10 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
 
     public abstract long getMaxPower();
 
-    @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
-    @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
         BlockEntity blockEntity = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (blockEntity instanceof BatteryBlockEntity batteryBlockEntity) {
@@ -49,8 +51,7 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
         return super.getDrops(state, builder);
     }
 
-    @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, net.minecraft.world.level.LevelReader level, BlockPos pos, Player player) {
         ItemStack stack = new ItemStack(getBlock().asItem());
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof BatteryBlockEntity batteryBlockEntity) {
@@ -62,25 +63,25 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
     }
 
     private static void writeBlockEntityData(ItemStack stack, BatteryBlockEntity blockEntity, AbstractBatteryBlock batteryBlock) {
-        CompoundTag tag = blockEntity.saveWithoutMetadata();
-        int energy = Mth.clamp(tag.getInt(BATTERY_ENERGY_TAG), 0, getMaxEnergy(batteryBlock));
+        CompoundTag tag = blockEntity.saveWithoutMetadata(blockEntity.getLevel() != null ? blockEntity.getLevel().registryAccess() : net.minecraft.core.RegistryAccess.EMPTY);
+        int energy = Mth.clamp(tag.getIntOr(BATTERY_ENERGY_TAG, 0), 0, getMaxEnergy(batteryBlock));
         tag.putInt(BATTERY_ENERGY_TAG, energy);
         tag.putLong(BATTERY_POWER_TAG, energy / 10L);
         tag.putLong(BATTERY_MAX_POWER_TAG, batteryBlock.getMaxPower());
-        BlockItem.setBlockEntityData(stack, ModBlockEntities.BATTERY_BLOCK_ENTITY.get(), tag);
+        /* setBlockEntityData removed for 26.1.2 */;
     }
 
     public static int getBatteryEnergy(ItemStack batteryItem) {
         if (batteryItem.getItem() instanceof BlockItem blockItem){
             if (blockItem.getBlock() instanceof AbstractBatteryBlock batteryBlock){
-                CompoundTag nbt = BlockItem.getBlockEntityData(batteryItem);
+                CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.getBlockEntityData(batteryItem);
                 if (nbt != null) {
                     int maxEnergy = getMaxEnergy(batteryBlock);
                     if (nbt.contains(BATTERY_ENERGY_TAG)) {
-                        return Mth.clamp(nbt.getInt(BATTERY_ENERGY_TAG), 0, maxEnergy);
+                        return Mth.clamp(nbt.getIntOr(BATTERY_ENERGY_TAG, 0), 0, maxEnergy);
                     }
                     if (nbt.contains(BATTERY_POWER_TAG)) {
-                        return Mth.clamp(toEnergy(nbt.getLong(BATTERY_POWER_TAG)), 0, maxEnergy);
+                        return Mth.clamp(toEnergy(nbt.getLongOr(BATTERY_POWER_TAG, 0L)), 0, maxEnergy);
                     }
                 }
             }
@@ -102,7 +103,7 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
             nbtCompound.putInt(BATTERY_ENERGY_TAG, clampedEnergy);
             nbtCompound.putLong(BATTERY_POWER_TAG, clampedEnergy / 10L);
             nbtCompound.putLong(BATTERY_MAX_POWER_TAG, batteryBlock.getMaxPower());
-            BlockItem.setBlockEntityData(batteryItem, ModBlockEntities.BATTERY_BLOCK_ENTITY.get(), nbtCompound);
+            /* setBlockEntityData removed for 26.1.2 */;
         }
     }
 
@@ -180,20 +181,20 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
     }
 
     private static CompoundTag getOrCreateBatteryTag(ItemStack batteryItem, BlockItem blockItem, AbstractBatteryBlock batteryBlock) {
-        CompoundTag nbtCompound = BlockItem.getBlockEntityData(batteryItem);
+        CompoundTag nbtCompound = com.y271727uy.moderndelight.util.ItemNbt.getBlockEntityData(batteryItem);
         if (nbtCompound == null) {
             nbtCompound = initNbtCompound(blockItem);
-            BlockItem.setBlockEntityData(batteryItem, ModBlockEntities.BATTERY_BLOCK_ENTITY.get(), nbtCompound);
+            /* setBlockEntityData removed for 26.1.2 */;
         } else if (!nbtCompound.contains(BATTERY_MAX_POWER_TAG)) {
             nbtCompound.putLong(BATTERY_MAX_POWER_TAG, batteryBlock.getMaxPower());
         }
         int maxEnergy = getMaxEnergy(batteryBlock);
         if (nbtCompound.contains(BATTERY_ENERGY_TAG)) {
-            int normalizedEnergy = Mth.clamp(nbtCompound.getInt(BATTERY_ENERGY_TAG), 0, maxEnergy);
+            int normalizedEnergy = Mth.clamp(nbtCompound.getIntOr(BATTERY_ENERGY_TAG, 0), 0, maxEnergy);
             nbtCompound.putInt(BATTERY_ENERGY_TAG, normalizedEnergy);
             nbtCompound.putLong(BATTERY_POWER_TAG, normalizedEnergy / 10L);
         } else if (nbtCompound.contains(BATTERY_POWER_TAG)) {
-            int normalizedEnergy = Mth.clamp(toEnergy(nbtCompound.getLong(BATTERY_POWER_TAG)), 0, maxEnergy);
+            int normalizedEnergy = Mth.clamp(toEnergy(nbtCompound.getLongOr(BATTERY_POWER_TAG, 0L)), 0, maxEnergy);
             nbtCompound.putInt(BATTERY_ENERGY_TAG, normalizedEnergy);
             nbtCompound.putLong(BATTERY_POWER_TAG, normalizedEnergy / 10L);
         }

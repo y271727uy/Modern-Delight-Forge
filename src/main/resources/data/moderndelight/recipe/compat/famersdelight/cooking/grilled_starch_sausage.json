@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "cookingtime": 100,
+  "experience": 0.8,
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "moderndelight:starch_sausage"
+    },
+    {
+      "item": "moderndelight:black_pepper_dust"
+    }
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "item": "moderndelight:grilled_starch_sausage"
+  }
+}

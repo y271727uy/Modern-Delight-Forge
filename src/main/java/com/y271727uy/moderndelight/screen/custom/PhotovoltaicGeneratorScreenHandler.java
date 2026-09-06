@@ -62,7 +62,6 @@ public class PhotovoltaicGeneratorScreenHandler extends AbstractContainerMenu {
         int progressArrowSize = 53;// Arrow's Width
         return progress != 0 && maxProgress != 0 ? progress * progressArrowSize / maxProgress : 0;
     }
-    @Override
     public ItemStack quickMoveStack(Player player, int invSlot) {
         ItemStack newStack = ItemStack.EMPTY;
         Slot slot = this.slots.get(invSlot);
@@ -87,7 +86,6 @@ public class PhotovoltaicGeneratorScreenHandler extends AbstractContainerMenu {
         return newStack;
     }
 
-    @Override
     public boolean stillValid(Player player) {
         BlockPos pos = blockEntity.getBlockPos();
         Vec3 v = Vec3.atCenterOf(pos);

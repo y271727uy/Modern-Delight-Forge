@@ -1,0 +1,11 @@
+{
+  "type": "moderndelight:deep_frying",
+  "ingredients": [
+    {
+      "item": "moderndelight:raw_onion_ring"
+    }
+  ],
+  "output": {
+    "item": "moderndelight:onion_ring"
+  }
+}

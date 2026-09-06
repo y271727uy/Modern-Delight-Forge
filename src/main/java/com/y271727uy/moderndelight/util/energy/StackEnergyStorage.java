@@ -2,7 +2,7 @@ package com.y271727uy.moderndelight.util.energy;
 
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 
 public abstract class StackEnergyStorage implements IEnergyStorage {
     protected final ItemStack stack;
@@ -17,11 +17,23 @@ public abstract class StackEnergyStorage implements IEnergyStorage {
         this.maxExtract = maxExtract;
     }
 
+    public static StackEnergyStorage of(ItemStack stack, int capacity) {
+        return new StackEnergyStorage(stack, capacity, capacity, capacity) {
+            protected int readEnergy() {
+                var tag = com.y271727uy.moderndelight.util.ItemNbt.get(stack);
+                return tag == null ? 0 : tag.getIntOr("energy", 0);
+            }
+
+            protected void writeEnergy(int energy) {
+                com.y271727uy.moderndelight.util.ItemNbt.update(stack, tag -> tag.putInt("energy", energy));
+            }
+        };
+    }
+
     protected abstract int readEnergy();
 
     protected abstract void writeEnergy(int energy);
 
-    @Override
     public int receiveEnergy(int maxReceive, boolean simulate) {
         if (!canReceive()) {
             return 0;
@@ -34,7 +46,6 @@ public abstract class StackEnergyStorage implements IEnergyStorage {
         return received;
     }
 
-    @Override
     public int extractEnergy(int maxExtract, boolean simulate) {
         if (!canExtract()) {
             return 0;
@@ -47,22 +58,18 @@ public abstract class StackEnergyStorage implements IEnergyStorage {
         return extracted;
     }
 
-    @Override
     public int getEnergyStored() {
         return Mth.clamp(readEnergy(), 0, this.capacity);
     }
 
-    @Override
     public int getMaxEnergyStored() {
         return this.capacity;
     }
 
-    @Override
     public boolean canExtract() {
         return this.maxExtract > 0;
     }
 
-    @Override
     public boolean canReceive() {
         return this.maxReceive > 0;
     }

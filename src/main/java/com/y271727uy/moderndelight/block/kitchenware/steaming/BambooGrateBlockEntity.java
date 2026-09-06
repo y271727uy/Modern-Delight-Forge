@@ -30,7 +30,6 @@ public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft
     public BambooGrateBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.BAMBOO_GRATE_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 if (index >= 0 && index <= 15){
                     return BambooGrateBlockEntity.this.progresses[index];
@@ -46,10 +45,8 @@ public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft
                 }
             }
 
-            @Override
             public void set(int index, int value) {}
 
-            @Override
             public int getCount() {
                 return 35;
             }
@@ -65,82 +62,48 @@ public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft
     private final int[] maxProgresses = new int[16];
     private int availableSlots = 4;
     
-    @Override
     public int getContainerSize() {
         return inventory.size();
     }
 
-    @Override
     public boolean isEmpty() {
         for(ItemStack stack : inventory) if(!stack.isEmpty()) return false;
         return true;
     }
 
-    @Override
     public ItemStack getItem(int slot) {
         return inventory.get(slot);
     }
 
-    @Override
     public ItemStack removeItem(int slot, int amount) {
         return ContainerHelper.removeItem(inventory, slot, amount);
     }
 
-    @Override
     public ItemStack removeItemNoUpdate(int slot) {
         return ContainerHelper.takeItem(inventory, slot);
     }
 
-    @Override
     public void setItem(int slot, ItemStack stack) {
         inventory.set(slot, stack);
         setChanged();
     }
 
-    @Override
     public boolean stillValid(Player player) {
         return net.minecraft.world.Container.stillValidBlockEntity(this, player);
     }
 
-    @Override
     public void clearContent() {
         inventory.clear();
         setChanged();
     }
-    
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        ContainerHelper.saveAllItems(nbt, inventory);
-        nbt.putInt("bamboo_grate.currentLayer",currentLayer);
-        nbt.putInt("bamboo_grate.isHeated",isHeated);
-        nbt.putInt("bamboo_grate.isCovered",isCovered);
-        nbt.putIntArray("bamboo_grate.progresses",progresses);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
     }
-    
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        this.inventory.clear();
-        ContainerHelper.loadAllItems(nbt, inventory);
-        this.currentLayer = nbt.getInt("bamboo_grate.currentLayer");
-        this.isHeated = nbt.getInt("bamboo_grate.isHeated");
-        this.isCovered = nbt.getInt("bamboo_grate.isCovered");
-        int[] temp = nbt.getIntArray("bamboo_grate.progresses");
-        int max = progresses.length;
-        if (temp.length < max){
-            max = temp.length;
-        }
-        System.arraycopy(temp, 0, progresses, 0, max);
-    }
-
-    @Override
     public Component getDisplayName() {
         return Component.translatable(NAME);
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         if (level != null){
             return new BambooSteamerScreenHandler(syncId, playerInventory, this, level.getBlockState(worldPosition).getValue(BambooGrateBlock.LAYER).intValue(), propertyDelegate);
@@ -148,7 +111,7 @@ public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft
     }
     
     public void tick(Level world, BlockPos pos, BlockState state) {
-        if (world.isClientSide){
+        if (world.isClientSide()){
             return;
         }
         if (world.getGameTime() % 20L == 0L){
@@ -156,8 +119,8 @@ public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft
             if (this.isHeated !=0 && this.isCovered !=0){
                 for (int i = 0;i < availableSlots;i++){
                     net.minecraft.world.SimpleContainer inventory = new net.minecraft.world.SimpleContainer(this.getItem(i));
-                    Optional<SteamingRecipe> match = Objects.requireNonNull(this.getLevel()).getRecipeManager()
-                            .getRecipeFor(SteamingRecipe.Type.INSTANCE, inventory,this.getLevel());
+                    Optional<SteamingRecipe> match = Objects.requireNonNull(this.getLevel()).getServer().getRecipeManager()
+                            .getRecipeFor(SteamingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inventory), this.getLevel()).map(net.minecraft.world.item.crafting.RecipeHolder::value);
                     if (match.isPresent()){
                         int maxProgress = match.get().getMaxProgress();
                         int count = this.getItem(i).getCount();
@@ -170,7 +133,7 @@ public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft
                             this.progresses[i]++;
                         } else {
                             this.progresses[i] = 0;
-                            this.setItem(i,new ItemStack(match.get().getResultItem(null).getItem(),count));
+                            this.setItem(i,new ItemStack(match.get().getOutput().getItem(),count));
                         }
                     } else {
                         this.progresses[i] = 0;
@@ -224,7 +187,6 @@ public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft
         }
     }
 
-    @Override
     public void setChanged() {
         ItemStackSyncS2CPacket.send(worldPosition,getItems(),level);
         super.setChanged();

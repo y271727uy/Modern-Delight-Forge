@@ -25,12 +25,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
 import javax.annotation.Nullable;
-import software.bernie.geckolib.animatable.GeoBlockEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
+import com.geckolib.animatable.GeoBlockEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animatable.manager.AnimatableManager;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +39,6 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
     public IceCreamMakerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ICE_CREAM_MAKER_BLOCK_ENTITY.get(), pos, state);
         propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 return switch (index){
                     case 0 -> IceCreamMakerBlockEntity.this.isPowered;
@@ -60,15 +58,13 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
                     default -> 0;
                 };
             }
-            @Override
             public void set(int index, int value) {}
-            @Override
             public int getCount() {
                 return 11;
             }
         };
     }
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
+    private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     private final ContainerData propertyDelegate;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     private static final RawAnimation START = RawAnimation.begin().thenPlay("start");
@@ -80,10 +76,9 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
 
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(5, ItemStack.EMPTY);
     private int ticker = 0;
-    @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, state -> {
-            if (Objects.requireNonNull(state.getAnimatable().getBlockState().getValue(IceCreamMakerBlock.START))) {
+        controllers.add(new AnimationController<>("main", state -> {
+            if (Objects.requireNonNull(this.getBlockState().getValue(IceCreamMakerBlock.START))) {
                 return state.setAndContinue(START);
             } else {
                 return state.setAndContinue(IDLE);
@@ -91,13 +86,12 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
         }));
     }
 
-    @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
     }
 
     public void tick(Level world, BlockPos pos, BlockState state) {
-        if (world.isClientSide){
+        if (world.isClientSide()){
             return;
         }
         if (isPowered > 0){
@@ -194,65 +188,23 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
                 this.getItem(1).getItem() == Items.SUGAR &&
                 this.getItem(2).getItem() == Items.EGG;
     }
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        // Save inventory items
-        for (int i = 0; i < inventory.size(); i++) {
-            nbt.put("Item" + i, inventory.get(i).save(new CompoundTag()));
-        }
-        nbt.putInt("ice_cream_maker.progress",this.progress);
-
-        nbt.putInt("ice_cream_maker.ice_cream1.flavor",this.iceCream1.getFlavor().getId());
-        nbt.putInt("ice_cream_maker.ice_cream1.amount",this.iceCream1.getAmount());
-        nbt.putBoolean("ice_cream_maker.ice_cream1.selected",this.iceCream1.isSelected());
-
-        nbt.putInt("ice_cream_maker.ice_cream2.flavor",this.iceCream2.getFlavor().getId());
-        nbt.putInt("ice_cream_maker.ice_cream2.amount",this.iceCream2.getAmount());
-        nbt.putBoolean("ice_cream_maker.ice_cream2.selected",this.iceCream2.isSelected());
-
-        nbt.putInt("ice_cream_maker.ice_cream3.flavor",this.iceCream3.getFlavor().getId());
-        nbt.putInt("ice_cream_maker.ice_cream3.amount",this.iceCream3.getAmount());
-        nbt.putBoolean("ice_cream_maker.ice_cream3.selected",this.iceCream3.isSelected());
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
     }
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        // Load inventory items
-        for (int i = 0; i < inventory.size(); i++) {
-            if (nbt.contains("Item" + i)) {
-                inventory.set(i, ItemStack.of(nbt.getCompound("Item" + i)));
-            }
-        }
-        this.progress = nbt.getInt("ice_cream_maker.progress");
-
-        this.iceCream1.setFlavor(CreamFlavor.getFlavorByID(nbt.getInt("ice_cream_maker.ice_cream1.flavor")));
-        this.iceCream1.setAmount(nbt.getInt("ice_cream_maker.ice_cream1.amount"));
-        this.iceCream1.setSelected(nbt.getBoolean("ice_cream_maker.ice_cream1.selected"));
-
-        this.iceCream2.setFlavor(CreamFlavor.getFlavorByID(nbt.getInt("ice_cream_maker.ice_cream2.flavor")));
-        this.iceCream2.setAmount(nbt.getInt("ice_cream_maker.ice_cream2.amount"));
-        this.iceCream2.setSelected(nbt.getBoolean("ice_cream_maker.ice_cream2.selected"));
-
-        this.iceCream3.setFlavor(CreamFlavor.getFlavorByID(nbt.getInt("ice_cream_maker.ice_cream3.flavor")));
-        this.iceCream3.setAmount(nbt.getInt("ice_cream_maker.ice_cream3.amount"));
-        this.iceCream3.setSelected(nbt.getBoolean("ice_cream_maker.ice_cream3.selected"));
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
     }
-    @Override
     public long getConsumedValue() {
         return 20;
     }
 
-    @Override
     public boolean isWorking() {
         return true;
     }
 
-    @Override
     public void energize() {
         this.isPowered = 100;
     }
@@ -265,13 +217,11 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
         buf.writeBlockPos(worldPosition);
     }
 
-    @Override
     public Component getDisplayName() {
         return ModBlocks.ICE_CREAM_MAKER.get().getName();
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new IceCreamMakerScreenHandler(syncId,playerInventory,this,(ContainerData)propertyDelegate);
     }
@@ -281,7 +231,7 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
     public void tryStart(BlockState state, Level world, Player player) {
         if (!state.getValue(IceCreamMakerBlock.START)){
             if (player.getMainHandItem().getItem() != ModItems.ICE_CREAM_CONE.get()){
-                player.displayClientMessage(Component.translatable(NEED_CONE),true);
+                player.sendSystemMessage(Component.translatable(NEED_CONE));
                 return;
             }
             List<CreamFlavor> creamFlavors = new ArrayList<>();
@@ -298,7 +248,7 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
                 iceCream3.changeAmount(-50);
             }
             if (creamFlavors.isEmpty()){
-                player.displayClientMessage(Component.translatable(NEED_SELECT),true);
+                player.sendSystemMessage(Component.translatable(NEED_SELECT));
                 return;
             }
             ItemStack iceCream = new ItemStack(ModItems.ICE_CREAM.get());

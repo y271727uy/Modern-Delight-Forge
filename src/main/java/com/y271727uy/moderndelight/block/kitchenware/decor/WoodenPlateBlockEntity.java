@@ -31,30 +31,15 @@ public class WoodenPlateBlockEntity extends BlockEntity implements ImplementedIn
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(1, ItemStack.EMPTY);
     int rotate = 0;
     
-    @Override
     public NonNullList<ItemStack> getItems() {
         return inventory;
     }
-
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        for (int i = 0; i < inventory.size(); i++) {
-            inventory.set(i, ItemStack.of(nbt.getCompound("Item" + i)));
-        }
-        rotate = nbt.getInt("wooden_plate_rotate");
-        updateShowingState();
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
     }
-
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        for (int i = 0; i < inventory.size(); i++) {
-            nbt.put("Item" + i, inventory.get(i).save(new CompoundTag()));
-        }
-        nbt.putInt("wooden_plate_rotate", rotate);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
     }
-
     public int getRotate() {
         return rotate;
     }
@@ -63,10 +48,9 @@ public class WoodenPlateBlockEntity extends BlockEntity implements ImplementedIn
         this.rotate = rotate;
     }
 
-    @Override
     public void setChanged() {
         if (level != null) {
-            if (!level.isClientSide){
+            if (!level.isClientSide()){
                 if (!getItem(0).isEmpty()){
                     if (getItem(0).getCount() > 1){
                         ItemStack copy = getItem(0).copy();
@@ -77,7 +61,7 @@ public class WoodenPlateBlockEntity extends BlockEntity implements ImplementedIn
                 }
             }
             level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 updateShowingState();
                 level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
             }
@@ -86,18 +70,16 @@ public class WoodenPlateBlockEntity extends BlockEntity implements ImplementedIn
         super.setChanged();
     }
 
-    @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
     private void updateShowingState() {
-        if (level != null && !level.isClientSide && getBlockState().hasProperty(WoodenPlateBlock.SHOWING_ITEM)) {
+        if (level != null && !level.isClientSide() && getBlockState().hasProperty(WoodenPlateBlock.SHOWING_ITEM)) {
             ShowAbleItems value = getItem(0).isEmpty() ? ShowAbleItems.EMPTY : ShowAbleItems.getValue(getItem(0).getItem());
             if (getBlockState().getValue(WoodenPlateBlock.SHOWING_ITEM) != value) {
                 level.setBlock(worldPosition, getBlockState().setValue(WoodenPlateBlock.SHOWING_ITEM, value), 3);
@@ -113,7 +95,7 @@ public class WoodenPlateBlockEntity extends BlockEntity implements ImplementedIn
     }
     
     public void use(Level world, BlockState state, Player player, InteractionHand hand) {
-        ItemStack itemStack = player.getItemInHand(hand);
+        ItemStack itemStack = player.getMainHandItem();
         if (itemStack.isEmpty()){
             if (!getItem(0).isEmpty()){
                 if (player.isShiftKeyDown()){
@@ -121,7 +103,7 @@ public class WoodenPlateBlockEntity extends BlockEntity implements ImplementedIn
                     if (rotate >= 360){
                         rotate = 0;
                     }
-                    world.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_ROTATE_ITEM, SoundSource.BLOCKS, 1.0f, 0.8f + world.random.nextFloat()/2);
+                    world.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_ROTATE_ITEM, SoundSource.BLOCKS, 1.0f, 0.8f + world.getRandom().nextFloat()/2);
                     IntegerSyncS2CPacket.send(worldPosition, rotate, world);
                 } else {
                     world.setBlock(worldPosition, state.setValue(WoodenPlateBlock.SHOWING_ITEM, ShowAbleItems.EMPTY), 3);

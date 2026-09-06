@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.block.kitchenware;
 
+
+import net.minecraft.core.registries.Registries;
 import com.google.common.collect.Lists;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.networking.packet.ItemStackSyncS2CPacket;
@@ -32,7 +34,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.level.Level;
@@ -65,7 +67,7 @@ public class GlassBowlBlockEntity extends BlockEntity implements ImplementedInve
     }
 
     public void use(@Nonnull Player player, BlockState state, Level world){
-        if (world.isClientSide){
+        if (world.isClientSide()){
             return;
         }
         Item offHandItem = player.getOffhandItem().getItem();
@@ -82,8 +84,8 @@ public class GlassBowlBlockEntity extends BlockEntity implements ImplementedInve
                 isMainHand = false;
             }
             // Mix
-            Optional<MixWithWaterRecipe> match = Objects.requireNonNull(this.getLevel()).getRecipeManager()
-                    .getRecipeFor(MixWithWaterRecipe.Type.INSTANCE, inventory,this.getLevel());
+            Optional<MixWithWaterRecipe> match = Objects.requireNonNull(this.getLevel()).getServer().getRecipeManager()
+                    .getRecipeFor(MixWithWaterRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inventory), this.getLevel()).map(net.minecraft.world.item.crafting.RecipeHolder::value);
             if (match.isPresent()){
                 Block.popResource(this.level, this.worldPosition,
                         new ItemStack(match.get().getResultItem(this.getLevel().registryAccess()).getItem(),1));
@@ -159,7 +161,7 @@ public class GlassBowlBlockEntity extends BlockEntity implements ImplementedInve
                                             packagedItem.getPackageItem().getDefaultInstance());
                                 }
                                 craft(world);
-                                player.getItemInHand(InteractionHand.MAIN_HAND).hurtAndBreak(1, (LivingEntity) player, p -> p.broadcastBreakEvent(InteractionHand.MAIN_HAND));
+                                player.getItemInHand(InteractionHand.MAIN_HAND).hurtAndBreak(1, player, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
                                 setItem(0, ItemStack.EMPTY);
                                 playSound(ModSounds.BLOCK_GLASS_BOWL_WHISKING.get(), 1.5F);
                                 world.setBlock(worldPosition,state.setValue(HAS_ITEM,true), 3);
@@ -191,7 +193,7 @@ public class GlassBowlBlockEntity extends BlockEntity implements ImplementedInve
         setChanged();
     }
     public void playSound(SoundEvent sound, float volume) {
-        Objects.requireNonNull(level).playSound(null, worldPosition.getX() + .5f, worldPosition.getY() + .5f, worldPosition.getZ() + .5f, sound, SoundSource.BLOCKS, volume, level.random.nextFloat()+0.1f);
+        Objects.requireNonNull(level).playSound(null, worldPosition.getX() + .5f, worldPosition.getY() + .5f, worldPosition.getZ() + .5f, sound, SoundSource.BLOCKS, volume, level.getRandom().nextFloat()+0.1f);
     }
     private boolean isWhisk(@Nonnull ItemStack stack, Level world, Player player) {
         if (stack.is(ModItems.ELECTRIC_WHISK.get())){
@@ -215,8 +217,8 @@ public class GlassBowlBlockEntity extends BlockEntity implements ImplementedInve
     private void craft(Level world){
         SimpleContainer inventory = new SimpleContainer(this.getContainerSize());
         inventory.setItem(0,this.getItems().get(0));
-        Optional<WhiskingRecipe> match = Objects.requireNonNull(this.level).getRecipeManager()
-                .getRecipeFor(WhiskingRecipe.Type.INSTANCE, inventory,this.level);
+        Optional<WhiskingRecipe> match = Objects.requireNonNull(this.level).getServer().getRecipeManager()
+                .getRecipeFor(WhiskingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inventory), this.level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         outputStack = match.get().getResultItem(this.level.registryAccess()).copy();
         if (getItems().get(0).getCount() > 1){
             ItemStack tmp = getItems().get(0).copy();
@@ -228,39 +230,34 @@ public class GlassBowlBlockEntity extends BlockEntity implements ImplementedInve
     private boolean hasRecipe() {
         SimpleContainer inventory = new SimpleContainer(this.getContainerSize());
         inventory.setItem(0,this.getItems().get(0));
-        Optional<WhiskingRecipe> match = Objects.requireNonNull(this.level).getRecipeManager()
-                .getRecipeFor(WhiskingRecipe.Type.INSTANCE, inventory,this.level);
+        Optional<WhiskingRecipe> match = Objects.requireNonNull(this.level).getServer().getRecipeManager()
+                .getRecipeFor(WhiskingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inventory), this.level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         return match.isPresent();
     }
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        ContainerHelper.saveAllItems(nbt, GLASS_BOWL_INV);
-        nbt.putString("glass_bowl_output_item",BuiltInRegistries.ITEM.getKey(outputStack.getItem()).toString());
-        nbt.putInt("glass_bowl_output_count",outputStack.getCount());
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+        ContainerHelper.saveAllItems(output, GLASS_BOWL_INV);
+        output.putString("glass_bowl_output_item",BuiltInRegistries.ITEM.getKey(outputStack.getItem()).toString());
+        output.putInt("glass_bowl_output_count",outputStack.getCount());
     }
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        ContainerHelper.loadAllItems(nbt, GLASS_BOWL_INV);
-        String s = nbt.getString("glass_bowl_output_item");
-        int c = nbt.getInt("glass_bowl_output_count");
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+        
+        int c = input.getIntOr("glass_bowl_output_count", 0);
         try {
-            Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(s));
+            Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse("minecraft:air"));
             outputStack = new ItemStack(item,c);
         } catch (Exception ignored){}
     }
     public void playSound(SoundEvent sound, float volume, float pitch) {
         Objects.requireNonNull(level).playSound(null, worldPosition.getX() + .5f, worldPosition.getY() + .5f, worldPosition.getZ() + .5f, sound, SoundSource.BLOCKS, volume, pitch);
     }
-    @Override
     public NonNullList<ItemStack> getItems() {
         return GLASS_BOWL_INV;
     }
     public ItemStack getRendererStack(){
         return this.getItems().get(0);
     }
-    @Override
     public void setChanged() {
         if (level != null) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
@@ -269,14 +266,12 @@ public class GlassBowlBlockEntity extends BlockEntity implements ImplementedInve
         super.setChanged();
     }
 
-    @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
 }

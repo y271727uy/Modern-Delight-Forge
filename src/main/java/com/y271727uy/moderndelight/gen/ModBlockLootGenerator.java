@@ -1,15 +1,18 @@
 package com.y271727uy.moderndelight.gen;
 
+
+
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
-import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
@@ -22,7 +25,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-@MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
 public final class ModBlockLootGenerator implements DataProvider {
 
@@ -34,23 +36,21 @@ public final class ModBlockLootGenerator implements DataProvider {
 		this.blocks = collectLootableBlocks();
 	}
 
-	@Override
 	public CompletableFuture<?> run(CachedOutput cachedOutput) {
 		List<CompletableFuture<?>> futures = new ArrayList<>();
 		for (Block block : blocks) {
-			ResourceLocation blockId = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(block);
-			ResourceLocation itemId = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(block.asItem());
+			Identifier blockId = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block);
+			Identifier itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(block.asItem());
 			if (blockId == null || itemId == null) {
 				continue;
 			}
 			JsonObject lootTable = createSelfDropLootTable(itemId);
-			Path path = output.json(new ResourceLocation(blockId.getNamespace(), "blocks/" + blockId.getPath()));
+			Path path = output.json(Identifier.fromNamespaceAndPath(blockId.getNamespace(), "blocks/" + blockId.getPath()));
 			futures.add(DataProvider.saveStable(cachedOutput, lootTable, path));
 		}
 		return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
 	}
 
-	@Override
 	public String getName() {
 		return ModernDelightMain.MOD_ID + " block loot tables";
 	}
@@ -63,7 +63,7 @@ public final class ModBlockLootGenerator implements DataProvider {
 			}
 			try {
 				Object value = field.get(null);
-				if (value instanceof net.minecraftforge.registries.RegistryObject<?> registryObject) {
+				if (value instanceof net.neoforged.neoforge.registries.DeferredHolder<?, ?> registryObject) {
 					Object blockObj = registryObject.get();
 					if (blockObj instanceof Block block && block.asItem() != Items.AIR) {
 						lootable.add(block);
@@ -78,7 +78,7 @@ public final class ModBlockLootGenerator implements DataProvider {
 		return lootable;
 	}
 
-	private JsonObject createSelfDropLootTable(ResourceLocation itemId) {
+	private JsonObject createSelfDropLootTable(Identifier itemId) {
 		JsonObject table = new JsonObject();
 		table.addProperty("type", "minecraft:block");
 

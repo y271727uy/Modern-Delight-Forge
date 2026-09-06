@@ -1,0 +1,17 @@
+{
+  "type": "moderndelight:freezing",
+  "ingredients": [
+    {
+      "item": "moderndelight:caramel"
+    },
+    {
+      "item": "moderndelight:pudding_wip_2"
+    },
+    {
+      "item": "moderndelight:caramel"
+    }
+  ],
+  "output": {
+    "item": "moderndelight:caramel_pudding"
+  }
+}

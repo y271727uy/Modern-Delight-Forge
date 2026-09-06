@@ -9,13 +9,12 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import software.bernie.geckolib.animatable.GeoBlockEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.util.RenderUtils;
+import com.geckolib.animatable.GeoBlockEntity;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animatable.manager.AnimatableManager;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import com.geckolib.util.RenderUtil;
 
 public class SterlingEngineBlockEntity extends BlockEntity implements GeoBlockEntity {
     public SterlingEngineBlockEntity(BlockPos pos, BlockState state) {
@@ -25,15 +24,14 @@ public class SterlingEngineBlockEntity extends BlockEntity implements GeoBlockEn
     private static final RawAnimation IDLE = RawAnimation.begin().thenPlay("start").thenLoop("idle");
     private static final RawAnimation STOPPING = RawAnimation.begin().thenPlay("stop");
 
-    private AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
+    private AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     private boolean hasStart = false;
     private int ticker = 30;
     
-    @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, state -> {
-            Level world1 = state.getAnimatable().getLevel();
-            BlockPos pos1 = state.getAnimatable().getBlockPos().below();
+        controllers.add(new AnimationController<>("main", state -> {
+            Level world1 = this.getLevel();
+            BlockPos pos1 = this.getBlockPos().below();
             if (world1 != null){
                 if (world1.getBlockState(pos1).getBlock() instanceof net.minecraft.world.level.block.FurnaceBlock
                         && world1.getBlockState(pos1).getValue(net.minecraft.world.level.block.FurnaceBlock.LIT)){
@@ -60,18 +58,16 @@ public class SterlingEngineBlockEntity extends BlockEntity implements GeoBlockEn
         }));
     }
 
-    @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
     }
     
-    @Override
     public double getTick(Object blockEntity) {
-        return RenderUtils.getCurrentTick();
+        return 0;
     }
     
     public void tick(Level world, BlockPos pos, BlockState state) {
-        if (!world.isClientSide){
+        if (!world.isClientSide()){
             boolean working = isHeatSourceWorking(world, pos.below());
             if (state.getValue(SterlingEngineBlock.IS_WORKING) != working) {
                 world.setBlock(pos, state.setValue(SterlingEngineBlock.IS_WORKING, working), 3);

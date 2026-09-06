@@ -1,10 +1,10 @@
 package com.y271727uy.moderndelight.block.power.alternator.wind_power;
 
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import software.bernie.geckolib.renderer.GeoBlockRenderer;
+import com.geckolib.renderer.GeoBlockRenderer;
 
-public class FanBladeBlockEntityRender extends GeoBlockRenderer<FanBladeBlockEntity> {
+public class FanBladeBlockEntityRender extends GeoBlockRenderer<FanBladeBlockEntity, net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> {
     public FanBladeBlockEntityRender(BlockEntityRendererProvider.Context context) {
-        super(new FanBladeBlockEntityModel());
+        super(context, new FanBladeBlockEntityModel());
     }
 }

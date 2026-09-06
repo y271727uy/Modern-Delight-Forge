@@ -4,11 +4,12 @@ import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.util.registry_util.ModBrewingRecipe;
 import com.y271727uy.moderndelight.util.registry_util.ModCompostingChances;
 import com.y271727uy.moderndelight.util.registry_util.ModFuels;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
-@Mod.EventBusSubscriber(modid = ModernDelightMain.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = ModernDelightMain.MOD_ID)
 public final class ModernDelightCommonEvents {
     private ModernDelightCommonEvents() {
     }

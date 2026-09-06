@@ -78,7 +78,6 @@ public class IceCreamMakerScreenHandler extends AbstractContainerMenu {
         iceCream.setSelected(this.propertyDelegate.get(10));
         return iceCream;
     }
-    @Override
     public ItemStack quickMoveStack(Player player, int invSlot) {
         ItemStack newStack = ItemStack.EMPTY;
         Slot slot = this.slots.get(invSlot);
@@ -113,7 +112,6 @@ public class IceCreamMakerScreenHandler extends AbstractContainerMenu {
         return newStack;
     }
 
-    @Override
     public boolean stillValid(Player player) {
         BlockPos pos = blockEntity.getBlockPos();
         Vec3 v = new Vec3(pos.getX()+0.5,pos.getY()+0.5,pos.getZ()+0.5);

@@ -26,23 +26,19 @@ public class CuisineTableBlockEntity extends BlockEntity implements net.minecraf
         super(ModBlockEntities.CUISINE_TABLE_BLOCK_ENTITY.get(), pos, state);
     }
 
-    @Override
     public int getContainerSize() {
         return inventory.size();
     }
 
-    @Override
     public boolean isEmpty() {
         for(ItemStack stack : inventory) if(!stack.isEmpty()) return false;
         return true;
     }
 
-    @Override
     public ItemStack getItem(int slot) {
         return inventory.get(slot);
     }
 
-    @Override
     public ItemStack removeItem(int slot, int amount) {
         ItemStack stack = ContainerHelper.removeItem(inventory, slot, amount);
         if (!stack.isEmpty()) {
@@ -51,23 +47,19 @@ public class CuisineTableBlockEntity extends BlockEntity implements net.minecraf
         return stack;
     }
 
-    @Override
     public ItemStack removeItemNoUpdate(int slot) {
         return ContainerHelper.takeItem(inventory, slot);
     }
 
-    @Override
     public void setItem(int slot, ItemStack stack) {
         inventory.set(slot, stack);
         setChanged();
     }
 
-    @Override
     public boolean stillValid(Player player) {
         return net.minecraft.world.Container.stillValidBlockEntity(this, player);
     }
 
-    @Override
     public void clearContent() {
         inventory.clear();
         setChanged();
@@ -87,32 +79,27 @@ public class CuisineTableBlockEntity extends BlockEntity implements net.minecraf
         return inventory;
     }
 
-    @Override
     public Component getDisplayName() {
         return Component.translatable(CUISINE_TABLE_NAME);
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new com.y271727uy.moderndelight.screen.custom.CuisineTableScreenHandler(syncId, playerInventory, this);
     }
 
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        ContainerHelper.saveAllItems(nbt, inventory);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+        ContainerHelper.saveAllItems(output, inventory);
     }
 
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
         this.inventory.clear();
-        ContainerHelper.loadAllItems(nbt, inventory);
+        ContainerHelper.loadAllItems(input, inventory);
     }
 
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 }

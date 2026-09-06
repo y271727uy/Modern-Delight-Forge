@@ -6,9 +6,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.Level;
 
 import java.util.Arrays;
@@ -20,7 +20,7 @@ public class JuiceItem extends Item {
     public float saturationModifier;
     public Item juice_container;
     public JuiceItem(int hunger, float saturationModifier, Item juice_container, MobEffectInstance... effects) {
-        super(new Item.Properties().stacksTo(16).craftRemainder(juice_container).food((new FoodProperties.Builder()).nutrition(hunger).saturationMod(saturationModifier).build()));
+        super(new Item.Properties().stacksTo(16).craftRemainder(juice_container).food((new FoodProperties.Builder()).nutrition(hunger).saturationModifier(saturationModifier).build()));
         this.hunger = hunger;
         this.saturationModifier = saturationModifier;
         this.juice_container = juice_container;
@@ -32,20 +32,17 @@ public class JuiceItem extends Item {
         this.saturationModifier = saturationModifier;
         this.juice_container = juice_container;
     }
-    @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.DRINK;
+    public ItemUseAnimation getUseAnimation(ItemStack stack) {
+        return ItemUseAnimation.DRINK;
     }
 
-    @Override
-    public int getUseDuration(ItemStack stack) {
+    public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
         return 32;
     }
 
-    @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         if (user instanceof Player player) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 if (effects != null) {
                     for (MobEffectInstance effect : effects) {
                         player.addEffect(new MobEffectInstance(effect));
@@ -61,12 +58,11 @@ public class JuiceItem extends Item {
         return stack;
     }
 
-    @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player user, InteractionHand hand) {
+    public InteractionResult use(Level level, Player user, InteractionHand hand) {
         if (user.canEat(false)) {
             user.startUsingItem(hand);
-            return InteractionResultHolder.consume(user.getItemInHand(hand));
+            return InteractionResult.SUCCESS;
         }
-        return InteractionResultHolder.fail(user.getItemInHand(hand));
+        return InteractionResult.FAIL;
     }
 }

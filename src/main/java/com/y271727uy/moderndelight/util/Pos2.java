@@ -34,7 +34,6 @@ public class Pos2 {
         );
     }
 
-    @Override
     public boolean equals(Object obj) {
         if (obj instanceof Pos2 pos2){
             return pos2.getX() == this.x && pos2.getY() == this.y;

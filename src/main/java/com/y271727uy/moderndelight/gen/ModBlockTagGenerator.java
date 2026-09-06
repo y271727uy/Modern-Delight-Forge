@@ -1,13 +1,16 @@
 package com.y271727uy.moderndelight.gen;
 
+
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
-import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
@@ -20,13 +23,11 @@ import java.nio.file.Paths;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-@MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
 public final class ModBlockTagGenerator implements DataProvider {
 
 	private static final Path OUTPUT_ROOT = Paths.get("src", "generated", "resources", "data");
 
-	@Override
 	public CompletableFuture<?> run(CachedOutput cachedOutput) {
 		List<CompletableFuture<?>> futures = List.of(
 				writeTag(cachedOutput, "moderndelight", "whisk_mineable", List.of(
@@ -151,7 +152,6 @@ public final class ModBlockTagGenerator implements DataProvider {
 		return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
 	}
 
-	@Override
 	public String getName() {
 		return ModernDelightMain.MOD_ID + " block tags";
 	}
@@ -161,7 +161,7 @@ public final class ModBlockTagGenerator implements DataProvider {
 		tag.addProperty("replace", false);
 		JsonArray values = new JsonArray();
 		for (Block block : blocks) {
-			ResourceLocation blockId = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(block);
+			Identifier blockId = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block);
 			if (blockId != null) {
 				values.add(blockId.toString());
 			}
