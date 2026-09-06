@@ -8,10 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.resources.Identifier;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
-@OnlyIn(Dist.CLIENT)
 public class OvenScreen extends AbstractContainerScreen<OvenScreenHandler> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/oven_gui.png");
     public OvenScreen(OvenScreenHandler menu, Inventory inventory, Component title) {

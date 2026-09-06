@@ -34,7 +34,7 @@ public class BiogasDigesterControllerBlock extends BaseEntityBlock {
     }
 
     public BiogasDigesterControllerBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK)));
     }
     @Nullable
     public BiogasDigesterControllerBlockEntity newBlockEntity(BlockPos pos, BlockState state) {

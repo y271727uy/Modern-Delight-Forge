@@ -56,7 +56,7 @@ public class GlassBowlBlock extends BaseEntityBlock implements SimpleWaterlogged
     public static final BooleanProperty HAS_WATER = BooleanProperty.create("has_water");
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public GlassBowlBlock(BlockBehaviour.Properties settings) {
-        super(settings);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(settings));
         registerDefaultState(this.getStateDefinition().any()
                 .setValue(HAS_ITEM, false).setValue(WATERLOGGED,false).setValue(HAS_WATER, false));
     }

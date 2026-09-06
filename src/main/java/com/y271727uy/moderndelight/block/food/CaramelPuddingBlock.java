@@ -34,7 +34,7 @@ public class CaramelPuddingBlock extends Block {
     private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 4, 13);
 
     public CaramelPuddingBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.HONEY_BLOCK));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.HONEY_BLOCK)));
     }
 
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {

@@ -47,7 +47,7 @@ public class ElectricSteamerBlock extends BaseEntityBlock {
     }
 
     public ElectricSteamerBlock() {
-        super(Properties.ofFullCopy(Blocks.IRON_BARS));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(Properties.ofFullCopy(Blocks.IRON_BARS)));
         this.registerDefaultState(this.stateDefinition.any().setValue(IS_WORKING,false));
     }
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;

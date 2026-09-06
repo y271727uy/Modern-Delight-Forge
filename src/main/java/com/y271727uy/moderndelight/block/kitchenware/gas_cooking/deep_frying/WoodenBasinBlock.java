@@ -49,7 +49,7 @@ public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterlogg
     private static final String LAST_PRESS_TICK_KEY = "moderndelight.last_wooden_basin_press_tick";
 
     public WoodenBasinBlock() {
-        super(Properties.ofFullCopy(Blocks.BARREL).noOcclusion());
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(Properties.ofFullCopy(Blocks.BARREL).noOcclusion()));
         registerDefaultState(this.getStateDefinition().any().setValue(WATERLOGGED,false));
     }
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;

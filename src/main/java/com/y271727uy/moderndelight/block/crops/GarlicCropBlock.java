@@ -22,7 +22,7 @@ public class GarlicCropBlock extends CropBlock {
     public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 5);
 
     public GarlicCropBlock(BlockBehaviour.Properties settings) {
-        super(settings);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(settings));
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
     }
 

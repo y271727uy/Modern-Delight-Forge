@@ -15,8 +15,14 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.network.codec.StreamCodec;
 
 public class InstantNoodlesRecipe extends CustomRecipe {
-    public InstantNoodlesRecipe(CraftingBookCategory category) {
+    public static final InstantNoodlesRecipe INSTANCE = new InstantNoodlesRecipe();
+
+    public InstantNoodlesRecipe() {
         super();
+    }
+
+    public InstantNoodlesRecipe(CraftingBookCategory category) {
+        this();
     }
 
     public boolean matches(CraftingInput inv, Level world) {
@@ -71,8 +77,8 @@ public class InstantNoodlesRecipe extends CustomRecipe {
     public static class Serializer {
         public static final RecipeSerializer<InstantNoodlesRecipe> INSTANCE =
                 new RecipeSerializer<>(
-                        MapCodec.unit(() -> new InstantNoodlesRecipe(CraftingBookCategory.MISC)),
-                        StreamCodec.unit(new InstantNoodlesRecipe(CraftingBookCategory.MISC)));
+                        MapCodec.unit(InstantNoodlesRecipe.INSTANCE),
+                        StreamCodec.unit(InstantNoodlesRecipe.INSTANCE));
         public static final String ID = "crafting_special_packaged_instant_noodles";
     }
 }

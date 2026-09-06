@@ -39,14 +39,14 @@ public class GlassCupOfTeaBlock extends Block implements Drinkable {
     public float saturationModifier;
 
     public GlassCupOfTeaBlock(int hunger, float saturationModifier, net.minecraft.world.effect.MobEffectInstance... effects) {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER).sound(SoundType.GLASS));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER).sound(SoundType.GLASS)));
         this.hunger = hunger;
         this.saturationModifier = saturationModifier;
         this.effects = Arrays.asList(effects.clone());
     }
 
     public GlassCupOfTeaBlock(int hunger, float saturationModifier) {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER).sound(SoundType.GLASS));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER).sound(SoundType.GLASS)));
         this.hunger = hunger;
         this.saturationModifier = saturationModifier;
     }

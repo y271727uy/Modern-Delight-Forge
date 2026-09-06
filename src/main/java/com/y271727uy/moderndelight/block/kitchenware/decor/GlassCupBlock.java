@@ -43,7 +43,7 @@ public class GlassCupBlock extends Block {
     protected static final VoxelShape FOUR_CUPS_SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 10.0, 15.0);
 
     public GlassCupBlock() {
-        super(Properties.ofFullCopy(ModBlocks.GLASS_BOWL.get()));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(Properties.ofFullCopy(ModBlocks.GLASS_BOWL.get())));
         registerDefaultState(stateDefinition.any().setValue(CUPS, 1).setValue(WATERLOGGED, false));
     }
 

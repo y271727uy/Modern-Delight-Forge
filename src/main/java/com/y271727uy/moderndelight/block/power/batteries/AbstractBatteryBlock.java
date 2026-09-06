@@ -32,7 +32,7 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
     public static final String BATTERY_ENERGY_TAG = "battery.energy";
 
     public AbstractBatteryBlock(BlockBehaviour.Properties settings) {
-        super(settings);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(settings));
     }
 
     public abstract long getMaxPower();

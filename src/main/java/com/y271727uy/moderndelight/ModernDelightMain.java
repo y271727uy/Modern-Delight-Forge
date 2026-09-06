@@ -58,8 +58,8 @@ public class ModernDelightMain {
 		// Register all mod components
 		ModFluidTypes.FLUID_TYPES.register(EVENT_BUS);
 		ModFluid.registerModFluid(EVENT_BUS);
-		ModItems.registerModItems();
 		ModBlocks.register(EVENT_BUS);
+		ModItems.registerModItems();
 		ModItemGroups.registerCreativeModeTabs();
 		ModBlockEntities.register(EVENT_BUS);
 		ModEntities.registerModEntities(EVENT_BUS);

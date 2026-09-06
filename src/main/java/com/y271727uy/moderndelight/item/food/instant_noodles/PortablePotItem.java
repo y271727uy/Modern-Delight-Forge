@@ -35,7 +35,7 @@ import java.util.List;
 
 public class PortablePotItem extends net.minecraft.world.item.Item {
     public PortablePotItem() {
-        super(new net.minecraft.world.item.Item.Properties().stacksTo(1));
+        super(com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(1));
     }
 
     public InteractionResult use(Level level, Player player, InteractionHand hand) {

@@ -30,6 +30,9 @@ sourceSets.main {
         // Exclude common development only resources from finalized outputs
         exclude("**/*.bbmodel") // BlockBench project files
         exclude("src/generated/**/.cache") // datagen cache files
+        // EMI plugin class is excluded from compileJava; FML 11 rejects a services file
+        // that names a class not present in the mod jar.
+        exclude("META-INF/services/dev.emi.emi.api.EmiPlugin")
     }
 }
 
@@ -176,6 +179,14 @@ publishing {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
     options.compilerArgs += ['-Xmaxerrs', '400', '-Xmaxwarns', '400']
+}
+
+// IntelliJ/Gradle JavaExec otherwise inherits the daemon/project JDK (often 17 here).
+// 26.1.2 needs Java 25; --sun-misc-unsafe-memory-access=allow is unrecognized on 17.
+tasks.withType(JavaExec).configureEach {
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 tasks.named('processResources', ProcessResources).configure {

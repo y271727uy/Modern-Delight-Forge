@@ -67,7 +67,7 @@ public class TeslaCoilBlock extends BaseEntityBlock {
     private static final VoxelShape NORTH = Block.box(5,5,2,11,11,16);
 
     public TeslaCoilBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).sound(SoundType.NETHERITE_BLOCK).lightLevel(state -> state.getValue(IS_OVERLOADED) ? 0 : 7));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).sound(SoundType.NETHERITE_BLOCK).lightLevel(state -> state.getValue(IS_OVERLOADED) ? 0 : 7)));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(WATERLOGGED, false).setValue(FACING, Direction.DOWN).setValue(SHOW_PARTICLE, false).setValue(IS_OVERLOADED, true));
     }

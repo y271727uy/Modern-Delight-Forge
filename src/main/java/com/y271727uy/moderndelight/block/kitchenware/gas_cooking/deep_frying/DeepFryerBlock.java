@@ -46,7 +46,7 @@ public class DeepFryerBlock extends BaseEntityBlock {
     public static final BooleanProperty RUNNING = BooleanProperty.create("running");
     
     public DeepFryerBlock() {
-        super(Properties.ofFullCopy(Blocks.BRICKS).noOcclusion());
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(Properties.ofFullCopy(Blocks.BRICKS).noOcclusion()));
         registerDefaultState(this.getStateDefinition().any()
                 .setValue(HAS_OIL, false).setValue(RUNNING, false));
     }

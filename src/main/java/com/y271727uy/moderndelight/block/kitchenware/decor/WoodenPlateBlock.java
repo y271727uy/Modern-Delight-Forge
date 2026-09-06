@@ -49,7 +49,7 @@ public class WoodenPlateBlock extends BaseEntityBlock implements SimpleWaterlogg
     public static final EnumProperty<ShowAbleItems> SHOWING_ITEM = EnumProperty.create("showing_item", ShowAbleItems.class);
     
     public WoodenPlateBlock() {
-        super(Properties.of().mapColor(net.minecraft.world.level.material.MapColor.WOOD).sound(SoundType.WOOD).noOcclusion());
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(Properties.of().mapColor(net.minecraft.world.level.material.MapColor.WOOD).sound(SoundType.WOOD).noOcclusion()));
         this.registerDefaultState(this.getStateDefinition().any().setValue(WATERLOGGED, false).setValue(SHOWING_ITEM, ShowAbleItems.EMPTY));
     }
     

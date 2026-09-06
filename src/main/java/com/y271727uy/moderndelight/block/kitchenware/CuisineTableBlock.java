@@ -45,7 +45,7 @@ public class CuisineTableBlock extends BaseEntityBlock {
     public static final String CANT_OPEN = "moderndelight.cuisine_table.cant_open";
 
     public CuisineTableBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK).noOcclusion().mapColor(MapColor.COLOR_PINK));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK).noOcclusion().mapColor(MapColor.COLOR_PINK)));
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, net.minecraft.core.Direction.NORTH));
     }
 

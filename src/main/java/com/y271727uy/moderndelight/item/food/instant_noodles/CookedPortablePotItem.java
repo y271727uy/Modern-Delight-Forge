@@ -27,7 +27,7 @@ import java.util.List;
 
 public class CookedPortablePotItem extends Item {
     public CookedPortablePotItem() {
-        super(new Item.Properties().stacksTo(1).food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.1f).build()));
+        super(com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(1).food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.1f).build()));
     }
 
     public String getDescriptionId(ItemStack stack) {

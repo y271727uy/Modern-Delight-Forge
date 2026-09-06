@@ -61,7 +61,7 @@ public class OvenBlock extends Block implements EntityBlock {
     }
 
     public OvenBlock(BlockBehaviour.Properties settings) {
-        super(settings);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(settings));
     }
 
     @Nullable

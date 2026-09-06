@@ -41,7 +41,7 @@ public class CrowbarItem extends Item {
             net.minecraft.world.item.enchantment.Enchantments.LOOTING,
             net.minecraft.world.item.enchantment.Enchantments.UNBREAKING);
     public CrowbarItem(ToolMaterial material, float attackDamage, float attackSpeed) {
-        super(new Item.Properties().durability(material.durability()).attributes(net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+        super(com.y271727uy.moderndelight.util.RegistryIds.itemProps().durability(material.durability()).attributes(net.minecraft.world.item.component.ItemAttributeModifiers.builder()
                 .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(net.minecraft.resources.Identifier.fromNamespaceAndPath("moderndelight", "attack_damage"), attackDamage + material.attackDamageBonus(), AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ATTACK_SPEED, new AttributeModifier(net.minecraft.resources.Identifier.fromNamespaceAndPath("moderndelight", "attack_speed"), attackSpeed, AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
                 .build()));

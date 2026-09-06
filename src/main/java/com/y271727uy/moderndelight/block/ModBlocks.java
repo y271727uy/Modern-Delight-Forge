@@ -53,7 +53,7 @@ public class ModBlocks {
             DeferredRegister.create(Registries.ITEM, ModernDelightMain.MOD_ID);
 
     public static final DeferredHolder<Block, Block> SILICON_BLOCK = registerBlock("silicon_block",
-            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)));
+            () -> new Block(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))));
     public static final DeferredHolder<Block, Block> MASHED_POTATO_BLOCK = registerBlock("mashed_potato_block",
             () -> new MashedPotatoBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT).sound(SoundType.SAND)
                     .mapColor(MapColor.COLOR_YELLOW).speedFactor(0.6f).jumpFactor(0.5f)));
@@ -77,11 +77,11 @@ public class ModBlocks {
     public static final DeferredHolder<Block, Block> DEEP_FRYER = registerBlock("deep_fryer", DeepFryerBlock::new);
     public static final DeferredHolder<Block, Block> ADVANCE_FURNACE = registerBlock("advance_furnace", AdvanceFurnaceBlock::new);
     public static final DeferredHolder<Block, Block> CREAM_FLUID_BLOCK = registerBlockWithoutItem("cream_fluid",
-            () -> new LiquidBlock(ModFluid.STILL_CREAM.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)));
+            () -> new LiquidBlock(ModFluid.STILL_CREAM.get(), com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WATER))));
     public static final DeferredHolder<Block, Block> WOODEN_BASIN = registerBlock("wooden_basin",
             WoodenBasinBlock::new);
     public static final DeferredHolder<Block, Block> VEGETABLE_OIL_FLUID_BLOCK = registerBlockWithoutItem("vegetable_oil_fluid",
-            () -> new LiquidBlock(ModFluid.STILL_VEGETABLE_OIL.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)));
+            () -> new LiquidBlock(ModFluid.STILL_VEGETABLE_OIL.get(), com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WATER))));
     public static final DeferredHolder<Block, Block> GAS_CANISTER = registerBlockWithoutItem("gas_canister",
             GasCanisterBlock::new);
     public static final DeferredHolder<Block, Block> BIOGAS_DIGESTER_CONTROLLER = registerBlock("biogas_digester_controller",
@@ -153,17 +153,17 @@ public class ModBlocks {
                     new MobEffectInstance(MobEffects.RESISTANCE,20 * 20,0),
                     new MobEffectInstance(MobEffects.SPEED,60 * 20,0)));
     public static final DeferredHolder<Block, Block> LIQUEFIED_BIOGAS_FLUID_BLOCK = registerBlockWithoutItem("liquefied_biogas_fluid",
-            () -> new LiquidBlock(ModFluid.STILL_LIQUEFIED_BIOGAS.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)));
+            () -> new LiquidBlock(ModFluid.STILL_LIQUEFIED_BIOGAS.get(), com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WATER))));
     public static final DeferredHolder<Block, Block> WOODEN_PLATE = registerBlock("wooden_plate",
             WoodenPlateBlock::new);
     public static final DeferredHolder<Block, Block> STEAMED_PUMPKIN = registerBlockWithoutItem("steamed_pumpkin",
             SteamedPumpkinBlock::new);
     public static final DeferredHolder<Block, Block> SWEENTENED_WATER_FLUID_BLOCK = registerBlockWithoutItem("sweetened_water_fluid",
-            () -> new LiquidBlock(ModFluid.STILL_SWEETENED_WATER.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)));
+            () -> new LiquidBlock(ModFluid.STILL_SWEETENED_WATER.get(), com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WATER))));
 
     // Block Items
-    public static final DeferredHolder<Item, Item> FISH_AND_CHIPS_ITEM = ITEMS.register("fish_and_chips",
-            () -> new BlockItem(FISH_AND_CHIPS.get(), new Item.Properties().stacksTo(16).food(
+    public static final DeferredHolder<Item, Item> FISH_AND_CHIPS_ITEM = registerExtraItem("fish_and_chips",
+            () -> new BlockItem(FISH_AND_CHIPS.get(), com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).food(
                     new FoodProperties.Builder().nutrition(20).saturationModifier(0.6f).build()
             )){
                 public ItemStack finishUsingItem(ItemStack stack, Level world, LivingEntity user) {
@@ -178,63 +178,88 @@ public class ModBlocks {
                     return super.finishUsingItem(stack, world, user);
                 }
             });
-    public static final DeferredHolder<Item, Item> ICE_CREAM_MAKER_ITEM = ITEMS.register("ice_cream_maker",
+    public static final DeferredHolder<Item, Item> ICE_CREAM_MAKER_ITEM = registerExtraItem("ice_cream_maker",
             () -> new IceCreamMakerBlockItem(ICE_CREAM_MAKER.get()));
-    public static final DeferredHolder<Item, Item> STERLING_ENGINE_ITEM = ITEMS.register("sterling_engine",
+    public static final DeferredHolder<Item, Item> STERLING_ENGINE_ITEM = registerExtraItem("sterling_engine",
             () -> new SterlingEngineBlockItem(STERLING_ENGINE.get()));
-    public static final DeferredHolder<Item, Item> FAN_BLADE_ITEM = ITEMS.register("fan_blade",
-            () -> new BlockItem(FAN_BLADE.get(), new Item.Properties().stacksTo(16)));
-    public static final DeferredHolder<Item, Item> SIMPLE_BATTERY_ITEM = ITEMS.register("simple_battery",
+    public static final DeferredHolder<Item, Item> FAN_BLADE_ITEM = registerExtraItem("fan_blade",
+            () -> new BlockItem(FAN_BLADE.get(), com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16)));
+    public static final DeferredHolder<Item, Item> SIMPLE_BATTERY_ITEM = registerExtraItem("simple_battery",
             () -> new BatteryBlockItem((AbstractBatteryBlock) SIMPLE_BATTERY.get()));
-    public static final DeferredHolder<Item, Item> INTERMEDIATE_BATTERY_ITEM = ITEMS.register("intermediate_battery",
+    public static final DeferredHolder<Item, Item> INTERMEDIATE_BATTERY_ITEM = registerExtraItem("intermediate_battery",
             () -> new BatteryBlockItem((AbstractBatteryBlock) INTERMEDIATE_BATTERY.get()));
-    public static final DeferredHolder<Item, Item> ADVANCE_BATTERY_ITEM = ITEMS.register("advance_battery",
+    public static final DeferredHolder<Item, Item> ADVANCE_BATTERY_ITEM = registerExtraItem("advance_battery",
             () -> new BatteryBlockItem((AbstractBatteryBlock) ADVANCE_BATTERY.get()));
-    public static final DeferredHolder<Item, Item> DIMENSION_BATTERY_ITEM = ITEMS.register("dimension_battery",
+    public static final DeferredHolder<Item, Item> DIMENSION_BATTERY_ITEM = registerExtraItem("dimension_battery",
             () -> new BatteryBlockItem((AbstractBatteryBlock) DIMENSION_BATTERY.get()));
-    public static final DeferredHolder<Item, Item> DEEP_FRY_BASKET_ITEM = ITEMS.register("deep_fry_basket",
-            () -> new BlockItem(DEEP_FRY_BASKET.get(), new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<Item, Item> GAS_CANISTER_ITEM = ITEMS.register("gas_canister",
+    public static final DeferredHolder<Item, Item> DEEP_FRY_BASKET_ITEM = registerExtraItem("deep_fry_basket",
+            () -> new BlockItem(DEEP_FRY_BASKET.get(), com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> GAS_CANISTER_ITEM = registerExtraItem("gas_canister",
             () -> new GasCanisterBlockItem(GAS_CANISTER.get()));
-    public static final DeferredHolder<Item, Item> PIZZA_ITEM = ITEMS.register("pizza",
-            () -> new BlockItem(PIZZA.get(), new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<Item, Item> RAW_PIZZA_ITEM = ITEMS.register("raw_pizza",
-            () -> new BlockItem(RAW_PIZZA.get(), new Item.Properties()
+    public static final DeferredHolder<Item, Item> PIZZA_ITEM = registerExtraItem("pizza",
+            () -> new BlockItem(PIZZA.get(), com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> RAW_PIZZA_ITEM = registerExtraItem("raw_pizza",
+            () -> new BlockItem(RAW_PIZZA.get(), com.y271727uy.moderndelight.util.RegistryIds.itemProps()
                     .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.1f)
                             .build()).stacksTo(1)));
-    public static final DeferredHolder<Item, Item> PIZZA_WIP_ITEM = ITEMS.register("pizza_wip",
-            () -> new BlockItem(PIZZA_WIP.get(), new Item.Properties()
+    public static final DeferredHolder<Item, Item> PIZZA_WIP_ITEM = registerExtraItem("pizza_wip",
+            () -> new BlockItem(PIZZA_WIP.get(), com.y271727uy.moderndelight.util.RegistryIds.itemProps()
                     .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.1f)
                             .build()).stacksTo(1)));
-    public static final DeferredHolder<Item, Item> WHEAT_DOUGH_ITEM = ITEMS.register("wheat_dough",
-            () -> new BlockItem(WHEAT_DOUGH.get(), new Item.Properties()
+    public static final DeferredHolder<Item, Item> WHEAT_DOUGH_ITEM = registerExtraItem("wheat_dough",
+            () -> new BlockItem(WHEAT_DOUGH.get(), com.y271727uy.moderndelight.util.RegistryIds.itemProps()
                     .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f)
                             .build())));
-    public static final DeferredHolder<Item, Item> JUICE_EXTRACTOR_ITEM = ITEMS.register("juice_extractor",
+    public static final DeferredHolder<Item, Item> JUICE_EXTRACTOR_ITEM = registerExtraItem("juice_extractor",
             () -> new JuiceExtractorBlockItem(JUICE_EXTRACTOR.get()));
-    public static final DeferredHolder<Item, Item> CHERRY_MILK_TEA_ITEM = ITEMS.register("cherry_milk_tea",
+    public static final DeferredHolder<Item, Item> CHERRY_MILK_TEA_ITEM = registerExtraItem("cherry_milk_tea",
             () -> new GlassCupOfTeaBlockItem(CHERRY_MILK_TEA.get()));
-    public static final DeferredHolder<Item, Item> ROSE_ICE_TEA_TEA_ITEM = ITEMS.register("rose_ice_tea",
+    public static final DeferredHolder<Item, Item> ROSE_ICE_TEA_TEA_ITEM = registerExtraItem("rose_ice_tea",
             () -> new GlassCupOfTeaBlockItem(ROSE_ICE_TEA.get()));
-    public static final DeferredHolder<Item, Item> STEAMED_PUMPKIN_ITEM = ITEMS.register("steamed_pumpkin",
-            () -> new BlockItem(STEAMED_PUMPKIN.get(), new Item.Properties().stacksTo(16).craftRemainder(WOODEN_PLATE.get().asItem())));
-    public static final DeferredHolder<Item, Item> GLASS_BOWL_ITEM = ITEMS.register("glass_bowl",
-            () -> new BlockItem(GLASS_BOWL.get(), new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<Item, Item> GLASS_CUP_ITEM = ITEMS.register("glass_cup",
-            () -> new BlockItem(GLASS_CUP.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredHolder<Item, Item> STEAMED_PUMPKIN_ITEM = registerExtraItem("steamed_pumpkin",
+            () -> new BlockItem(STEAMED_PUMPKIN.get(), com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).craftRemainder(WOODEN_PLATE.get().asItem())));
+    public static final DeferredHolder<Item, Item> GLASS_BOWL_ITEM = registerExtraItem("glass_bowl",
+            () -> new BlockItem(GLASS_BOWL.get(), com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> GLASS_CUP_ITEM = registerExtraItem("glass_cup",
+            () -> new BlockItem(GLASS_CUP.get(), com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16)));
 
     private static DeferredHolder<Block, Block> registerBlockWithoutItem(String name, Supplier<? extends Block> block) {
-        return BLOCKS.register(name, block);
+        return BLOCKS.register(name, () -> {
+            com.y271727uy.moderndelight.util.RegistryIds.pushBlock(name);
+            try {
+                return block.get();
+            } finally {
+                com.y271727uy.moderndelight.util.RegistryIds.popBlock();
+            }
+        });
     }
 
     private static DeferredHolder<Block, Block> registerBlock(String name, Supplier<? extends Block> block) {
-        DeferredHolder<Block, Block> toReturn = BLOCKS.register(name, block);
+        DeferredHolder<Block, Block> toReturn = registerBlockWithoutItem(name, block);
         registerBlockItem(name, toReturn);
         return toReturn;
     }
 
+    private static DeferredHolder<Item, Item> registerExtraItem(String name, Supplier<? extends Item> supplier) {
+        return ITEMS.register(name, () -> {
+            com.y271727uy.moderndelight.util.RegistryIds.pushItem(name);
+            try {
+                return supplier.get();
+            } finally {
+                com.y271727uy.moderndelight.util.RegistryIds.popItem();
+            }
+        });
+    }
+
     private static DeferredHolder<Item, Item> registerBlockItem(String name, DeferredHolder<Block, Block> block) {
-        return ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        return ITEMS.register(name, () -> {
+            com.y271727uy.moderndelight.util.RegistryIds.pushItem(name);
+            try {
+                return new BlockItem(block.get(), com.y271727uy.moderndelight.util.RegistryIds.itemProps());
+            } finally {
+                com.y271727uy.moderndelight.util.RegistryIds.popItem();
+            }
+        });
     }
 
     public static void register(IEventBus eventBus) {

@@ -48,7 +48,7 @@ public class ElectriciansDeskBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPED = Block.box(0,0,0,16,14,16);
 
     public ElectriciansDeskBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_PLANKS).noOcclusion());
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_PLANKS).noOcclusion()));
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 

@@ -20,14 +20,14 @@ public class JuiceItem extends Item {
     public float saturationModifier;
     public Item juice_container;
     public JuiceItem(int hunger, float saturationModifier, Item juice_container, MobEffectInstance... effects) {
-        super(new Item.Properties().stacksTo(16).craftRemainder(juice_container).food((new FoodProperties.Builder()).nutrition(hunger).saturationModifier(saturationModifier).build()));
+        super(com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).craftRemainder(juice_container).food((new FoodProperties.Builder()).nutrition(hunger).saturationModifier(saturationModifier).build()));
         this.hunger = hunger;
         this.saturationModifier = saturationModifier;
         this.juice_container = juice_container;
         this.effects = Arrays.asList(effects.clone());
     }
     public JuiceItem(int hunger, float saturationModifier, Item juice_container) {
-        super(new Item.Properties().stacksTo(16).craftRemainder(juice_container));
+        super(com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).craftRemainder(juice_container));
         this.hunger = hunger;
         this.saturationModifier = saturationModifier;
         this.juice_container = juice_container;

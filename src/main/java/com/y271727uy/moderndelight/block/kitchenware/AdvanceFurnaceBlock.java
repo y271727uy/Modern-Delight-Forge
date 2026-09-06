@@ -41,7 +41,7 @@ public class AdvanceFurnaceBlock extends BaseEntityBlock {
     public static final BooleanProperty BURNING = BooleanProperty.create("burning");
 
     public AdvanceFurnaceBlock(BlockBehaviour.Properties properties) {
-        super(properties);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(properties));
     }
 
     public AdvanceFurnaceBlock() {

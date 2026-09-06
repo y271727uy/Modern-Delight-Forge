@@ -44,7 +44,7 @@ public class WheatDoughBlock extends Block {
     private static final VoxelShape SHAPE_3 = Block.box(1, 0, 1, 15, 1, 15);
 
     public WheatDoughBlock(BlockBehaviour.Properties settings) {
-        super(settings);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(settings));
         this.registerDefaultState(this.stateDefinition.any().setValue(CRAFT_STATE, 0));
     }
 

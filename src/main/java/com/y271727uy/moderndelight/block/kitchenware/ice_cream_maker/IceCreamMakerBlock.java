@@ -39,7 +39,7 @@ public class IceCreamMakerBlock extends BaseEntityBlock {
     }
 
     public IceCreamMakerBlock() {
-        super(Properties.ofFullCopy(Blocks.IRON_BARS));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(Properties.ofFullCopy(Blocks.IRON_BARS)));
         this.registerDefaultState(this.stateDefinition.any().setValue(START,false));
     }
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;

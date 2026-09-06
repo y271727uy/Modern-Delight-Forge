@@ -19,7 +19,7 @@ import java.util.Optional;
 
 public class GasCanisterBlockItem extends BlockItem {
     public GasCanisterBlockItem(Block block) {
-        super(block, new Item.Properties().stacksTo(16));
+        super(block, com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16));
     }
 
     public boolean isBarVisible(@Nonnull ItemStack stack) {

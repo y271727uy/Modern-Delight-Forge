@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 
 public class IntermediateBatteryBlock extends AbstractBatteryBlock {
     public IntermediateBatteryBlock(BlockBehaviour.Properties settings) {
-        super(settings);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(settings));
     }
 
     protected Block getBlock() {

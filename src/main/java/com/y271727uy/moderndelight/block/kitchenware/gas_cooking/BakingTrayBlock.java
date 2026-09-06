@@ -50,7 +50,7 @@ public class BakingTrayBlock extends BaseEntityBlock implements SimpleWaterlogge
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     
     public BakingTrayBlock() {
-        super(Properties.ofFullCopy(Blocks.IRON_TRAPDOOR));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(Properties.ofFullCopy(Blocks.IRON_TRAPDOOR)));
         this.registerDefaultState(this.getStateDefinition().any().setValue(WATERLOGGED, false));
     }
 

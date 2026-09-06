@@ -1,0 +1,34 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:damage",
+    "normalize": true,
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "moderndelight:item/crowbar"
+    },
+    "entries": [
+      {
+        "threshold": 0.3,
+        "model": {
+          "type": "minecraft:model",
+          "model": "moderndelight:item/crowbar_01"
+        }
+      },
+      {
+        "threshold": 0.55,
+        "model": {
+          "type": "minecraft:model",
+          "model": "moderndelight:item/crowbar_02"
+        }
+      },
+      {
+        "threshold": 0.8,
+        "model": {
+          "type": "minecraft:model",
+          "model": "moderndelight:item/crowbar_03"
+        }
+      }
+    ]
+  }
+}

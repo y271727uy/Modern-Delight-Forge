@@ -20,7 +20,7 @@ import java.util.List;
 
 public class PackagedInstantNoodlesItem extends Item {
     public PackagedInstantNoodlesItem() {
-        super(new Item.Properties());
+        super(com.y271727uy.moderndelight.util.RegistryIds.itemProps());
     }
 
     public static SpecialIngredient getSpecialIngredient(ItemStack stack) {

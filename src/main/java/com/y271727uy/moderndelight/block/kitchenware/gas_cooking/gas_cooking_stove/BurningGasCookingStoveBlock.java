@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
 
 public class BurningGasCookingStoveBlock extends AbstractGasCookingStoveBlock {
     public BurningGasCookingStoveBlock() {
-        super(Properties.ofFullCopy(Blocks.IRON_BLOCK).lightLevel(state -> 12).noOcclusion());
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(Properties.ofFullCopy(Blocks.IRON_BLOCK).lightLevel(state -> 12).noOcclusion()));
     }
     
     public void animateTick(BlockState state, Level world, BlockPos pos, net.minecraft.util.RandomSource random) {

@@ -53,7 +53,7 @@ public class SterlingEngineBlock extends BaseEntityBlock {
     public static final BooleanProperty IS_WORKING = BooleanProperty.create("is_working");
 
     public SterlingEngineBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS)));
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SMALL_SOUND, false).setValue(IS_WORKING, false));
     }
     

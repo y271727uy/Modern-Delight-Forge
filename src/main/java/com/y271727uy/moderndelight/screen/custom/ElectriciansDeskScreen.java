@@ -20,10 +20,7 @@ import net.minecraft.world.SimpleContainer;
 
 import java.util.Objects;
 import java.util.Optional;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
-@OnlyIn(Dist.CLIENT)
 public class ElectriciansDeskScreen extends AbstractContainerScreen<ElectriciansDeskScreenHandler> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/electricians_desk_gui.png");
     public ElectriciansDeskScreen(ElectriciansDeskScreenHandler handler, Inventory inventory, Component title) {

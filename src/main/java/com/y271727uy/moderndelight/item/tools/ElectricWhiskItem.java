@@ -45,7 +45,7 @@ public class ElectricWhiskItem extends Item implements GeoItem {
     private static final RawAnimation WORKING = RawAnimation.begin().thenPlay("working");
     
     public ElectricWhiskItem() {
-        super(new Item.Properties().stacksTo(1));
+        super(com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(1));
         SingletonGeoAnimatable.registerSyncedAnimatable(this);
     }
 

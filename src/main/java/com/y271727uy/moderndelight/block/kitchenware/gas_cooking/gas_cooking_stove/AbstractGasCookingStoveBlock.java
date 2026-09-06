@@ -28,7 +28,7 @@ public abstract class AbstractGasCookingStoveBlock extends BaseEntityBlock imple
     }
 
     public AbstractGasCookingStoveBlock(Properties settings) {
-        super(settings);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(settings));
         registerDefaultState(this.getStateDefinition().any()
                 .setValue(WATERLOGGED,false).setValue(HAS_BRACKET, false));
     }

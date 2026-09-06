@@ -5,10 +5,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.resources.Identifier;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
-@OnlyIn(Dist.CLIENT)
 public class BambooSteamerScreen extends AbstractContainerScreen<BambooSteamerScreenHandler> {
     private static final Identifier TEXTURE_1 = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/bamboo_steamer_gui.png");
     private static final Identifier TEXTURE_2 = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/bamboo_steamer2_gui.png");

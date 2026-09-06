@@ -31,7 +31,7 @@ public class SpatulaItem extends Item {
     private final Multimap<Attribute, AttributeModifier> attributeModifiers;
     public static final Set<Enchantment> ALLOWED_ENCHANTMENTS = Set.of();
     public SpatulaItem(ToolMaterial tier, float attackDamage, float attackSpeed) {
-        super(new Item.Properties().durability(tier.durability()).attributes(net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+        super(com.y271727uy.moderndelight.util.RegistryIds.itemProps().durability(tier.durability()).attributes(net.minecraft.world.item.component.ItemAttributeModifiers.builder()
                 .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(net.minecraft.resources.Identifier.fromNamespaceAndPath("moderndelight", "attack_damage"), attackDamage + tier.attackDamageBonus(), AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ATTACK_SPEED, new AttributeModifier(net.minecraft.resources.Identifier.fromNamespaceAndPath("moderndelight", "attack_speed"), attackSpeed, AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
                 .build()));

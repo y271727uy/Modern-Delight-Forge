@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "moderndelight:item/juice_extractor",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

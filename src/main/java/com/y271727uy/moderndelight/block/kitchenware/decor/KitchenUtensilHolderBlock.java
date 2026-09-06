@@ -39,7 +39,7 @@ public class KitchenUtensilHolderBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPED_WEST = Block.box(13, 8, 1, 16, 12, 15);
 
     public KitchenUtensilHolderBlock(Properties settings) {
-        super(settings);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(settings));
         this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH));
     }
 

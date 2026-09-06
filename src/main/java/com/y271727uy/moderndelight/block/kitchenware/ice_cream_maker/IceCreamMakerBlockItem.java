@@ -23,7 +23,7 @@ import java.util.function.Consumer;
 
 public class IceCreamMakerBlockItem extends BlockItem implements GeoItem {
     public IceCreamMakerBlockItem(Block block) {
-        super(block, new Item.Properties());
+        super(block, com.y271727uy.moderndelight.util.RegistryIds.itemProps());
         SingletonGeoAnimatable.registerSyncedAnimatable(this);
     }
     private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);

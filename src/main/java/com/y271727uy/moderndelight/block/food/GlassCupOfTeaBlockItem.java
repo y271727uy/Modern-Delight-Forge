@@ -25,7 +25,7 @@ import java.util.List;
 
 public class GlassCupOfTeaBlockItem extends BlockItem implements Drinkable {
     public GlassCupOfTeaBlockItem(Block block) {
-        super(block, new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3f).build()));
+        super(block, com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3f).build()));
     }
 
     public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context) {

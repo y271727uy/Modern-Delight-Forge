@@ -25,7 +25,7 @@ import java.util.List;
 
 public class BambooCoverBlock extends Block {
     public BambooCoverBlock() {
-        super(Properties.ofFullCopy(Blocks.BAMBOO_PLANKS).noOcclusion());
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(Properties.ofFullCopy(Blocks.BAMBOO_PLANKS).noOcclusion()));
     }
     public static final VoxelShape SHAPED = Block.box(1,0,1,15,4,15);
     

@@ -40,7 +40,7 @@ public abstract class AbstractPizzaBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 1, 15);
 
     public AbstractPizzaBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER).sound(SoundType.HONEY_BLOCK).jumpFactor(0.5f).mapColor(net.minecraft.world.level.material.MapColor.COLOR_YELLOW).noOcclusion());
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER).sound(SoundType.HONEY_BLOCK).jumpFactor(0.5f).mapColor(net.minecraft.world.level.material.MapColor.COLOR_YELLOW).noOcclusion()));
     }
 
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {

@@ -13,14 +13,11 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.SimpleContainer;
 import org.apache.commons.compress.utils.Lists;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-@OnlyIn(Dist.CLIENT)
 public class CuisineTableScreen extends AbstractContainerScreen<CuisineTableScreenHandler> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/cuisine_table_gui.png");
     private int selectedRecipe;

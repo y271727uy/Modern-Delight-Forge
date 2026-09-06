@@ -10,7 +10,6 @@
     "minecraft:snowy_slopes",
     "minecraft:cherry_grove"
   ],
-  "adapt_noise":false,
   "spawn_overrides": {},
   "type": "minecraft:jigsaw",
   "start_pool": "moderndelight:damaged_wind_power_site",

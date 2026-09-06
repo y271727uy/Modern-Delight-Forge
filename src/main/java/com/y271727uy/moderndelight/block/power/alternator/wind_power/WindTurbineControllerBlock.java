@@ -44,7 +44,7 @@ public class WindTurbineControllerBlock extends BaseEntityBlock {
     }
 
     public WindTurbineControllerBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion());
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion()));
     }
     
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;

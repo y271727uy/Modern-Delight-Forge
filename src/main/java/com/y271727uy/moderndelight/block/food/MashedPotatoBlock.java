@@ -41,7 +41,7 @@ public class MashedPotatoBlock extends Block {
     private static final VoxelShape LEVEL_1 = Block.box(0, 0, 0, 16, 1, 16);
 
     public MashedPotatoBlock(BlockBehaviour.Properties settings) {
-        super(settings);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(settings));
         this.registerDefaultState(this.stateDefinition.any().setValue(LEVEL, 9));
     }
 

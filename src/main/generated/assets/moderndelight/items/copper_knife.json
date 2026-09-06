@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:damage",
+    "normalize": true,
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "moderndelight:item/copper_knife"
+    },
+    "entries": [
+      {
+        "threshold": 0.5,
+        "model": {
+          "type": "minecraft:model",
+          "model": "moderndelight:item/copper_knife_01"
+        }
+      },
+      {
+        "threshold": 0.8,
+        "model": {
+          "type": "minecraft:model",
+          "model": "moderndelight:item/copper_knife_02"
+        }
+      }
+    ]
+  }
+}

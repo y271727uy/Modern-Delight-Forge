@@ -48,7 +48,7 @@ public class FishAndChipsBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPED = Block.box(1, 0, 1, 15, 2, 15);
 
     public FishAndChipsBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_CARPET).sound(SoundType.WOOD).mapColor(net.minecraft.world.level.material.MapColor.COLOR_BROWN).noOcclusion());
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_CARPET).sound(SoundType.WOOD).mapColor(net.minecraft.world.level.material.MapColor.COLOR_BROWN).noOcclusion()));
         registerDefaultState(stateDefinition.any().setValue(BITES, 0));
     }
 

@@ -8,7 +8,7 @@ public class PlantBlock extends BushBlock {
     public static final MapCodec<PlantBlock> CODEC = simpleCodec(PlantBlock::new);
 
     public PlantBlock(BlockBehaviour.Properties properties) {
-        super(properties);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(properties));
     }
 
 }

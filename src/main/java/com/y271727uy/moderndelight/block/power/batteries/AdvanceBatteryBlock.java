@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 
 public class AdvanceBatteryBlock extends AbstractBatteryBlock {
     public AdvanceBatteryBlock(BlockBehaviour.Properties settings) {
-        super(settings);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(settings));
     }
 
     public long getMaxPower() {

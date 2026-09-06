@@ -49,7 +49,7 @@ public class BambooGrateBlock extends BaseEntityBlock {
     }
 
     public BambooGrateBlock() {
-        super(Properties.ofFullCopy(Blocks.BAMBOO_PLANKS).noOcclusion());
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(Properties.ofFullCopy(Blocks.BAMBOO_PLANKS).noOcclusion()));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(LAYER, 1).setValue(COVERED,false));
     }

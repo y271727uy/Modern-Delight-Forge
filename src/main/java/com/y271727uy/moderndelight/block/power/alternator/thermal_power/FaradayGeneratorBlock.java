@@ -44,7 +44,7 @@ public class FaradayGeneratorBlock extends BaseEntityBlock {
     }
 
     public FaradayGeneratorBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS)));
     }
     
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;

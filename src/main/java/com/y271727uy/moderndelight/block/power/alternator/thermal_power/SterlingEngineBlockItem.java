@@ -15,7 +15,7 @@ import java.util.function.Consumer;
 
 public class SterlingEngineBlockItem extends BlockItem implements GeoItem {
     public SterlingEngineBlockItem(Block block) {
-        super(block, new Item.Properties().stacksTo(1));
+        super(block, com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(1));
         SingletonGeoAnimatable.registerSyncedAnimatable(this);
     }
     

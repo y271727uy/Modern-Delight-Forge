@@ -61,7 +61,7 @@ public class FreezerBlock extends BaseEntityBlock {
     public static final String FAIL_TO_OPEN = "moderndelight.freezer_message.fail_to_open";
 
     public FreezerBlock(BlockBehaviour.Properties settings) {
-        super(settings);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(settings));
     }
 
     @Nullable

@@ -14,7 +14,7 @@ import net.minecraft.world.phys.BlockHitResult;
 
 public class BoxedCherriesBlock extends Block {
     public BoxedCherriesBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)));
     }
 
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {

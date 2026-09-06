@@ -28,7 +28,7 @@ import java.util.function.Consumer;
 
 public class HolderItem extends Item {
     public HolderItem() {
-        super(new Item.Properties().stacksTo(1));
+        super(com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(1));
     }
 
     public InteractionResult useOn(UseOnContext context) {

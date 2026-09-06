@@ -21,7 +21,7 @@ public class ModernDelightDataGenerator {
 	}
 
 	@SubscribeEvent
-	public static void gatherData(GatherDataEvent event) {
+	public static void gatherData(GatherDataEvent.Client event) {
 		ModernDelightMain.LOGGER.info("Forge data generation hook registered for {}", ModernDelightMain.MOD_ID);
 		event.getGenerator().addProvider(true, new ModModelGenerator());
 		event.getGenerator().addProvider(true, new ModLangGenerator());

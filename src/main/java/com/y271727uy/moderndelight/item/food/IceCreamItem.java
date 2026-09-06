@@ -24,7 +24,7 @@ import java.util.List;
 
 public class IceCreamItem extends Item {
     public IceCreamItem() {
-        super(new Item.Properties().food((new FoodProperties.Builder()).nutrition(2).saturationModifier(0.3f).build()));
+        super(com.y271727uy.moderndelight.util.RegistryIds.itemProps().food((new FoodProperties.Builder()).nutrition(2).saturationModifier(0.3f).build()));
     }
 
     public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context) {

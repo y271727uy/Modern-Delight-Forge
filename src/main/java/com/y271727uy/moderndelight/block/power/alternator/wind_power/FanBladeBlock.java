@@ -44,7 +44,7 @@ public class FanBladeBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPED_WEST = Block.box(7,-24,-24,16,40,40);
     
     public FanBladeBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS)));
     }
     
     public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {

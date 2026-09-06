@@ -47,7 +47,7 @@ public class GasCanisterBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPED = Block.box(3, 0, 3, 13, 16, 13);
 
     public GasCanisterBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().pushReaction(PushReaction.DESTROY));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().pushReaction(PushReaction.DESTROY)));
         this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
     }
 

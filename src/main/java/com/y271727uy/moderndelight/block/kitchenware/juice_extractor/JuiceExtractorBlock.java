@@ -55,7 +55,7 @@ public class JuiceExtractorBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPED = Block.box(2,0,2,14,18,14);
 
     public JuiceExtractorBlock(BlockBehaviour.Properties settings) {
-        super(settings);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(settings));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(IS_FULL, false)

@@ -18,7 +18,7 @@ public class BatteryBlockItem extends BlockItem {
     final AbstractBatteryBlock batteryBlock;
     
     public BatteryBlockItem(AbstractBatteryBlock block) {
-        super(block, new Item.Properties().stacksTo(1));
+        super(block, com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(1));
         this.batteryBlock = block;
     }
     

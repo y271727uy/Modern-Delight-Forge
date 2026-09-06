@@ -15,7 +15,7 @@ import java.util.function.Consumer;
 
 public class JuiceExtractorBlockItem extends BlockItem implements GeoItem {
     public JuiceExtractorBlockItem(Block block) {
-        super(block, new Item.Properties());
+        super(block, com.y271727uy.moderndelight.util.RegistryIds.itemProps());
         SingletonGeoAnimatable.registerSyncedAnimatable(this);
     }
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");

@@ -47,7 +47,7 @@ public class BiogasDigesterIOBlock extends BaseEntityBlock {
     }
 
     public BiogasDigesterIOBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK).noOcclusion().pushReaction(PushReaction.DESTROY));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.LAPIS_BLOCK).noOcclusion().pushReaction(PushReaction.DESTROY)));
         registerDefaultState(this.getStateDefinition().any().setValue(WATERLOGGED,false));
     }
     private static final VoxelShape SHAPED = Block.box(2,0,2,14,16,14);

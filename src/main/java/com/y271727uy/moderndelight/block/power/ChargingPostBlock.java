@@ -42,7 +42,7 @@ public class ChargingPostBlock extends BaseEntityBlock {
     private static final VoxelShape TYPE_X = Block.box(0, 0, 3, 16, 16, 13);
 
     public ChargingPostBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS).noOcclusion());
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS).noOcclusion()));
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 

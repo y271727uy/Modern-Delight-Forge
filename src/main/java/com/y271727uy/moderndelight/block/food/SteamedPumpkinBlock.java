@@ -44,7 +44,7 @@ public class SteamedPumpkinBlock extends Block {
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 8, 15);
 
     public SteamedPumpkinBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE)));
         this.registerDefaultState(this.stateDefinition.any().setValue(BITES, 0));
     }
 

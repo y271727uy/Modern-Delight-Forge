@@ -24,7 +24,7 @@ import java.util.List;
 
 public class GasCookingStoveBlock extends AbstractGasCookingStoveBlock {
     public GasCookingStoveBlock() {
-        super(Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion());
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion()));
     }
 
     public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {

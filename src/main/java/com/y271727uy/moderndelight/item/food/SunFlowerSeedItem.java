@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 
 public class SunFlowerSeedItem extends Item {
     public SunFlowerSeedItem() {
-        super(new Item.Properties());
+        super(com.y271727uy.moderndelight.util.RegistryIds.itemProps());
     }
 
     public ItemUseAnimation getUseAnimation(ItemStack stack) {

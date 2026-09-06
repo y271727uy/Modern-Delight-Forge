@@ -43,8 +43,8 @@ public class DeepFryBasketBlock extends BaseEntityBlock {
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public DeepFryBasketBlock() {
-        super(Properties.ofFullCopy(Blocks.DIRT)
-                .noOcclusion().destroyTime(0.0f).sound(net.minecraft.world.level.block.SoundType.LANTERN));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(Properties.ofFullCopy(Blocks.DIRT)
+                .noOcclusion().destroyTime(0.0f).sound(net.minecraft.world.level.block.SoundType.LANTERN)));
     }
     private static final VoxelShape TYPE_WEST = Block.box(1,0,1,16,8,15);
     private static final VoxelShape TYPE_EAST = Block.box(0,0,1,15,8,15);

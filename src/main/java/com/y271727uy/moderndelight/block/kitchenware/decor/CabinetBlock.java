@@ -34,11 +34,11 @@ public class CabinetBlock extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     
     public CabinetBlock() {
-        super(Properties.of().mapColor(net.minecraft.world.level.material.MapColor.DEEPSLATE).sound(SoundType.STONE).noOcclusion());
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(Properties.of().mapColor(net.minecraft.world.level.material.MapColor.DEEPSLATE).sound(SoundType.STONE).noOcclusion()));
     }
     
     public CabinetBlock(Properties settings) {
-        super(settings);
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(settings));
     }
     
     @Nullable

@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "moderndelight:item/wind_turbine_controller"
+  }
+}

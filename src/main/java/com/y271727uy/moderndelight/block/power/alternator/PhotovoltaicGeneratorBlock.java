@@ -45,7 +45,7 @@ public class PhotovoltaicGeneratorBlock extends BaseEntityBlock {
     }
 
     public PhotovoltaicGeneratorBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.LANTERN));
+        super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.LANTERN)));
     }
     
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
