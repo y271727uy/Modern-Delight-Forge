@@ -1,0 +1,1063 @@
+﻿.\gradlew.bat : Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+所在位置 行:1 字符: 125
++ ... ing=UTF-8'; .\gradlew.bat compileJava --no-daemon --no-configuration- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Picked up JAVA_....encoding=UTF-8:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts UP-TO-DATE
+
+> Task :compileJava
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\biogas\BiogasDigesterIOBloc
+kEntity.java:130: 閿欒: 鎵句笉鍒扮鍙?                            FoodProperties component = stack.get(net.minecraft.core.comp
+onent.DataComponents.FOOD);
+                                                       ^
+  绗﹀彿:   鍙橀噺 stack
+  浣嶇疆: 绫?BiogasDigesterIOBlockEntity
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\biogas\GasCanisterBlock.jav
+a:120: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\biogas\GasCanisterBlock.jav
+a:130: 閿欒: 鎵句笉鍒扮鍙?        CompoundTag tag = blockEntity.saveWithoutMetadata(level.registryAccess());
+                                                          ^
+  绗﹀彿:   鍙橀噺 level
+  浣嶇疆: 绫?GasCanisterBlock
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\biogas\GasCanisterBlockItem
+.java:51: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\biogas\GasCanisterBlockItem
+.java:53: 閿欒: 涓嶅吋瀹圭殑绫诲瀷: Level鏃犳硶杞崲涓篢ooltipContext
+        super.appendHoverText(stack, level, tooltip, flag);
+                                     ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\food\GlassCupOfTeaBlockItem
+.java:42: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\food\GlassCupOfTeaBlockItem
+.java:67: 閿欒: 鎵句笉鍒扮鍙?        return ((GlassCupOfTeaBlock) getBlock()).saturation();
+                                                ^
+  绗﹀彿:   鏂规硶 saturation()
+  浣嶇疆: 绫?GlassCupOfTeaBlock
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\food\pizza\AbstractPizzaBlo
+ck.java:76: 閿欒: 鏃犳硶灏嗙被 ContainerHelper涓殑鏂规硶 loadAllItems搴旂敤鍒扮粰瀹氱被鍨?
+            ContainerHelper.loadAllItems(nbtCompound, stacks);
+                           ^
+  闇€瑕? CompoundTag,NonNullList<ItemStack>,Provider
+  鎵惧埌:    CompoundTag,NonNullList<ItemStack>
+  鍘熷洜: 瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\food\pizza\AbstractPizzaBlo
+ckEntity.java:39: 閿欒: 瀵逛簬saveAllItems(CompoundTag,NonNullList<ItemStack>), 鎵句笉鍒板悎閫傜殑鏂规硶
+        ContainerHelper.saveAllItems(tag, pizzaInv);
+                       ^
+    鏂规硶 ContainerHelper.saveAllItems(CompoundTag,NonNullList<ItemStack>,Provider)涓嶉€傜敤
+      (瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+    鏂规硶 ContainerHelper.saveAllItems(CompoundTag,NonNullList<ItemStack>,boolean,Provider)涓嶉€傜敤
+      (瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\food\pizza\AbstractPizzaBlo
+ckEntity.java:45: 閿欒: 鏃犳硶灏嗙被 ContainerHelper涓殑鏂规硶 loadAllItems搴旂敤鍒扮粰瀹氱被鍨?
+        ContainerHelper.loadAllItems(tag, pizzaInv);
+                       ^
+  闇€瑕? CompoundTag,NonNullList<ItemStack>,Provider
+  鎵惧埌:    CompoundTag,NonNullList<ItemStack>
+  鍘熷洜: 瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\food\pizza\PizzaBlockEntity
+.java:20: 閿欒: 鏃犳硶灏嗘帴鍙?IItemExtension涓殑鏂规硶 getFoodProperties搴旂敤鍒扮粰瀹氱被鍨?
+                result += Objects.requireNonNull(stack.getItem().getFoodProperties()).nutrition();
+                                                                ^
+  闇€瑕? ItemStack,LivingEntity
+  鎵惧埌:    娌℃湁鍙傛暟
+  鍘熷洜: 瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\food\pizza\PizzaWIPBlockEnt
+ity.java:57: 閿欒: 鎵句笉鍒扮鍙?                rawPizzaBlockEntity.load(nbt);
+                                   ^
+  绗﹀彿:   鏂规硶 load(CompoundTag)
+  浣嶇疆: 绫诲瀷涓篟awPizzaBlockEntity鐨勫彉閲?rawPizzaBlockEntity
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\food\pizza\RawPizzaBlock.ja
+va:28: 閿欒: 鎵句笉鍒扮鍙?            CompoundTag tag = rawPizzaBlockEntity.saveWithoutMetadata(level.registryAccess());
+                                                                      ^
+  绗﹀彿:   鍙橀噺 level
+  浣嶇疆: 绫?RawPizzaBlock
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\food\pizza\RawPizzaBlock.ja
+va:35: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\food\pizza\RawPizzaBlock.ja
+va:39: 閿欒: 鎵句笉鍒扮鍙?            CompoundTag tag = blockEntity.saveWithoutMetadata(level.registryAccess());
+                                                                   ^
+  绗﹀彿:   鏂规硶 registryAccess()
+  浣嶇疆: 绫诲瀷涓築lockGetter鐨勫彉閲?level
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\AdvanceFurnaceB
+lockEntity.java:263: 閿欒: 涓嶅吋瀹圭殑绫诲瀷: SimpleContainer鏃犳硶杞崲涓篠ingleRecipeInput
+            ItemStack result = recipe.assemble(new net.minecraft.world.SimpleContainer(input), entity.level.registryAcc
+ess());
+                                               ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\AdvanceFurnaceB
+lockEntity.java:322: 閿欒: 涓嶅吋瀹圭殑绫诲瀷: SimpleContainer鏃犳硶杞崲涓篠ingleRecipeInput
+            ItemStack output = match.get().assemble(new net.minecraft.world.SimpleContainer(input), entity.level.regist
+ryAccess());
+                                                    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\decor\GlassCupB
+lock.java:44: 閿欒: 鎵句笉鍒扮鍙?        super(Properties.copy(ModBlocks.GLASS_BOWL.get()));
+                        ^
+  绗﹀彿:   鏂规硶 copy(Block)
+  浣嶇疆: 绫?Properties
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\decor\GlassCupB
+lock.java:54: 閿欒: GlassCupBlock涓殑playerWillDestroy(Level,BlockPos,BlockState,Player)鏃犳硶瑕嗙洊Block涓殑playerWillDestroy(L
+evel,BlockPos,BlockState,Player)
+    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+                ^
+  杩斿洖绫诲瀷void涓嶣lockState涓嶅吋瀹?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\decor\GlassCupB
+lock.java:53: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\decor\KitchenUt
+ensilHolderBlock.java:118: 閿欒: 鎵句笉鍒扮鍙?                container.use(player, hand);
+                                      ^
+  绗﹀彿:   鍙橀噺 hand
+  浣嶇疆: 绫?KitchenUtensilHolderBlock
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\decor\WoodenPla
+teBlock.java:134: 閿欒: 鎵句笉鍒扮鍙?                blockEntity.use(world, state, player, hand);
+                                                      ^
+  绗﹀彿:   鍙橀噺 hand
+  浣嶇疆: 绫?WoodenPlateBlock
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\FreezerBlockEnt
+ity.java:96: 閿欒: 鏃犳硶灏嗙被 ContainerHelper涓殑鏂规硶 loadAllItems搴旂敤鍒扮粰瀹氱被鍨?
+        net.minecraft.world.ContainerHelper.loadAllItems(nbt, this.inventory);
+                                           ^
+  闇€瑕? CompoundTag,NonNullList<ItemStack>,Provider
+  鎵惧埌:    CompoundTag,NonNullList<ItemStack>
+  鍘熷洜: 瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\FreezerBlockEnt
+ity.java:106: 閿欒: 瀵逛簬saveAllItems(CompoundTag,NonNullList<ItemStack>), 鎵句笉鍒板悎閫傜殑鏂规硶
+        net.minecraft.world.ContainerHelper.saveAllItems(nbt, this.inventory);
+                                           ^
+    鏂规硶 ContainerHelper.saveAllItems(CompoundTag,NonNullList<ItemStack>,Provider)涓嶉€傜敤
+      (瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+    鏂规硶 ContainerHelper.saveAllItems(CompoundTag,NonNullList<ItemStack>,boolean,Provider)涓嶉€傜敤
+      (瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\Bak
+ingTrayBlock.java:52: 閿欒: 鎵句笉鍒扮鍙?        super(Properties.copy(Blocks.IRON_TRAPDOOR));
+                        ^
+  绗﹀彿:   鏂规硶 copy(Block)
+  浣嶇疆: 绫?Properties
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\Bak
+ingTrayBlockEntity.java:83: 閿欒: 涓嶅吋瀹圭殑绫诲瀷: EquipmentSlot 涓嶆槸鍑芥暟鎺ュ彛
+                player.getMainHandItem().hurtAndBreak(1, (LivingEntity) player, p -> p.broadcastBreakEvent(InteractionH
+and.MAIN_HAND));
+                                        ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\Bak
+ingTrayBlockEntity.java:118: 閿欒: 鎵句笉鍒扮鍙?        for (var registryEntry : BuiltInRegistries.ITEM.tags().getTag(TagKeys
+.SPATULAS)){
+                                                       ^
+  绗﹀彿:   鏂规硶 tags()
+  浣嶇疆: 绫诲瀷涓篋efaultedRegistry<Item>鐨勫彉閲?ITEM
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\Bak
+ingTrayBlockEntity.java:195: 閿欒: 鎵句笉鍒扮鍙?        for (var registryEntry : BuiltInRegistries.ITEM.tags().getTag(TagKeys
+.FLAT_ON_BAKING_TRAY)){
+                                                       ^
+  绗﹀彿:   鏂规硶 tags()
+  浣嶇疆: 绫诲瀷涓篋efaultedRegistry<Item>鐨勫彉閲?ITEM
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\Bak
+ingTrayBlockEntity.java:233: 閿欒: 瀵逛簬getRecipeFor(RecipeType<CampfireCookingRecipe>,ContainerRecipeInput,Level), 鎵句笉鍒板悎
+閫傜殑鏂规硶
+                .getRecipeFor(RecipeType.CAMPFIRE_COOKING, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(
+inventory), world).map(net.minecraft.world.item.crafting.RecipeHolder::value);
+                ^
+    鏂规硶 RecipeManager.<I#1,T#1>getRecipeFor(RecipeType<T#1>,I#1,Level)涓嶉€傜敤
+      (鎺ㄨ鍙橀噺 I#1 鍏锋湁涓嶅吋瀹圭殑涓婇檺
+        绛夊紡绾︽潫鏉′欢锛歋ingleRecipeInput
+        涓嬮檺锛欳ontainerRecipeInput)
+    鏂规硶 RecipeManager.<I#2,T#2>getRecipeFor(RecipeType<T#2>,I#2,Level,ResourceLocation)涓嶉€傜敤
+      (鏃犳硶鎺ㄦ柇绫诲瀷鍙橀噺 I#2,T#2
+        (瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?)
+    鏂规硶 RecipeManager.<I#3,T#3>getRecipeFor(RecipeType<T#3>,I#3,Level,RecipeHolder<T#3>)涓嶉€傜敤
+      (鏃犳硶鎺ㄦ柇绫诲瀷鍙橀噺 I#3,T#3
+        (瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?)
+  鍏朵腑, I#1,T#1,I#2,T#2,I#3,T#3鏄被鍨嬪彉閲?
+    I#1鎵╁睍宸插湪鏂规硶 <I#1,T#1>getRecipeFor(RecipeType<T#1>,I#1,Level)涓０鏄庣殑RecipeInput
+    T#1鎵╁睍宸插湪鏂规硶 <I#1,T#1>getRecipeFor(RecipeType<T#1>,I#1,Level)涓０鏄庣殑Recipe<I#1>
+    I#2鎵╁睍宸插湪鏂规硶 <I#2,T#2>getRecipeFor(RecipeType<T#2>,I#2,Level,ResourceLocation)涓０鏄庣殑RecipeInput
+    T#2鎵╁睍宸插湪鏂规硶 <I#2,T#2>getRecipeFor(RecipeType<T#2>,I#2,Level,ResourceLocation)涓０鏄庣殑Recipe<I#2>
+    I#3鎵╁睍宸插湪鏂规硶 <I#3,T#3>getRecipeFor(RecipeType<T#3>,I#3,Level,RecipeHolder<T#3>)涓０鏄庣殑RecipeInput
+    T#3鎵╁睍宸插湪鏂规硶 <I#3,T#3>getRecipeFor(RecipeType<T#3>,I#3,Level,RecipeHolder<T#3>)涓０鏄庣殑Recipe<I#3>
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\Bak
+ingTrayBlockEntity.java:250: 閿欒: 瀵逛簬getRecipeFor(RecipeType<CampfireCookingRecipe>,ContainerRecipeInput,Level), 鎵句笉鍒板悎
+閫傜殑鏂规硶
+                .getRecipeFor(RecipeType.CAMPFIRE_COOKING, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(
+inventory), level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
+                ^
+    鏂规硶 RecipeManager.<I#1,T#1>getRecipeFor(RecipeType<T#1>,I#1,Level)涓嶉€傜敤
+      (鎺ㄨ鍙橀噺 I#1 鍏锋湁涓嶅吋瀹圭殑涓婇檺
+        绛夊紡绾︽潫鏉′欢锛歋ingleRecipeInput
+        涓嬮檺锛欳ontainerRecipeInput)
+    鏂规硶 RecipeManager.<I#2,T#2>getRecipeFor(RecipeType<T#2>,I#2,Level,ResourceLocation)涓嶉€傜敤
+      (鏃犳硶鎺ㄦ柇绫诲瀷鍙橀噺 I#2,T#2
+        (瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?)
+    鏂规硶 RecipeManager.<I#3,T#3>getRecipeFor(RecipeType<T#3>,I#3,Level,RecipeHolder<T#3>)涓嶉€傜敤
+      (鏃犳硶鎺ㄦ柇绫诲瀷鍙橀噺 I#3,T#3
+        (瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?)
+  鍏朵腑, I#1,T#1,I#2,T#2,I#3,T#3鏄被鍨嬪彉閲?
+    I#1鎵╁睍宸插湪鏂规硶 <I#1,T#1>getRecipeFor(RecipeType<T#1>,I#1,Level)涓０鏄庣殑RecipeInput
+    T#1鎵╁睍宸插湪鏂规硶 <I#1,T#1>getRecipeFor(RecipeType<T#1>,I#1,Level)涓０鏄庣殑Recipe<I#1>
+    I#2鎵╁睍宸插湪鏂规硶 <I#2,T#2>getRecipeFor(RecipeType<T#2>,I#2,Level,ResourceLocation)涓０鏄庣殑RecipeInput
+    T#2鎵╁睍宸插湪鏂规硶 <I#2,T#2>getRecipeFor(RecipeType<T#2>,I#2,Level,ResourceLocation)涓０鏄庣殑Recipe<I#2>
+    I#3鎵╁睍宸插湪鏂规硶 <I#3,T#3>getRecipeFor(RecipeType<T#3>,I#3,Level,RecipeHolder<T#3>)涓０鏄庣殑RecipeInput
+    T#3鎵╁睍宸插湪鏂规硶 <I#3,T#3>getRecipeFor(RecipeType<T#3>,I#3,Level,RecipeHolder<T#3>)涓０鏄庣殑Recipe<I#3>
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\Bak
+ingTrayBlockEntityRenderer.java:103: 閿欒: 鎵句笉鍒扮鍙?        for (var registryEntry : BuiltInRegistries.ITEM.tags().getTag
+(TagKeys.FLAT_ON_BAKING_TRAY)){
+                                                       ^
+  绗﹀彿:   鏂规硶 tags()
+  浣嶇疆: 绫诲瀷涓篋efaultedRegistry<Item>鐨勫彉閲?ITEM
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\DeepFryBasketBlock.java:46: 閿欒: 鎵句笉鍒扮鍙?        super(Properties.copy(Blocks.DIRT)
+                        ^
+  绗﹀彿:   鏂规硶 copy(Block)
+  浣嶇疆: 绫?Properties
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\DeepFryBasketBlock.java:99: 閿欒: 鏃犳硶灏嗙被 ContainerHelper涓殑鏂规硶 loadAllItems搴旂敤鍒扮粰瀹氱被鍨?
+                net.minecraft.world.ContainerHelper.loadAllItems(nbtCompound, defaultedList);
+                                                   ^
+  闇€瑕? CompoundTag,NonNullList<ItemStack>,Provider
+  鎵惧埌:    CompoundTag,NonNullList<ItemStack>
+  鍘熷洜: 瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\DeepFryBasketBlock.java:116: 閿欒: 鏃犳硶灏嗙被 BlockEntity涓殑鏂规硶 saveToItem搴旂敤鍒扮粰瀹氱被鍨?
+            deepFryBasketBlockEntity.saveToItem(itemStack);
+                                    ^
+  闇€瑕? ItemStack,Provider
+  鎵惧埌:    ItemStack
+  鍘熷洜: 瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\DeepFryBasketBlock.java:122: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\DeepFryBasketBlock.java:126: 閿欒: 鏃犳硶灏嗙被 BlockEntity涓殑鏂规硶 saveToItem搴旂敤鍒扮粰瀹氱被鍨?
+            blockEntity.saveToItem(itemStack);
+                       ^
+  闇€瑕? ItemStack,Provider
+  鎵惧埌:    ItemStack
+  鍘熷洜: 瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\DeepFryBasketBlock.java:162: 閿欒: 鎵句笉鍒扮鍙?                blockEntity.use(world,player,hand);
+                                             ^
+  绗﹀彿:   鍙橀噺 hand
+  浣嶇疆: 绫?DeepFryBasketBlock
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\DeepFryBasketBlockEntity.java:41: 閿欒: 鎵句笉鍒扮鍙?            CompoundTag nbtCompound = BlockItem.getBlockEntityD
+ata(itemStack);
+                                               ^
+  绗﹀彿:   鏂规硶 getBlockEntityData(ItemStack)
+  浣嶇疆: 绫?BlockItem
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\DeepFryerBlock.java:49: 閿欒: 鎵句笉鍒扮鍙?        super(Properties.copy(Blocks.BRICKS).noOcclusion());
+                        ^
+  绗﹀彿:   鏂规硶 copy(Block)
+  浣嶇疆: 绫?Properties
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\DeepFryerBlockEntity.java:142: 閿欒: 鎵句笉鍒扮鍙?        for (var registryEntry : net.minecraft.core.registries.Bui
+ltInRegistries.ITEM.tags().getTag(TagKeys.BOTTLE_VEGETABLE_OIL)){
+                                                                                     ^
+  绗﹀彿:   鏂规硶 tags()
+  浣嶇疆: 绫诲瀷涓篋efaultedRegistry<Item>鐨勫彉閲?ITEM
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\DeepFryerBlockEntity.java:434: 閿欒: 鎵句笉鍒扮鍙?        for(var f:net.minecraft.core.registries.BuiltInRegistries.
+FLUIDS.tags().getTag(TagKeys.OIL)){
+                                                                 ^
+  绗﹀彿:   鍙橀噺 FLUIDS
+  浣嶇疆: 绫?BuiltInRegistries
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\WoodenBasinBlock.java:51: 閿欒: 鎵句笉鍒扮鍙?        super(Properties.copy(Blocks.BARREL).noOcclusion());
+                        ^
+  绗﹀彿:   鏂规硶 copy(Block)
+  浣嶇疆: 绫?Properties
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\WoodenBasinBlockEntity.java:136: 閿欒: 鎵句笉鍒扮鍙?        for (var registryEntry : BuiltInRegistries.ITEM.tags().g
+etTag(TagKeys.FILTERS)){
+                                                       ^
+  绗﹀彿:   鏂规硶 tags()
+  浣嶇疆: 绫诲瀷涓篋efaultedRegistry<Item>鐨勫彉閲?ITEM
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\WoodenBasinBlockEntity.java:145: 閿欒: 鎵句笉鍒扮鍙?        for (var registryEntry : BuiltInRegistries.FLUID.tags().
+getTag(TagKeys.OIL)){
+                                                        ^
+  绗﹀彿:   鏂规硶 tags()
+  浣嶇疆: 绫诲瀷涓篋efaultedRegistry<Fluid>鐨勫彉閲?FLUID
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\WoodenBasinBlockEntity.java:198: 閿欒: 鎵句笉鍒扮鍙?                    entity.setSecondsOnFire(5);
+                          ^
+  绗﹀彿:   鏂规硶 setSecondsOnFire(int)
+  浣嶇疆: 绫诲瀷涓篖ivingEntity鐨勫彉閲?entity
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\WoodenBasinBlockEntity.java:291: 閿欒: 鎵句笉鍒扮鍙?            waterBottle.addTagElement("Potion", net.minecraft.nb
+t.StringTag.valueOf("minecraft:water"));
+                       ^
+  绗﹀彿:   鏂规硶 addTagElement(String,StringTag)
+  浣嶇疆: 绫诲瀷涓篒temStack鐨勫彉閲?waterBottle
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\dee
+p_frying\WoodenBasinBlockEntity.java:303: 閿欒: 鏃犳硶灏嗘帴鍙?IItemExtension涓殑鏂规硶 getMaxStackSize搴旂敤鍒扮粰瀹氱被鍨?
+                        && getItem(OUTPUT_SLOT).getCount() < ModItems.VEGETABLE_OIL_BOTTLE.get().getMaxStackSize()
+                                                                                                ^
+  闇€瑕? ItemStack
+  鎵惧埌:    娌℃湁鍙傛暟
+  鍘熷洜: 瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\gas
+_cooking_stove\BurningGasCookingStoveBlock.java:22: 閿欒: 鎵句笉鍒扮鍙?        super(Properties.copy(Blocks.IRON_BLOCK).light
+Level(state -> 12).noOcclusion());
+                        ^
+  绗﹀彿:   鏂规硶 copy(Block)
+  浣嶇疆: 绫?Properties
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\gas
+_cooking_stove\BurningGasCookingStoveBlock.java:47: 閿欒: 鎵句笉鍒扮鍙?            entity.setSecondsOnFire(entity.getRemainin
+gFireTicks() + 2);
+                  ^
+  绗﹀彿:   鏂规硶 setSecondsOnFire(int)
+  浣嶇疆: 绫诲瀷涓篍ntity鐨勫彉閲?entity
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\gas
+_cooking_stove\BurningGasCookingStoveBlock.java:49: 閿欒: 鎵句笉鍒扮鍙?                entity.setSecondsOnFire(10);
+                      ^
+  绗﹀彿:   鏂规硶 setSecondsOnFire(int)
+  浣嶇疆: 绫诲瀷涓篍ntity鐨勫彉閲?entity
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\gas_cooking\gas
+_cooking_stove\GasCookingStoveBlock.java:27: 閿欒: 鎵句笉鍒扮鍙?        super(Properties.copy(Blocks.IRON_BLOCK).noOcclusion(
+));
+                        ^
+  绗﹀彿:   鏂规硶 copy(Block)
+  浣嶇疆: 绫?Properties
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\GlassBowlBlockE
+ntity.java:164: 閿欒: 涓嶅吋瀹圭殑绫诲瀷: EquipmentSlot 涓嶆槸鍑芥暟鎺ュ彛
+                                player.getItemInHand(InteractionHand.MAIN_HAND).hurtAndBreak(1, (LivingEntity) player, 
+p -> p.broadcastBreakEvent(InteractionHand.MAIN_HAND));
+                                                                               ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\GlassBowlBlockE
+ntity.java:240: 閿欒: 瀵逛簬saveAllItems(CompoundTag,NonNullList<ItemStack>), 鎵句笉鍒板悎閫傜殑鏂规硶
+        ContainerHelper.saveAllItems(nbt, GLASS_BOWL_INV);
+                       ^
+    鏂规硶 ContainerHelper.saveAllItems(CompoundTag,NonNullList<ItemStack>,Provider)涓嶉€傜敤
+      (瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+    鏂规硶 ContainerHelper.saveAllItems(CompoundTag,NonNullList<ItemStack>,boolean,Provider)涓嶉€傜敤
+      (瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\GlassBowlBlockE
+ntity.java:247: 閿欒: 鏃犳硶灏嗙被 ContainerHelper涓殑鏂规硶 loadAllItems搴旂敤鍒扮粰瀹氱被鍨?
+        ContainerHelper.loadAllItems(nbt, GLASS_BOWL_INV);
+                       ^
+  闇€瑕? CompoundTag,NonNullList<ItemStack>,Provider
+  鎵惧埌:    CompoundTag,NonNullList<ItemStack>
+  鍘熷洜: 瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\ice_cream_maker
+\IceCreamMakerBlock.java:42: 閿欒: 鎵句笉鍒扮鍙?        super(Properties.copy(Blocks.IRON_BARS));
+                        ^
+  绗﹀彿:   鏂规硶 copy(Block)
+  浣嶇疆: 绫?Properties
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\util\enums\CreamFlavor.java:47: 閿
+欒: 鎵句笉鍒扮鍙?        stack.setTag(nbt);
+             ^
+  绗﹀彿:   鏂规硶 setTag(CompoundTag)
+  浣嶇疆: 绫诲瀷涓篒temStack鐨勫彉閲?stack
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\ice_cream_maker
+\IceCreamMakerBlockItem.java:53: 璀﹀憡: [removal] Item 涓殑 initializeClient(Consumer<IClientItemExtensions>) 宸茶繃鏃? 涓旀爣璁颁负
+寰呭垹闄?    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+                ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\juice_extractor
+\JuiceExtractorBlockEntity.java:104: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\juice_extractor
+\JuiceExtractorBlockEntity.java:106: 閿欒: 鎵句笉鍒扮鍙?        super.saveAdditional(nbt, registries);
+                                  ^
+  绗﹀彿:   鍙橀噺 registries
+  浣嶇疆: 绫?JuiceExtractorBlockEntity
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\juice_extractor
+\JuiceExtractorBlockEntity.java:107: 閿欒: 鎵句笉鍒扮鍙?        net.minecraft.world.ContainerHelper.saveAllItems(nbt, invento
+ry, registries);
+                                                                         ^
+  绗﹀彿:   鍙橀噺 registries
+  浣嶇疆: 绫?JuiceExtractorBlockEntity
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\juice_extractor
+\JuiceExtractorBlockEntity.java:114: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\juice_extractor
+\JuiceExtractorBlockEntity.java:116: 閿欒: 鎵句笉鍒扮鍙?        super.loadAdditional(nbt, registries);
+                                  ^
+  绗﹀彿:   鍙橀噺 registries
+  浣嶇疆: 绫?JuiceExtractorBlockEntity
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\juice_extractor
+\JuiceExtractorBlockEntity.java:118: 閿欒: 鎵句笉鍒扮鍙?        net.minecraft.world.ContainerHelper.loadAllItems(nbt, invento
+ry, registries);
+                                                                         ^
+  绗﹀彿:   鍙橀噺 registries
+  浣嶇疆: 绫?JuiceExtractorBlockEntity
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\juice_extractor
+\JuiceExtractorBlockEntity.java:124: 閿欒: 鏃犳硶灏嗙被 ResourceLocation涓殑鏋勯€犲櫒 ResourceLocation搴旂敤鍒扮粰瀹氱被鍨?
+            tempContainer = BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(nbt.getString("juic
+e_extractor.tempContainer")));
+                                                       ^
+  闇€瑕? String,String
+  鎵惧埌:    String
+  鍘熷洜: 瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\juice_extractor
+\JuiceExtractorBlockItem.java:25: 璀﹀憡: [removal] Item 涓殑 initializeClient(Consumer<IClientItemExtensions>) 宸茶繃鏃? 涓旀爣璁颁
+负寰呭垹闄?    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+                ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\OvenBlockEntity
+.java:249: 閿欒: 鎵句笉鍒扮鍙?            CompoundTag rawPizzaNBT = BlockItem.getBlockEntityData(rawPizzaStack);
+                                               ^
+  绗﹀彿:   鏂规硶 getBlockEntityData(ItemStack)
+  浣嶇疆: 绫?BlockItem
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\OvenBlockEntity
+.java:253: 閿欒: 鏃犳硶灏嗙被 ContainerHelper涓殑鏂规硶 loadAllItems搴旂敤鍒扮粰瀹氱被鍨?
+                    ContainerHelper.loadAllItems(rawPizzaNBT, defaultedList);
+                                   ^
+  闇€瑕? CompoundTag,NonNullList<ItemStack>,Provider
+  鎵惧埌:    CompoundTag,NonNullList<ItemStack>
+  鍘熷洜: 瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\OvenBlockEntity
+.java:266: 閿欒: 姝ゅ涓嶅簲涓烘柟娉曞紩鐢?                    .getRecipeFor(BakingRecipe.Type.INSTANCE, new com.y271727uy.moderndel
+ight.recipe.ContainerRecipeInput(inventory), entity.getLevel()).map(net.minecraft.world.item.crafting.RecipeHolder::val
+ue.map(net.minecraft.world.item.crafting.RecipeHolder::value));
+                                                                                                                       
+                                      ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\OvenBlockEntity
+.java:274: 閿欒: 瀵逛簬saveAllItems(CompoundTag,NonNullList<ItemStack>), 鎵句笉鍒板悎閫傜殑鏂规硶
+        ContainerHelper.saveAllItems(nbt, defaultedList);
+                       ^
+    鏂规硶 ContainerHelper.saveAllItems(CompoundTag,NonNullList<ItemStack>,Provider)涓嶉€傜敤
+      (瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+    鏂规硶 ContainerHelper.saveAllItems(CompoundTag,NonNullList<ItemStack>,boolean,Provider)涓嶉€傜敤
+      (瀹為檯鍙傛暟鍒楄〃鍜屽舰寮忓弬鏁板垪琛ㄩ暱搴︿笉鍚?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\OvenBlockEntity
+.java:299: 閿欒: 姝ゅ涓嶅簲涓烘柟娉曞紩鐢?                .getRecipeFor(BakingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight
+.recipe.ContainerRecipeInput(inventory), entity.getLevel()).map(net.minecraft.world.item.crafting.RecipeHolder::value.m
+ap(net.minecraft.world.item.crafting.RecipeHolder::value));
+                                                                                                                       
+                                  ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\steaming\Bamboo
+CoverBlock.java:28: 閿欒: 鎵句笉鍒扮鍙?        super(Properties.copy(Blocks.BAMBOO_PLANKS).noOcclusion());
+                        ^
+  绗﹀彿:   鏂规硶 copy(Block)
+  浣嶇疆: 绫?Properties
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\steaming\Bamboo
+GrateBlock.java:51: 閿欒: 鎵句笉鍒扮鍙?        super(Properties.copy(Blocks.BAMBOO_PLANKS).noOcclusion());
+                        ^
+  绗﹀彿:   鏂规硶 copy(Block)
+  浣嶇疆: 绫?Properties
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\kitchenware\steaming\Electr
+icSteamerBlock.java:50: 閿欒: 鎵句笉鍒扮鍙?        super(Properties.copy(Blocks.IRON_BARS));
+                        ^
+  绗﹀彿:   鏂规硶 copy(Block)
+  浣嶇疆: 绫?Properties
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\power\alternator\Photovolta
+icGeneratorBlockEntity.java:128: 閿欒: 鎵句笉鍒扮鍙?        return world.getBrightness(LightLayer.SKY, getBlockPos()) >= 13 &
+& !world.dimensionType().fixedTime().isBound() &&
+                                                                                                             ^
+  绗﹀彿:   鏂规硶 isBound()
+  浣嶇疆: 绫?OptionalLong
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\ModBlocks.java:80: 閿欒: 涓嶅吋
+瀹圭殑绫诲瀷: FlowingFluid 涓嶆槸鍑芥暟鎺ュ彛
+            () -> new LiquidBlock(ModFluid.STILL_CREAM::get, BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)));
+                                  ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\ModBlocks.java:84: 閿欒: 涓嶅吋
+瀹圭殑绫诲瀷: FlowingFluid 涓嶆槸鍑芥暟鎺ュ彛
+            () -> new LiquidBlock(ModFluid.STILL_VEGETABLE_OIL::get, BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
+));
+                                  ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\ModBlocks.java:156: 閿欒: 涓嶅
+吋瀹圭殑绫诲瀷: FlowingFluid 涓嶆槸鍑芥暟鎺ュ彛
+            () -> new LiquidBlock(ModFluid.STILL_LIQUEFIED_BIOGAS::get, BlockBehaviour.Properties.ofFullCopy(Blocks.WAT
+ER)));
+                                  ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\ModBlocks.java:162: 閿欒: 涓嶅
+吋瀹圭殑绫诲瀷: FlowingFluid 涓嶆槸鍑芥暟鎺ュ彛
+            () -> new LiquidBlock(ModFluid.STILL_SWEETENED_WATER::get, BlockBehaviour.Properties.ofFullCopy(Blocks.WATE
+R)));
+                                  ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\ModBlocks.java:228: 閿欒: 涓嶅
+吋瀹圭殑绫诲瀷: 涓嶅瓨鍦ㄧ被鍨嬪彉閲廔鐨勫疄渚? 浠ヤ娇DeferredHolder<Block,I>涓嶥eferredHolder<T#2,T#2>涓€鑷?        return BLOCKS.register(name, bl
+ock);
+                              ^
+  鍏朵腑, I,T#1,T#2鏄被鍨嬪彉閲?
+    I鎵╁睍宸插湪鏂规硶 <I>register(String,Supplier<? extends I>)涓０鏄庣殑Block
+    T#1鎵╁睍宸插湪绫?DeferredRegister涓０鏄庣殑Object
+    T#2鎵╁睍宸插湪鏂规硶 <T#2>registerBlockWithoutItem(String,Supplier<T#2>)涓０鏄庣殑Block
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\ModBlocks.java:232: 閿欒: 涓嶅
+吋瀹圭殑绫诲瀷: 涓嶅瓨鍦ㄧ被鍨嬪彉閲廔鐨勫疄渚? 浠ヤ娇DeferredHolder<Block,I>涓嶥eferredHolder<T#2,T#2>涓€鑷?        DeferredHolder<T, T> toReturn =
+ BLOCKS.register(name, block);
+                                                       ^
+  鍏朵腑, I,T#1,T#2鏄被鍨嬪彉閲?
+    I鎵╁睍宸插湪鏂规硶 <I>register(String,Supplier<? extends I>)涓０鏄庣殑Block
+    T#1鎵╁睍宸插湪绫?DeferredRegister涓０鏄庣殑Object
+    T#2鎵╁睍宸插湪鏂规硶 <T#2>registerBlock(String,Supplier<T#2>)涓０鏄庣殑Block
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\PlantBlock.java:6: 閿欒: Pla
+ntBlock涓嶆槸鎶借薄鐨? 骞朵笖鏈鐩朆ushBlock涓殑鎶借薄鏂规硶codec()
+public class PlantBlock extends BushBlock {
+       ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\power\alternator\thermal_po
+wer\SterlingEngineBlockItem.java:25: 璀﹀憡: [removal] Item 涓殑 initializeClient(Consumer<IClientItemExtensions>) 宸茶繃鏃? 涓旀
+爣璁颁负寰呭垹闄?    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+                ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\power\batteries\AbstractBat
+teryBlock.java:57: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\power\batteries\AbstractBat
+teryBlock.java:81: 閿欒: 鎵句笉鍒扮鍙?                CompoundTag nbt = BlockItem.getBlockEntityData(batteryItem);
+                                           ^
+  绗﹀彿:   鏂规硶 getBlockEntityData(ItemStack)
+  浣嶇疆: 绫?BlockItem
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\power\batteries\AbstractBat
+teryBlock.java:188: 閿欒: 鎵句笉鍒扮鍙?        CompoundTag nbtCompound = BlockItem.getBlockEntityData(batteryItem);
+                                           ^
+  绗﹀彿:   鏂规硶 getBlockEntityData(ItemStack)
+  浣嶇疆: 绫?BlockItem
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\emi\recipe\EMIAssemblyReci
+pe.java:32: 閿欒: 鎵句笉鍒扮鍙?        this.id = recipe.getId();
+                        ^
+  绗﹀彿:   鏂规硶 getId()
+  浣嶇疆: 绫诲瀷涓篈ssemblyRecipe鐨勫彉閲?recipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\AssemblyRecipe.java
+:99: 閿欒: 鏂规硶寮曠敤鏃犳晥
+                AssemblyRecipe::getIngredients, AssemblyRecipe::getOutput, AssemblyRecipe::new);
+                                                ^
+  鎵句笉鍒扮鍙?    绗﹀彿:   鏂规硶 getOutput()
+    浣嶇疆: 绫?AssemblyRecipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\AssemblyRecipe.java
+:102: 閿欒: 鏂规硶寮曠敤鏃犳晥
+                        AssemblyRecipe::getIngredients, AssemblyRecipe::getOutput, AssemblyRecipe::new);
+                                                        ^
+  鎵句笉鍒扮鍙?    绗﹀彿:   鏂规硶 getOutput()
+    浣嶇疆: 绫?AssemblyRecipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\emi\recipe\EMIBakingRecipe
+.java:29: 閿欒: 鎵句笉鍒扮鍙?        this.id = recipe.getId();
+                        ^
+  绗﹀彿:   鏂规硶 getId()
+  浣嶇疆: 绫诲瀷涓築akingRecipe鐨勫彉閲?recipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\emi\recipe\EMIBiogasFermen
+tationRecipe.java:79: 閿欒: 鎵句笉鍒扮鍙?        stack.setHoverName(Component.translatable(FOOD_TRANSLATION_KEY));
+             ^
+  绗﹀彿:   鏂规硶 setHoverName(MutableComponent)
+  浣嶇疆: 绫诲瀷涓篒temStack鐨勫彉閲?stack
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\emi\recipe\EMICuisineRecip
+e.java:29: 閿欒: 鎵句笉鍒扮鍙?        this.id = recipe.getId();
+                        ^
+  绗﹀彿:   鏂规硶 getId()
+  浣嶇疆: 绫诲瀷涓篊uisineRecipe鐨勫彉閲?recipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\CuisineRecipe.java:
+83: 閿欒: 鏂规硶寮曠敤鏃犳晥
+                CuisineRecipe::getIngredients, CuisineRecipe::getOutput, CuisineRecipe::new);
+                                               ^
+  鎵句笉鍒扮鍙?    绗﹀彿:   鏂规硶 getOutput()
+    浣嶇疆: 绫?CuisineRecipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\CuisineRecipe.java:
+86: 閿欒: 鏂规硶寮曠敤鏃犳晥
+                        CuisineRecipe::getIngredients, CuisineRecipe::getOutput, CuisineRecipe::new);
+                                                       ^
+  鎵句笉鍒扮鍙?    绗﹀彿:   鏂规硶 getOutput()
+    浣嶇疆: 绫?CuisineRecipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\emi\recipe\EMIDeepFryingRe
+cipe.java:31: 閿欒: 鎵句笉鍒扮鍙?        this.id = recipe.getId();
+                        ^
+  绗﹀彿:   鏂规硶 getId()
+  浣嶇疆: 绫诲瀷涓篋eepFryingRecipe鐨勫彉閲?recipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\DeepFryingRecipe.ja
+va:20: 閿欒: DeepFryingRecipe涓嶆槸鎶借薄鐨? 骞朵笖鏈鐩朢ecipe涓殑鎶借薄鏂规硶getResultItem(Provider)
+public class DeepFryingRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
+       ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\DeepFryingRecipe.ja
+va:45: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\DeepFryingRecipe.ja
+va:55: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\emi\recipe\EMIFreezingReci
+pe.java:32: 閿欒: 鎵句笉鍒扮鍙?        this.id = recipe.getId();
+                        ^
+  绗﹀彿:   鏂规硶 getId()
+  浣嶇疆: 绫诲瀷涓篎reezingRecipe鐨勫彉閲?recipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\emi\recipe\EMIGrindingReci
+pe.java:29: 閿欒: 鎵句笉鍒扮鍙?        this.id = recipe.getId();
+                        ^
+  绗﹀彿:   鏂规硶 getId()
+  浣嶇疆: 绫诲瀷涓篏rindingRecipe鐨勫彉閲?recipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\GrindingRecipe.java
+:29: 閿欒: GrindingRecipe涓嶆槸鎶借薄鐨? 骞朵笖鏈鐩朢ecipe涓殑鎶借薄鏂规硶getResultItem(Provider)
+public class GrindingRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
+       ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\GrindingRecipe.java
+:56: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\GrindingRecipe.java
+:66: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\GrindingRecipe.java
+:109: 閿欒: 涓嶅吋瀹圭殑绫诲瀷: 鏂规硶寮曠敤鏃犳晥
+                GrindingRecipe::getIngredients, GrindingRecipe::getOutput, GrindingRecipe::new);
+                                                ^
+    鍦ㄦ湭缁戝畾鏌ユ壘涓壘鍒版剰澶栫殑瀹炰緥 鏂规硶 getOutput(RegistryAccess)
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\GrindingRecipe.java
+:112: 閿欒: 涓嶅吋瀹圭殑绫诲瀷: 鏂规硶寮曠敤鏃犳晥
+                        GrindingRecipe::getIngredients, GrindingRecipe::getOutput, GrindingRecipe::new);
+                                                        ^
+    鍦ㄦ湭缁戝畾鏌ユ壘涓壘鍒版剰澶栫殑瀹炰緥 鏂规硶 getOutput(RegistryAccess)
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\emi\recipe\EMIJuiceExtract
+ingRecipe.java:29: 閿欒: 鎵句笉鍒扮鍙?        this.id = recipe.getId();
+                        ^
+  绗﹀彿:   鏂规硶 getId()
+  浣嶇疆: 绫诲瀷涓篔uiceExtractingRecipe鐨勫彉閲?recipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\JuiceExtractingReci
+pe.java:99: 閿欒: 鏂规硶寮曠敤鏃犳晥
+                JuiceExtractingRecipe::getIngredients, JuiceExtractingRecipe::getOutput, JuiceExtractingRecipe::new);
+                                                       ^
+  鎵句笉鍒扮鍙?    绗﹀彿:   鏂规硶 getOutput()
+    浣嶇疆: 绫?JuiceExtractingRecipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\JuiceExtractingReci
+pe.java:102: 閿欒: 鏂规硶寮曠敤鏃犳晥
+                        JuiceExtractingRecipe::getIngredients, JuiceExtractingRecipe::getOutput, JuiceExtractingRecipe:
+:new);
+                                                               ^
+  鎵句笉鍒扮鍙?    绗﹀彿:   鏂规硶 getOutput()
+    浣嶇疆: 绫?JuiceExtractingRecipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\emi\recipe\EMIMixWithWater
+Recipe.java:26: 閿欒: 鎵句笉鍒扮鍙?        this.id = recipe.getId();
+                        ^
+  绗﹀彿:   鏂规硶 getId()
+  浣嶇疆: 绫诲瀷涓篗ixWithWaterRecipe鐨勫彉閲?recipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\emi\recipe\EMISteamingElec
+tricRecipe.java:30: 閿欒: 鎵句笉鍒扮鍙?        this.id = ResourceLocation.fromNamespaceAndPath(recipe.getId().getNamespace(),
+ "electric_steamer/"+recipe.getId().getPath());
+                                                                                                                 ^
+  绗﹀彿:   鏂规硶 getId()
+  浣嶇疆: 绫诲瀷涓篠teamingRecipe鐨勫彉閲?recipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\emi\recipe\EMISteamingElec
+tricRecipe.java:30: 閿欒: 鎵句笉鍒扮鍙?        this.id = ResourceLocation.fromNamespaceAndPath(recipe.getId().getNamespace(),
+ "electric_steamer/"+recipe.getId().getPath());
+                                                              ^
+  绗﹀彿:   鏂规硶 getId()
+  浣嶇疆: 绫诲瀷涓篠teamingRecipe鐨勫彉閲?recipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\SteamingRecipe.java
+:81: 閿欒: 鏂规硶寮曠敤鏃犳晥
+                SteamingRecipe::getIngredients, SteamingRecipe::getOutput, SteamingRecipe::new);
+                                                ^
+  鎵句笉鍒扮鍙?    绗﹀彿:   鏂规硶 getOutput()
+    浣嶇疆: 绫?SteamingRecipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\SteamingRecipe.java
+:84: 閿欒: 鏂规硶寮曠敤鏃犳晥
+                        SteamingRecipe::getIngredients, SteamingRecipe::getOutput, SteamingRecipe::new);
+                                                        ^
+  鎵句笉鍒扮鍙?    绗﹀彿:   鏂规硶 getOutput()
+    浣嶇疆: 绫?SteamingRecipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\emi\recipe\EMISteamingReci
+pe.java:31: 閿欒: 鎵句笉鍒扮鍙?        this.id = recipe.getId();
+                        ^
+  绗﹀彿:   鏂规硶 getId()
+  浣嶇疆: 绫诲瀷涓篠teamingRecipe鐨勫彉閲?recipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\emi\recipe\EMIWhiskingReci
+pe.java:28: 閿欒: 鎵句笉鍒扮鍙?        this.id = recipe.getId();
+                        ^
+  绗﹀彿:   鏂规硶 getId()
+  浣嶇疆: 绫诲瀷涓篧hiskingRecipe鐨勫彉閲?recipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\WhiskingRecipe.java
+:20: 閿欒: WhiskingRecipe涓嶆槸鎶借薄鐨? 骞朵笖鏈鐩朢ecipe涓殑鎶借薄鏂规硶getResultItem(Provider)
+public class WhiskingRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
+       ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\WhiskingRecipe.java
+:49: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\WhiskingRecipe.java
+:59: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\emi\recipe\EMIWoodenBasinR
+ecipe.java:31: 閿欒: 鎵句笉鍒扮鍙?        this.id = recipe.getId();
+                        ^
+  绗﹀彿:   鏂规硶 getId()
+  浣嶇疆: 绫诲瀷涓篠queezeRecipe鐨勫彉閲?recipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\SqueezeRecipe.java:
+26: 閿欒: SqueezeRecipe涓嶆槸鎶借薄鐨? 骞朵笖鏈鐩朢ecipe涓殑鎶借薄鏂规硶getResultItem(Provider)
+public class SqueezeRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
+       ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\SqueezeRecipe.java:
+59: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\SqueezeRecipe.java:
+73: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\SqueezeRecipe.java:
+107: 閿欒: 鏂规硶寮曠敤鏃犳晥
+                SqueezeRecipe::getIngredients, SqueezeRecipe::getOutput, SqueezeRecipe::new);
+                                               ^
+  鎵句笉鍒扮鍙?    绗﹀彿:   鏂规硶 getOutput()
+    浣嶇疆: 绫?SqueezeRecipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\recipe\custom\SqueezeRecipe.java:
+110: 閿欒: 鏂规硶寮曠敤鏃犳晥
+                        SqueezeRecipe::getIngredients, SqueezeRecipe::getOutput, SqueezeRecipe::new);
+                                                       ^
+  鎵句笉鍒扮鍙?    绗﹀彿:   鏂规硶 getOutput()
+    浣嶇疆: 绫?SqueezeRecipe
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\AdvanceFurnac
+eRecipeCategory.java:41: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    @Override public IDraw
+able getBackground() { return background; }
+                               ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\AssemblyRecip
+eCategory.java:39: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    public IDrawable getBackgrou
+nd() { return background; }
+                     ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\BakingRecipeC
+ategory.java:39: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    public IDrawable getBackground
+() { return background; }
+                     ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\BakingTrayRec
+ipeCategory.java:38: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    public IDrawable getBackgr
+ound() { return background; }
+                     ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\BiogasFerment
+ationRecipeCategory.java:44: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    @Override public I
+Drawable getBackground() { return background; }
+                               ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\BiogasFerment
+ationRecipeCategory.java:56: 閿欒: 鎵句笉鍒扮鍙?        foodHint.setHoverName(Component.translatable("moderndelight.rei_plugi
+n.biogas_fermentation.food"));
+                ^
+  绗﹀彿:   鏂规硶 setHoverName(MutableComponent)
+  浣嶇疆: 绫诲瀷涓篒temStack鐨勫彉閲?foodHint
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\CuisineRecipe
+Category.java:36: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    public IDrawable getBackgroun
+d() { return background; }
+                     ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\DeepFryingRec
+ipeCategory.java:39: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    public IDrawable getBackgr
+ound() { return background; }
+                     ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\FreezingRecip
+eCategory.java:40: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    public IDrawable getBackgrou
+nd() { return background; }
+                     ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\GrindingRecip
+eCategory.java:34: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    @Override public IDrawable g
+etBackground() { return background; }
+                               ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\IceCreamRecip
+eCategory.java:44: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    @Override public IDrawable g
+etBackground() { return background; }
+                               ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\InstantNoodle
+sMakingRecipeCategory.java:45: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    @Override public
+ IDrawable getBackground() { return background; }
+                               ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\JuiceExtracti
+ngRecipeCategory.java:33: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    @Override public IDra
+wable getBackground() { return background; }
+                               ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\MixWithWaterR
+ecipeCategory.java:36: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    public IDrawable getBack
+ground() { return background; }
+                     ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\OvenRecipeCat
+egory.java:43: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    @Override public IDrawable getBa
+ckground() { return background; }
+                               ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\PizzaRecipeCa
+tegory.java:43: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    @Override public IDrawable getB
+ackground() { return background; }
+                               ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\SteamingElect
+ricRecipeCategory.java:34: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    @Override public IDr
+awable getBackground() { return background; }
+                               ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\SteamingRecip
+eCategory.java:36: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    @Override public IDrawable g
+etBackground() { return background; }
+                               ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\WhiskingRecip
+eCategory.java:38: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    public IDrawable getBackgrou
+nd() { return background; }
+                     ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\compat\jei\category\WoodenBasinRe
+cipeCategory.java:35: 璀﹀憡: [removal] IRecipeCategory 涓殑 getBackground() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    @Override public IDrawabl
+e getBackground() { return background; }
+                               ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\effects\custom\StickyEffect.java:
+15: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\effects\custom\StickyEffect.java:
+21: 閿欒: StickyEffect涓殑applyEffectTick(LivingEntity,int)鏃犳硶瑕嗙洊MobEffect涓殑applyEffectTick(LivingEntity,int)
+    public void applyEffectTick(LivingEntity entity, int amplifier) {
+                ^
+  杩斿洖绫诲瀷void涓巄oolean涓嶅吋瀹?
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\effects\custom\StickyEffect.java:
+20: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\effects\ModEffectsAndPotions.java
+:26: 閿欒: 涓嶅吋瀹圭殑绫诲瀷: MobEffect鏃犳硶杞崲涓篐older<MobEffect>
+            () -> new Potion(new MobEffectInstance(STICKY.get(), 22 * 20, 0)));
+                                                             ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\effects\ModEffectsAndPotions.java
+:29: 閿欒: 涓嶅吋瀹圭殑绫诲瀷: MobEffect鏃犳硶杞崲涓篐older<MobEffect>
+            () -> new Potion(new MobEffectInstance(STICKY.get(), 42 * 20, 0)));
+                                                             ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\entity\custom\ButterEntity.java:6
+3: 閿欒: 涓嶅吋瀹圭殑绫诲瀷: MobEffect鏃犳硶杞崲涓篐older<MobEffect>
+            MobEffectInstance sticky = new MobEffectInstance(ModEffectsAndPotions.STICKY.get(), 80, 0);
+                                                                                            ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\entity\custom\ButterEntity.java:7
+7: 閿欒: 涓嶅吋瀹圭殑绫诲瀷: MobEffect鏃犳硶杞崲涓篐older<MobEffect>
+                MobEffectInstance Sticky = new MobEffectInstance(ModEffectsAndPotions.STICKY.get(), i2, sticky.getAmpli
+fier(), sticky.isAmbient(), true);
+                                                                                                ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\event\ModernDelightClientEvents.j
+ava:21: 璀﹀憡: [removal] EventBusSubscriber 涓殑 bus() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MOD_
+ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
+                                                      ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\event\ModernDelightClientEvents.j
+ava:21: 璀﹀憡: [removal] EventBusSubscriber 涓殑 Bus 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MOD_ID
+, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
+                                                                              ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\event\ModernDelightCommonEvents.j
+ava:12: 璀﹀憡: [removal] EventBusSubscriber 涓殑 bus() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MOD_
+ID, bus = EventBusSubscriber.Bus.MOD)
+                                                      ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\event\ModernDelightCommonEvents.j
+ava:12: 璀﹀憡: [removal] EventBusSubscriber 涓殑 Bus 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MOD_ID
+, bus = EventBusSubscriber.Bus.MOD)
+                                                                              ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\event\ModernDelightForgeEvents.ja
+va:10: 璀﹀憡: [removal] EventBusSubscriber 涓殑 bus() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MOD_I
+D, bus = EventBusSubscriber.Bus.GAME)
+                                                      ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\event\ModernDelightForgeEvents.ja
+va:10: 璀﹀憡: [removal] EventBusSubscriber 涓殑 Bus 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MOD_ID,
+ bus = EventBusSubscriber.Bus.GAME)
+                                                                              ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\fluid\ModFluid.java:32: 閿欒: 涓嶅吋瀹
+圭殑绫诲瀷: 涓嶅瓨鍦ㄧ被鍨嬪彉閲廔鐨勫疄渚? 浠ヤ娇DeferredHolder<Fluid,I>涓嶥eferredHolder<FlowingFluid,FlowingFluid>涓€鑷?        return FLUIDS.r
+egister(name, fluidSupplier);
+                              ^
+  鍏朵腑, I,T鏄被鍨嬪彉閲?
+    I鎵╁睍宸插湪鏂规硶 <I>register(String,Supplier<? extends I>)涓０鏄庣殑Fluid
+    T鎵╁睍宸插湪绫?DeferredRegister涓０鏄庣殑Object
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\fluid\ModFluidTypes.java:30: 璀﹀憡:
+ [removal] FluidType 涓殑 initializeClient(Consumer<IClientFluidTypeExtensions>) 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?                public
+ void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
+                            ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\fluid\ModFluidTypes.java:56: 璀﹀憡:
+ [removal] FluidType 涓殑 initializeClient(Consumer<IClientFluidTypeExtensions>) 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?                public
+ void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
+                            ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\fluid\ModFluidTypes.java:82: 璀﹀憡:
+ [removal] FluidType 涓殑 initializeClient(Consumer<IClientFluidTypeExtensions>) 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?                public
+ void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
+                            ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\fluid\ModFluidTypes.java:108: 璀﹀憡
+: [removal] FluidType 涓殑 initializeClient(Consumer<IClientFluidTypeExtensions>) 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?                publi
+c void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
+                            ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\gen\ModBlockLootGenerator.java:70
+: 閿欒: 绫诲瀷鍙橀噺鏁扮洰閿欒; 闇€瑕?
+				if (value instanceof net.neoforged.neoforge.registries.DeferredHolder<?> registryObject) {
+				                                                                     ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\food\IceCreamItem.java:51: 閿
+欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\food\instant_noodles\CookedP
+ortablePotItem.java:50: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\food\instant_noodles\Package
+dInstantNoodlesItem.java:89: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\food\instant_noodles\Portabl
+ePotItem.java:329: 閿欒: 涓嶅吋瀹圭殑绫诲瀷: Tag鏃犳硶杞崲涓篊ompoundTag
+        return copy.save(net.minecraft.core.RegistryAccess.EMPTY);
+                        ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\food\JuiceItem.java:40: 閿欒:
+ 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\food\SeasoningItem.java:54: 
+閿欒: 鎵句笉鍒扮鍙?            if (stack.has(net.minecraft.core.component.DataComponents.FOOD)) {
+                ^
+  绗﹀彿:   鍙橀噺 stack
+  浣嶇疆: 绫?SeasoningItem
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\food\SeasoningItem.java:56: 
+閿欒: 鎵句笉鍒扮鍙?                if (user.canEat(stack.has(net.minecraft.core.component.DataComponents.FOOD))) {
+                                ^
+  绗﹀彿:   鍙橀噺 stack
+  浣嶇疆: 绫?SeasoningItem
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\food\SeasoningItem.java:62: 
+閿欒: 鎵句笉鍒扮鍙?        if (foodItem.getItem().has(net.minecraft.core.component.DataComponents.FOOD)){
+                              ^
+  绗﹀彿:   鏂规硶 has(DataComponentType<FoodProperties>)
+  浣嶇疆: 绫?Item
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\food\SunFlowerSeedItem.java:
+27: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\tools\CrowbarItem.java:35: 閿
+欒: 涓嶅吋瀹圭殑绫诲瀷: 鎺ㄨ鍙橀噺 E 鍏锋湁涓嶅吋瀹圭殑涓婇檺
+    public static final java.util.Set<net.minecraft.world.item.enchantment.Enchantment> ALLOWED_ENCHANTMENTS = java.uti
+l.Set.of(
+                                                                                                                       
+        ^
+    绛夊紡绾︽潫鏉′欢锛欵nchantment
+    涓嬮檺锛歊esourceKey<Enchantment>
+  鍏朵腑, E鏄被鍨嬪彉閲?
+    E鎵╁睍宸插湪鏂规硶 <E>of(E,E,E,E,E,E,E)涓０鏄庣殑Object
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\tools\CrowbarItem.java:76: 閿
+欒: 涓嶅吋瀹圭殑绫诲瀷: EquipmentSlot 涓嶆槸鍑芥暟鎺ュ彛
+        context.getItemInHand().hurtAndBreak(1, context.getPlayer(), (player) -> player.broadcastBreakEvent(context.get
+Hand()));
+                               ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\tools\ElectricWhiskItem.java
+:228: 璀﹀憡: [removal] Item 涓殑 initializeClient(Consumer<IClientItemExtensions>) 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    public void initia
+lizeClient(Consumer<IClientItemExtensions> consumer) {
+                ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\tools\HolderItem.java:106: 閿
+欒: 涓嶅吋瀹圭殑绫诲瀷: CompoundTag鏃犳硶杞崲涓篜rovider
+        holdingStack.save(nbt);
+                          ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\tools\HolderItem.java:130: 閿
+欒: 鎵句笉鍒扮鍙?            CompoundTag nbtCompound = BlockItem.getBlockEntityData(otherStack);
+                                               ^
+  绗﹀彿:   鏂规硶 getBlockEntityData(ItemStack)
+  浣嶇疆: 绫?BlockItem
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\tools\HolderItem.java:165: 璀
+﹀憡: [removal] Item 涓殑 initializeClient(Consumer<IClientItemExtensions>) 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?    public void initializeCli
+ent(Consumer<IClientItemExtensions> consumer) {
+                ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\tools\StoneMortarItem.java:4
+9: 閿欒: 鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?    @Override
+    ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\item\tools\StoneMortarItem.java:1
+38: 閿欒: 涓嶅吋瀹圭殑绫诲瀷: CompoundTag鏃犳硶杞崲涓篜rovider
+                    newInput.save(nbt);
+                                  ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\ModernDelightClient.java:51: 璀﹀憡:
+ [removal] EventBusSubscriber 涓殑 bus() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MOD_ID, value = 
+Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                           ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\ModernDelightClient.java:51: 璀﹀憡:
+ [removal] EventBusSubscriber 涓殑 Bus 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MOD_ID, value = Di
+st.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+                                                                                                   ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\ModernDelightDataGenerator.java:1
+8: 璀﹀憡: [removal] EventBusSubscriber 涓殑 bus() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MOD_ID, b
+us = EventBusSubscriber.Bus.MOD)
+                                                      ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\ModernDelightDataGenerator.java:1
+8: 璀﹀憡: [removal] EventBusSubscriber 涓殑 Bus 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MOD_ID, bus
+ = EventBusSubscriber.Bus.MOD)
+                                                                              ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\ModernDelightMain.java:102: 閿欒: 
+鎵句笉鍒扮鍙?			DispenserBlock.registerBehavior(ModItems.BUTTER.get(), new net.minecraft.core.dispenser.AbstractProjectileDi
+spenseBehavior() {
+			                                                                                       ^
+  绗﹀彿:   绫?AbstractProjectileDispenseBehavior
+  浣嶇疆: 绋嬪簭鍖?net.minecraft.core.dispenser
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\ModernDelightMain.java:103: 閿欒: 
+鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?				@Override
+				^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\ModernDelightMain.java:109: 閿欒: 
+鎵句笉鍒扮鍙?			DispenserBlock.registerBehavior(ModItems.CHERRY_BOMB.get(), new net.minecraft.core.dispenser.AbstractProject
+ileDispenseBehavior() {
+			                                                                                            ^
+  绗﹀彿:   绫?AbstractProjectileDispenseBehavior
+  浣嶇疆: 绋嬪簭鍖?net.minecraft.core.dispenser
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\ModernDelightMain.java:110: 閿欒: 
+鏂规硶涓嶄細瑕嗙洊鎴栧疄鐜拌秴绫诲瀷鐨勬柟娉?				@Override
+				^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\ModernDelightMain.java:121: 閿欒: 
+鎵句笉鍒扮鍙?					Level world = source.getLevel();
+					                    ^
+  绗﹀彿:   鏂规硶 getLevel()
+  浣嶇疆: 绫诲瀷涓築lockSource鐨勫彉閲?source
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\ModernDelightMain.java:122: 閿欒: 
+鎵句笉鍒扮鍙?					Direction dispenserFacing = source.getBlockState().getValue(DispenserBlock.FACING);
+					                                  ^
+  绗﹀彿:   鏂规硶 getBlockState()
+  浣嶇疆: 绫诲瀷涓築lockSource鐨勫彉閲?source
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\ModernDelightMain.java:123: 閿欒: 
+鎵句笉鍒扮鍙?					BlockPos pos = source.getPos().relative(dispenserFacing);
+					                     ^
+  绗﹀彿:   鏂规硶 getPos()
+  浣嶇疆: 绫诲瀷涓築lockSource鐨勫彉閲?source
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\ModernDelightMain.java:135: 閿欒: 
+鎵句笉鍒扮鍙?								blockEntity.load(nbtCompound);
+								           ^
+  绗﹀彿:   鏂规硶 load(CompoundTag)
+  浣嶇疆: 绫诲瀷涓篏asCanisterBlockEntity鐨勫彉閲?blockEntity
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\screen\custom\CuisineTableScreen.
+java:79: 閿欒: 鏃犳硶灏嗙被 RecipeManager涓殑鏂规硶 getRecipesFor搴旂敤鍒扮粰瀹氱被鍨?
+                    .getRecipeManager().getRecipesFor(
+                                       ^
+  闇€瑕? RecipeType<T>,I,Level
+  鎵惧埌:    Type,SimpleContainer,Level
+  鍘熷洜: 鎺ㄨ鍙橀噺 I 鍏锋湁涓嶅吋瀹圭殑涓婇檺
+    涓婇檺锛歊ecipeInput
+    涓嬮檺锛歋impleContainer
+  鍏朵腑, T,I鏄被鍨嬪彉閲?
+    T鎵╁睍宸插湪鏂规硶 <I,T>getRecipesFor(RecipeType<T>,I,Level)涓０鏄庣殑Recipe<I>
+    I鎵╁睍宸插湪鏂规硶 <I,T>getRecipesFor(RecipeType<T>,I,Level)涓０鏄庣殑RecipeInput
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\util\energy\ModCapabilities.java:
+17: 璀﹀憡: [removal] EventBusSubscriber 涓殑 bus() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MOD_ID, 
+bus = EventBusSubscriber.Bus.MOD)
+                                                      ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\util\energy\ModCapabilities.java:
+17: 璀﹀憡: [removal] EventBusSubscriber 涓殑 Bus 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MOD_ID, bu
+s = EventBusSubscriber.Bus.MOD)
+                                                                              ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\util\registry_util\ModBrewingReci
+pe.java:13: 璀﹀憡: [removal] EventBusSubscriber 涓殑 bus() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.
+MOD_ID, bus = EventBusSubscriber.Bus.GAME)
+                                                      ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\util\registry_util\ModBrewingReci
+pe.java:13: 璀﹀憡: [removal] EventBusSubscriber 涓殑 Bus 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MO
+D_ID, bus = EventBusSubscriber.Bus.GAME)
+                                                                              ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\util\registry_util\ModFuels.java:
+11: 璀﹀憡: [removal] EventBusSubscriber 涓殑 bus() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MOD_ID, 
+bus = EventBusSubscriber.Bus.GAME)
+                                                      ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\util\registry_util\ModFuels.java:
+11: 璀﹀憡: [removal] EventBusSubscriber 涓殑 Bus 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMain.MOD_ID, bu
+s = EventBusSubscriber.Bus.GAME)
+                                                                              ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\util\registry_util\ModLootTableMo
+difies.java:18: 璀﹀憡: [removal] EventBusSubscriber 涓殑 bus() 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightM
+ain.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
+                                                      ^
+D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\util\registry_util\ModLootTableMo
+difies.java:18: 璀﹀憡: [removal] EventBusSubscriber 涓殑 Bus 宸茶繃鏃? 涓旀爣璁颁负寰呭垹闄?@EventBusSubscriber(modid = ModernDelightMai
+n.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
+                                                                              ^
+娉? 鏌愪簺杈撳叆鏂囦欢浣跨敤鎴栬鐩栦簡宸茶繃鏃剁殑 API銆?
+娉? 鏈夊叧璇︾粏淇℃伅, 璇蜂娇鐢?-Xlint:deprecation 閲嶆柊缂栬瘧銆?
+娉? 鏌愪簺杈撳叆鏂囦欢浣跨敤浜嗘湭缁忔鏌ユ垨涓嶅畨鍏ㄧ殑鎿嶄綔銆?
+娉? 鏈夊叧璇︾粏淇℃伅, 璇蜂娇鐢?-Xlint:unchecked 閲嶆柊缂栬瘧銆?
+娉? 鏌愪簺娑堟伅宸茬粡杩囩畝鍖? 璇蜂娇鐢?-Xdiags:verbose 閲嶆柊缂栬瘧浠ヨ幏寰楀畬鏁磋緭鍑?
+154 涓敊璇?
+46 涓鍛?
+
+> Task :compileJava FAILED
+
+[Incubating] Problems report is available at: file:///D:/document/dev/GitHub/Modern-Delight-Forge/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  D:\document\dev\GitHub\Modern-Delight-Forge\src\main\java\com\y271727uy\moderndelight\block\biogas\BiogasDigesterIOBl
+ockEntity.java:130: 閿欒: 鎵句笉鍒扮鍙?                              FoodProperties component = stack.get(net.minecraft.core.
+component.DataComponents.FOOD);
+                                                         ^
+    绗﹀彿:   鍙橀噺 stack
+    浣嶇疆: 绫?BiogasDigesterIOBlockEntity
+  154 涓敊璇?
+  46 涓鍛?
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 33s
+2 actionable tasks: 1 executed, 1 up-to-date
