@@ -9,6 +9,10 @@ public class SterlingEngineBlockItemModel extends DefaultedItemGeoModel<Sterling
         super(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "sterling_engine_item"));
     }
 
+    public ResourceLocation getModelResource(SterlingEngineBlockItem animatable) {
+        return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "geo/sterling_engine.geo.json");
+    }
+
     public ResourceLocation getAnimationResource(SterlingEngineBlockItem animatable) {
         return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "animations/sterling_engine.animation.json");
     }

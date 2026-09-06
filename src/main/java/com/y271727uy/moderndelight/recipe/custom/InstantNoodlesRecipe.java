@@ -15,6 +15,8 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.network.codec.StreamCodec;
 
 public class InstantNoodlesRecipe extends CustomRecipe {
+    public static final InstantNoodlesRecipe INSTANCE = new InstantNoodlesRecipe(CraftingBookCategory.MISC);
+
     public InstantNoodlesRecipe(CraftingBookCategory category) {
         super(category);
     }
@@ -70,9 +72,9 @@ public class InstantNoodlesRecipe extends CustomRecipe {
 
     public static class Serializer implements RecipeSerializer<InstantNoodlesRecipe> {
         public static final MapCodec<InstantNoodlesRecipe> CODEC =
-                MapCodec.unit(() -> new InstantNoodlesRecipe(CraftingBookCategory.MISC));
+                MapCodec.unit(InstantNoodlesRecipe.INSTANCE);
         public static final StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, InstantNoodlesRecipe> STREAM_CODEC =
-                StreamCodec.unit(new InstantNoodlesRecipe(CraftingBookCategory.MISC));
+                StreamCodec.unit(InstantNoodlesRecipe.INSTANCE);
         public MapCodec<InstantNoodlesRecipe> codec() { return CODEC; }
         public StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, InstantNoodlesRecipe> streamCodec() { return STREAM_CODEC; }
         public static final Serializer INSTANCE = new Serializer();

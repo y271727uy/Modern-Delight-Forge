@@ -9,6 +9,10 @@ public class ElectricWhiskItemModel extends DefaultedItemGeoModel<ElectricWhiskI
         super(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "electric_whisk"));
     }
 
+    public ResourceLocation getModelResource(ElectricWhiskItem animatable) {
+        return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "geo/electric_whisk.geo.json");
+    }
+
     public ResourceLocation getAnimationResource(ElectricWhiskItem animatable) {
         return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "animations/electric_whisk.animation.json");
     }

@@ -9,6 +9,10 @@ public class JuiceExtractorBlockItemModel extends DefaultedItemGeoModel<JuiceExt
         super(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "juice_extractor_item"));
     }
 
+    public ResourceLocation getModelResource(JuiceExtractorBlockItem animatable) {
+        return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "geo/juice_extractor.geo.json");
+    }
+
     public ResourceLocation getAnimationResource(JuiceExtractorBlockItem animatable) {
         return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "animations/juice_extractor.animation.json");
     }

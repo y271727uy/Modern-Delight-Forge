@@ -9,6 +9,10 @@ public class FishAndChipsBlockEntityModel extends DefaultedBlockGeoModel<FishAnd
         super(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "fish_and_chips"));
     }
 
+    public ResourceLocation getModelResource(FishAndChipsBlockEntity animatable) {
+        return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "geo/fish_and_chips.geo.json");
+    }
+
     public ResourceLocation getAnimationResource(FishAndChipsBlockEntity animatable) {
         return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "animations/fish_and_chips.animation.json");
     }

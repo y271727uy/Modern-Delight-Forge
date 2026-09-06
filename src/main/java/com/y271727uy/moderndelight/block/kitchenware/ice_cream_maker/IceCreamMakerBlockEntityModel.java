@@ -9,6 +9,10 @@ public class IceCreamMakerBlockEntityModel extends DefaultedBlockGeoModel<IceCre
         super(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "ice_cream_maker"));
     }
 
+    public ResourceLocation getModelResource(IceCreamMakerBlockEntity animatable) {
+        return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "geo/ice_cream_maker.geo.json");
+    }
+
     public ResourceLocation getAnimationResource(IceCreamMakerBlockEntity animatable) {
         return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "animations/ice_cream_maker.animation.json");
     }
