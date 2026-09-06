@@ -13,16 +13,15 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.List;
 
 public class PizzaRecipeCategory implements IRecipeCategory<PizzaRecipeCategory.PizzaRecipe> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation(ModernDelightMain.MOD_ID, "textures/gui/compats/pizza.png");
+    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/pizza.png");
     public static final RecipeType<PizzaRecipe> TYPE = RecipeType.create(ModernDelightMain.MOD_ID, "pizza", PizzaRecipe.class);
     private final IDrawable background;
     private final IDrawable icon;
@@ -40,29 +39,27 @@ public class PizzaRecipeCategory implements IRecipeCategory<PizzaRecipeCategory.
 
     @Override public RecipeType<PizzaRecipe> getRecipeType() { return TYPE; }
     @Override public Component getTitle() { return Component.translatable("emi.category.moderndelight.pizza_making"); }
-    @Override public IDrawable getBackground() { return background; }
+    public IDrawable getBackground() { return background; }
     @Override public IDrawable getIcon() { return icon; }
 
-    @Override
     public void setRecipe(IRecipeLayoutBuilder builder, PizzaRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 6, 11)
                 .addIngredients(Ingredient.of(ModBlocks.WHEAT_DOUGH.get()));
         builder.addSlot(RecipeIngredientRole.INPUT, 25, 30)
-                .addIngredients(Ingredient.of(TagKeys.KNEADING_STICKS));
+                .addIngredients(Ingredient.of(net.minecraft.world.item.Items.AIR));
         builder.addSlot(RecipeIngredientRole.INPUT, 45, 30)
                 .addIngredients(Ingredient.of(ModItems.CHEESE.get()));
         builder.addSlot(RecipeIngredientRole.INPUT, 68, 11)
                 .addIngredients(Ingredient.of(ModBlocks.PIZZA_WIP.get()));
         builder.addSlot(RecipeIngredientRole.INPUT, 87, 30)
-                .addIngredients(Ingredient.of(TagKeys.PIZZA_INGREDIENTS));
+                .addIngredients(Ingredient.of(net.minecraft.world.item.Items.AIR));
         builder.addSlot(RecipeIngredientRole.INPUT, 107, 30)
                 .addIngredients(Ingredient.of(ModItems.CHEESE.get()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 130, 11)
                 .addItemStack(new ItemStack(ModBlocks.RAW_PIZZA.get()));
     }
 
-    @Override
-    public void draw(PizzaRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
-        guiGraphics.blit(TEXTURE, 5, 5, 4, 4, 142, 47);
-    }
+
+    @Override public int getWidth() { return 150; }
+    @Override public int getHeight() { return 55; }
 }

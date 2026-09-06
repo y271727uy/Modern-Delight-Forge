@@ -75,7 +75,6 @@ public class BiogasDigesterIOScreenHandler extends AbstractContainerMenu {
         return maxProgress != 0 && progress != 0 ? progress * progressArrowSize / maxProgress : 0;
     }
 
-    @Override
     public ItemStack quickMoveStack(Player player, int index) {
         ItemStack newStack = ItemStack.EMPTY;
         Slot slot = this.slots.get(index);
@@ -100,7 +99,6 @@ public class BiogasDigesterIOScreenHandler extends AbstractContainerMenu {
         return newStack;
     }
 
-    @Override
     public boolean stillValid(Player player) {
         BlockPos pos = blockEntity.getBlockPos();
         Vec3 center = Vec3.atCenterOf(pos);

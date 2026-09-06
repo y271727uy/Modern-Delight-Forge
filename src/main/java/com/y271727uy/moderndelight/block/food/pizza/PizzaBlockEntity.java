@@ -16,8 +16,8 @@ public class PizzaBlockEntity extends AbstractPizzaBlockEntity {
         int result = 0;
         for (int i = 0; i < getContainerSize(); i++) {
             ItemStack stack = getItem(i);
-            if (!stack.isEmpty() && stack.isEdible()) {
-                result += Objects.requireNonNull(stack.getItem().getFoodProperties()).getNutrition();
+            if (!stack.isEmpty() && stack.has(net.minecraft.core.component.DataComponents.FOOD)) {
+                result += stack.get(net.minecraft.core.component.DataComponents.FOOD).nutrition();
             }
         }
         return result / 3;

@@ -31,25 +31,25 @@ public enum CreamFlavor {
         this.hunger = hunger;
     }
     public static void addFlavorToFood(ItemStack stack, CreamFlavor creamFlavor){
-        CompoundTag nbt = stack.getTag();
+        CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.get(stack);
         if (nbt == null){
             nbt = new CompoundTag();
         }
         List<Integer> integers = new ArrayList<>();
         if (nbt.contains("flavor")){
-            int[] array = nbt.getIntArray("flavor");
+            int[] array = nbt.getIntArray("flavor").orElse(new int[0]);
             for(int i : array){
                 integers.add(i);
             }
         }
         integers.add(creamFlavor.getId());
-        nbt.putIntArray("flavor",integers);
-        stack.setTag(nbt);
+        nbt.putIntArray("flavor", integers.stream().mapToInt(Integer::intValue).toArray());
+        com.y271727uy.moderndelight.util.ItemNbt.set(stack, nbt);
     }
     public static int getHungerFromFlavorNBT(CompoundTag nbt){
         if (nbt != null && nbt.contains("flavor")){
             int count = 0;
-            int[] array = nbt.getIntArray("flavor");
+            int[] array = nbt.getIntArray("flavor").orElse(new int[0]);
             for(int i : array){
                 CreamFlavor creamFlavor = getFlavorByID(i);
                 count += creamFlavor.getHunger();

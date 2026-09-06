@@ -1,7 +1,7 @@
 package com.y271727uy.moderndelight.util.block_util;
 
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -23,11 +23,11 @@ public interface Drinkable {
         player.getFoodData().eat(getHunger(), getSaturationModifier());
     }
 
-    default InteractionResultHolder<ItemStack> getItemStackTypedActionResult(Player user, InteractionHand hand) {
+    default InteractionResult getItemStackTypedActionResult(Player user, InteractionHand hand) {
         if (user.canEat(false)) {
             user.startUsingItem(hand);
-            return InteractionResultHolder.consume(user.getItemInHand(hand));
+            return InteractionResult.SUCCESS;
         }
-        return InteractionResultHolder.fail(user.getItemInHand(hand));
+        return InteractionResult.FAIL;
     }
 }

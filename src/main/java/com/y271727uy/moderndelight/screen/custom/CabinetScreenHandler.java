@@ -37,7 +37,6 @@ public class CabinetScreenHandler extends AbstractContainerMenu {
         addPlayerHotbar(playerInventory);
     }
     
-    @Override
     public ItemStack quickMoveStack(Player player, int invSlot) {
         ItemStack newStack = ItemStack.EMPTY;
         Slot slot = this.slots.get(invSlot);
@@ -66,7 +65,6 @@ public class CabinetScreenHandler extends AbstractContainerMenu {
         return newStack;
     }
 
-    @Override
     public boolean stillValid(Player player) {
         BlockPos pos = blockEntity.getBlockPos();
         return !blockEntity.isRemoved() && player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64.0;
@@ -86,9 +84,8 @@ public class CabinetScreenHandler extends AbstractContainerMenu {
         }
     }
 
-    @Override
     public void removed(Player player) {
-        if (!player.level().isClientSide){
+        if (!player.level().isClientSide()){
             player.level().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.WOODEN_DOOR_CLOSE, net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 1.0f);
         }
         super.removed(player);

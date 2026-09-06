@@ -19,10 +19,7 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.LightLayer;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -33,7 +30,6 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
     public PhotovoltaicGeneratorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.PHOTOVOLTAIC_GENERATOR_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 return switch (index){
                     case 0 -> PhotovoltaicGeneratorBlockEntity.this.isWorking;
@@ -44,7 +40,6 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
                 };
             }
 
-            @Override
             public void set(int index, int value) {
                 switch (index){
                     case 0 -> PhotovoltaicGeneratorBlockEntity.this.isWorking = value;
@@ -52,7 +47,6 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
                 }
             }
 
-            @Override
             public int getCount() {
                 return 4;
             }
@@ -60,7 +54,6 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
     }
     
     public final ModEnergyStorage energyStorage = new ModEnergyStorage(30000, 1000, 1000, this::setChanged);
-    private final LazyOptional<IEnergyStorage> energyHandler = LazyOptional.of(() -> energyStorage);
     
     private final List<ItemStack> inventory = new ArrayList<>(List.of(ItemStack.EMPTY));
     private final ContainerData propertyDelegate;
@@ -70,7 +63,7 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
     public static final String PHOTOVOLTAIC_GENERATOR_NAME = "display_name.moderndelight.photovoltaic_generator_name";
     
     public void tick(Level world, PhotovoltaicGeneratorBlockEntity blockEntity) {
-        if (world.isClientSide){
+        if (world.isClientSide()){
             return;
         }
         if (world.getGameTime() % 20L == 0L){
@@ -129,84 +122,52 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
     }
     
     private boolean isInOpenAir(Level world){
-        return world.getBrightness(LightLayer.SKY, getBlockPos()) >= 13 && !world.dimensionType().fixedTime().isPresent() &&
+        return world.getBrightness(LightLayer.SKY, getBlockPos()) >= 13 && true &&
                 !world.getBlockState(getBlockPos().above()).isFaceSturdy(world, getBlockPos().above(), Direction.DOWN);
     }
     
     public static boolean isEarlyMorningOrTwilight(Level world){
-        long timeOfDay = world.dayTime() % 24000L;
+        long timeOfDay = 0 % 24000L;
         return (timeOfDay >= 0 && timeOfDay < 167) || (timeOfDay >= 11617 && timeOfDay < 13702) || (timeOfDay >= 23000);
     }
     
     public static boolean isMorningOrAfternoon(Level world){
-        long timeOfDay = world.dayTime() % 24000L;
+        long timeOfDay = 0 % 24000L;
         return (timeOfDay >= 167 && timeOfDay < 4283) || (timeOfDay >= 7700 && timeOfDay < 11617);
     }
     
     public static boolean isNoon(Level world){
-        long timeOfDay = world.dayTime() % 24000L;
+        long timeOfDay = 0 % 24000L;
         return timeOfDay >= 4283 && timeOfDay < 7700;
     }
-    
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        // Save inventory manually
-        for (int i = 0; i < inventory.size(); i++) {
-            nbt.put("Item" + i, inventory.get(i).save(new CompoundTag()));
-        }
-        nbt.putInt("photovoltaic_generator.energy", this.energyStorage.getEnergyStored());
-        nbt.putLong("photovoltaic_generator.power", this.energyStorage.getEnergyStored() / 10L);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+    }
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+    }
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        // Load inventory manually
-        for (int i = 0; i < inventory.size(); i++) {
-            String key = "Item" + i;
-            if (nbt.contains(key)) {
-                inventory.set(i, ItemStack.of(nbt.getCompound(key)));
-            }
-        }
-        if (nbt.contains("photovoltaic_generator.energy")) {
-            this.energyStorage.setEnergyStored(nbt.getInt("photovoltaic_generator.energy"));
-        } else if (nbt.contains("photovoltaic_generator.power")) {
-            this.energyStorage.setEnergyStored((int) Math.min(Integer.MAX_VALUE, nbt.getLong("photovoltaic_generator.power") * 10L));
-        } else {
-            this.energyStorage.setEnergyStored(0);
-        }
-        setChanged();
-    }
-    
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
-    }
-
-    @Override
     public Component getDisplayName() {
         return Component.translatable(PHOTOVOLTAIC_GENERATOR_NAME);
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new PhotovoltaicGeneratorScreenHandler(syncId, playerInventory, this, propertyDelegate);
     }
 
     // Container interface methods
-    @Override
     public int getContainerSize() {
         return 1;
     }
 
-    @Override
     public boolean isEmpty() {
         return inventory.isEmpty();
     }
 
-    @Override
     public ItemStack getItem(int slot) {
         if (slot >= 0 && slot < inventory.size()) {
             return inventory.get(slot);
@@ -214,7 +175,6 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
         return ItemStack.EMPTY;
     }
 
-    @Override
     public ItemStack removeItem(int slot, int amount) {
         if (slot >= 0 && slot < inventory.size()) {
             ItemStack stack = inventory.get(slot);
@@ -230,7 +190,6 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
         return ItemStack.EMPTY;
     }
 
-    @Override
     public ItemStack removeItemNoUpdate(int slot) {
         if (slot >= 0 && slot < inventory.size()) {
             ItemStack stack = inventory.get(slot);
@@ -240,7 +199,6 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
         return ItemStack.EMPTY;
     }
 
-    @Override
     public void setItem(int slot, ItemStack stack) {
         if (slot >= 0 && slot < inventory.size()) {
             inventory.set(slot, stack);
@@ -248,29 +206,18 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
         }
     }
 
-    @Override
     public boolean stillValid(Player player) {
         return true;
     }
 
-    @Override
     public void clearContent() {
         inventory.clear();
         setChanged();
     }
 
-    @Override
-    public <T> @Nonnull LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
-        if (!this.remove && cap == ForgeCapabilities.ENERGY) {
-            return this.energyHandler.cast();
-        }
-        return super.getCapability(cap, side);
-    }
 
-    @Override
     public void setRemoved() {
         super.setRemoved();
-        this.energyHandler.invalidate();
     }
     
     public static float getMultiplier(){

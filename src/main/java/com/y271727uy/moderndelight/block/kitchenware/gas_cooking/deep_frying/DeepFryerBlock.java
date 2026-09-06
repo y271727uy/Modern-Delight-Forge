@@ -12,6 +12,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -25,22 +27,26 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.network.NetworkHooks;
 import javax.annotation.Nullable;
 
 import java.util.List;
 
 public class DeepFryerBlock extends BaseEntityBlock {
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty HAS_OIL = BooleanProperty.create("has_oil");
     public static final BooleanProperty RUNNING = BooleanProperty.create("running");
     
     public DeepFryerBlock() {
-        super(Properties.copy(Blocks.BRICKS).noOcclusion());
+        super(Properties.ofFullCopy(Blocks.BRICKS).noOcclusion());
         registerDefaultState(this.getStateDefinition().any()
                 .setValue(HAS_OIL, false).setValue(RUNNING, false));
     }
@@ -50,7 +56,6 @@ public class DeepFryerBlock extends BaseEntityBlock {
     private static final VoxelShape TYPE_SOUTH = Block.box(0,1,1,16,11,15);
     private static final VoxelShape TYPE_NORTH = Block.box(0,1,1,16,11,15);
     
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         Direction direction = state.getValue(FACING);
         if (direction == Direction.WEST){
@@ -64,7 +69,6 @@ public class DeepFryerBlock extends BaseEntityBlock {
         }
     }
 
-    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         Direction direction = state.getValue(FACING);
         if (direction == Direction.WEST){
@@ -79,64 +83,46 @@ public class DeepFryerBlock extends BaseEntityBlock {
     }
     
     @Nullable
-    @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
     
-    @Override
     public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
-    
-    @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
-        if (state.getBlock() != newState.getBlock()){
-            BlockEntity blockEntity = world.getBlockEntity(pos);
-            if (blockEntity instanceof DeepFryerBlockEntity){
-                Containers.dropContents(world, pos, (DeepFryerBlockEntity)blockEntity);
-                world.updateNeighbourForOutputSignal(pos,this);
-            }
-        }
-        super.onRemove(state, world, pos, newState, moved);
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
-    
-    @Override
     public void animateTick(BlockState state, Level world, BlockPos pos, net.minecraft.util.RandomSource random) {
         if (state.getValue(DeepFryerBlock.HAS_OIL) && state.getValue(DeepFryerBlock.RUNNING)){
-            if (world.random.nextFloat() < 0.1f){
-                double d = (double)pos.getX() + world.random.nextDouble();
-                double e = (double)pos.getY() +  world.random.nextDouble() * 0.5 + 0.8;
-                double f = (double)pos.getZ() +  world.random.nextDouble();
+            if (world.getRandom().nextFloat() < 0.1f){
+                double d = (double)pos.getX() + world.getRandom().nextDouble();
+                double e = (double)pos.getY() +  world.getRandom().nextDouble() * 0.5 + 0.8;
+                double f = (double)pos.getZ() +  world.getRandom().nextDouble();
                 world.addParticle(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, d, e, f, 0.0, 0.0, 0.0);
             }
         }
         super.animateTick(state, world, pos, random);
     }
 
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING,HAS_OIL,RUNNING);
     }
     
-    @Override
     public BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
         return state.setValue(FACING,rotation.rotate(state.getValue(FACING)));
     }
     
-    @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
     
     @Nullable
-    @Override
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new DeepFryerBlockEntity(pos, state);
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (world.getBlockEntity(pos) instanceof DeepFryerBlockEntity entity){
             if (MiscUtil.isPlayerHoldingCrowbar(player)){
                 Direction dir = state.getValue(FACING);
@@ -146,10 +132,10 @@ public class DeepFryerBlock extends BaseEntityBlock {
                     case WEST -> world.setBlock(pos,state.setValue(FACING,Direction.NORTH), 3);
                     case NORTH -> world.setBlock(pos,state.setValue(FACING,Direction.EAST), 3);
                 }
-                world.playSound(null,pos, net.minecraft.sounds.SoundEvents.WOODEN_TRAPDOOR_OPEN, net.minecraft.sounds.SoundSource.BLOCKS,1.0f,world.random.nextFloat()+0.8f);
+                world.playSound(null,pos, net.minecraft.sounds.SoundEvents.WOODEN_TRAPDOOR_OPEN, net.minecraft.sounds.SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat()+0.8f);
             } else if (player.isShiftKeyDown()){
-                if (!world.isClientSide && player instanceof ServerPlayer serverPlayer){
-                    NetworkHooks.openScreen(serverPlayer, entity, pos);
+                if (!world.isClientSide() && player instanceof ServerPlayer serverPlayer){
+                    serverPlayer.openMenu(entity, pos);
                 }
             } else {
                 if (hit.getDirection().equals(state.getValue(FACING))){
@@ -157,8 +143,8 @@ public class DeepFryerBlock extends BaseEntityBlock {
                 } else if (hit.getDirection().equals(Direction.UP)){
                     entity.use(state,world,pos,player);
                 } else {
-                    if (!world.isClientSide && player instanceof ServerPlayer serverPlayer){
-                        NetworkHooks.openScreen(serverPlayer, entity, pos);
+                    if (!world.isClientSide() && player instanceof ServerPlayer serverPlayer){
+                        serverPlayer.openMenu(entity, pos);
                     }
                 }
             }
@@ -166,20 +152,17 @@ public class DeepFryerBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
     
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable BlockGetter world, List<Component> tooltip, net.minecraft.world.item.TooltipFlag options) {
-        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
-            tooltip.add(TextUtil.getShiftText(true));
-            tooltip.add(Component.literal(" "));
-            tooltip.addAll(TextUtil.generateToolTip(Component.translatable(TextUtil.DEEP_FRYER)));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
+            tooltip.accept(TextUtil.getShiftText(true));
+            tooltip.accept(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.DEEP_FRYER)).forEach(tooltip);
         } else {
-            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.accept(TextUtil.getShiftText(false));
         }
-        super.appendHoverText(stack, world, tooltip, options);
     }
     
     @Nullable
-    @Override
     public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level world, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.DEEP_FRYER_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> ((DeepFryerBlockEntity)blockEntity).tick(world1, state1, (DeepFryerBlockEntity)blockEntity));

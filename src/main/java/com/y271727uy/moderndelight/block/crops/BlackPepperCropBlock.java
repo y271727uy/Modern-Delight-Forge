@@ -26,40 +26,35 @@ public class BlackPepperCropBlock extends CropBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
     }
 
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AGE);
     }
 
-    @Override
     public IntegerProperty getAgeProperty() {
         return AGE;
     }
 
-    @Override
     public int getMaxAge() {
         return 6;
     }
 
-    @Override
     protected ItemLike getBaseSeedId() {
         return ModItems.BLACK_PEPPER_CORN.get();
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         int age = state.getValue(AGE);
         boolean isMature = age == 6;
-        if (!isMature && player.getItemInHand(hand).is(Items.BONE_MEAL)) {
+        if (!isMature && player.getMainHandItem().is(Items.BONE_MEAL)) {
             return InteractionResult.PASS;
         } else if (isMature) {
-            int quantity = 1 + level.random.nextInt(2);
+            int quantity = 1 + level.getRandom().nextInt(2);
             Block.popResource(level, pos, new ItemStack(ModItems.BLACK_PEPPER_CORN.get(), quantity));
             level.setBlock(pos, state.setValue(AGE, 2), 3);
             player.playSound(SoundEvents.CROP_BREAK, 1.0F, 1.0F);
             return InteractionResult.SUCCESS;
         } else {
-            return super.use(state, level, pos, player, hand, hit);
+            return super.useWithoutItem(state, level, pos, player, hit);
         }
     }
 }

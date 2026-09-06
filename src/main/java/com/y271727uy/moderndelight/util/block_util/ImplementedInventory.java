@@ -24,7 +24,6 @@ public interface ImplementedInventory extends Container {
      */
     static ImplementedInventory of(NonNullList<ItemStack> items) {
         return new ImplementedInventory() {
-            @Override
             public NonNullList<ItemStack> getItems() {
                 return items;
             }
@@ -41,7 +40,6 @@ public interface ImplementedInventory extends Container {
     /**
      * Returns the inventory size.
      */
-    @Override
     default int getContainerSize() {
         return getItems().size();
     }
@@ -50,7 +48,6 @@ public interface ImplementedInventory extends Container {
      * Checks if the inventory is empty.
      * @return true if this inventory has only empty stacks, false otherwise.
      */
-    @Override
     default boolean isEmpty() {
         for (int i = 0; i < getContainerSize(); i++) {
             ItemStack stack = getItem(i);
@@ -64,7 +61,6 @@ public interface ImplementedInventory extends Container {
     /**
      * Retrieves the item in the slot.
      */
-    @Override
     default ItemStack getItem(int slot) {
         return getItems().get(slot);
     }
@@ -75,7 +71,6 @@ public interface ImplementedInventory extends Container {
      * @param count How many items to remove. If there are less items in the slot than what are requested,
      *              takes all items in that slot.
      */
-    @Override
     default ItemStack removeItem(int slot, int count) {
         ItemStack result = ContainerHelper.removeItem(getItems(), slot, count);
         if (!result.isEmpty()) {
@@ -88,7 +83,6 @@ public interface ImplementedInventory extends Container {
      * Removes all items from an inventory slot.
      * @param slot The slot to remove from.
      */
-    @Override
     default ItemStack removeItemNoUpdate(int slot) {
         return ContainerHelper.takeItem(getItems(), slot);
     }
@@ -100,7 +94,6 @@ public interface ImplementedInventory extends Container {
      *              this inventory ({@link Inventory#getMaxCountPerStack()}),
      *              it gets resized to this inventory's maximum amount.
      */
-    @Override
     default void setItem(int slot, ItemStack stack) {
         if (stack.getCount() > getMaxStackSize()) {
             stack.setCount(getMaxStackSize());
@@ -112,7 +105,6 @@ public interface ImplementedInventory extends Container {
     /**
      * Clears the inventory.
      */
-    @Override
     default void clearContent() {
         for (int i = 0; i < getItems().size(); i++) {
             getItems().set(i, ItemStack.EMPTY);
@@ -125,7 +117,6 @@ public interface ImplementedInventory extends Container {
      * Must be called after changes in the inventory, so that the game can properly save
      * the inventory contents and notify neighboring blocks of inventory changes.
      */ 
-    @Override
     default void setChanged() {
         // Override if you want behavior.
     }
@@ -133,7 +124,6 @@ public interface ImplementedInventory extends Container {
     /**
      * @return true if the player can use the inventory, false otherwise.
      */ 
-    @Override
     default boolean stillValid(Player player) {
         return true;
     }

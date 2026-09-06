@@ -24,39 +24,28 @@ public class CabinetBlockEntity extends BlockEntity implements MenuProvider, Imp
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(36, ItemStack.EMPTY);
     public static final String CABINET_NAME = "display_name.moderndelight.cabinet_name";
     
-    @Override
     public NonNullList<ItemStack> getItems() {
         return inventory;
     }
     
-    @Override
     public Component getDisplayName() {
         return Component.translatable(CABINET_NAME);
     }
-    
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        for (int i = 0; i < inventory.size(); i++) {
-            nbt.put("Item" + i, inventory.get(i).save(new CompoundTag()));
-        }
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
     }
-
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
         for (int i = 0; i < inventory.size(); i++) {
-            inventory.set(i, ItemStack.of(nbt.getCompound("Item" + i)));
+            inventory.set(i, input.read("Item" + i, net.minecraft.world.item.ItemStack.CODEC).orElse(net.minecraft.world.item.ItemStack.EMPTY));
         }
     }
     
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
     
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new CabinetScreenHandler(syncId, playerInventory, this);
     }

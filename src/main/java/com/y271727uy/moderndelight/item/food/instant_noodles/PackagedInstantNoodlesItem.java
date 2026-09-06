@@ -1,12 +1,14 @@
 package com.y271727uy.moderndelight.item.food.instant_noodles;
 
+
+import net.minecraft.core.registries.Registries;
 import com.y271727uy.moderndelight.util.TextUtil;
 import com.y271727uy.moderndelight.util.enums.SpecialIngredient;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -39,7 +41,6 @@ public class PackagedInstantNoodlesItem extends Item {
         return null;
     }
 
-    @Override
     public String getDescriptionId(ItemStack stack) {
         SpecialIngredient special = getSpecialIngredient(stack);
         if (special != null) {
@@ -48,7 +49,7 @@ public class PackagedInstantNoodlesItem extends Item {
         if (isUnhealthy(stack)) {
             return TextUtil.NOODLE_UNHEALTHY;
         }
-        return super.getDescriptionId(stack);
+        return super.getDescriptionId();
     }
 
     public static boolean isUnhealthy(ItemStack noodleItem) {
@@ -58,7 +59,7 @@ public class PackagedInstantNoodlesItem extends Item {
         List<Item> items = getStacksFromNbt(noodleItem);
         if (items != null) {
             for (Item item : items) {
-                if (!item.isEdible()) {
+                if (!new net.minecraft.world.item.ItemStack(item).has(net.minecraft.core.component.DataComponents.FOOD)) {
                     return true;
                 }
             }
@@ -66,31 +67,29 @@ public class PackagedInstantNoodlesItem extends Item {
         return false;
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
         setToolTipFromNoodles(stack, tooltip);
-        super.appendHoverText(stack, level, tooltip, flag);
+        super.appendHoverText(stack, level, display, tooltip, flag);
     }
 
-    public static void setToolTipFromNoodles(ItemStack noodles, List<Component> tooltip) {
+    public static void setToolTipFromNoodles(ItemStack noodles, java.util.function.Consumer<Component> tooltip) {
         List<Item> items = getStacksFromNbt(noodles);
         if (items != null) {
-            tooltip.add(Component.translatable(TextUtil.INGREDIENTS).withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.accept(Component.translatable(TextUtil.INGREDIENTS).withStyle(ChatFormatting.DARK_GRAY));
             for (Item item : items) {
                 if (item != Items.AIR) {
-                    tooltip.add(Component.translatable(item.getDescriptionId()).withStyle(ChatFormatting.GRAY));
+                    tooltip.accept(Component.translatable(item.getDescriptionId()).withStyle(ChatFormatting.GRAY));
                 }
             }
         }
     }
 
-    @Override
-    public int getUseDuration(ItemStack stack) {
+    public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
         return 32;
     }
 
     public static List<Item> getStacksFromNbt(ItemStack stack) {
-        CompoundTag nbt = stack.getTag() == null ? null : stack.getTag().getCompound("instant_noodles_ingredients");
+        CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.get(stack) == null ? null : com.y271727uy.moderndelight.util.ItemNbt.get(stack).getCompoundOrEmpty("instant_noodles_ingredients");
         if (nbt != null) {
             List<Item> itemStacks = new ArrayList<>();
             for (int i = 1; i <= 7; i++) {
@@ -98,12 +97,12 @@ public class PackagedInstantNoodlesItem extends Item {
                 if (!nbt.contains(key)) {
                     continue;
                 }
-                String registerKey = nbt.getString(key);
-                ResourceLocation id = ResourceLocation.tryParse(registerKey);
+                String registerKey = nbt.getStringOr(key, "");
+                Identifier id = Identifier.tryParse(registerKey);
                 if (id == null) {
                     continue;
                 }
-                Item item = BuiltInRegistries.ITEM.get(id);
+                Item item = BuiltInRegistries.ITEM.getValue(id);
                 if (item != Items.AIR) {
                     itemStacks.add(item);
                 }

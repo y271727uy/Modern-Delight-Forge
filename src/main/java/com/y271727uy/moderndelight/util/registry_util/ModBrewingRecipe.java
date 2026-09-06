@@ -1,38 +1,23 @@
 package com.y271727uy.moderndelight.util.registry_util;
 
+import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.effects.ModEffectsAndPotions;
 import com.y271727uy.moderndelight.item.ModItems;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.Potions;
-import net.minecraftforge.common.brewing.BrewingRecipeRegistry;
-import net.minecraftforge.common.brewing.IBrewingRecipe;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 
+@EventBusSubscriber(modid = ModernDelightMain.MOD_ID)
 public class ModBrewingRecipe {
-    public static void registerModBrewingRecipe(){
-        // Register custom brewing recipes using IBrewingRecipe
-        BrewingRecipeRegistry.addRecipe(new IBrewingRecipe() {
-            @Override
-            public boolean isInput(ItemStack input) {
-                return PotionUtils.getPotion(input) == Potions.STRONG_SLOWNESS;
-            }
+    public static void registerModBrewingRecipe() {
+    }
 
-            @Override
-            public boolean isIngredient(ItemStack ingredient) {
-                return ingredient.is(ModItems.BUTTER.get());
-            }
-
-            @Override
-            public ItemStack getOutput(ItemStack input, ItemStack ingredient) {
-                if (isInput(input) && isIngredient(ingredient)) {
-                    return PotionUtils.setPotion(new ItemStack(Items.POTION), ModEffectsAndPotions.STICKY_POTION.get());
-                }
-                return ItemStack.EMPTY;
-            }
-        });
-        
-        // Add more recipes similarly...
-        // Note: Forge brewing API is different from Fabric, you may need to implement each recipe individually
+    @SubscribeEvent
+    public static void onRegisterBrewing(RegisterBrewingRecipesEvent event) {
+        PotionBrewing.Builder builder = event.getBuilder();
+        builder.addMix(Potions.STRONG_SLOWNESS, ModItems.BUTTER.get(), ModEffectsAndPotions.STICKY_POTION);
     }
 }

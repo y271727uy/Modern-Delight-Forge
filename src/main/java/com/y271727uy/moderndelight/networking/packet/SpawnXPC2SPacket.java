@@ -1,39 +1,33 @@
 package com.y271727uy.moderndelight.networking.packet;
 
-import com.y271727uy.moderndelight.networking.NetworkHandler;
-import net.minecraft.network.FriendlyByteBuf;
+import com.y271727uy.moderndelight.ModernDelightMain;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraftforge.network.NetworkEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-import java.util.function.Supplier;
+public record SpawnXPC2SPacket(BlockPos pos) implements CustomPacketPayload {
+    public static final Type<SpawnXPC2SPacket> TYPE =
+            new Type<>(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "spawn_xp"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, SpawnXPC2SPacket> STREAM_CODEC = StreamCodec.composite(
+            BlockPos.STREAM_CODEC, SpawnXPC2SPacket::pos,
+            SpawnXPC2SPacket::new
+    );
 
-public class SpawnXPC2SPacket {
-    private final BlockPos pos;
-
-    public SpawnXPC2SPacket(BlockPos pos) {
-        this.pos = pos;
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
     }
 
-    public static void encode(SpawnXPC2SPacket msg, FriendlyByteBuf buf) {
-        buf.writeBlockPos(msg.pos);
-    }
-
-    public static SpawnXPC2SPacket decode(FriendlyByteBuf buf) {
-        return new SpawnXPC2SPacket(buf.readBlockPos());
-    }
-
-    public static void handle(SpawnXPC2SPacket msg, Supplier<NetworkEvent.Context> ctxSupplier) {
-        NetworkEvent.Context ctx = ctxSupplier.get();
+    public static void handle(SpawnXPC2SPacket msg, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
-            ServerPlayer player = ctx.getSender();
-            if (player == null) {
-                return;
-            }
-            if (!(player.level() instanceof ServerLevel world)) {
+            if (!(ctx.player() instanceof ServerPlayer player) || !(player.level() instanceof ServerLevel world)) {
                 return;
             }
             BlockEntity blockEntity = world.getBlockEntity(msg.pos);
@@ -44,12 +38,10 @@ public class SpawnXPC2SPacket {
             if (simpleName.equals("AdvanceFurnaceBlockEntity") || simpleName.equals("OvenBlockEntity") || simpleName.equals("FreezerBlockEntity")) {
                 int experience = takeExperience(blockEntity);
                 if (experience != 0) {
-                    ExperienceOrb xp = new ExperienceOrb(world, msg.pos.getX(), msg.pos.getY() + 1, msg.pos.getZ(), experience);
-                    world.addFreshEntity(xp);
+                    world.addFreshEntity(new ExperienceOrb(world, msg.pos.getX(), msg.pos.getY() + 1, msg.pos.getZ(), experience));
                 }
             }
         });
-        ctx.setPacketHandled(true);
     }
 
     private static int takeExperience(Object blockEntity) {
@@ -62,7 +54,7 @@ public class SpawnXPC2SPacket {
             Object value = blockEntity.getClass().getMethod("getExperience").invoke(blockEntity);
             int experience = value instanceof Integer integer ? integer : 0;
             if (experience != 0) {
-                setExperience(blockEntity, 0);
+                blockEntity.getClass().getMethod("setExperience", int.class).invoke(blockEntity, 0);
             }
             return experience;
         } catch (ReflectiveOperationException ignored) {
@@ -70,14 +62,7 @@ public class SpawnXPC2SPacket {
         }
     }
 
-    private static void setExperience(Object blockEntity, int experience) {
-        try {
-            blockEntity.getClass().getMethod("setExperience", int.class).invoke(blockEntity, experience);
-        } catch (ReflectiveOperationException ignored) {
-        }
-    }
-
     public static void send(BlockPos pos) {
-        NetworkHandler.CHANNEL.sendToServer(new SpawnXPC2SPacket(pos));
+        ;
     }
 }

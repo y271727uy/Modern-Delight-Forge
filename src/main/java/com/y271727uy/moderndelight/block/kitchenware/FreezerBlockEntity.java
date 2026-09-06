@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.block.kitchenware;
 
+
+import net.minecraft.core.registries.Registries;
 import com.google.common.collect.Maps;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.recipe.custom.FreezingRecipe;
@@ -28,11 +30,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.wrapper.SidedInvWrapper;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import net.minecraft.core.registries.BuiltInRegistries;
 import javax.annotation.Nullable;
 import javax.annotation.Nonnull;
@@ -57,12 +56,9 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     private int maxCoolTime = 1;
     private int experiences = 0;
 
-    private final LazyOptional<? extends IItemHandler>[] handlers = SidedInvWrapper.create(this, Direction.values());
-
     public FreezerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FREEZER_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 return switch (index) {
                     case 0 -> FreezerBlockEntity.this.progress;
@@ -74,7 +70,6 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
                 };
             }
 
-            @Override
             public void set(int index, int value) {
                 switch (index){
                     case 0 : FreezerBlockEntity.this.progress = value; break;
@@ -85,47 +80,41 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
                 }
             }
 
-            @Override
             public int getCount() {
                 return 5;
             }
         };
     }
 
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
         this.inventory.clear();
-        net.minecraft.world.ContainerHelper.loadAllItems(nbt, this.inventory);
-        progress = nbt.getInt("freezer.progress");
-        coolTime = nbt.getInt("freezer.coolTime");
-        maxCoolTime = nbt.getInt("freezer.maxCoolTime");
-        experiences = nbt.getInt("freezer.experiences");
+        
+        coolTime = input.getIntOr("freezer.coolTime", 0);
+        maxCoolTime = input.getIntOr("freezer.maxCoolTime", 0);
+        experiences = input.getIntOr("freezer.experiences", 0);
     }
 
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        net.minecraft.world.ContainerHelper.saveAllItems(nbt, this.inventory);
-        nbt.putInt("freezer.progress", progress);
-        nbt.putInt("freezer.coolTime", coolTime);
-        nbt.putInt("freezer.maxCoolTime", maxCoolTime);
-        nbt.putInt("freezer.experiences", experiences);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+        net.minecraft.world.ContainerHelper.saveAllItems(output, this.inventory);
+        output.putInt("freezer.progress", progress);
+        output.putInt("freezer.coolTime", coolTime);
+        output.putInt("freezer.maxCoolTime", maxCoolTime);
+        output.putInt("freezer.experiences", experiences);
     }
 
-    @Override
     public Component getDisplayName() {
         return Component.translatable(FREEZER_NAME);
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new FreezerScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
     }
 
     public static void tick(Level world, BlockPos pos, BlockState state, FreezerBlockEntity entity){
-        if (world.isClientSide){
+        if (world.isClientSide()){
             return;
         }
         if (entity.isCool()){
@@ -140,7 +129,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
                     if (entity.hasCraftingFinished()){
                         entity.craftItem();
                         for (int i = 0; i < 3; i++){
-                            ItemStack remainder = entity.getItem(i).getCraftingRemainingItem();
+                            ItemStack remainder = entity.getItem(i).copy();
                             if (!remainder.isEmpty()){
                                 Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), remainder.copy());
                             }
@@ -224,8 +213,8 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     }
 
     private void craftItem() {
-        Optional<FreezingRecipe> match = Objects.requireNonNull(level).getRecipeManager()
-                .getRecipeFor(FreezingRecipe.Type.INSTANCE, this, level);
+        Optional<FreezingRecipe> match = Objects.requireNonNull(level).getServer().getRecipeManager()
+                .getRecipeFor(FreezingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(this), level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         experiences += 3;
         ItemStack output = match.get().getResultItem(level.registryAccess());
         ItemStack currentOutput = getItem(OUTPUT_SLOT);
@@ -245,8 +234,8 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     }
 
     private boolean hasRecipe() {
-        Optional<FreezingRecipe> match = Objects.requireNonNull(level).getRecipeManager()
-                .getRecipeFor(FreezingRecipe.Type.INSTANCE, this, level);
+        Optional<FreezingRecipe> match = Objects.requireNonNull(level).getServer().getRecipeManager()
+                .getRecipeFor(FreezingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(this), level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
 
         if (match.isPresent()) {
             ItemStack output = match.get().getResultItem(level.registryAccess());
@@ -267,7 +256,6 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         return getItem(OUTPUT_SLOT).isEmpty() || getItem(OUTPUT_SLOT).getCount() < getItem(OUTPUT_SLOT).getMaxStackSize();
     }
 
-    @Override
     public int[] getSlotsForFace(Direction side) {
         int[] result = new int[inventory.size()];
         for (int i = 0; i < result.length; i++) {
@@ -276,7 +264,6 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         return result;
     }
 
-    @Override
     public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction dir) {
         if (dir == Direction.UP && slot >= 5){
             return true;
@@ -289,7 +276,6 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         } else return dir == Direction.EAST && slot == 2;
     }
 
-    @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction dir) {
         return dir == Direction.DOWN && slot >= 4;
     }
@@ -298,12 +284,10 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         return experiences;
     }
 
-    @Override
     public int getContainerSize() {
         return inventory.size();
     }
 
-    @Override
     public boolean isEmpty() {
         for (ItemStack stack : inventory) {
             if (!stack.isEmpty()) return false;
@@ -311,22 +295,18 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         return true;
     }
 
-    @Override
     public ItemStack getItem(int slot) {
         return inventory.get(slot);
     }
 
-    @Override
     public ItemStack removeItem(int slot, int amount) {
         return net.minecraft.world.ContainerHelper.removeItem(inventory, slot, amount);
     }
 
-    @Override
     public ItemStack removeItemNoUpdate(int slot) {
         return net.minecraft.world.ContainerHelper.takeItem(inventory, slot);
     }
 
-    @Override
     public void setItem(int slot, ItemStack stack) {
         inventory.set(slot, stack);
         if (stack.getCount() > getMaxStackSize()) {
@@ -335,47 +315,23 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         setChanged();
     }
 
-    @Override
     public boolean stillValid(Player player) {
         return Container.stillValidBlockEntity(this, player);
     }
 
-    @Override
     public void clearContent() {
         inventory.clear();
         setChanged();
     }
 
-    @Override
-    public <T> @Nonnull LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
-        if (!this.remove && cap == ForgeCapabilities.ITEM_HANDLER) {
-            if (side == null) {
-                return handlers[0].cast();
-            }
-            return handlers[side.get3DDataValue()].cast();
-        }
-        return super.getCapability(cap, side);
-    }
-
-    @Override
-    public void invalidateCaps() {
-        super.invalidateCaps();
-        for (LazyOptional<? extends IItemHandler> handler : handlers) {
-            handler.invalidate();
-        }
-    }
-
-    @Override
     public long getConsumedValue() {
         return 15;
     }
 
-    @Override
     public boolean isWorking() {
         return !this.isCool();
     }
 
-    @Override
     public void energize() {
         if (!this.isCool()){
             this.coolTime = 60;

@@ -1,7 +1,7 @@
 package com.y271727uy.moderndelight.screen.util;
 
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.SlotItemHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.SlotItemHandler;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -10,12 +10,10 @@ public class OnlyShowSlot extends SlotItemHandler {
         super(inventory, index, x, y);
     }
 
-    @Override
     public boolean mayPlace(ItemStack stack) {
         return false;
     }
 
-    @Override
     public boolean mayPickup(Player player) {
         return false;
     }

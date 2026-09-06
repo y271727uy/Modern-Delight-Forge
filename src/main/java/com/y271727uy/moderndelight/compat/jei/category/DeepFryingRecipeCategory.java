@@ -14,14 +14,13 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
 public class DeepFryingRecipeCategory implements IRecipeCategory<DeepFryingRecipe> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation(ModernDelightMain.MOD_ID, "textures/gui/compats/deep_fryer.png");
+    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/deep_fryer.png");
     public static final RecipeType<DeepFryingRecipe> TYPE = RecipeType.create(ModernDelightMain.MOD_ID, "deep_frying", DeepFryingRecipe.class);
     private final IDrawable background;
     private final IDrawable icon;
@@ -31,16 +30,11 @@ public class DeepFryingRecipeCategory implements IRecipeCategory<DeepFryingRecip
         this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(ModBlocks.DEEP_FRYER.get()));
     }
 
-    @Override
     public RecipeType<DeepFryingRecipe> getRecipeType() { return TYPE; }
-    @Override
     public Component getTitle() { return Component.translatable("emi.category.moderndelight.deep_frying"); }
-    @Override
     public IDrawable getBackground() { return background; }
-    @Override
     public IDrawable getIcon() { return icon; }
 
-    @Override
     public void setRecipe(IRecipeLayoutBuilder builder, DeepFryingRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 21, 11)
                 .addIngredients(recipe.getIngredients().get(0));
@@ -53,11 +47,10 @@ public class DeepFryingRecipeCategory implements IRecipeCategory<DeepFryingRecip
         builder.addSlot(RecipeIngredientRole.INPUT, 79, 53)
                 .addIngredients(Ingredient.of(ModItems.HOLDER.get()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 116, 35)
-                .addItemStack(recipe.getResultItem(null));
+                .addItemStack(recipe.getOutput());
     }
 
-    @Override
-    public void draw(DeepFryingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
-        guiGraphics.blit(TEXTURE, 20, 5, 19, 4, 94, 64);
-    }
+
+    @Override public int getWidth() { return 150; }
+    @Override public int getHeight() { return 55; }
 }

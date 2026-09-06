@@ -1,51 +1,48 @@
 package com.y271727uy.moderndelight.networking.packet;
 
-import com.y271727uy.moderndelight.networking.NetworkHandler;
+import com.y271727uy.moderndelight.ModernDelightMain;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-import java.util.function.Supplier;
+public record IntegerSyncS2CPacket(int value, BlockPos pos) implements CustomPacketPayload {
+    public static final Type<IntegerSyncS2CPacket> TYPE =
+            new Type<>(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "int_sync"));
+    public static final StreamCodec<RegistryFriendlyByteBuf, IntegerSyncS2CPacket> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.VAR_INT, IntegerSyncS2CPacket::value,
+            BlockPos.STREAM_CODEC, IntegerSyncS2CPacket::pos,
+            IntegerSyncS2CPacket::new
+    );
 
-public class IntegerSyncS2CPacket {
-    private final int value;
-    private final BlockPos pos;
-
-    public IntegerSyncS2CPacket(int value, BlockPos pos) {
-        this.value = value;
-        this.pos = pos;
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
     }
 
-    public static void encode(IntegerSyncS2CPacket msg, FriendlyByteBuf buf) {
-        buf.writeInt(msg.value);
-        buf.writeBlockPos(msg.pos);
-    }
-
-    public static IntegerSyncS2CPacket decode(FriendlyByteBuf buf) {
-        return new IntegerSyncS2CPacket(buf.readInt(), buf.readBlockPos());
-    }
-
-    public static void handle(IntegerSyncS2CPacket msg, Supplier<NetworkEvent.Context> ctxSupplier) {
-        NetworkEvent.Context ctx = ctxSupplier.get();
+    public static void handle(IntegerSyncS2CPacket msg, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
-            if (Minecraft.getInstance().level != null) {
-                Object blockEntity = Minecraft.getInstance().level.getBlockEntity(msg.pos);
-                if (blockEntity != null && "WoodenPlateBlockEntity".equals(blockEntity.getClass().getSimpleName())){
-                    try {
-                        blockEntity.getClass().getMethod("setRotate", int.class).invoke(blockEntity, msg.value);
-                    } catch (ReflectiveOperationException ignored) {
-                    }
+            if (Minecraft.getInstance().level == null) {
+                return;
+            }
+            Object blockEntity = Minecraft.getInstance().level.getBlockEntity(msg.pos);
+            if (blockEntity != null && "WoodenPlateBlockEntity".equals(blockEntity.getClass().getSimpleName())) {
+                try {
+                    blockEntity.getClass().getMethod("setRotate", int.class).invoke(blockEntity, msg.value);
+                } catch (ReflectiveOperationException ignored) {
                 }
             }
         });
-        ctx.setPacketHandled(true);
     }
-    public static void send(BlockPos pos, int i, Level world) {
-        if (!world.isClientSide) {
-            NetworkHandler.CHANNEL.send(PacketDistributor.ALL.noArg(), new IntegerSyncS2CPacket(i, pos));
+
+    public static void send(BlockPos pos, int value, Level world) {
+        if (!world.isClientSide()) {
+            PacketDistributor.sendToAllPlayers(new IntegerSyncS2CPacket(value, pos));
         }
     }
 }

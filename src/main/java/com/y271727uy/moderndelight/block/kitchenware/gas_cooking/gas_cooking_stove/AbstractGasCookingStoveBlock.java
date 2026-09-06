@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.block.kitchenware.gas_cooking.gas_cooking_stove;
 
+
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,6 +23,10 @@ import net.minecraft.world.level.material.Fluids;
 import javax.annotation.Nullable;
 
 public abstract class AbstractGasCookingStoveBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
     public AbstractGasCookingStoveBlock(Properties settings) {
         super(settings);
         registerDefaultState(this.getStateDefinition().any()
@@ -30,41 +36,34 @@ public abstract class AbstractGasCookingStoveBlock extends BaseEntityBlock imple
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty HAS_BRACKET = BooleanProperty.create("has_bracket");
 
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(WATERLOGGED,HAS_BRACKET);
     }
     
     @Nullable
-    @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
         return updateBracket(defaultBlockState()
                 .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER), context.getLevel(), context.getClickedPos());
     }
     
-    @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState newState, LevelAccessor world, BlockPos pos,
-                                                BlockPos posFrom) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos posFrom, BlockState newState, net.minecraft.util.RandomSource random) {
         if (Boolean.TRUE.equals(state.getValue(WATERLOGGED))) {
-            world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
+            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
         }
         BlockState updatedState = updateBracket(state, world, pos);
         return direction == Direction.DOWN && !updatedState.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState()
-                : super.updateShape(updatedState, direction, newState, world, pos, posFrom);
+                : super.updateShape(updatedState, world, ticks, pos, direction, posFrom, newState, random);
     }
     
-    @Override
     public FluidState getFluidState(BlockState state) {
         return Boolean.TRUE.equals(state.getValue(WATERLOGGED)) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
-    @Override
     public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
         return world.getBlockState(pos.below()).isFaceSturdy(world, pos.below(), Direction.UP);
     }
 
-    @Override
     public void setPlacedBy(Level world, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack itemStack) {
         world.setBlock(pos, updateBracket(state, world, pos), 3);
         super.setPlacedBy(world, pos, state, placer, itemStack);
@@ -76,17 +75,14 @@ public abstract class AbstractGasCookingStoveBlock extends BaseEntityBlock imple
         return state.setValue(HAS_BRACKET, hasBracket);
     }
 
-    @Override
     public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter world, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
         return SHAPED;
     }
     
-    @Override
     public net.minecraft.world.phys.shapes.VoxelShape getCollisionShape(BlockState state, net.minecraft.world.level.BlockGetter world, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
         return SHAPED;
     }
     
-    @Override
     public net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
         return net.minecraft.world.level.block.RenderShape.MODEL;
     }

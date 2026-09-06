@@ -25,10 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -39,7 +36,6 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
     public ACDCConverterBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.AC_DC_CONVERTER_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 return switch (index) {
                     case 0 -> ACDCConverterBlockEntity.this.energyStorage.getEnergyStored();
@@ -52,7 +48,6 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
                 };
             }
 
-            @Override
             public void set(int index, int value) {
                 switch (index) {
                     case 2 -> ACDCConverterBlockEntity.this.isACMode = value;
@@ -61,7 +56,6 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
                 }
             }
 
-            @Override
             public int getCount() {
                 return 6;
             }
@@ -71,7 +65,6 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
     private int efficiency = 0;
     private final List<ItemStack> inventory = new ArrayList<>(List.of(ItemStack.EMPTY));
     public final ModEnergyStorage energyStorage = new ModEnergyStorage(30000, 10000, 10000, this::setChanged);
-    private final LazyOptional<IEnergyStorage> energyHandler = LazyOptional.of(() -> energyStorage);
     private int isACMode = 0;
     private int workSpeed = 0;
     private final ContainerData propertyDelegate;
@@ -117,7 +110,7 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
     }
 
     public void tick(Level world, ACDCConverterBlockEntity blockEntity, BlockState state) {
-        if (world.isClientSide) {
+        if (world.isClientSide()) {
             return;
         }
         if (world.getGameTime() % 20L == 0L) {
@@ -191,67 +184,33 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
         }
         return false;
     }
-
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        for (int i = 0; i < inventory.size(); i++) {
-            nbt.put("Item" + i, inventory.get(i).save(new CompoundTag()));
-        }
-        nbt.putInt("acdcc.energy", this.energyStorage.getEnergyStored());
-        nbt.putLong("acdcc.power", this.energyStorage.getEnergyStored() / 10L);
-        nbt.putInt("acdcc.isOpen", this.isACMode);
-        nbt.putInt("acdcc.workSpeed", this.workSpeed);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+    }
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+    }
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        for (int i = 0; i < inventory.size(); i++) {
-            String key = "Item" + i;
-            if (nbt.contains(key)) {
-                inventory.set(i, ItemStack.of(nbt.getCompound(key)));
-            }
-        }
-        if (nbt.contains("acdcc.energy")) {
-            this.energyStorage.setEnergyStored(nbt.getInt("acdcc.energy"));
-        } else if (nbt.contains("acdcc.power")) {
-            this.energyStorage.setEnergyStored((int) Math.min(Integer.MAX_VALUE, nbt.getLong("acdcc.power") * 10L));
-        } else {
-            this.energyStorage.setEnergyStored(0);
-        }
-        this.workSpeed = nbt.getInt("acdcc.workSpeed");
-        this.isACMode = nbt.getInt("acdcc.isOpen");
-        setChanged();
-    }
-
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
-    }
-
-    @Override
     public Component getDisplayName() {
         return ModBlocks.AC_DC_CONVERTER.get().getName();
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new ACDCConverterScreenHandler(syncId, playerInventory, this, propertyDelegate);
     }
 
-    @Override
     public int getContainerSize() {
         return 1;
     }
 
-    @Override
     public boolean isEmpty() {
         return inventory.isEmpty();
     }
 
-    @Override
     public ItemStack getItem(int slot) {
         if (slot >= 0 && slot < inventory.size()) {
             return inventory.get(slot);
@@ -259,7 +218,6 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
         return ItemStack.EMPTY;
     }
 
-    @Override
     public ItemStack removeItem(int slot, int amount) {
         if (slot >= 0 && slot < inventory.size()) {
             ItemStack stack = inventory.get(slot);
@@ -275,7 +233,6 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
         return ItemStack.EMPTY;
     }
 
-    @Override
     public ItemStack removeItemNoUpdate(int slot) {
         if (slot >= 0 && slot < inventory.size()) {
             ItemStack stack = inventory.get(slot);
@@ -285,7 +242,6 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
         return ItemStack.EMPTY;
     }
 
-    @Override
     public void setItem(int slot, ItemStack stack) {
         if (slot >= 0 && slot < inventory.size()) {
             inventory.set(slot, stack);
@@ -293,47 +249,32 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
         }
     }
 
-    @Override
     public boolean stillValid(Player player) {
         return true;
     }
 
-    @Override
     public void clearContent() {
         inventory.clear();
         setChanged();
     }
 
-    @Override
-    public <T> @Nonnull LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
-        if (!this.remove && cap == ForgeCapabilities.ENERGY) {
-            return this.energyHandler.cast();
-        }
-        return super.getCapability(cap, side);
-    }
 
-    @Override
     public void setRemoved() {
         super.setRemoved();
-        this.energyHandler.invalidate();
     }
 
-    @Override
     public long getEfficiency() {
         return this.efficiency;
     }
 
-    @Override
     public long getConsumedValue() {
         return this.workSpeed * 10L;
     }
 
-    @Override
     public boolean isWorking() {
         return !this.getIsACMode() && this.workSpeed != 0;
     }
 
-    @Override
     public void energize() {
         long generated = (long) ((double) getWorkSpeed() * 10 * (1.0 - (double) getWorkSpeed() / ((double) getMaxWorkSpeed() * 3.0))) * 3L;
         this.energyStorage.receiveEnergy((int) Math.min(Integer.MAX_VALUE, Math.max(0L, generated)), false);

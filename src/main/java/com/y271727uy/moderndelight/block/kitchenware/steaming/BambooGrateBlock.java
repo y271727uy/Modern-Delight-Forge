@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.block.kitchenware.steaming;
 
+
+import net.minecraft.world.level.ScheduledTickAccess;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.util.MiscUtil;
@@ -16,6 +18,7 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.BlockGetter;
@@ -36,14 +39,17 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
 public class BambooGrateBlock extends BaseEntityBlock {
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
     public BambooGrateBlock() {
-        super(Properties.copy(Blocks.BAMBOO_PLANKS).noOcclusion());
+        super(Properties.ofFullCopy(Blocks.BAMBOO_PLANKS).noOcclusion());
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(LAYER, 1).setValue(COVERED,false));
     }
@@ -55,30 +61,25 @@ public class BambooGrateBlock extends BaseEntityBlock {
     public static final VoxelShape SHAPED_4 = Block.box(1,0,1,15,16,15);
     public static final VoxelShape SHAPED_5 = Block.box(1,0,1,15,20,15);
     
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(LAYER,COVERED);
     }
     
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable BlockGetter world, List<Component> tooltip, TooltipFlag options) {
-        if(Screen.hasShiftDown()){
-            tooltip.add(TextUtil.getShiftText(true));
-            tooltip.add(Component.literal(" "));
-            tooltip.addAll(TextUtil.generateToolTip(Component.translatable(TextUtil.BAMBOO_STEAMER)));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
+            tooltip.accept(TextUtil.getShiftText(true));
+            tooltip.accept(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.BAMBOO_STEAMER)).forEach(tooltip);
 
         } else {
-            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.accept(TextUtil.getShiftText(false));
         }
-        super.appendHoverText(stack, world, tooltip, options);
     }
     
-    @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
-    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         if (state.getValue(COVERED)){
             return switch (state.getValue(LAYER)){
@@ -97,7 +98,6 @@ public class BambooGrateBlock extends BaseEntityBlock {
         }
     }
 
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         if (state.getValue(COVERED)){
             return switch (state.getValue(LAYER)){
@@ -116,9 +116,8 @@ public class BambooGrateBlock extends BaseEntityBlock {
         }
     }
 
-    @Override
     public void playerDestroy(Level world, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack tool) {
-        if (!world.isClientSide){
+        if (!world.isClientSide()){
             int layer = state.getValue(LAYER);
             if (state.getValue(COVERED)){
                 Containers.dropItemStack(world,pos.getX(),pos.getY(),pos.getZ(),new ItemStack(ModBlocks.BAMBOO_COVER.get()));
@@ -133,13 +132,11 @@ public class BambooGrateBlock extends BaseEntityBlock {
         super.playerDestroy(world, player, pos, state, blockEntity, tool);
     }
 
-    @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
-        world.scheduleTick(pos,this,1);
-        return super.updateShape(state, direction, neighborState, world, pos, neighborPos);
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
+        ticks.scheduleTick(pos,this,1);
+        return super.updateShape(state, world, ticks, pos, direction, neighborPos, neighborState, random);
     }
 
-    @Override
     public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
         if (state.getValue(LAYER) == 4 && state.getValue(COVERED) && !world.getBlockState(pos.above()).isAir()){
             if (world.getBlockState(pos.above()).getBlock().equals(ModBlocks.BAMBOO_COVER.get())){
@@ -150,16 +147,15 @@ public class BambooGrateBlock extends BaseEntityBlock {
             }
             world.setBlock(pos,state.setValue(COVERED,false), 3);
             Containers.dropItemStack(world,pos.getX(),pos.getY(),pos.getZ(),new ItemStack(ModBlocks.BAMBOO_COVER.get()));
-            world.playSound(null,pos, SoundEvents.BAMBOO_WOOD_BREAK, SoundSource.BLOCKS,1.0f,world.random.nextFloat() + 0.5f);
+            world.playSound(null,pos, SoundEvents.BAMBOO_WOOD_BREAK, SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat() + 0.5f);
         } else if (state.getValue(LAYER) == 4 && !state.getValue(COVERED) && world.getBlockState(pos.above()).getBlock().equals(ModBlocks.BAMBOO_COVER.get())) {
             world.setBlock(pos,state.setValue(COVERED,true), 3);
             world.setBlock(pos.above(),Blocks.AIR.defaultBlockState(), 3);
         }
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if(!world.isClientSide){
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
+        if(!world.isClientSide()){
             if(world.getBlockEntity(pos) instanceof BambooGrateBlockEntity blockEntity){
                 if (MiscUtil.isPlayerHoldingCrowbar(player)){
                     if (player.isShiftKeyDown()){
@@ -168,7 +164,7 @@ public class BambooGrateBlock extends BaseEntityBlock {
                         if (state.getValue(COVERED)){
                             world.setBlock(pos,state.setValue(COVERED,false), 3);
                             Containers.dropItemStack(world,pos.getX(),pos.getY(),pos.getZ(),new ItemStack(ModBlocks.BAMBOO_COVER.get()));
-                            world.playSound(null,pos, SoundEvents.BAMBOO_WOOD_BREAK, SoundSource.BLOCKS,1.0f,world.random.nextFloat() + 0.5f);
+                            world.playSound(null,pos, SoundEvents.BAMBOO_WOOD_BREAK, SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat() + 0.5f);
                         } else if (state.getValue(LAYER) > 1) {
                             for (int i = 1;i <= 4;i++){
                                 Containers.dropItemStack(world,pos.getX(),pos.getY(),pos.getZ(),blockEntity.getItem(4 * state.getValue(LAYER) - i));
@@ -176,7 +172,7 @@ public class BambooGrateBlock extends BaseEntityBlock {
                             }
                             world.setBlock(pos,state.setValue(LAYER,state.getValue(LAYER) - 1), 3);
                             Containers.dropItemStack(world,pos.getX(),pos.getY(),pos.getZ(),new ItemStack(ModBlocks.BAMBOO_GRATE.get()));
-                            world.playSound(null,pos, SoundEvents.BAMBOO_WOOD_BREAK, SoundSource.BLOCKS,1.0f,world.random.nextFloat() + 0.5f);
+                            world.playSound(null,pos, SoundEvents.BAMBOO_WOOD_BREAK, SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat() + 0.5f);
                         } else {
                             for (int i = 0;i < 4;i++){
                                 Containers.dropItemStack(world,pos.getX(),pos.getY(),pos.getZ(),blockEntity.getItem(i));
@@ -184,29 +180,29 @@ public class BambooGrateBlock extends BaseEntityBlock {
                             world.destroyBlock(pos,true);
                         }
                     }
-                } else if (player.getItemInHand(hand).getItem().equals(ModBlocks.BAMBOO_COVER.get().asItem())){
+                } else if (player.getMainHandItem().getItem().equals(ModBlocks.BAMBOO_COVER.get().asItem())){
                     if (!state.getValue(COVERED)){
                         if (state.getValue(LAYER) < 4){
                             world.setBlock(pos,state.setValue(COVERED,true), 3);
-                            player.getItemInHand(hand).shrink(1);
-                            world.playSound(null,pos, SoundEvents.BAMBOO_WOOD_PLACE, SoundSource.BLOCKS,1.0f,world.random.nextFloat() + 0.5f);
+                            player.getMainHandItem().shrink(1);
+                            world.playSound(null,pos, SoundEvents.BAMBOO_WOOD_PLACE, SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat() + 0.5f);
                         } else if (world.getBlockState(pos.above()).isAir()){
                             world.setBlock(pos,state.setValue(COVERED,true), 3);
-                            player.getItemInHand(hand).shrink(1);
-                            world.playSound(null,pos, SoundEvents.BAMBOO_WOOD_PLACE, SoundSource.BLOCKS,1.0f,world.random.nextFloat() + 0.5f);
+                            player.getMainHandItem().shrink(1);
+                            world.playSound(null,pos, SoundEvents.BAMBOO_WOOD_PLACE, SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat() + 0.5f);
                         }
                     }
-                } else if (player.getItemInHand(hand).getItem().equals(ModBlocks.BAMBOO_GRATE.get().asItem())) {
+                } else if (player.getMainHandItem().getItem().equals(ModBlocks.BAMBOO_GRATE.get().asItem())) {
                     if (state.getValue(LAYER) < 4){
                         if (state.getValue(LAYER) == 3 && !world.getBlockState(pos.above()).isAir() && state.getValue(COVERED)){
                             return InteractionResult.SUCCESS;
                         }
                         world.setBlock(pos,state.setValue(LAYER,state.getValue(LAYER) + 1), 3);
-                        player.getItemInHand(hand).shrink(1);
-                        world.playSound(null,pos, SoundEvents.BAMBOO_WOOD_PLACE, SoundSource.BLOCKS,1.0f,world.random.nextFloat() + 0.5f);
+                        player.getMainHandItem().shrink(1);
+                        world.playSound(null,pos, SoundEvents.BAMBOO_WOOD_PLACE, SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat() + 0.5f);
                     } else if (world.getBlockState(pos.above()).isAir()){
-                        player.getItemInHand(hand).shrink(1);
-                        world.playSound(null,pos, SoundEvents.BAMBOO_WOOD_PLACE, SoundSource.BLOCKS,1.0f,world.random.nextFloat() + 0.5f);
+                        player.getMainHandItem().shrink(1);
+                        world.playSound(null,pos, SoundEvents.BAMBOO_WOOD_PLACE, SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat() + 0.5f);
                         if (!state.getValue(COVERED)){
                             world.setBlock(pos.above(),ModBlocks.BAMBOO_GRATE.get().defaultBlockState(), 3);
                         } else {
@@ -215,7 +211,7 @@ public class BambooGrateBlock extends BaseEntityBlock {
                         }
                     }
                 } else if (player instanceof ServerPlayer serverPlayer) {
-                    NetworkHooks.openScreen(serverPlayer, blockEntity, buf -> {
+                    serverPlayer.openMenu(blockEntity, buf -> {
                         buf.writeBlockPos(pos);
                         buf.writeInt(state.getValue(LAYER));
                     });
@@ -227,13 +223,11 @@ public class BambooGrateBlock extends BaseEntityBlock {
     }
 
     @Nullable
-    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BambooGrateBlockEntity(pos,state);
     }
 
     @Nullable
-    @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.BAMBOO_GRATE_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, pos, state1));

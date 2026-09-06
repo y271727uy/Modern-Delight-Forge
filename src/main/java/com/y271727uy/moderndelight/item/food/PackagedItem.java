@@ -1,25 +1,26 @@
 package com.y271727uy.moderndelight.item.food;
 
+
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 
 public class PackagedItem extends Item {
-    private final ResourceLocation packageItemId;
-    public PackagedItem(ResourceLocation packageItemId, Properties properties) {
+    private final Identifier packageItemId;
+    public PackagedItem(Identifier packageItemId, Properties properties) {
         super(properties);
         this.packageItemId = packageItemId;
     }
 
     public Item getPackageItem() {
-        return ForgeRegistries.ITEMS.getValue(packageItemId);
+        return BuiltInRegistries.ITEM.getValue(packageItemId);
     }
 
-    @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         Item packageItem = getPackageItem();
         if (packageItem != null && user instanceof Player player) {

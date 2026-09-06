@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.block.kitchenware;
 
+
+import net.minecraft.world.level.ScheduledTickAccess;
 import com.y271727uy.moderndelight.item.food.PackagedItem;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -17,8 +19,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -40,14 +42,16 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.gamerules.GameRules;
 import javax.annotation.Nullable;
 
 import java.util.List;
 
 public class GlassBowlBlock extends BaseEntityBlock implements SimpleWaterloggedBlock{
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
     public static final BooleanProperty HAS_ITEM = BooleanProperty.create("has_item");
     public static final BooleanProperty HAS_WATER = BooleanProperty.create("has_water");
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -56,43 +60,35 @@ public class GlassBowlBlock extends BaseEntityBlock implements SimpleWaterlogged
         registerDefaultState(this.getStateDefinition().any()
                 .setValue(HAS_ITEM, false).setValue(WATERLOGGED,false).setValue(HAS_WATER, false));
     }
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable BlockGetter world, List<Component> tooltip, TooltipFlag options) {
-        if(Screen.hasShiftDown()){
-            tooltip.add(TextUtil.getShiftText(true));
-            tooltip.add(Component.literal(" "));
-            tooltip.addAll(TextUtil.generateToolTip(Component.translatable(TextUtil.GLASS_BOWL)));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
+            tooltip.accept(TextUtil.getShiftText(true));
+            tooltip.accept(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.GLASS_BOWL)).forEach(tooltip);
         } else {
-            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.accept(TextUtil.getShiftText(false));
         }
-        super.appendHoverText(stack, world, tooltip, options);
     }
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(HAS_ITEM, WATERLOGGED, HAS_WATER);
     }
     private static final VoxelShape SHAPED = Block.box(3,0,3,13,5,13);
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
-    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
     @Nullable
-    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new GlassBowlBlockEntity(pos, state);
     }
 
-    @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (world.getBlockEntity(pos) instanceof GlassBowlBlockEntity container) {
             updateBlock(state,world,pos);
             container.use(player, state, world);
@@ -100,55 +96,34 @@ public class GlassBowlBlock extends BaseEntityBlock implements SimpleWaterlogged
         }
         return InteractionResult.FAIL;
     }
-    @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
-        if (state.getBlock() != newState.getBlock()){
-            if (world.getBlockEntity(pos) instanceof GlassBowlBlockEntity blockEntity){
-                Containers.dropContents(world, pos, blockEntity);
-                if (!(blockEntity.getOutputStack().getItem() instanceof PackagedItem)) {
-                    Block.popResource(world, pos, blockEntity.getOutputStack());
-                }
-                world.updateNeighbourForOutputSignal(pos, this);
-            }
-        } else {
-            boolean wasWaterlogged = state.getValue(WATERLOGGED);
-            boolean isWaterlogged = newState.getValue(WATERLOGGED);
-            if (wasWaterlogged != isWaterlogged) {
-                updateBlock(newState, world, pos);
-            }
-        }
-        super.onRemove(state, world, pos, newState, moved);
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
-
-    @Override
     public FluidState getFluidState(BlockState state) {
         return Boolean.TRUE.equals(state.getValue(WATERLOGGED)) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
     @Nullable
-    @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
         boolean isInWater = fluidState.getType() == Fluids.WATER;
         return this.defaultBlockState().setValue(WATERLOGGED, isInWater).setValue(HAS_WATER, isInWater);
     }
-    public BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState newState, LevelAccessor world, BlockPos pos,
-                                                BlockPos posFrom) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos posFrom, BlockState newState, net.minecraft.util.RandomSource random) {
         if (Boolean.TRUE.equals(state.getValue(WATERLOGGED))) {
-            world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
+            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
         }
         updateBlock(state, (Level) world,pos);
         return direction == Direction.DOWN && !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState()
                 : state;
     }
 
-    @Override
     public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
         updateBlock(state,world,pos);
         super.randomTick(state, world, pos, random);
     }
 
     private static void updateBlock(BlockState state, Level world, BlockPos pos) {
-        if (world.isClientSide){
+        if (world.isClientSide()){
             return;
         }
         if (world.getBlockEntity(pos) instanceof GlassBowlBlockEntity blockEntity){
@@ -183,17 +158,15 @@ public class GlassBowlBlock extends BaseEntityBlock implements SimpleWaterlogged
     }
 
     public static void destroyGlassBowl(Level world, BlockPos pos) {
-        world.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.4f, 1.6f + world.random.nextFloat() * 0.2f);
+        world.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.4f, 1.6f + world.getRandom().nextFloat() * 0.2f);
         world.destroyBlock(pos, true);
     }
-    @Override
     public void fallOn(Level world, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
-        if (!world.isClientSide && world.random.nextFloat() < fallDistance - 0.5f && entity instanceof LivingEntity && (entity instanceof Player || world.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) && entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight() > 0.512f) {
+        if (!world.isClientSide() && world.getRandom().nextFloat() < fallDistance - 0.5f && entity instanceof LivingEntity && (entity instanceof Player || true) && entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight() > 0.512f) {
             destroyGlassBowl(world, pos);
        }
         super.fallOn(world, state, pos, entity, fallDistance);
     }
-    @Override
     public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
         return world.getBlockState(pos.below()).isFaceSturdy(world, pos.below(), Direction.UP);
     }

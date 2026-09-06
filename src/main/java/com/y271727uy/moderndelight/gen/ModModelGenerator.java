@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.gen;
 
 import com.y271727uy.moderndelight.ModernDelightMain;
-import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 
@@ -11,7 +10,6 @@ import java.nio.file.Paths;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.UnaryOperator;
 
-@MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
 @SuppressWarnings("unused")
 public final class ModModelGenerator implements DataProvider {
@@ -23,7 +21,6 @@ public final class ModModelGenerator implements DataProvider {
 	private static final Path OUTPUT_BLOCKSTATES = Paths.get("src", "generated", "resources", "assets", "moderndelight", "blockstates");
 	private static final Path OUTPUT_MODELS = Paths.get("src", "generated", "resources", "assets", "moderndelight", "models");
 
-	@Override
 	public CompletableFuture<?> run(CachedOutput cachedOutput) {
 		return CompletableFuture.allOf(
 				LegacyJsonMirror.mirrorJsonTree(cachedOutput, BLOCKSTATES, OUTPUT_BLOCKSTATES, NAMESPACE_REWRITE),
@@ -31,7 +28,6 @@ public final class ModModelGenerator implements DataProvider {
 		);
 	}
 
-	@Override
 	public String getName() {
 		return ModernDelightMain.MOD_ID + " models";
 	}

@@ -29,38 +29,33 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nullable;
 
 public class OvenBlock extends Block implements EntityBlock {
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty OVEN_BURNING = BooleanProperty.create("oven_burning");
 
-    @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite())
                 .setValue(OVEN_BURNING, false);
     }
 
-    @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
-    @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, OVEN_BURNING);
     }
 
-    @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
@@ -70,46 +65,27 @@ public class OvenBlock extends Block implements EntityBlock {
     }
 
     @Nullable
-    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new OvenBlockEntity(pos, state);
     }
-
-    @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
-        if (state.getBlock() != newState.getBlock()){
-            BlockEntity blockEntity = world.getBlockEntity(pos);
-            if (blockEntity instanceof OvenBlockEntity ovenBE){
-                if (ovenBE.getExperience() != 0){
-                    ExperienceOrb xp =
-                            new ExperienceOrb(world,pos.getX(),pos.getY(),pos.getZ(),
-                                    ovenBE.getExperience());
-                    world.addFreshEntity(xp);
-                }
-                Containers.dropContents(world, pos, ovenBE);
-                world.updateNeighbourForOutputSignal(pos,this);
-            }
-        }
-        super.onRemove(state, world, pos, newState, moved);
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
-
-    @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!world.isClientSide){
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!world.isClientSide()){
             BlockEntity be = world.getBlockEntity(pos);
             if (be instanceof OvenBlockEntity ovenBE) {
                 if (MiscUtil.isPlayerHoldingCrowbar(player)){
                     ovenBE.use(state, world);
                     return InteractionResult.SUCCESS;
                 } else if (player instanceof ServerPlayer serverPlayer) {
-                    NetworkHooks.openScreen(serverPlayer, ovenBE, pos);
+                    serverPlayer.openMenu(ovenBE, pos);
                 }
             }
         }
         return InteractionResult.SUCCESS;
     }
 
-    @Override
     public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         if (state.getValue(OVEN_BURNING)){
             double d = (double)pos.getX() + 0.5;
@@ -135,7 +111,6 @@ public class OvenBlock extends Block implements EntityBlock {
     }
 
     @Nullable
-    @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.OVEN_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> ((OvenBlockEntity)blockEntity).tick(world1, pos, state1, (OvenBlockEntity)blockEntity));

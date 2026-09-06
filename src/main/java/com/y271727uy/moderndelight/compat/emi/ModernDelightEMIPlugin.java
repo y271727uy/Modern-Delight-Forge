@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.Blocks;
 @EmiEntrypoint
 public class ModernDelightEMIPlugin implements EmiPlugin {
 
-    @Override
     public void register(EmiRegistry registry) {
         registry.addCategory(EMIMixWithWaterRecipe.CATEGORY);
         registry.addCategory(EMIWhiskingRecipe.CATEGORY);
@@ -80,49 +79,49 @@ public class ModernDelightEMIPlugin implements EmiPlugin {
         registry.addRecipeHandler(ModScreenHandlers.OVEN_SCREEN_HANDLER.get(), new StandardMenuRecipeHandler<>(EMIBakingRecipe.CATEGORY, 5, 0, 1, 2, 3));
         registry.addRecipeHandler(ModScreenHandlers.ELECTRIC_STEAMER_SCREEN_HANDLER.get(), new StandardMenuRecipeHandler<>(EMISteamingElectricRecipe.CATEGORY, 12, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11));
 
-        RecipeManager manager = registry.getRecipeManager();
-        for (MixWithWaterRecipe recipe : manager.getAllRecipesFor(MixWithWaterRecipe.Type.INSTANCE)) {
-            registry.addRecipe(new EMIMixWithWaterRecipe(recipe));
+        RecipeManager manager = registry.getServer().getRecipeManager();
+        for (var holder : manager.getRecipes().stream().filter(h -> h.value().getType() == MixWithWaterRecipe.Type.INSTANCE).toList()) {
+            registry.addRecipe(new EMIMixWithWaterRecipe(holder));
         }
-        for (WhiskingRecipe recipe : manager.getAllRecipesFor(WhiskingRecipe.Type.INSTANCE)) {
-            registry.addRecipe(new EMIWhiskingRecipe(recipe));
+        for (var holder : manager.getRecipes().stream().filter(h -> h.value().getType() == WhiskingRecipe.Type.INSTANCE).toList()) {
+            registry.addRecipe(new EMIWhiskingRecipe(holder));
         }
-        for (AssemblyRecipe recipe : manager.getAllRecipesFor(AssemblyRecipe.Type.INSTANCE)) {
-            registry.addRecipe(new EMIAssemblyRecipe(recipe));
+        for (var holder : manager.getRecipes().stream().filter(h -> h.value().getType() == AssemblyRecipe.Type.INSTANCE).toList()) {
+            registry.addRecipe(new EMIAssemblyRecipe(holder));
         }
-        for (CampfireCookingRecipe recipe : manager.getAllRecipesFor(RecipeType.CAMPFIRE_COOKING)) {
-            registry.addRecipe(new EMIBakingTrayRecipe(recipe));
+        for (var holder : manager.getRecipes().stream().filter(h -> h.value().getType() == RecipeType.CAMPFIRE_COOKING).toList()) {
+            registry.addRecipe(new EMIBakingTrayRecipe(holder.value()));
         }
         registry.addRecipe(new EMIBiogasFermentationRecipe());
-        for (CuisineRecipe recipe : manager.getAllRecipesFor(CuisineRecipe.Type.INSTANCE)) {
-            registry.addRecipe(new EMICuisineRecipe(recipe));
+        for (var holder : manager.getRecipes().stream().filter(h -> h.value().getType() == CuisineRecipe.Type.INSTANCE).toList()) {
+            registry.addRecipe(new EMICuisineRecipe(holder));
         }
-        for (DeepFryingRecipe recipe : manager.getAllRecipesFor(DeepFryingRecipe.Type.INSTANCE)) {
-            registry.addRecipe(new EMIDeepFryingRecipe(recipe));
+        for (var holder : manager.getRecipes().stream().filter(h -> h.value().getType() == DeepFryingRecipe.Type.INSTANCE).toList()) {
+            registry.addRecipe(new EMIDeepFryingRecipe(holder));
         }
-        for (FreezingRecipe recipe : manager.getAllRecipesFor(FreezingRecipe.Type.INSTANCE)) {
-            registry.addRecipe(new EMIFreezingRecipe(recipe));
+        for (var holder : manager.getRecipes().stream().filter(h -> h.value().getType() == FreezingRecipe.Type.INSTANCE).toList()) {
+            registry.addRecipe(new EMIFreezingRecipe(holder));
         }
-        for (BakingRecipe recipe : manager.getAllRecipesFor(BakingRecipe.Type.INSTANCE)) {
-            registry.addRecipe(new EMIBakingRecipe(recipe));
+        for (var holder : manager.getRecipes().stream().filter(h -> h.value().getType() == BakingRecipe.Type.INSTANCE).toList()) {
+            registry.addRecipe(new EMIBakingRecipe(holder));
         }
         registry.addRecipe(new EMIPizzaRecipe());
-        for (SteamingRecipe recipe : manager.getAllRecipesFor(SteamingRecipe.Type.INSTANCE)) {
-            registry.addRecipe(new EMISteamingRecipe(recipe));
-            registry.addRecipe(new EMISteamingElectricRecipe(recipe));
+        for (var holder : manager.getRecipes().stream().filter(h -> h.value().getType() == SteamingRecipe.Type.INSTANCE).toList()) {
+            registry.addRecipe(new EMISteamingRecipe(holder));
+            registry.addRecipe(new EMISteamingElectricRecipe(holder));
         }
         registry.addRecipe(new EMIAdvanceFurnaceRecipe());
         registry.addRecipe(new EMIOvenRecipe());
-        for (SqueezeRecipe recipe : manager.getAllRecipesFor(SqueezeRecipe.Type.INSTANCE)) {
-            registry.addRecipe(new EMIWoodenBasinRecipe(recipe));
+        for (var holder : manager.getRecipes().stream().filter(h -> h.value().getType() == SqueezeRecipe.Type.INSTANCE).toList()) {
+            registry.addRecipe(new EMIWoodenBasinRecipe(holder));
         }
         registry.addRecipe(new EMIIceCreamRecipe());
-        for (JuiceExtractingRecipe recipe : manager.getAllRecipesFor(JuiceExtractingRecipe.Type.INSTANCE)) {
-            registry.addRecipe(new EMIJuiceExtractingRecipe(recipe));
+        for (var holder : manager.getRecipes().stream().filter(h -> h.value().getType() == JuiceExtractingRecipe.Type.INSTANCE).toList()) {
+            registry.addRecipe(new EMIJuiceExtractingRecipe(holder));
         }
         registry.addRecipe(new EMIInstantNoodlesMakingRecipe());
-        for (GrindingRecipe recipe : manager.getAllRecipesFor(GrindingRecipe.Type.INSTANCE)) {
-            registry.addRecipe(new EMIGrindingRecipe(recipe));
+        for (var holder : manager.getRecipes().stream().filter(h -> h.value().getType() == GrindingRecipe.Type.INSTANCE).toList()) {
+            registry.addRecipe(new EMIGrindingRecipe(holder));
         }
     }
 }

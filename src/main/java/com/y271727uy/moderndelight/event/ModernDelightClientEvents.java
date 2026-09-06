@@ -1,21 +1,24 @@
 package com.y271727uy.moderndelight.event;
 
+
+import net.minecraft.core.registries.Registries;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.item.food.SeasoningItem;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = ModernDelightMain.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+@EventBusSubscriber(modid = ModernDelightMain.MOD_ID, value = Dist.CLIENT)
 public final class ModernDelightClientEvents {
     private ModernDelightClientEvents() {
     }
@@ -23,7 +26,7 @@ public final class ModernDelightClientEvents {
     @SubscribeEvent
     public static void onItemTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
-        CompoundTag nbt = stack.getTagElement("modern_delight_seasoning");
+        CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.getElement(stack, "modern_delight_seasoning");
         if (nbt == null) {
             return;
         }
@@ -34,12 +37,12 @@ public final class ModernDelightClientEvents {
                 continue;
             }
 
-            String registerKey = nbt.getString("seasoning_" + i);
+            String registerKey = nbt.getStringOr("seasoning_" + i, "");
             if (registerKey.isEmpty()) {
                 continue;
             }
 
-            ResourceLocation id = ResourceLocation.tryParse(registerKey);
+            Identifier id = Identifier.tryParse(registerKey);
             if (id == null) {
                 continue;
             }

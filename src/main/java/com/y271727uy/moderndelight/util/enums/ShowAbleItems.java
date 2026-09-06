@@ -1,9 +1,11 @@
 package com.y271727uy.moderndelight.util.enums;
 
-import net.minecraft.resources.ResourceLocation;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.StringRepresentable;
 
 public enum ShowAbleItems implements StringRepresentable {
@@ -20,19 +22,19 @@ public enum ShowAbleItems implements StringRepresentable {
     ENCHANTED_GOLDEN_APPLE("enchanted_golden_apple",getKey(Items.ENCHANTED_GOLDEN_APPLE));
 
     final String name;
-    final ResourceLocation id;
+    final Identifier id;
     
-    ShowAbleItems(String name, ResourceLocation id) {
+    ShowAbleItems(String name, Identifier id) {
         this.name = name;
         this.id = id;
     }
     
-    public static ResourceLocation getKey(Item item){
-        return ForgeRegistries.ITEMS.getKey(item);
+    public static Identifier getKey(Item item){
+        return BuiltInRegistries.ITEM.getKey(item);
     }
     
     public static ShowAbleItems getValue(Item item){
-        ResourceLocation identifier = ForgeRegistries.ITEMS.getKey(item);
+        Identifier identifier = BuiltInRegistries.ITEM.getKey(item);
         for (ShowAbleItems showAbleItems : ShowAbleItems.values()){
             if (showAbleItems.id.toString().equals(identifier.toString())){
                 return showAbleItems;
@@ -41,12 +43,10 @@ public enum ShowAbleItems implements StringRepresentable {
         return EMPTY;
     }
 
-    @Override
     public String toString() {
         return name;
     }
 
-    @Override
     public String getSerializedName() {
         return name;
     }

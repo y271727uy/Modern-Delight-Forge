@@ -14,7 +14,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.ForgeHooks;
+import net.neoforged.neoforge.common.CommonHooks;
 
 public class OvenScreenHandler extends AbstractContainerMenu {
     private final Container inventory;
@@ -70,7 +70,6 @@ public class OvenScreenHandler extends AbstractContainerMenu {
         return progress > 0 && result == 0 ? 1 : result;
     }
 
-    @Override
     public ItemStack quickMoveStack(Player player, int invSlot) {
         ItemStack newStack = ItemStack.EMPTY;
         Slot slot = this.slots.get(invSlot);
@@ -81,7 +80,7 @@ public class OvenScreenHandler extends AbstractContainerMenu {
                 if (!this.moveItemStackTo(originalStack, this.inventory.getContainerSize(), this.slots.size(), true)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (ForgeHooks.getBurnTime(originalStack, null) > 0){
+            } else if (originalStack.getBurnTime(null, null) > 0){
                 if (!this.moveItemStackTo(originalStack, 4, 5, false)) {
                     return ItemStack.EMPTY;
                 }
@@ -99,7 +98,6 @@ public class OvenScreenHandler extends AbstractContainerMenu {
         return newStack;
     }
 
-    @Override
     public boolean stillValid(Player player) {
         BlockPos pos = blockEntity.getBlockPos();
         Vec3 v = Vec3.atCenterOf(pos);

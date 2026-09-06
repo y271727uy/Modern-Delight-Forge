@@ -1,10 +1,10 @@
 package com.y271727uy.moderndelight.block.power.alternator.thermal_power;
 
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import software.bernie.geckolib.renderer.GeoBlockRenderer;
+import com.geckolib.renderer.GeoBlockRenderer;
 
-public class SterlingEngineBlockEntityRender extends GeoBlockRenderer<SterlingEngineBlockEntity> {
+public class SterlingEngineBlockEntityRender extends GeoBlockRenderer<SterlingEngineBlockEntity, net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> {
     public SterlingEngineBlockEntityRender(BlockEntityRendererProvider.Context context) {
-        super(new SterlingEngineBlockEntityModel());
+        super(context, new SterlingEngineBlockEntityModel());
     }
 }

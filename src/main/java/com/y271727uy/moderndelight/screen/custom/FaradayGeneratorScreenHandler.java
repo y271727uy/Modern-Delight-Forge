@@ -36,7 +36,6 @@ public class FaradayGeneratorScreenHandler extends AbstractContainerMenu {
     public int getChecked(){
         return this.propertyDelegate.get(0);
     }
-    @Override
     public ItemStack quickMoveStack(Player player, int slot) {
         ItemStack itemStack = ItemStack.EMPTY;
         Slot slot2 = this.slots.get(slot);
@@ -62,7 +61,6 @@ public class FaradayGeneratorScreenHandler extends AbstractContainerMenu {
         return itemStack;
     }
 
-    @Override
     public boolean stillValid(Player player) {
         BlockPos pos = blockEntity.getBlockPos();
         Vec3 v = Vec3.atCenterOf(pos);

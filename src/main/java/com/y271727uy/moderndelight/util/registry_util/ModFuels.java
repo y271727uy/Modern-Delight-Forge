@@ -3,11 +3,12 @@ package com.y271727uy.moderndelight.util.registry_util;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.item.ModItems;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = ModernDelightMain.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = ModernDelightMain.MOD_ID)
 public class ModFuels {
     public static void registerFuels(){
         ModernDelightMain.LOGGER.info("Registering Mod Fuels for " + ModernDelightMain.MOD_ID);

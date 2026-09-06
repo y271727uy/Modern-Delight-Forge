@@ -19,46 +19,43 @@ import javax.annotation.Nullable;
 
 public class BurningGasCookingStoveBlock extends AbstractGasCookingStoveBlock {
     public BurningGasCookingStoveBlock() {
-        super(Properties.copy(Blocks.IRON_BLOCK).lightLevel(state -> 12).noOcclusion());
+        super(Properties.ofFullCopy(Blocks.IRON_BLOCK).lightLevel(state -> 12).noOcclusion());
     }
     
-    @Override
     public void animateTick(BlockState state, Level world, BlockPos pos, net.minecraft.util.RandomSource random) {
         for(int i = 0; i < 3; ++i) {
-            double d = (double)pos.getX() + world.random.nextDouble();
-            double e = (double)pos.getY() +  world.random.nextDouble() * 0.5 + 1;
-            double f = (double)pos.getZ() +  world.random.nextDouble();
+            double d = (double)pos.getX() + world.getRandom().nextDouble();
+            double e = (double)pos.getY() +  world.getRandom().nextDouble() * 0.5 + 1;
+            double f = (double)pos.getZ() +  world.getRandom().nextDouble();
             world.addParticle(ParticleTypes.LARGE_SMOKE, d, e, f, 0.0, 0.0, 0.0);
             world.addParticle(ParticleTypes.FLAME, d, e, f, 0.0, 0.0, 0.0);
         }
         if (world.getBlockState(pos.above()).getBlock() instanceof LayeredCauldronBlock){
             for (int i = 0;i < 3; ++i){
-                double d = (double)pos.getX() + world.random.nextDouble();
-                double e = (double)pos.getY() +  world.random.nextDouble() * 0.5 + 2;
-                double f = (double)pos.getZ() +  world.random.nextDouble();
-                world.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, d, e, f, -0.0625 + world.random.nextDouble()/8, world.random.nextDouble()/4, -0.0625 + world.random.nextDouble()/8);
+                double d = (double)pos.getX() + world.getRandom().nextDouble();
+                double e = (double)pos.getY() +  world.getRandom().nextDouble() * 0.5 + 2;
+                double f = (double)pos.getZ() +  world.getRandom().nextDouble();
+                world.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, d, e, f, -0.0625 + world.getRandom().nextDouble()/8, world.getRandom().nextDouble()/4, -0.0625 + world.getRandom().nextDouble()/8);
             }
         }
     }
     
-    @Override
     public void stepOn(Level world, BlockPos pos, BlockState state, Entity entity) {
         if (!entity.fireImmune()) {
-            entity.setSecondsOnFire(entity.getRemainingFireTicks() + 2);
+            entity.igniteForSeconds(entity.getRemainingFireTicks() + 2);
             if (entity.getRemainingFireTicks() == 0) {
-                entity.setSecondsOnFire(10);
+                entity.igniteForSeconds(10);
             }
         }
         entity.hurt(ModDamageTypes.of(world,ModDamageTypes.TURNED_TO_ASHES), 2);
         super.stepOn(world, pos, state, entity);
     }
     
-    @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!world.isClientSide){
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!world.isClientSide()){
             world.playSound(null, pos.getX() + .5f, pos.getY() + .5f, pos.getZ() + .5f,
                     net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH, net.minecraft.sounds.SoundSource.BLOCKS,
-                    1.2f, world.random.nextFloat()+0.5f);
+                    1.2f, world.getRandom().nextFloat()+0.5f);
             if (state.getValue(HAS_BRACKET)){
                 world.setBlock(pos, ModBlocks.GAS_COOKING_STOVE.get().defaultBlockState().setValue(GasCookingStoveBlock.HAS_BRACKET,true), 3);
             } else {
@@ -69,14 +66,12 @@ public class BurningGasCookingStoveBlock extends AbstractGasCookingStoveBlock {
     }
 
     @Nullable
-    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BurningGasCookingStoveBlockEntity(pos, state);
     }
 
 
     @Nullable
-    @Override
     public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level world, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.BURNING_GAS_COOKING_STOVE_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> ((BurningGasCookingStoveBlockEntity)blockEntity).tick(world1, pos, state1));

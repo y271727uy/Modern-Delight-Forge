@@ -9,59 +9,53 @@ import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import javax.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class EMIWhiskingRecipe implements EmiRecipe {
-    public static final ResourceLocation TEXTURE = new ResourceLocation(ModernDelightMain.MOD_ID, "textures/gui/compats/glass_bowl.png");
+    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/glass_bowl.png");
     public static final EmiStack WORKSTATION = EmiStack.of(ModBlocks.GLASS_BOWL.get());
     public static final EmiRecipeCategory CATEGORY
-            = new EmiRecipeCategory(new ResourceLocation(ModernDelightMain.MOD_ID, "whisking"), WORKSTATION);
-    private final ResourceLocation id;
+            = new EmiRecipeCategory(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "whisking"), WORKSTATION);
+    private final Identifier id;
     private final List<EmiIngredient> input;
     private final List<EmiStack> output;
 
-    public EMIWhiskingRecipe(WhiskingRecipe recipe) {
-        this.id = recipe.getId();
+    public EMIWhiskingRecipe(net.minecraft.world.item.crafting.RecipeHolder<WhiskingRecipe> holder) {
+        WhiskingRecipe recipe = holder.value();
+        this.id = holder.id();
         List<EmiIngredient> lists = new ArrayList<>(List.of(EmiIngredient.of(recipe.getIngredients().get(0))));
-        lists.add(EmiIngredient.of(TagKeys.WHISKS));
+        lists.add(EmiIngredient.of(net.minecraft.world.item.Items.AIR));
         this.input = lists;
-        this.output = List.of(EmiStack.of(recipe.getResultItem(null)));
+        this.output = List.of(EmiStack.of(recipe.getOutput()));
     }
-    @Override
     public EmiRecipeCategory getCategory() {
         return CATEGORY;
     }
 
-    @Override
-    public @Nullable ResourceLocation getId() {
+    public @Nullable Identifier getId() {
         return id;
     }
 
-    @Override
     public List<EmiIngredient> getInputs() {
         return input;
     }
 
-    @Override
     public List<EmiStack> getOutputs() {
         return output;
     }
 
-    @Override
     public int getDisplayWidth() {
         return 150;
     }
 
-    @Override
     public int getDisplayHeight() {
         return 55;
     }
 
-    @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.addTexture(TEXTURE, 27, 5 ,69,47,26,4);
 

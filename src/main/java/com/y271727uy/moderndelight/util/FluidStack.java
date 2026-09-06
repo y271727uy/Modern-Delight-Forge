@@ -7,16 +7,16 @@ import net.minecraft.world.level.material.Fluid;
  * Originally by Flandre923
  **/
 public class FluidStack {
-    public net.minecraftforge.fluids.FluidStack stack;
+    public net.neoforged.neoforge.fluids.FluidStack stack;
     public long amount_droplets;
 
-    public FluidStack(net.minecraftforge.fluids.FluidStack stack, long amount_droplets){
+    public FluidStack(net.neoforged.neoforge.fluids.FluidStack stack, long amount_droplets){
         this.stack = stack;
         this.amount_droplets = amount_droplets;
     }
 
     public FluidStack(FluidVariant variant, long amount_droplets) {
-        this(new net.minecraftforge.fluids.FluidStack(variant.getFluid(), (int) convertDropletsToMb(amount_droplets)), amount_droplets);
+        this(new net.neoforged.neoforge.fluids.FluidStack(variant.getFluid(), (int) convertDropletsToMb(amount_droplets)), amount_droplets);
     }
 
     public Fluid getFluid() {
@@ -27,7 +27,7 @@ public class FluidStack {
         return FluidVariant.of(stack.getFluid());
     }
 
-    public void setFluidVariant(net.minecraftforge.fluids.FluidStack stack) {
+    public void setFluidVariant(net.neoforged.neoforge.fluids.FluidStack stack) {
         this.stack = stack;
     }
 

@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.block.food.pizza;
 
+
+import net.minecraft.world.level.ScheduledTickAccess;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.item.ModItems;
 import com.y271727uy.moderndelight.tag.TagKeys;
@@ -46,12 +48,10 @@ public class WheatDoughBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any().setValue(CRAFT_STATE, 0));
     }
 
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(CRAFT_STATE);
     }
 
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return switch (state.getValue(CRAFT_STATE)) {
             case 1 -> SHAPE_1;
@@ -61,42 +61,39 @@ public class WheatDoughBlock extends Block {
         };
     }
 
-    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return getShape(state, world, pos, context);
     }
 
-    @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (level.isClientSide) {
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
 
-        ItemStack handStack = player.getItemInHand(hand);
+        ItemStack handStack = player.getMainHandItem();
         Item item = handStack.getItem();
         int currentState = state.getValue(CRAFT_STATE);
 
         if (isKneadingStick(item) && currentState < 3) {
-            if (level.random.nextDouble() < 0.4D) {
+            if (level.getRandom().nextDouble() < 0.4D) {
                 level.setBlock(pos, state.setValue(CRAFT_STATE, currentState + 1), 3);
             }
-            handStack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
-            level.playSound(null, pos, SoundEvents.HONEY_BLOCK_BREAK, SoundSource.BLOCKS, 1.0F, level.random.nextFloat() + 0.1F);
+            handStack.hurtAndBreak(1, player, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+            level.playSound(null, pos, SoundEvents.HONEY_BLOCK_BREAK, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() + 0.1F);
             return InteractionResult.SUCCESS;
         }
 
         if (currentState == 3) {
             if (handStack.is(ModItems.CHEESE.get())) {
                 handStack.shrink(1);
-                level.playSound(null, pos, SoundEvents.HONEY_BLOCK_PLACE, SoundSource.BLOCKS, 1.0F, level.random.nextFloat() + 0.1F);
+                level.playSound(null, pos, SoundEvents.HONEY_BLOCK_PLACE, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() + 0.1F);
                 level.setBlock(pos, ModBlocks.PIZZA_WIP.get().defaultBlockState(), 3);
             } else {
-                player.displayClientMessage(Component.translatable(NEED_CHEESE), true);
+                player.sendSystemMessage(Component.translatable(NEED_CHEESE));
             }
             return InteractionResult.SUCCESS;
         }
@@ -108,14 +105,12 @@ public class WheatDoughBlock extends Block {
         return new ItemStack(item).is(TagKeys.KNEADING_STICKS);
     }
 
-    @Override
     public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
         return world.getBlockState(pos.below()).isFaceSturdy(world, pos.below(), Direction.UP);
     }
 
-    @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
         return direction == Direction.DOWN && !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState()
-                : super.updateShape(state, direction, neighborState, world, pos, neighborPos);
+                : super.updateShape(state, world, ticks, pos, direction, neighborPos, neighborState, random);
     }
 }

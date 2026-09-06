@@ -31,7 +31,6 @@ public class BiogasDigesterControllerBlockEntity extends BlockEntity implements 
     public BiogasDigesterControllerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.BIOGAS_DIGESTER_CONTROLLER_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 return switch (index) {
                     case 0 -> BiogasDigesterControllerBlockEntity.this.checked;
@@ -42,22 +41,19 @@ public class BiogasDigesterControllerBlockEntity extends BlockEntity implements 
                 };
             }
 
-            @Override
             public void set(int index, int value) {
             }
 
-            @Override
             public int getCount() {
                 return 4;
             }
         };
     }
 
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        nbt.putInt("biogas_digester_controller.gasValue", gasValue);
-        nbt.putInt("biogas_digester_controller.maxGasValue", maxGasValue);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("biogas_digester_controller.gasValue", gasValue);
+        output.putInt("biogas_digester_controller.maxGasValue", maxGasValue);
     }
 
     public boolean isChecked() {
@@ -84,25 +80,21 @@ public class BiogasDigesterControllerBlockEntity extends BlockEntity implements 
         return size;
     }
 
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        gasValue = nbt.getInt("biogas_digester_controller.gasValue");
-        maxGasValue = nbt.getInt("biogas_digester_controller.maxGasValue");
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+        gasValue = input.getIntOr("biogas_digester_controller.gasValue", 0);
+        maxGasValue = input.getIntOr("biogas_digester_controller.maxGasValue", 0);
     }
 
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
-    @Override
     public Component getDisplayName() {
         return ModBlocks.BIOGAS_DIGESTER_CONTROLLER.get().getName();
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new BiogasDigesterControllerScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
     }
@@ -110,7 +102,7 @@ public class BiogasDigesterControllerBlockEntity extends BlockEntity implements 
     private int time = 60;
 
     public void tick(Level world, BlockPos pos) {
-        if (world.isClientSide) {
+        if (world.isClientSide()) {
             return;
         }
         time--;

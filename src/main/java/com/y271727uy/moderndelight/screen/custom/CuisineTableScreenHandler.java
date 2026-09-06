@@ -36,12 +36,10 @@ public class CuisineTableScreenHandler extends AbstractContainerMenu {
         this.addSlot(new Slot(inventory, 0, 24, 49));
         this.addSlot(new Slot(inventory, 1, 24, 28));
         this.addSlot(new Slot(inventory, 2, 136, 49) {
-            @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
             }
 
-            @Override
             public void onTake(Player player, ItemStack stack) {
                 consumeInputs(player);
                 super.onTake(player, stack);
@@ -56,7 +54,6 @@ public class CuisineTableScreenHandler extends AbstractContainerMenu {
         com.y271727uy.moderndelight.networking.packet.UpdateInventoryC2SPacket.send(this.blockEntity.getBlockPos(), stack);
     }
     
-    @Override
     public ItemStack quickMoveStack(Player player, int invSlot) {
         ItemStack newStack = ItemStack.EMPTY;
         Slot slot = this.slots.get(invSlot);
@@ -64,7 +61,7 @@ public class CuisineTableScreenHandler extends AbstractContainerMenu {
             ItemStack originalStack = slot.getItem();
             newStack = originalStack.copy();
             if (invSlot == 2) {
-                originalStack.getItem().onCraftedBy(originalStack, player.level(), player);
+                originalStack.getItem().onCraftedBy(originalStack, player);
                 if (!this.moveItemStackTo(originalStack, 3, this.slots.size(), true)) {
                     return ItemStack.EMPTY;
                 }
@@ -102,7 +99,7 @@ public class CuisineTableScreenHandler extends AbstractContainerMenu {
                 this.inventory.setItem(1, tool);
             } else {
                 this.inventory.setItem(1, ItemStack.EMPTY);
-                level.playSound(null, pos, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos, SoundEvents.ITEM_BREAK.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }
         } else {
             this.inventory.removeItem(1, 1);
@@ -111,16 +108,14 @@ public class CuisineTableScreenHandler extends AbstractContainerMenu {
         level.playSound(null, pos, ModSounds.ITEM_STONE_MORTAR_WORKING.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 
-    @Override
     public void removed(Player player) {
-        if (!player.level().isClientSide && player.level().getBlockEntity(this.blockEntity.getBlockPos()) instanceof CuisineTableBlockEntity entity) {
+        if (!player.level().isClientSide() && player.level().getBlockEntity(this.blockEntity.getBlockPos()) instanceof CuisineTableBlockEntity entity) {
             entity.setItem(2, ItemStack.EMPTY);
             entity.setCanOpen(true);
         }
         super.removed(player);
     }
 
-    @Override
     public boolean stillValid(Player player) {
         BlockPos pos = blockEntity.getBlockPos();
         Vec3 v = Vec3.atCenterOf(pos);

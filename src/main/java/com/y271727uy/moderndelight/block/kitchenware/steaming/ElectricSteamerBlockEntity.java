@@ -37,7 +37,6 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
     public ElectricSteamerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ELECTRIC_STEAMER_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 if (index>=0 && index <= 11){
                     return ElectricSteamerBlockEntity.this.progresses[index];
@@ -53,10 +52,8 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
                 }
             }
 
-            @Override
             public void set(int index, int value) {}
 
-            @Override
             public int getCount() {
                 return 27;
             }
@@ -70,16 +67,13 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
     private int steam = 0;
     private int steamProgress = 0;
     public final SingleVariantStorage<FluidVariant> fluidStorage = new SingleVariantStorage<>() {
-        @Override
         protected FluidVariant getBlankVariant() {
             return FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER);
         }
 
-        @Override
         protected long getCapacity(FluidVariant variant) {
             return FluidConstants.BUCKET;
         }
-        @Override
         protected void onFinalCommit() {
             setChanged();
         }
@@ -89,86 +83,49 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
     public static final int MAX_WATER_OR_STEAM = 1000;
     public static final int WATER_SLOT = 12;
     
-    @Override
     public int getContainerSize() {
         return inventory.size();
     }
 
-    @Override
     public boolean isEmpty() {
         for(ItemStack stack : inventory) if(!stack.isEmpty()) return false;
         return true;
     }
 
-    @Override
     public ItemStack getItem(int slot) {
         return inventory.get(slot);
     }
 
-    @Override
     public ItemStack removeItem(int slot, int amount) {
         return ContainerHelper.removeItem(inventory, slot, amount);
     }
 
-    @Override
     public ItemStack removeItemNoUpdate(int slot) {
         return ContainerHelper.takeItem(inventory, slot);
     }
 
-    @Override
     public void setItem(int slot, ItemStack stack) {
         inventory.set(slot, stack);
         setChanged();
     }
 
-    @Override
     public boolean stillValid(Player player) {
         return net.minecraft.world.Container.stillValidBlockEntity(this, player);
     }
 
-    @Override
     public void clearContent() {
         inventory.clear();
         setChanged();
     }
-    
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        ContainerHelper.saveAllItems(nbt, inventory);
-        nbt.putInt("electric_steamer.cachedPower",cachedPower);
-        nbt.putIntArray("electric_steamer.progresses",progresses);
-        nbt.put("electric_steamer.fluid_variant",fluidStorage.variant.toNbt());
-        nbt.putLong("electric_steamer.fluid_amount",fluidStorage.amount);
-        nbt.putInt("electric_steamer.steam",steam);
-        nbt.putInt("electric_steamer.steamProgress",steamProgress);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
     }
-    
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        this.inventory.clear();
-        ContainerHelper.loadAllItems(nbt, inventory);
-        cachedPower = nbt.getInt("electric_steamer.cachedPower");
-        int[] temp = nbt.getIntArray("electric_steamer.progresses");
-        int max = progresses.length;
-        if (temp.length < max){
-            max = temp.length;
-        }
-        System.arraycopy(temp, 0, progresses, 0, max);
-        fluidStorage.variant = FluidVariant.fromNbt((CompoundTag) nbt.get("electric_steamer.fluid_variant"));
-        fluidStorage.amount = nbt.getLong("electric_steamer.fluid_amount");
-        steam = nbt.getInt("electric_steamer.steam");
-        steamProgress = nbt.getInt("electric_steamer.steamProgress");
-    }
-    
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
     
     public void tick(Level world, BlockPos pos, BlockState state) {
-        if (world.isClientSide){
+        if (world.isClientSide()){
             return;
         }
         if (fluidStorage.variant.getFluid() == net.minecraft.world.level.material.Fluids.WATER){
@@ -203,8 +160,8 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
             if (steam > 5){
                 for (int i = 0; i < 12; i++){
                     SimpleContainer inventory = new SimpleContainer(this.getItem(i));
-                    Optional<SteamingRecipe> match = Objects.requireNonNull(this.getLevel()).getRecipeManager()
-                            .getRecipeFor(SteamingRecipe.Type.INSTANCE, inventory,this.getLevel());
+                    Optional<SteamingRecipe> match = Objects.requireNonNull(this.getLevel()).getServer().getRecipeManager()
+                            .getRecipeFor(SteamingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inventory), this.getLevel()).map(net.minecraft.world.item.crafting.RecipeHolder::value);
                     if (match.isPresent()){
                         int maxProgress = match.get().getMaxProgress();
                         int count = this.getItem(i).getCount();
@@ -219,7 +176,7 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
                         } else {
                             this.progresses[i] = 0;
                             this.maxProgresses[i] = 0;
-                            this.setItem(i,new ItemStack(match.get().getResultItem(null).getItem(),count));
+                            this.setItem(i,new ItemStack(match.get().getOutput().getItem(),count));
                         }
                     } else {
                         this.progresses[i] = 0;
@@ -231,7 +188,6 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
         }
     }
 
-    @Override
     public void setChanged() {
         ItemStackSyncS2CPacket.send(worldPosition,getItems(),level);
         super.setChanged();
@@ -248,17 +204,14 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
         } else return false;
     }
 
-    @Override
     public long getConsumedValue() {
         return 10;
     }
 
-    @Override
     public boolean isWorking() {
         return true;
     }
 
-    @Override
     public void energize() {
         cachedPower = 60;
     }
@@ -267,13 +220,11 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
         return inventory;
     }
 
-    @Override
     public Component getDisplayName() {
         return Component.literal(" ");
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new ElectricSteamerScreenHandler(syncId,playerInventory,this,propertyDelegate);
     }

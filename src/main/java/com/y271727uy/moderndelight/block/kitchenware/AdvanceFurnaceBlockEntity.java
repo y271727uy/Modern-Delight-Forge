@@ -26,12 +26,9 @@ import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.wrapper.SidedInvWrapper;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -65,7 +62,6 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
     public AdvanceFurnaceBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ADVANCE_FURNACE_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 return switch (index) {
                     case 0 -> AdvanceFurnaceBlockEntity.this.progress_1;
@@ -80,7 +76,6 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
                 };
             }
 
-            @Override
             public void set(int index, int value) {
                 switch (index) {
                     case 0 -> AdvanceFurnaceBlockEntity.this.progress_1 = value;
@@ -94,50 +89,44 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
                 }
             }
 
-            @Override
             public int getCount() {
                 return 8;
             }
         };
     }
 
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        ContainerHelper.loadAllItems(nbt, inventory);
-        progress_1 = nbt.getInt("advance_furnace.progress_1");
-        progress_2 = nbt.getInt("advance_furnace.progress_2");
-        progress_3 = nbt.getInt("advance_furnace.progress_3");
-        progress_4 = nbt.getInt("advance_furnace.progress_4");
-        burnTime = nbt.getInt("advance_furnace.burnTime");
-        maxBurnTime = nbt.getInt("advance_furnace.maxBurnTime");
-        experience = nbt.getInt("advance_furnace.experience");
-        cachedBurnTime = nbt.getInt("advance_furnace.cachedBurnTime");
-        cachedMaxBurnTime = nbt.getInt("advance_furnace.cachedMaxBurnTime");
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+        
+        progress_2 = input.getIntOr("advance_furnace.progress_2", 0);
+        progress_3 = input.getIntOr("advance_furnace.progress_3", 0);
+        progress_4 = input.getIntOr("advance_furnace.progress_4", 0);
+        burnTime = input.getIntOr("advance_furnace.burnTime", 0);
+        maxBurnTime = input.getIntOr("advance_furnace.maxBurnTime", 0);
+        experience = input.getIntOr("advance_furnace.experience", 0);
+        cachedBurnTime = input.getIntOr("advance_furnace.cachedBurnTime", 0);
+        cachedMaxBurnTime = input.getIntOr("advance_furnace.cachedMaxBurnTime", 0);
     }
 
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        ContainerHelper.saveAllItems(nbt, inventory);
-        nbt.putInt("advance_furnace.progress_1", progress_1);
-        nbt.putInt("advance_furnace.progress_2", progress_2);
-        nbt.putInt("advance_furnace.progress_3", progress_3);
-        nbt.putInt("advance_furnace.progress_4", progress_4);
-        nbt.putInt("advance_furnace.burnTime", burnTime);
-        nbt.putInt("advance_furnace.maxBurnTime", maxBurnTime);
-        nbt.putInt("advance_furnace.experience", experience);
-        nbt.putInt("advance_furnace.cachedBurnTime", cachedBurnTime);
-        nbt.putInt("advance_furnace.cachedMaxBurnTime", cachedMaxBurnTime);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+        ContainerHelper.saveAllItems(output, inventory);
+        output.putInt("advance_furnace.progress_1", progress_1);
+        output.putInt("advance_furnace.progress_2", progress_2);
+        output.putInt("advance_furnace.progress_3", progress_3);
+        output.putInt("advance_furnace.progress_4", progress_4);
+        output.putInt("advance_furnace.burnTime", burnTime);
+        output.putInt("advance_furnace.maxBurnTime", maxBurnTime);
+        output.putInt("advance_furnace.experience", experience);
+        output.putInt("advance_furnace.cachedBurnTime", cachedBurnTime);
+        output.putInt("advance_furnace.cachedMaxBurnTime", cachedMaxBurnTime);
     }
 
-    @Override
     public Component getDisplayName() {
         return Component.translatable(ADVANCE_FURNACE_NAME);
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new AdvanceFurnaceScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
     }
@@ -146,7 +135,7 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
     private boolean alwaysBurning = false;
 
     public static void tick(Level world, BlockPos pos, BlockState state, AdvanceFurnaceBlockEntity entity) {
-        if (world.isClientSide) {
+        if (world.isClientSide()) {
             return;
         }
         entity.tickCounter--;
@@ -234,12 +223,12 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
     }
 
     public static boolean canUseAsFuel(ItemStack stack) {
-        return ForgeHooks.getBurnTime(stack, null) > 0;
+        return stack.getBurnTime(null, null) > 0;
     }
 
     private int getFuelTime(ItemStack fuel) {
         if (fuel.isEmpty()) return 0;
-        return ForgeHooks.getBurnTime(fuel, null);
+        return fuel.getBurnTime(null, null);
     }
 
     private boolean isFuelBurning() {
@@ -257,13 +246,13 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
 
     private void craftItem(AdvanceFurnaceBlockEntity entity, int inputSlot, int outputSlot) {
         ItemStack input = entity.getItem(inputSlot);
-        Optional<SmeltingRecipe> match = Objects.requireNonNull(entity.level).getRecipeManager()
-                .getRecipeFor(RecipeType.SMELTING, new net.minecraft.world.SimpleContainer(input), entity.level);
+        Optional<SmeltingRecipe> match = Objects.requireNonNull(entity.level).getServer().getRecipeManager()
+                .getRecipeFor(RecipeType.SMELTING, new net.minecraft.world.item.crafting.SingleRecipeInput(input), entity.level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         
         if (match.isPresent()) {
             SmeltingRecipe recipe = match.get();
-            experience += (int) (recipe.getExperience() * 10);
-            ItemStack result = recipe.assemble(new net.minecraft.world.SimpleContainer(input), entity.level.registryAccess());
+            experience += 0;
+            ItemStack result = recipe.assemble(new net.minecraft.world.item.crafting.SingleRecipeInput(input));
             ItemStack currentOutput = getItem(outputSlot);
             if (currentOutput.isEmpty()) {
                 setItem(outputSlot, result.copy());
@@ -318,11 +307,11 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
     private boolean hasRecipe(AdvanceFurnaceBlockEntity entity, int inputSlot, int outputSlot) {
         ItemStack input = entity.getItem(inputSlot);
         if (input.isEmpty()) return false;
-        Optional<SmeltingRecipe> match = Objects.requireNonNull(entity.level).getRecipeManager()
-                .getRecipeFor(RecipeType.SMELTING, new net.minecraft.world.SimpleContainer(input), entity.level);
+        Optional<SmeltingRecipe> match = Objects.requireNonNull(entity.level).getServer().getRecipeManager()
+                .getRecipeFor(RecipeType.SMELTING, new net.minecraft.world.item.crafting.SingleRecipeInput(input), entity.level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         
         if (match.isPresent()) {
-            ItemStack output = match.get().assemble(new net.minecraft.world.SimpleContainer(input), entity.level.registryAccess());
+            ItemStack output = match.get().assemble(new net.minecraft.world.item.crafting.SingleRecipeInput(input));
             return canInsertAmountIntoOutputSlot(output, outputSlot) && canInsertItemIntoOutputSlot(output.getItem(), outputSlot);
         }
         return false;
@@ -340,20 +329,17 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
         return this.getItem(slot).isEmpty() || this.getItem(slot).getCount() < getItem(slot).getMaxStackSize();
     }
 
-    @Override
     public int[] getSlotsForFace(Direction side) {
         if (side == Direction.UP) return new int[]{INPUT_SLOT_1, INPUT_SLOT_2, INPUT_SLOT_3, INPUT_SLOT_4};
         if (side == Direction.DOWN) return new int[]{OUTPUT_SLOT_1, OUTPUT_SLOT_2, OUTPUT_SLOT_3, OUTPUT_SLOT_4, FUEL_SLOT};
         return new int[]{FUEL_SLOT};
     }
 
-    @Override
     public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction dir) {
         if (dir == Direction.UP) return slot >= 0 && slot <= 3;
         return slot == FUEL_SLOT && canUseAsFuel(stack);
     }
 
-    @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction dir) {
         if (dir == Direction.DOWN) {
             if (slot == FUEL_SLOT) return stack.is(Items.BUCKET);
@@ -363,18 +349,16 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
     }
 
     public void useFurnace(Level world, BlockState state) {
-        world.playSound(null, getBlockPos(), SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 2.3f, world.random.nextFloat() + 0.5f);
+        world.playSound(null, getBlockPos(), SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 2.3f, world.getRandom().nextFloat() + 0.5f);
         world.setBlock(getBlockPos(), ModBlocks.OVEN.get().defaultBlockState()
                 .setValue(OvenBlock.FACING, state.getValue(AdvanceFurnaceBlock.FACING))
                 .setValue(OvenBlock.OVEN_BURNING, false), 3);
     }
 
-    @Override
     public int getContainerSize() {
         return inventory.size();
     }
 
-    @Override
     public boolean isEmpty() {
         for (ItemStack stack : inventory) {
             if (!stack.isEmpty()) return false;
@@ -382,22 +366,18 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
         return true;
     }
 
-    @Override
     public ItemStack getItem(int slot) {
         return inventory.get(slot);
     }
 
-    @Override
     public ItemStack removeItem(int slot, int amount) {
         return ContainerHelper.removeItem(inventory, slot, amount);
     }
 
-    @Override
     public ItemStack removeItemNoUpdate(int slot) {
         return ContainerHelper.takeItem(inventory, slot);
     }
 
-    @Override
     public void setItem(int slot, ItemStack stack) {
         inventory.set(slot, stack);
         if (stack.getCount() > getMaxStackSize()) {
@@ -406,32 +386,17 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
         setChanged();
     }
 
-    @Override
     public boolean stillValid(Player player) {
         return true;
     }
 
-    @Override
     public void clearContent() {
         inventory.clear();
     }
 
-    private final LazyOptional<? extends IItemHandler>[] handlers = SidedInvWrapper.create(this, Direction.values());
 
-    @Override
-    public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
-        if (!this.remove && side != null && cap == ForgeCapabilities.ITEM_HANDLER) {
-            return handlers[side.ordinal()].cast();
-        }
-        return super.getCapability(cap, side);
-    }
-
-    @Override
     public void setRemoved() {
         super.setRemoved();
-        for (LazyOptional<? extends IItemHandler> handler : handlers) {
-            handler.invalidate();
-        }
     }
 }
 

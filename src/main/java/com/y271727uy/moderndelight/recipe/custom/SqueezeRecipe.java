@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.recipe.custom;
 
+
+import net.minecraft.core.registries.Registries;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
@@ -9,7 +11,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
@@ -21,15 +23,15 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 
-public class SqueezeRecipe implements Recipe<Container> {
-    private final ResourceLocation id;
+public class SqueezeRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
+    private final Identifier id;
     private final ItemStack outputItem;
     private final NonNullList<Ingredient> ingredients;
     private final FluidStack outputFluid;
     private final boolean isDanger;
     private final boolean doCreateFire;
 
-    public SqueezeRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack outputItem, FluidStack outputFluid, boolean isDanger, boolean doCreateFire){
+    public SqueezeRecipe(Identifier id, NonNullList<Ingredient> ingredients, ItemStack outputItem, FluidStack outputFluid, boolean isDanger, boolean doCreateFire){
         this.id = id;
         this.outputItem = outputItem;
         this.ingredients = ingredients;
@@ -38,9 +40,17 @@ public class SqueezeRecipe implements Recipe<Container> {
         this.doCreateFire = doCreateFire;
     }
 
-    @Override
-    public boolean matches(Container inventory, Level level) {
-        if (level.isClientSide) {
+    public SqueezeRecipe(NonNullList<Ingredient> ingredients, ItemStack outputItem) {
+        this(Identifier.parse("moderndelight:generated"), ingredients, outputItem,
+                new FluidStack(net.neoforged.neoforge.fluids.FluidStack.EMPTY, 0), false, false);
+    }
+
+    public ItemStack getOutput() {
+        return outputItem;
+    }
+
+    public boolean matches(net.minecraft.world.item.crafting.RecipeInput inventory, Level level) {
+        if (level.isClientSide()) {
             return false;
         }
         return !ingredients.isEmpty() && ingredients.get(0).test(inventory.getItem(0));
@@ -54,8 +64,7 @@ public class SqueezeRecipe implements Recipe<Container> {
         return doCreateFire;
     }
 
-    @Override
-    public ItemStack assemble(Container inventory, RegistryAccess registryAccess) {
+    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory) {
         return outputItem.copy();
     }
 
@@ -63,105 +72,57 @@ public class SqueezeRecipe implements Recipe<Container> {
         return outputFluid;
     }
 
-    @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
     }
 
-    @Override
-    public ItemStack getResultItem(RegistryAccess registryAccess) {
+    public ItemStack getResultItem(net.minecraft.core.HolderLookup.Provider registryAccess) {
         return outputItem.copy();
     }
 
-    @Override
     public NonNullList<Ingredient> getIngredients() {
         return ingredients;
     }
 
-    @Override
     public ItemStack getToastSymbol() {
         return ModBlocks.WOODEN_BASIN.get().asItem().getDefaultInstance();
     }
 
-    @Override
-    public ResourceLocation getId() {
-        return id;
+
+    public RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getSerializer() {
+        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) SqueezeRecipe.Serializer.INSTANCE;
     }
 
-    @Override
-    public RecipeSerializer<?> getSerializer() {
-        return SqueezeRecipe.Serializer.INSTANCE;
-    }
-
-    @Override
-    public RecipeType<?> getType() {
+    public RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getType() {
         return SqueezeRecipe.Type.INSTANCE;
+    }
+
+    public boolean showNotification() {
+        return true;
+    }
+    public String group() {
+        return "";
+    }
+    public net.minecraft.world.item.crafting.PlacementInfo placementInfo() {
+        return net.minecraft.world.item.crafting.PlacementInfo.NOT_PLACEABLE;
+    }
+    public net.minecraft.world.item.crafting.RecipeBookCategory recipeBookCategory() {
+        return net.minecraft.world.item.crafting.RecipeBookCategories.CRAFTING_MISC;
     }
     public static class Type implements RecipeType<SqueezeRecipe>{
         private Type() {}
         public static final SqueezeRecipe.Type INSTANCE = new SqueezeRecipe.Type();
         public static final String ID  = "squeeze";
     }
-    public static class Serializer implements RecipeSerializer<SqueezeRecipe> {
-
-        public static final SqueezeRecipe.Serializer INSTANCE = new SqueezeRecipe.Serializer();
-        public static final String ID = "squeeze";
-
-        public static FluidStack getFluidFromJson(JsonObject json){
-            String string = GsonHelper.getAsString(json, "fluid");
-            var fluid = BuiltInRegistries.FLUID.getOptional(ResourceLocation.tryParse(string)).orElseThrow(() -> new JsonSyntaxException("Unknown fluid '" + string + "'"));
-            int i = GsonHelper.getAsInt(json, "amount", 9000);
-            if (i < 1) {
-                throw new JsonSyntaxException("Invalid fluid amount count: " + i);
-            } else {
-                return new FluidStack(new net.minecraftforge.fluids.FluidStack(fluid, i), i);
-            }
-        }
-        @Override
-        public SqueezeRecipe fromJson(ResourceLocation id, JsonObject json) {
-            ItemStack output = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json,"output"));
-            JsonArray ingredients = GsonHelper.getAsJsonArray(json,"ingredients");
-            FluidStack fluid = getFluidFromJson(GsonHelper.getAsJsonObject(json,"fluid_output"));
-
-            NonNullList<Ingredient> inputs = NonNullList.withSize(1, Ingredient.EMPTY);
-
-            for(int i=0;i<inputs.size();i++){
-                inputs.set(i,Ingredient.fromJson(ingredients.get(i)));
-            }
-            boolean isDanger = GsonHelper.getAsBoolean(json,"is_danger",false);
-            boolean doCreateFire = GsonHelper.getAsBoolean(json,"do_create_fire",false);
-            return new SqueezeRecipe(id, inputs, output,fluid,isDanger,doCreateFire);
-        }
-
-        @Override
-        public SqueezeRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
-            NonNullList<Ingredient> inputs = NonNullList.withSize(buf.readInt(), Ingredient.EMPTY);
-
-            inputs.replaceAll(ignored -> Ingredient.fromNetwork(buf));
-
-            ItemStack output = buf.readItem();
-            String string = buf.readUtf();
-            var fluid = BuiltInRegistries.FLUID.getOptional(ResourceLocation.tryParse(string)).orElseThrow(() -> new JsonSyntaxException("Unknown fluid '" + string + "'"));
-            int amount = buf.readInt();
-            boolean isDanger = buf.readBoolean();
-            boolean doCreateFire = buf.readBoolean();
-            return new SqueezeRecipe(id, inputs, output, new FluidStack(new net.minecraftforge.fluids.FluidStack(fluid, amount), amount), isDanger, doCreateFire);
-        }
-
-        @Override
-        public void toNetwork(FriendlyByteBuf buf, SqueezeRecipe recipe) {
-            buf.writeInt(recipe.getIngredients().size());
-            for(Ingredient ingredient : recipe.getIngredients()){
-                ingredient.toNetwork(buf);
-            }
-            buf.writeItem(recipe.outputItem);
-            var fluid = recipe.getOutputFluid().stack.getFluid();
-            String string = BuiltInRegistries.FLUID.getKey(fluid).toString();
-            buf.writeUtf(string);
-            int amount = (int)recipe.getOutputFluid().getAmount();
-            buf.writeInt(amount);
-            buf.writeBoolean(recipe.isDanger);
-            buf.writeBoolean(recipe.doCreateFire);
-        }
+    public static class Serializer {
+        public static final com.mojang.serialization.MapCodec<SqueezeRecipe> CODEC = com.y271727uy.moderndelight.recipe.RecipeCodecs.ingredientsAndOutput(
+                SqueezeRecipe::getIngredients, SqueezeRecipe::getOutput, SqueezeRecipe::new);
+        public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, SqueezeRecipe> STREAM_CODEC =
+                com.y271727uy.moderndelight.recipe.RecipeCodecs.stream(
+                        SqueezeRecipe::getIngredients, SqueezeRecipe::getOutput, SqueezeRecipe::new);
+        public static final RecipeSerializer<SqueezeRecipe> HOLDER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
+        public static final RecipeSerializer<?> INSTANCE = HOLDER;
+        public static final String ID = "SqueezeRecipe";
     }
 }
+

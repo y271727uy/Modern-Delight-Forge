@@ -5,11 +5,10 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.y271727uy.moderndelight.ModernDelightMain;
-import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import java.io.IOException;
@@ -23,7 +22,6 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
-@MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
 public final class ModRecipeGenerator implements DataProvider {
 
@@ -35,7 +33,6 @@ public final class ModRecipeGenerator implements DataProvider {
 		this.output = packOutput.createPathProvider(PackOutput.Target.DATA_PACK, "recipes");
 	}
 
-	@Override
 	public CompletableFuture<?> run(CachedOutput cachedOutput) {
 		if (!Files.exists(SOURCE_ROOT)) {
 			return CompletableFuture.completedFuture(null);
@@ -46,7 +43,7 @@ public final class ModRecipeGenerator implements DataProvider {
 			paths.filter(Files::isRegularFile)
 					.filter(path -> path.toString().endsWith(".json"))
 					.forEach(path -> {
-						ResourceLocation id = toOutputId(path);
+						Identifier id = toOutputId(path);
 						JsonElement transformed = rewriteRecipe(readJson(path));
 						futures.add(DataProvider.saveStable(cachedOutput, transformed, output.json(id)));
 					});
@@ -57,7 +54,6 @@ public final class ModRecipeGenerator implements DataProvider {
 		return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
 	}
 
-	@Override
 	public String getName() {
 		return ModernDelightMain.MOD_ID + " legacy recipe migration";
 	}
@@ -70,13 +66,13 @@ public final class ModRecipeGenerator implements DataProvider {
 		}
 	}
 
-	private ResourceLocation toOutputId(Path sourcePath) {
+	private Identifier toOutputId(Path sourcePath) {
 		Path relative = SOURCE_ROOT.relativize(sourcePath);
 		String path = relative.toString().replace('\\', '/');
 		if (path.endsWith(".json")) {
 			path = path.substring(0, path.length() - 5);
 		}
-		return new ResourceLocation(ModernDelightMain.MOD_ID, path);
+		return Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, path);
 	}
 
 	private JsonElement rewriteRecipe(JsonElement element) {

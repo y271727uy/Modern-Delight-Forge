@@ -34,7 +34,6 @@ public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
     public TeslaCoilBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.TESLA_COIL_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 return switch (index){
                     case 0 -> TeslaCoilBlockEntity.this.efficiency;
@@ -43,7 +42,6 @@ public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
                 };
             }
 
-            @Override
             public void set(int index, int value) {
                 switch (index){
                     case 0 -> TeslaCoilBlockEntity.this.efficiency = value;
@@ -51,20 +49,17 @@ public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
                 }
             }
 
-            @Override
             public int getCount() {
                 return 2;
             }
         };
     }
     
-    @Override
     public Component getDisplayName() {
         return ModBlocks.TESLA_COIL.get().getName();
     }
     
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new TeslaCoilScreenHandler(syncId, playerInventory, this, propertyDelegate);
     }
@@ -76,7 +71,7 @@ public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
     private int ticker = 60;
     
     public void tick(Level world, BlockPos pos, BlockState state) {
-        if (world.isClientSide){
+        if (world.isClientSide()){
             return;
         }
         this.ticker--;
@@ -100,13 +95,13 @@ public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
                                 (float) ((float) this.efficiency / 100.0) * 2);
                         for (int j = 0; j < 4; j++){
                             world.addParticle(net.minecraft.core.particles.ParticleTypes.WAX_OFF,
-                                    pos.getX() + 0.3 + world.random.nextFloat()/3,
-                                    pos.getY() + 0.5, pos.getZ() + 0.3 + world.random.nextFloat()/3,
+                                    pos.getX() + 0.3 + world.getRandom().nextFloat()/3,
+                                    pos.getY() + 0.5, pos.getZ() + 0.3 + world.getRandom().nextFloat()/3,
                                     0, 0, 0);
                         }
                         world.playLocalSound(pos.getX(), pos.getY(), pos.getZ(),
                                 ModSounds.BLOCK_TESLA_COIL.get(), net.minecraft.sounds.SoundSource.BLOCKS,
-                                1.0f, 0.8f + world.random.nextFloat(), false);
+                                1.0f, 0.8f + world.getRandom().nextFloat(), false);
                     }
                 }
             }
@@ -193,23 +188,20 @@ public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
         }
     }
 
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        nbt.putInt("tesla_coil.showParticle", this.showPractical);
-        nbt.putInt("tesla_coil.ticker", this.ticker);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("tesla_coil.showParticle", this.showPractical);
+        output.putInt("tesla_coil.ticker", this.ticker);
     }
 
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        this.showPractical = nbt.getInt("tesla_coil.showParticle");
-        this.ticker = nbt.getInt("tesla_coil.ticker");
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+        this.showPractical = input.getIntOr("tesla_coil.showParticle", 0);
+        this.ticker = input.getIntOr("tesla_coil.ticker", 0);
     }
 
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
     
     public void setShowParticle(boolean value){

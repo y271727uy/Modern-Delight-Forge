@@ -27,20 +27,17 @@ public class WoodenBasinScreenHandler extends AbstractContainerMenu {
         this.blockEntity = ((WoodenBasinBlockEntity) blockEntity);
 
         this.addSlot(new Slot(inventory,0,20,21) {
-            @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() == Items.BUCKET || stack.getItem() == Items.GLASS_BOTTLE;
             }
         });
         this.addSlot(new OnlyExtractSlot( inventory,1,20,52));
         this.addSlot(new Slot(inventory,2,95,53) {
-            @Override
             public boolean mayPlace(ItemStack stack) {
                 return WoodenBasinBlockEntity.isFilter(stack.getItem());
             }
         });
         this.addSlot(new Slot(inventory,3,95,21) {
-            @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() != Items.BUCKET
                         && stack.getItem() != Items.GLASS_BOTTLE
@@ -53,7 +50,6 @@ public class WoodenBasinScreenHandler extends AbstractContainerMenu {
         addPlayerInventory(playerInventory);
     }
 
-    @Override
     public ItemStack quickMoveStack(Player player, int invSlot) {
         ItemStack newStack = ItemStack.EMPTY;
         Slot slot = this.slots.get(invSlot);
@@ -87,7 +83,6 @@ public class WoodenBasinScreenHandler extends AbstractContainerMenu {
         return newStack;
     }
 
-    @Override
     public boolean stillValid(Player player) {
         BlockPos pos = blockEntity.getBlockPos();
         return !blockEntity.isRemoved() && player.distanceToSqr(pos.getX()+0.5,pos.getY()+0.5,pos.getZ()+0.5) <= 64.0;

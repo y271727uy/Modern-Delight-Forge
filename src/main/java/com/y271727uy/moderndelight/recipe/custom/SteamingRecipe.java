@@ -6,28 +6,35 @@ import com.y271727uy.moderndelight.block.ModBlocks;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
-public class SteamingRecipe implements Recipe<Container> {
-    private final ResourceLocation id;
+public class SteamingRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
+    private final Identifier id;
     private final ItemStack output;
     private final NonNullList<Ingredient> recipeItems;
     private final int maxProgress;
     
-    public SteamingRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack itemStack, int maxProgress){
+    public SteamingRecipe(Identifier id, NonNullList<Ingredient> ingredients, ItemStack itemStack, int maxProgress){
         this.id = id;
         this.output = itemStack;
         this.recipeItems = ingredients;
         this.maxProgress = maxProgress;
     }
 
-    @Override
-    public boolean matches(Container inventory, Level world) {
-        if (world.isClientSide){
+    public SteamingRecipe(NonNullList<Ingredient> ingredients, ItemStack itemStack) {
+        this(Identifier.parse("moderndelight:generated"), ingredients, itemStack, 200);
+    }
+
+    public ItemStack getOutput() {
+        return output;
+    }
+
+    public boolean matches(net.minecraft.world.item.crafting.RecipeInput inventory, Level world) {
+        if (world.isClientSide()){
             return false;
         }
         return recipeItems.get(0).test(inventory.getItem(0));
@@ -37,84 +44,59 @@ public class SteamingRecipe implements Recipe<Container> {
         return this.maxProgress;
     }
     
-    @Override
-    public ItemStack assemble(Container inventory, RegistryAccess registryManager) {
+    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory) {
         return output.copy();
     }
 
-    @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
     }
 
-    @Override
-    public ItemStack getResultItem(RegistryAccess registryManager) {
+    public ItemStack getResultItem(net.minecraft.core.HolderLookup.Provider registryManager) {
         return output.copy();
     }
 
-    @Override
     public NonNullList<Ingredient> getIngredients() {
         return recipeItems;
     }
 
-    @Override
-    public ResourceLocation getId() {
-        return id;
+
+    public RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getSerializer() {
+        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) Serializer.HOLDER;
     }
 
-    @Override
-    public RecipeSerializer<?> getSerializer() {
-        return Serializer.INSTANCE;
-    }
-
-    @Override
-    public RecipeType<?> getType() {
+    public RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getType() {
         return Type.INSTANCE;
     }
     
+
+    public boolean showNotification() {
+        return true;
+    }
+    public String group() {
+        return "";
+    }
+    public net.minecraft.world.item.crafting.PlacementInfo placementInfo() {
+        return net.minecraft.world.item.crafting.PlacementInfo.NOT_PLACEABLE;
+    }
+    public net.minecraft.world.item.crafting.RecipeBookCategory recipeBookCategory() {
+        return net.minecraft.world.item.crafting.RecipeBookCategories.CRAFTING_MISC;
+    }
     public static class Type implements RecipeType<SteamingRecipe>{
         private Type() {}
         public static final Type INSTANCE = new Type();
         public static final String ID = "steaming";
     }
     
-    public static class Serializer implements RecipeSerializer<SteamingRecipe> {
-        public static final Serializer INSTANCE = new Serializer();
-        public static final ResourceLocation ID = new ResourceLocation("moderndelight", "steaming");
-
-        @Override
-        public SteamingRecipe fromJson(ResourceLocation id, JsonObject json) {
-            JsonArray ingredients = json.getAsJsonArray("ingredients");
-            NonNullList<Ingredient> inputs = NonNullList.withSize(1, Ingredient.EMPTY);
-            
-            for (int i = 0; i < inputs.size(); i++) {
-                inputs.set(i, Ingredient.fromJson(ingredients.get(i)));
-            }
-            
-            JsonObject outputJson = json.getAsJsonObject("output");
-            ItemStack output = ShapedRecipe.itemStackFromJson(outputJson);
-            int maxProgress = json.has("maxProgress") ? json.get("maxProgress").getAsInt() : 10;
-            
-            return new SteamingRecipe(id, inputs, output, maxProgress);
-        }
-
-        @Override
-        public SteamingRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
-            NonNullList<Ingredient> inputs = NonNullList.withSize(buf.readInt(), Ingredient.EMPTY);
-            inputs.replaceAll(ignored -> Ingredient.fromNetwork(buf));
-            ItemStack output = buf.readItem();
-            int maxProgress = buf.readInt();
-            return new SteamingRecipe(id, inputs, output, maxProgress);
-        }
-
-        @Override
-        public void toNetwork(FriendlyByteBuf buf, SteamingRecipe recipe) {
-            buf.writeInt(recipe.getIngredients().size());
-            for (Ingredient ingredient : recipe.getIngredients()) {
-                ingredient.toNetwork(buf);
-            }
-            buf.writeItem(recipe.output);
-            buf.writeInt(recipe.getMaxProgress());
-        }
+    public static class Serializer {
+        public static final com.mojang.serialization.MapCodec<SteamingRecipe> CODEC = com.y271727uy.moderndelight.recipe.RecipeCodecs.ingredientsAndOutput(
+                SteamingRecipe::getIngredients, SteamingRecipe::getOutput, SteamingRecipe::new);
+        public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, SteamingRecipe> STREAM_CODEC =
+                com.y271727uy.moderndelight.recipe.RecipeCodecs.stream(
+                        SteamingRecipe::getIngredients, SteamingRecipe::getOutput, SteamingRecipe::new);
+        public static final RecipeSerializer<SteamingRecipe> HOLDER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
+        public static final RecipeSerializer<?> INSTANCE = HOLDER;
+        public static final String ID = "SteamingRecipe";
     }
 }
+

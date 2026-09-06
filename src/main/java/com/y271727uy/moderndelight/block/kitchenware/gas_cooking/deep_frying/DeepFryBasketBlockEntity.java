@@ -25,22 +25,22 @@ public class DeepFryBasketBlockEntity extends BlockEntity implements Implemented
     public final NonNullList<ItemStack> inventory = NonNullList.withSize(4, ItemStack.EMPTY);
     
     public void use(Level world, Player player, InteractionHand hand) {
-        ItemStack itemStack = player.getItemInHand(hand);
+        ItemStack itemStack = player.getMainHandItem();
         if (itemStack.isEmpty()){
             for(int i = 0; i < getItems().size(); i ++){
                 if (!getItem(i).isEmpty()){
                     net.minecraft.world.entity.item.ItemEntity itemEntity = new net.minecraft.world.entity.item.ItemEntity(world, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, getItem(i).copy());
                     world.addFreshEntity(itemEntity);
                     setItem(i,ItemStack.EMPTY);
-                    world.playSound(null,worldPosition, SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.BLOCKS,1.0f,world.random.nextFloat()+0.8f);
+                    world.playSound(null,worldPosition, SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat()+0.8f);
                     setChanged();
                     break;
                 }
             }
         } else {
-            CompoundTag nbtCompound = BlockItem.getBlockEntityData(itemStack);
+            CompoundTag nbtCompound = com.y271727uy.moderndelight.util.ItemNbt.getBlockEntityData(itemStack);
             if (nbtCompound != null) {
-                if (nbtCompound.contains("Items", 9)) {
+                if (nbtCompound.contains("Items")) {
                     player.sendSystemMessage(Component.translatable(TextUtil.PUN));
                     return;
                 }
@@ -48,34 +48,21 @@ public class DeepFryBasketBlockEntity extends BlockEntity implements Implemented
             for(int i = 0; i < getItems().size(); i ++){
                 if (getItem(i).isEmpty()){
                     setItem(i,itemStack.copy());
-                    player.setItemInHand(hand,ItemStack.EMPTY);
-                    world.playSound(null,worldPosition, SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.BLOCKS,1.0f,world.random.nextFloat()+1.2f);
+                    player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+                    world.playSound(null,worldPosition, SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat()+1.2f);
                     setChanged();
                     break;
                 }
             }
         }
     }
-
-    @Override
-    public void load(CompoundTag nbt) {
-        if (nbt.contains("Items", 9)) {
-            ContainerHelper.loadAllItems(nbt, inventory);
-        } else {
-            for (int i = 0; i < inventory.size(); i++) {
-                inventory.set(i, ItemStack.of(nbt.getCompound("Item" + i)));
-            }
-        }
-        super.load(nbt);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
     }
-
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        ContainerHelper.saveAllItems(nbt, inventory);
-        super.saveAdditional(nbt);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        ContainerHelper.saveAllItems(output, inventory);
+        super.saveAdditional(output);
     }
-
-    @Override
     public void setChanged() {
         if (level != null) {
             ItemStackSyncS2CPacket.send(worldPosition,getItems(),level);
@@ -83,7 +70,6 @@ public class DeepFryBasketBlockEntity extends BlockEntity implements Implemented
         super.setChanged();
     }
 
-    @Override
     public NonNullList<ItemStack> getItems() {
         return inventory;
     }

@@ -12,7 +12,7 @@ import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.constants.RecipeTypes;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -21,14 +21,12 @@ import net.minecraft.world.item.crafting.RecipeType;
 @JeiPlugin
 public class ModernDelightJEIPlugin implements IModPlugin {
 
-    private static final ResourceLocation UID = new ResourceLocation(ModernDelightMain.MOD_ID, "jei_plugin");
+    private static final Identifier UID = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "jei_plugin");
 
-    @Override
-    public ResourceLocation getPluginUid() {
+    public Identifier getPluginUid() {
         return UID;
     }
 
-    @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(new MixWithWaterRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
         registration.addRecipeCategories(new WhiskingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
@@ -51,32 +49,9 @@ public class ModernDelightJEIPlugin implements IModPlugin {
         registration.addRecipeCategories(new GrindingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
     }
 
-    @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        RecipeManager manager = Minecraft.getInstance().level.getRecipeManager();
-
-        registration.addRecipes(MixWithWaterRecipeCategory.TYPE, manager.getAllRecipesFor(MixWithWaterRecipe.Type.INSTANCE));
-        registration.addRecipes(WhiskingRecipeCategory.TYPE, manager.getAllRecipesFor(WhiskingRecipe.Type.INSTANCE));
-        registration.addRecipes(AssemblyRecipeCategory.TYPE, manager.getAllRecipesFor(AssemblyRecipe.Type.INSTANCE));
-        registration.addRecipes(BakingTrayRecipeCategory.TYPE, manager.getAllRecipesFor(RecipeType.CAMPFIRE_COOKING));
-        registration.addRecipes(BiogasFermentationRecipeCategory.TYPE, BiogasFermentationRecipeCategory.getRecipes());
-        registration.addRecipes(CuisineRecipeCategory.TYPE, manager.getAllRecipesFor(CuisineRecipe.Type.INSTANCE));
-        registration.addRecipes(DeepFryingRecipeCategory.TYPE, manager.getAllRecipesFor(DeepFryingRecipe.Type.INSTANCE));
-        registration.addRecipes(FreezingRecipeCategory.TYPE, manager.getAllRecipesFor(FreezingRecipe.Type.INSTANCE));
-        registration.addRecipes(BakingRecipeCategory.TYPE, manager.getAllRecipesFor(BakingRecipe.Type.INSTANCE));
-        registration.addRecipes(PizzaRecipeCategory.TYPE, PizzaRecipeCategory.getRecipes());
-        registration.addRecipes(SteamingRecipeCategory.TYPE, manager.getAllRecipesFor(SteamingRecipe.Type.INSTANCE));
-        registration.addRecipes(SteamingElectricRecipeCategory.TYPE, manager.getAllRecipesFor(SteamingRecipe.Type.INSTANCE));
-        registration.addRecipes(AdvanceFurnaceRecipeCategory.TYPE, AdvanceFurnaceRecipeCategory.getRecipes());
-        registration.addRecipes(OvenRecipeCategory.TYPE, OvenRecipeCategory.getRecipes());
-        registration.addRecipes(WoodenBasinRecipeCategory.TYPE, manager.getAllRecipesFor(SqueezeRecipe.Type.INSTANCE));
-        registration.addRecipes(IceCreamRecipeCategory.TYPE, IceCreamRecipeCategory.getRecipes());
-        registration.addRecipes(JuiceExtractingRecipeCategory.TYPE, manager.getAllRecipesFor(JuiceExtractingRecipe.Type.INSTANCE));
-        registration.addRecipes(InstantNoodlesMakingRecipeCategory.TYPE, InstantNoodlesMakingRecipeCategory.getRecipes());
-        registration.addRecipes(GrindingRecipeCategory.TYPE, manager.getAllRecipesFor(GrindingRecipe.Type.INSTANCE));
     }
 
-    @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
         registration.addRecipeClickArea(ElectriciansDeskScreen.class, 112, 24, 20, 20, AssemblyRecipeCategory.TYPE);
         registration.addRecipeClickArea(CuisineTableScreen.class, 75, 31, 24, 17, CuisineRecipeCategory.TYPE);
@@ -91,7 +66,6 @@ public class ModernDelightJEIPlugin implements IModPlugin {
         registration.addRecipeClickArea(BiogasDigesterIOScreen.class, 64, 36, 18, 18, BiogasFermentationRecipeCategory.TYPE);
     }
 
-    @Override
     public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
         // Assembly recipes have six material slots plus paper and ink.
         registration.addRecipeTransferHandler(ElectriciansDeskScreenHandler.class, ModScreenHandlers.ELECTRICIANS_DESK_SCREEN_HANDLER.get(), AssemblyRecipeCategory.TYPE, 0, 8, 9, 36);

@@ -5,18 +5,18 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import javax.annotation.Nullable;
-import software.bernie.geckolib.animatable.GeoItem;
-import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import com.geckolib.animatable.GeoItem;
+import com.geckolib.animatable.SingletonGeoAnimatable;
+import com.geckolib.animatable.instance.AnimatableInstanceCache;
+import com.geckolib.animatable.manager.AnimatableManager;
+import com.geckolib.animation.AnimationController;
+import com.geckolib.animation.RawAnimation;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -26,35 +26,32 @@ public class IceCreamMakerBlockItem extends BlockItem implements GeoItem {
         super(block, new Item.Properties());
         SingletonGeoAnimatable.registerSyncedAnimatable(this);
     }
-    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
+    private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     private static final RawAnimation START = RawAnimation.begin().thenLoop("idle");
 
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level world, List<Component> tooltip, net.minecraft.world.item.TooltipFlag context) {
-        if(Screen.hasShiftDown()){
-            tooltip.add(TextUtil.getShiftText(true));
-            tooltip.add(TextUtil.getAltText(false));
-            tooltip.add(Component.literal(" "));
-            tooltip.addAll(TextUtil.generateToolTip(Component.translatable(TextUtil.ICE_CREAM_MAKER)));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context) {
+        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
+            tooltip.accept(TextUtil.getShiftText(true));
+            tooltip.accept(TextUtil.getAltText(false));
+            tooltip.accept(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.ICE_CREAM_MAKER)).forEach(tooltip);
 
-        } else if (Screen.hasAltDown()) {
-            tooltip.add(TextUtil.getShiftText(false));
-            tooltip.add(TextUtil.getAltText(true));
-            tooltip.add(Component.literal(" "));
-            tooltip.add(TextUtil.getACCom("20"));
+        } else if (net.minecraft.client.Minecraft.getInstance().hasAltDown()) {
+            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.accept(TextUtil.getAltText(true));
+            tooltip.accept(Component.literal(" "));
+            tooltip.accept(TextUtil.getACCom("20"));
         } else {
-            tooltip.add(TextUtil.getShiftText(false));
-            tooltip.add(TextUtil.getAltText(false));
+            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.accept(TextUtil.getAltText(false));
         }
-        super.appendHoverText(stack, world, tooltip, context);
+        super.appendHoverText(stack, world, display, tooltip, context);
     }
 
-    @Override
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
         consumer.accept(new IClientItemExtensions() {
             private IceCreamMakerBlockItemRenderer renderer;
 
-            @Override
             public IceCreamMakerBlockItemRenderer getCustomRenderer() {
                 if (this.renderer == null)
                     this.renderer = new IceCreamMakerBlockItemRenderer();
@@ -63,12 +60,10 @@ public class IceCreamMakerBlockItem extends BlockItem implements GeoItem {
         });
     }
 
-    @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, state -> state.setAndContinue(START)));
+        controllers.add(new AnimationController<>("main", state -> state.setAndContinue(START)));
     }
 
-    @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
     }

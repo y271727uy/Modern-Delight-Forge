@@ -1,9 +1,11 @@
 package com.y271727uy.moderndelight.util;
 
+
+import net.minecraft.core.registries.Registries;
 import com.y271727uy.moderndelight.item.food.SeasoningItem;
 import com.y271727uy.moderndelight.tag.TagKeys;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.Item;
@@ -39,7 +41,7 @@ public class MiscUtil {
                     continue;
                 }
 
-                ResourceLocation id = ResourceLocation.tryParse(name);
+                Identifier id = Identifier.tryParse(name);
                 if (id == null) {
                     continue;
                 }

@@ -26,7 +26,7 @@ public class KitchenUtensilHolderBlockEntity extends BlockEntity implements Impl
     public final NonNullList<ItemStack> INV = NonNullList.withSize(4, ItemStack.EMPTY);
 
     public void use(@Nonnull Player player, InteractionHand hand) {
-        ItemStack item = player.getItemInHand(hand);
+        ItemStack item = player.getMainHandItem();
         if(!item.isEmpty()) {
             int item_index = 0;
             while (item_index < 4) {
@@ -55,27 +55,19 @@ public class KitchenUtensilHolderBlockEntity extends BlockEntity implements Impl
         setChanged();
     }
 
-    @Override
     public void setChanged() {
         if (level != null) {
             ItemStackSyncS2CPacket.send(worldPosition, getItems(), level);
         }
         super.setChanged();
     }
-
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        for (int i = 0; i < INV.size(); i++) {
-            nbt.put("Item" + i, INV.get(i).save(new CompoundTag()));
-        }
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
     }
-    
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
         for (int i = 0; i < INV.size(); i++) {
-            INV.set(i, ItemStack.of(nbt.getCompound("Item" + i)));
+            INV.set(i, input.read("Item" + i, net.minecraft.world.item.ItemStack.CODEC).orElse(net.minecraft.world.item.ItemStack.EMPTY));
         }
     }
 
@@ -83,8 +75,8 @@ public class KitchenUtensilHolderBlockEntity extends BlockEntity implements Impl
         return INV;
     }
 
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
     private void spawnItem(int slot){
@@ -93,6 +85,6 @@ public class KitchenUtensilHolderBlockEntity extends BlockEntity implements Impl
     }
     
     public void playSound(SoundEvent sound, float volume) {
-        Objects.requireNonNull(level).playSound(null, worldPosition.getX() + .5f, worldPosition.getY() + .5f, worldPosition.getZ() + .5f, sound, SoundSource.BLOCKS, volume, level.random.nextFloat()+0.1f);
+        Objects.requireNonNull(level).playSound(null, worldPosition.getX() + .5f, worldPosition.getY() + .5f, worldPosition.getZ() + .5f, sound, SoundSource.BLOCKS, volume, level.getRandom().nextFloat()+0.1f);
     }
 }

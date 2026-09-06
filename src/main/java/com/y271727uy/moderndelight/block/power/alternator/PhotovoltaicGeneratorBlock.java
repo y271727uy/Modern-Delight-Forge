@@ -13,6 +13,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -29,80 +30,65 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
 public class PhotovoltaicGeneratorBlock extends BaseEntityBlock {
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
     public PhotovoltaicGeneratorBlock() {
-        super(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).sound(SoundType.LANTERN));
+        super(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.LANTERN));
     }
     
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     private final VoxelShape SHAPED = Block.box(0,0,0,16,9,16);
 
-    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
 
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
     
     @Nullable
-    @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
     
-    @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
     
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
     }
     
-    @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
     
-    @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
     
     @Nullable
-    @Override
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new PhotovoltaicGeneratorBlockEntity(pos, state);
     }
-    
-    @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
-        if (state.getBlock() != newState.getBlock()){
-            net.minecraft.world.level.block.entity.BlockEntity blockEntity = world.getBlockEntity(pos);
-            if (blockEntity instanceof PhotovoltaicGeneratorBlockEntity){
-                net.minecraft.world.Containers.dropContents(world, pos, (PhotovoltaicGeneratorBlockEntity)blockEntity);
-                world.updateNeighbourForOutputSignal(pos, this);
-            }
-        }
-        super.onRemove(state, world, pos, newState, moved);
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
-    
-    @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!world.isClientSide){
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!world.isClientSide()){
             if (MiscUtil.isPlayerHoldingCrowbar(player)){
                 Direction dir = state.getValue(FACING);
                 switch (dir){
@@ -111,37 +97,34 @@ public class PhotovoltaicGeneratorBlock extends BaseEntityBlock {
                     case WEST -> world.setBlock(pos, state.setValue(FACING, Direction.NORTH), 3);
                     case NORTH -> world.setBlock(pos, state.setValue(FACING, Direction.EAST), 3);
                 }
-                world.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0f, world.random.nextFloat()+0.8f);
+                world.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0f, world.getRandom().nextFloat()+0.8f);
             } else if (world.getBlockEntity(pos) instanceof PhotovoltaicGeneratorBlockEntity entity && player instanceof ServerPlayer serverPlayer){
-                NetworkHooks.openScreen(serverPlayer, entity, pos);
+                serverPlayer.openMenu(entity, pos);
             }
             return InteractionResult.CONSUME;
         }
         return InteractionResult.SUCCESS;
     }
     
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable BlockGetter world, List<Component> tooltip, TooltipFlag options) {
-        if(Screen.hasShiftDown()){
-            tooltip.add(TextUtil.getShiftText(true));
-            tooltip.add(TextUtil.getAltText(false));
-            tooltip.add(Component.literal(" "));
-            tooltip.addAll(TextUtil.generateToolTip(Component.translatable(TextUtil.PGEN)));
-        } else if (Screen.hasAltDown()) {
-            tooltip.add(TextUtil.getShiftText(false));
-            tooltip.add(TextUtil.getAltText(true));
-            tooltip.add(Component.literal(" "));
-            tooltip.add(TextUtil.getDCGen("0~"+ (int) ((float) 319 / 2 * 3 * PhotovoltaicGeneratorBlockEntity.getMultiplier() + 3) / 10));
-            tooltip.add(TextUtil.getDCSto("3000"));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
+            tooltip.accept(TextUtil.getShiftText(true));
+            tooltip.accept(TextUtil.getAltText(false));
+            tooltip.accept(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.PGEN)).forEach(tooltip);
+        } else if (net.minecraft.client.Minecraft.getInstance().hasAltDown()) {
+            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.accept(TextUtil.getAltText(true));
+            tooltip.accept(Component.literal(" "));
+            tooltip.accept(TextUtil.getDCGen("0~"+ (int) ((float) 319 / 2 * 3 * PhotovoltaicGeneratorBlockEntity.getMultiplier() + 3) / 10));
+            tooltip.accept(TextUtil.getDCSto("3000"));
         } else {
-            tooltip.add(TextUtil.getShiftText(false));
-            tooltip.add(TextUtil.getAltText(false));
+            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.accept(TextUtil.getAltText(false));
         }
-        super.appendHoverText(stack, world, tooltip, options);
     }
     
     @Nullable
-    @Override
     public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level world, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.PHOTOVOLTAIC_GENERATOR_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, blockEntity));

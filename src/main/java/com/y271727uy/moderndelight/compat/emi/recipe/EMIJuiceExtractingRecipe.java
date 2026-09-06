@@ -8,7 +8,7 @@ import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Ingredient;
 import javax.annotation.Nullable;
 
@@ -16,55 +16,49 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EMIJuiceExtractingRecipe implements EmiRecipe {
-    public static final ResourceLocation TEXTURE = new ResourceLocation(ModernDelightMain.MOD_ID, "textures/gui/compats/juice_extracting.png");
+    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/juice_extracting.png");
     public static final EmiStack WORKSTATION = EmiStack.of(ModBlocks.JUICE_EXTRACTOR.get());
     public static final EmiRecipeCategory CATEGORY
-            = new EmiRecipeCategory(new ResourceLocation(ModernDelightMain.MOD_ID, "juice_extracting"), WORKSTATION);
+            = new EmiRecipeCategory(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "juice_extracting"), WORKSTATION);
 
-    private final ResourceLocation id;
+    private final Identifier id;
     private final List<EmiIngredient> input;
     private final List<EmiStack> output;
 
-    public EMIJuiceExtractingRecipe(JuiceExtractingRecipe recipe) {
-        this.id = recipe.getId();
+    public EMIJuiceExtractingRecipe(net.minecraft.world.item.crafting.RecipeHolder<JuiceExtractingRecipe> holder) {
+        JuiceExtractingRecipe recipe = holder.value();
+        this.id = holder.id();
         List<EmiIngredient> inputs = new ArrayList<>();
         for (Ingredient ingredient : recipe.getIngredients()){
             inputs.add(EmiIngredient.of(ingredient));
         }
         this.input = inputs;
-        this.output = List.of(EmiStack.of(recipe.getResultItem(null)));
+        this.output = List.of(EmiStack.of(recipe.getOutput()));
     }
-    @Override
     public EmiRecipeCategory getCategory() {
         return CATEGORY;
     }
 
-    @Override
-    public @Nullable ResourceLocation getId() {
+    public @Nullable Identifier getId() {
         return id;
     }
 
-    @Override
     public List<EmiIngredient> getInputs() {
         return input;
     }
 
-    @Override
     public List<EmiStack> getOutputs() {
         return output;
     }
 
-    @Override
     public int getDisplayWidth() {
         return 150;
     }
 
-    @Override
     public int getDisplayHeight() {
         return 53;
     }
 
-    @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.addTexture(TEXTURE,50,11,63,26,49,10);
 

@@ -12,13 +12,12 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 public class CuisineRecipeCategory implements IRecipeCategory<CuisineRecipe> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation(ModernDelightMain.MOD_ID, "textures/gui/compats/cuisine.png");
+    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/cuisine.png");
     public static final RecipeType<CuisineRecipe> TYPE = RecipeType.create(ModernDelightMain.MOD_ID, "cuisine", CuisineRecipe.class);
     private final IDrawable background;
     private final IDrawable icon;
@@ -28,27 +27,21 @@ public class CuisineRecipeCategory implements IRecipeCategory<CuisineRecipe> {
         this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(ModBlocks.CUISINE_TABLE.get()));
     }
 
-    @Override
     public RecipeType<CuisineRecipe> getRecipeType() { return TYPE; }
-    @Override
     public Component getTitle() { return Component.translatable("emi.category.moderndelight.cuisine"); }
-    @Override
     public IDrawable getBackground() { return background; }
-    @Override
     public IDrawable getIcon() { return icon; }
 
-    @Override
     public void setRecipe(IRecipeLayoutBuilder builder, CuisineRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 40, 29)
                 .addIngredients(recipe.getIngredients().get(0));
         builder.addSlot(RecipeIngredientRole.INPUT, 40, 8)
                 .addIngredients(recipe.getIngredients().get(1));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 95, 29)
-                .addItemStack(recipe.getResultItem(null));
+                .addItemStack(recipe.getOutput());
     }
 
-    @Override
-    public void draw(CuisineRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
-        guiGraphics.blit(TEXTURE, 5, 5, 4, 4, 142, 43);
-    }
+
+    @Override public int getWidth() { return 150; }
+    @Override public int getHeight() { return 55; }
 }

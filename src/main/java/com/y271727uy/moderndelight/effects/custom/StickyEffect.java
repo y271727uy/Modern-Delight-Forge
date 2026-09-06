@@ -12,13 +12,11 @@ public class StickyEffect extends MobEffect {
         super(MobEffectCategory.HARMFUL, 0xB4C92A);
     }
 
-    @Override
-    public boolean isDurationEffectTick(int duration, int amplifier) {
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         return true;
     }
 
-    @Override
-    public void applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
         if (entity.onGround()) {
             Vec3 velocity = entity.getDeltaMovement();
             entity.setDeltaMovement(velocity.x * 0.001D, Math.min(velocity.y, 0.0D), velocity.z * 0.001D);
@@ -28,6 +26,7 @@ public class StickyEffect extends MobEffect {
         if (entity.level() instanceof ServerLevel serverLevel && entity.onGround()) {
             spawnParticles(entity, serverLevel);
         }
+        return true;
     }
 
     private static void spawnParticles(LivingEntity entity, ServerLevel serverLevel) {

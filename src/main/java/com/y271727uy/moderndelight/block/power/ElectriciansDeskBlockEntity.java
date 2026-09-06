@@ -23,7 +23,6 @@ public class ElectriciansDeskBlockEntity extends BlockEntity implements net.mine
     public ElectriciansDeskBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ELECTRICIANS_DESK_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 return switch (index){
                     case 0 -> ElectriciansDeskBlockEntity.this.canCraft;
@@ -32,11 +31,9 @@ public class ElectriciansDeskBlockEntity extends BlockEntity implements net.mine
                 };
             }
 
-            @Override
             public void set(int index, int value) {
             }
 
-            @Override
             public int getCount() {
                 return 2;
             }
@@ -48,44 +45,36 @@ public class ElectriciansDeskBlockEntity extends BlockEntity implements net.mine
     private int isOccupied = 0;
     private final ContainerData propertyDelegate;
 
-    @Override
     public int getContainerSize() {
         return inventory.size();
     }
 
-    @Override
     public boolean isEmpty() {
         for(ItemStack stack : inventory) if(!stack.isEmpty()) return false;
         return true;
     }
 
-    @Override
     public ItemStack getItem(int slot) {
         return inventory.get(slot);
     }
 
-    @Override
     public ItemStack removeItem(int slot, int amount) {
         return ContainerHelper.removeItem(inventory, slot, amount);
     }
 
-    @Override
     public ItemStack removeItemNoUpdate(int slot) {
         return ContainerHelper.takeItem(inventory, slot);
     }
 
-    @Override
     public void setItem(int slot, ItemStack stack) {
         inventory.set(slot, stack);
         setChanged();
     }
 
-    @Override
     public boolean stillValid(Player player) {
         return net.minecraft.world.Container.stillValidBlockEntity(this, player);
     }
 
-    @Override
     public void clearContent() {
         inventory.clear();
         setChanged();
@@ -99,35 +88,29 @@ public class ElectriciansDeskBlockEntity extends BlockEntity implements net.mine
         }
     }
 
-    @Override
     public Component getDisplayName() {
         return ModBlocks.ELECTRICIANS_DESK.get().getName();
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new ElectriciansDeskScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
     }
 
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        ContainerHelper.saveAllItems(nbt, inventory);
-        nbt.putInt("electricians_desk.canCraft", this.canCraft);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+        ContainerHelper.saveAllItems(output, inventory);
+        output.putInt("electricians_desk.canCraft", this.canCraft);
     }
 
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
         this.inventory.clear();
-        ContainerHelper.loadAllItems(nbt, inventory);
-        this.canCraft = nbt.getInt("electricians_desk.canCraft");
+        
     }
 
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
     
     public boolean getCanCraft(){

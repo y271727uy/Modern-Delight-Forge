@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.gen;
 
 import com.y271727uy.moderndelight.ModernDelightMain;
-import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 
@@ -11,7 +10,6 @@ import java.nio.file.Paths;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.UnaryOperator;
 
-@MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
 @SuppressWarnings("unused")
 public final class ModFluidTagGenerator implements DataProvider {
@@ -23,7 +21,6 @@ public final class ModFluidTagGenerator implements DataProvider {
 	private static final Path MOD_OUTPUT = Paths.get("src", "generated", "resources", "data", "moderndelight", "tags", "fluids");
 	private static final Path COMMON_OUTPUT = Paths.get("src", "generated", "resources", "data", "c", "tags", "fluids");
 
-	@Override
 	public CompletableFuture<?> run(CachedOutput cachedOutput) {
 		return CompletableFuture.allOf(
 				LegacyJsonMirror.mirrorJsonTree(cachedOutput, BAKINGDELIGHT_TAGS, MOD_OUTPUT, NAMESPACE_REWRITE),
@@ -31,7 +28,6 @@ public final class ModFluidTagGenerator implements DataProvider {
 		);
 	}
 
-	@Override
 	public String getName() {
 		return ModernDelightMain.MOD_ID + " fluid tags";
 	}

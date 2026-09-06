@@ -26,73 +26,59 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.network.NetworkHooks;
 import javax.annotation.Nullable;
 
 public class IceCreamMakerBlock extends BaseEntityBlock {
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
     public IceCreamMakerBlock() {
-        super(Properties.copy(Blocks.IRON_BARS));
+        super(Properties.ofFullCopy(Blocks.IRON_BARS));
         this.registerDefaultState(this.stateDefinition.any().setValue(START,false));
     }
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty START = BooleanProperty.create("start");
     private static final VoxelShape SHAPE = Block.box(2,0,2,14,16,14);
-    @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
-    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
-    @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
-        if (state.getBlock() != newState.getBlock()){
-            BlockEntity blockEntity = world.getBlockEntity(pos);
-            if (blockEntity instanceof IceCreamMakerBlockEntity entity){
-                for (int i = 0; i < entity.getContainerSize(); i++){
-                    Block.popResource(world, pos, entity.getItem(i));
-                }
-                world.updateNeighbourForOutputSignal(pos, this);
-            }
-        }
-        super.onRemove(state, world, pos, newState, moved);
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
-    @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING,START);
     }
-    @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING,rotation.rotate(state.getValue(FACING)));
     }
     @Nullable
-    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new IceCreamMakerBlockEntity(pos,state);
     }
 
-    @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (world.isClientSide){
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
+        if (world.isClientSide()){
             return InteractionResult.SUCCESS;
         }
         if (world.getBlockEntity(pos) instanceof IceCreamMakerBlockEntity entity){
             if (player.isShiftKeyDown()){
                 if (player instanceof ServerPlayer serverPlayer){
-                    NetworkHooks.openScreen(serverPlayer, entity, pos);
+                    serverPlayer.openMenu(entity, pos);
                 }
             } else if (hit.getDirection().equals(state.getValue(FACING))) {
                 entity.tryStart(state, world, player);
@@ -104,16 +90,15 @@ public class IceCreamMakerBlock extends BaseEntityBlock {
                     case WEST -> world.setBlock(pos,state.setValue(FACING,Direction.NORTH), 3);
                     case NORTH -> world.setBlock(pos,state.setValue(FACING,Direction.EAST), 3);
                 }
-                world.playSound(null,pos, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS,1.0f,world.random.nextFloat()+0.8f);
+                world.playSound(null,pos, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat()+0.8f);
             } else if (player instanceof ServerPlayer serverPlayer){
-                NetworkHooks.openScreen(serverPlayer, entity, pos);
+                serverPlayer.openMenu(entity, pos);
             }
         }
         return InteractionResult.CONSUME;
     }
 
     @Nullable
-    @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.ICE_CREAM_MAKER_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, pos, state1));

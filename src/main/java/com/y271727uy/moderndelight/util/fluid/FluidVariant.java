@@ -1,7 +1,9 @@
 package com.y271727uy.moderndelight.util.fluid;
 
+
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
@@ -25,17 +27,17 @@ public final class FluidVariant {
         if (nbt == null || !nbt.contains("fluid")) {
             return blank();
         }
-        ResourceLocation id = ResourceLocation.tryParse(nbt.getString("fluid"));
+        Identifier id = Identifier.tryParse(nbt.getStringOr("fluid", ""));
         if (id == null) {
             return blank();
         }
-        Fluid fluid = BuiltInRegistries.FLUID.get(id);
+        Fluid fluid = BuiltInRegistries.FLUID.getValue(id);
         return fluid == Fluids.EMPTY ? blank() : of(fluid);
     }
 
     public CompoundTag toNbt() {
         CompoundTag nbt = new CompoundTag();
-        ResourceLocation id = BuiltInRegistries.FLUID.getKey(fluid);
+        Identifier id = BuiltInRegistries.FLUID.getKey(fluid);
         if (id != null) {
             nbt.putString("fluid", id.toString());
         }

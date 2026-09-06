@@ -17,30 +17,25 @@ public class AdvanceBatteryBlock extends AbstractBatteryBlock {
         super(settings);
     }
 
-    @Override
     public long getMaxPower() {
         return 50000;
     }
 
-    @Override
     protected Block getBlock() {
         return ModBlocks.ADVANCE_BATTERY.get();
     }
 
     private static final VoxelShape SHAPED = Block.box(2,0,2,14,16,14);
     
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
     
-    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
     
     @Nullable
-    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BatteryBlockEntity(pos, state, getMaxPower());
     }

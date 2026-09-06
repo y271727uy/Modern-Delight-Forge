@@ -6,7 +6,7 @@ import com.y271727uy.moderndelight.block.ModBlocks;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.Container;
 import net.minecraft.world.level.Level;
@@ -17,106 +17,84 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
-public class WhiskingRecipe implements Recipe<Container> {
-    private final ResourceLocation id;
+public class WhiskingRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
+    private final Identifier id;
     private final ItemStack output;
     private final NonNullList<Ingredient> recipeItems;
-    public WhiskingRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack itemStack){
+        public ItemStack getOutput() { return output; }
+
+    public WhiskingRecipe(NonNullList<Ingredient> ingredients, ItemStack itemStack){
+        this(net.minecraft.resources.Identifier.parse("moderndelight:generated"), ingredients, itemStack);
+    }
+
+    public WhiskingRecipe(Identifier id, NonNullList<Ingredient> ingredients, ItemStack itemStack){
         this.id = id;
         this.output = itemStack;
         this.recipeItems = ingredients;
     }
 
-    @Override
-    public boolean matches(Container inventory, Level level) {
-        if (level.isClientSide){
+    public boolean matches(net.minecraft.world.item.crafting.RecipeInput inventory, Level level) {
+        if (level.isClientSide()){
             return false;
         }
         return recipeItems.get(0).test(inventory.getItem(0));
     }
 
-    @Override
     public ItemStack getToastSymbol() {
         return ModBlocks.GLASS_BOWL.get().asItem().getDefaultInstance();
     }
 
-    @Override
-    public ItemStack assemble(Container inventory, RegistryAccess registryAccess) {
+    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory) {
         return output.copy();
     }
 
-    @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
     }
 
-    @Override
-    public ItemStack getResultItem(RegistryAccess registryAccess) {
+    public ItemStack getResultItem(net.minecraft.core.HolderLookup.Provider registryAccess) {
         return output.copy();
     }
 
-    @Override
     public NonNullList<Ingredient> getIngredients() {
         return recipeItems;
     }
 
-    @Override
-    public ResourceLocation getId() {
-        return id;
+
+    public RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getSerializer() {
+        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) Serializer.HOLDER;
     }
 
-    @Override
-    public RecipeSerializer<?> getSerializer() {
-        return Serializer.INSTANCE;
-    }
-
-    @Override
-    public RecipeType<?> getType() {
+    public RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getType() {
         return Type.INSTANCE;
+    }
+
+    public boolean showNotification() {
+        return true;
+    }
+    public String group() {
+        return "";
+    }
+    public net.minecraft.world.item.crafting.PlacementInfo placementInfo() {
+        return net.minecraft.world.item.crafting.PlacementInfo.NOT_PLACEABLE;
+    }
+    public net.minecraft.world.item.crafting.RecipeBookCategory recipeBookCategory() {
+        return net.minecraft.world.item.crafting.RecipeBookCategories.CRAFTING_MISC;
     }
     public static class Type implements RecipeType<WhiskingRecipe>{
         private Type() {}
         public static final Type INSTANCE = new Type();
         public static final String ID  = "whisking";
     }
-    public static class Serializer implements RecipeSerializer<WhiskingRecipe> {
-
-        public static final Serializer INSTANCE = new Serializer();
-        public static final String ID = "whisking";
-
-        @Override
-        public WhiskingRecipe fromJson(ResourceLocation id, JsonObject json) {
-            ItemStack output = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json,"output"));
-
-            JsonArray ingredients = GsonHelper.getAsJsonArray(json,"ingredients");
-            NonNullList<Ingredient> inputs = NonNullList.withSize(1, Ingredient.EMPTY);
-
-            for(int i=0;i<inputs.size();i++){
-                inputs.set(i,Ingredient.fromJson(ingredients.get(i)));
-            }
-
-            return new WhiskingRecipe(id, inputs, output);
-        }
-
-        @Override
-        public WhiskingRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
-            NonNullList<Ingredient> inputs = NonNullList.withSize(buf.readInt(), Ingredient.EMPTY);
-
-            for(int i =0;i<inputs.size();i++){
-                inputs.set(i,Ingredient.fromNetwork(buf));
-            }
-
-            ItemStack output = buf.readItem();
-            return new WhiskingRecipe(id, inputs, output);
-        }
-
-        @Override
-        public void toNetwork(FriendlyByteBuf buf, WhiskingRecipe recipe) {
-            buf.writeInt(recipe.getIngredients().size());
-            for(Ingredient ingredient : recipe.getIngredients()){
-                ingredient.toNetwork(buf);
-            }
-            buf.writeItem(recipe.output);
-        }
+    public static class Serializer {
+        public static final com.mojang.serialization.MapCodec<WhiskingRecipe> CODEC = com.y271727uy.moderndelight.recipe.RecipeCodecs.ingredientsAndOutput(
+                WhiskingRecipe::getIngredients, WhiskingRecipe::getOutput, WhiskingRecipe::new);
+        public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, WhiskingRecipe> STREAM_CODEC =
+                com.y271727uy.moderndelight.recipe.RecipeCodecs.stream(
+                        WhiskingRecipe::getIngredients, WhiskingRecipe::getOutput, WhiskingRecipe::new);
+        public static final RecipeSerializer<WhiskingRecipe> HOLDER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
+        public static final RecipeSerializer<?> INSTANCE = HOLDER;
+        public static final String ID = "WhiskingRecipe";
     }
 }
+

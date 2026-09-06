@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.block.biogas;
 
+
+import net.minecraft.core.registries.Registries;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.screen.custom.BiogasDigesterIOScreenHandler;
@@ -19,14 +21,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.Direction;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import javax.annotation.Nullable;
 
 import java.util.Objects;
@@ -45,7 +47,6 @@ public class BiogasDigesterIOBlockEntity extends BlockEntity implements Implemen
     public BiogasDigesterIOBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.BIOGAS_DIGESTER_IO_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
-            @Override
             public int get(int index) {
                 return switch (index) {
                     case 0 -> BiogasDigesterIOBlockEntity.this.progress;
@@ -57,63 +58,54 @@ public class BiogasDigesterIOBlockEntity extends BlockEntity implements Implemen
                 };
             }
 
-            @Override
             public void set(int index, int value) {
             }
 
-            @Override
             public int getCount() {
                 return 5;
             }
         };
     }
 
-    @Override
     public NonNullList<ItemStack> getItems() {
         return inventory;
     }
 
-    @Override
-    protected void saveAdditional(CompoundTag nbt) {
-        super.saveAdditional(nbt);
-        ContainerHelper.saveAllItems(nbt, inventory);
-        nbt.putInt("biogas_digester_io.progress", progress);
-        nbt.putInt("biogas_digester_io.maxProgress", maxProgress);
-        nbt.putBoolean("biogas_digester_io.isCrafting", isCrafting);
-        nbt.putInt("biogas_digester_io.tempGasValue", tempGasValue);
-        nbt.putInt("biogas_digester_io.counter", counter);
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+        ContainerHelper.saveAllItems(output, inventory);
+        output.putInt("biogas_digester_io.progress", progress);
+        output.putInt("biogas_digester_io.maxProgress", maxProgress);
+        output.putBoolean("biogas_digester_io.isCrafting", isCrafting);
+        output.putInt("biogas_digester_io.tempGasValue", tempGasValue);
+        output.putInt("biogas_digester_io.counter", counter);
     }
 
-    @Override
-    public void load(CompoundTag nbt) {
-        super.load(nbt);
-        ContainerHelper.loadAllItems(nbt, inventory);
-        progress = nbt.getInt("biogas_digester_io.progress");
-        maxProgress = nbt.getInt("biogas_digester_io.maxProgress");
-        isCrafting = nbt.getBoolean("biogas_digester_io.isCrafting");
-        tempGasValue = nbt.getInt("biogas_digester_io.tempGasValue");
-        counter = nbt.getInt("biogas_digester_io.counter");
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+        
+        maxProgress = input.getIntOr("biogas_digester_io.maxProgress", 0);
+        isCrafting = input.getBooleanOr("biogas_digester_io.isCrafting", false);
+        tempGasValue = input.getIntOr("biogas_digester_io.tempGasValue", 0);
+        counter = input.getIntOr("biogas_digester_io.counter", 0);
     }
 
-    @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
 
-    @Override
     public Component getDisplayName() {
         return ModBlocks.BIOGAS_DIGESTER_IO.get().getName();
     }
 
     @Nullable
-    @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new BiogasDigesterIOScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
     }
 
     public void tick(Level world, BlockPos pos, BiogasDigesterIOBlockEntity blockEntity) {
-        if (world.isClientSide) {
+        if (world.isClientSide()) {
             return;
         }
         if (world.getBlockEntity(pos.below()) instanceof BiogasDigesterControllerBlockEntity entity) {
@@ -124,9 +116,10 @@ public class BiogasDigesterIOBlockEntity extends BlockEntity implements Implemen
                 if (!blockEntity.isCrafting) {
                     for (int i = 0; i < 9; i++) {
                         Item item = this.getItem(i).getItem();
-                        if (item.isEdible()) {
-                            FoodProperties component = item.getFoodProperties();
-                            blockEntity.tempGasValue = (int) (Objects.requireNonNull(component).getNutrition() * 30 + component.getSaturationModifier() * 10);
+                        ItemStack foodStack = this.getItem(i);
+                        if (foodStack.has(net.minecraft.core.component.DataComponents.FOOD)) {
+                            FoodProperties component = foodStack.get(net.minecraft.core.component.DataComponents.FOOD);
+                            blockEntity.tempGasValue = (int) (Objects.requireNonNull(component).nutrition() * 30 + component.saturation() * 10);
                             this.removeItem(i, 1);
                             blockEntity.isCrafting = true;
                             break;
@@ -137,7 +130,7 @@ public class BiogasDigesterIOBlockEntity extends BlockEntity implements Implemen
                     if (blockEntity.progress == blockEntity.maxProgress) {
                         entity.addGas(tempGasValue);
                         resetProgress();
-                        blockEntity.counter += world.random.nextInt(5);
+                        blockEntity.counter += world.getRandom().nextInt(5);
                         if (blockEntity.counter >= 32) {
                             putItem(world);
                             blockEntity.counter = 0;
@@ -159,7 +152,6 @@ public class BiogasDigesterIOBlockEntity extends BlockEntity implements Implemen
         }
     }
 
-    @Override
     public void setChanged() {
         if (level != null) {
             level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
@@ -200,8 +192,8 @@ public class BiogasDigesterIOBlockEntity extends BlockEntity implements Implemen
     public static Item getDigestate() {
         try {
             String value = ModConfig.getDigestate();
-            ResourceLocation id = ResourceLocation.tryParse(value);
-            return id != null ? ForgeRegistries.ITEMS.getValue(id) : Items.BONE_MEAL;
+            Identifier id = Identifier.tryParse(value);
+            return id != null ? BuiltInRegistries.ITEM.getValue(id) : Items.BONE_MEAL;
         } catch (Throwable ignored) {
             return Items.BONE_MEAL;
         }
