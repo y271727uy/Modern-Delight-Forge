@@ -52,13 +52,13 @@ public class ElectriciansDeskBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-            tooltip.accept(TextUtil.getShiftText(true));
-            tooltip.accept(Component.literal(" "));
-            TextUtil.generateToolTip(Component.translatable(TextUtil.ELECTRICIANS_DESK)).forEach(tooltip);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.ELECTRICIANS_DESK)).forEach(tooltip::add);
         } else {
-            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getShiftText(false));
         }
     }
 
@@ -69,8 +69,8 @@ public class ElectriciansDeskBlock extends BaseEntityBlock {
     public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
-    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
-        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
@@ -99,7 +99,7 @@ public class ElectriciansDeskBlock extends BaseEntityBlock {
     }
 
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!world.isClientSide()){
+        if (!world.isClientSide){
             if (MiscUtil.isPlayerHoldingCrowbar(player)){
                 Direction dir = state.getValue(FACING);
                 switch (dir){

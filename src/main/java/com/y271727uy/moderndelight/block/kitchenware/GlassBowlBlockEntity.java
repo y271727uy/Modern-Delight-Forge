@@ -34,7 +34,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.level.Level;
@@ -67,7 +67,7 @@ public class GlassBowlBlockEntity extends BlockEntity implements ImplementedInve
     }
 
     public void use(@Nonnull Player player, BlockState state, Level world){
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         Item offHandItem = player.getOffhandItem().getItem();
@@ -234,18 +234,18 @@ public class GlassBowlBlockEntity extends BlockEntity implements ImplementedInve
                 .getRecipeFor(WhiskingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inventory), this.level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         return match.isPresent();
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
-        ContainerHelper.saveAllItems(output, GLASS_BOWL_INV);
-        output.putString("glass_bowl_output_item",BuiltInRegistries.ITEM.getKey(outputStack.getItem()).toString());
-        output.putInt("glass_bowl_output_count",outputStack.getCount());
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
+        ContainerHelper.saveAllItems(nbt, GLASS_BOWL_INV, registries);
+        nbt.putString("glass_bowl_output_item",BuiltInRegistries.ITEM.getKey(outputStack.getItem()).toString());
+        nbt.putInt("glass_bowl_output_count",outputStack.getCount());
     }
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
         
-        int c = input.getIntOr("glass_bowl_output_count", 0);
+        int c = nbt.getInt("glass_bowl_output_count");
         try {
-            Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse("minecraft:air"));
+            Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse("minecraft:air"));
             outputStack = new ItemStack(item,c);
         } catch (Exception ignored){}
     }

@@ -80,7 +80,7 @@ public class OvenScreenHandler extends AbstractContainerMenu {
                 if (!this.moveItemStackTo(originalStack, this.inventory.getContainerSize(), this.slots.size(), true)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (originalStack.getBurnTime(null, null) > 0){
+            } else if (originalStack.getBurnTime(null) > 0){
                 if (!this.moveItemStackTo(originalStack, 4, 5, false)) {
                     return ItemStack.EMPTY;
                 }

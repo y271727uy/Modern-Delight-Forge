@@ -29,13 +29,13 @@ public class BambooCoverBlock extends Block {
     }
     public static final VoxelShape SHAPED = Block.box(1,0,1,15,4,15);
     
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-            tooltip.accept(TextUtil.getShiftText(true));
-            tooltip.accept(Component.literal(" "));
-            TextUtil.generateToolTip(Component.translatable(TextUtil.BAMBOO_STEAMER)).forEach(tooltip);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.BAMBOO_STEAMER)).forEach(tooltip::add);
         } else {
-            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getShiftText(false));
         }
     }
     
@@ -49,7 +49,7 @@ public class BambooCoverBlock extends Block {
 
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (MiscUtil.isPlayerHoldingCrowbar(player)){
-            if (!world.isClientSide()){
+            if (!world.isClientSide){
                 world.destroyBlock(pos,true);
             }
             return InteractionResult.SUCCESS;

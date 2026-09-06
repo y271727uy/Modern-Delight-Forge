@@ -35,12 +35,12 @@ public class PizzaWIPBlock extends AbstractPizzaBlock {
     }
 
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof PizzaWIPBlockEntity container) {
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof PizzaWIPBlockEntity container) {
             container.use(player, state, level, net.minecraft.world.InteractionHand.MAIN_HAND);
         }
         return InteractionResult.SUCCESS;
     }
-    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
-        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 }

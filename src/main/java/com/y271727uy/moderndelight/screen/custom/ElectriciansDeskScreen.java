@@ -15,7 +15,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.SimpleContainer;
 
 import java.util.Objects;
@@ -25,7 +25,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class ElectriciansDeskScreen extends AbstractContainerScreen<ElectriciansDeskScreenHandler> {
-    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/electricians_desk_gui.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/electricians_desk_gui.png");
     public ElectriciansDeskScreen(ElectriciansDeskScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, title);
     }
@@ -35,6 +35,8 @@ public class ElectriciansDeskScreen extends AbstractContainerScreen<Electricians
     protected void init() {
         super.init();
         titleLabelX = (imageWidth - font.width(title)) / 2;
+    }
+    protected void renderBg(net.minecraft.client.gui.GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
     }
 
     public boolean hasRecipe(){
@@ -60,8 +62,5 @@ public class ElectriciansDeskScreen extends AbstractContainerScreen<Electricians
     private boolean hasPaperAndInk(){
         return menu.blockEntity.getItem(6).is(Items.PAPER) &&
                 MiscUtil.isInk(menu.blockEntity.getItem(7).getItem());
-    }
-    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
-        return super.mouseClicked(event, doubleClick);
     }
 }

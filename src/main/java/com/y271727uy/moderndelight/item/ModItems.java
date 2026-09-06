@@ -16,7 +16,7 @@ import com.y271727uy.moderndelight.util.enums.ModToolMaterials;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -37,12 +37,12 @@ import java.util.Objects;
 public class ModItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, ModernDelightMain.MOD_ID);
     
-    public static final DeferredHolder<Item, Item> EGG_TART = ITEMS.register("egg_tart", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> EGG_TART = ITEMS.register("egg_tart", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.3F).build())));
-    public static final DeferredHolder<Item, Item> MASHED_POTATO = ITEMS.register("mashed_potato", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> MASHED_POTATO = ITEMS.register("mashed_potato", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.3F).build()).craftRemainder(Items.BOWL)));
     public static final DeferredHolder<Item, Item> IRON_WHISK = registerItem("iron_whisk",
-            () -> new WhiskItem(1.5F, -3.3F, net.minecraft.world.item.ToolMaterial.IRON, new Item.Properties()));
+            () -> new WhiskItem(1.5F, -3.3F, net.minecraft.world.item.Tiers.IRON, new Item.Properties()));
     public static final DeferredHolder<Item, Item> APPLE_PETAL = registerItem("apple_petal", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).build())));
     public static final DeferredHolder<Item, Item> APPLE_CREAM = registerItem("apple_cream", () -> new CreamItem(CreamFlavor.APPLE,new Item.Properties()
@@ -79,7 +79,7 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> CREAM_MOUSSE = registerItem("cream_mousse", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).build())));
     public static final DeferredHolder<Item, Item> CRYSTAL_DUMPLING = ITEMS.register("crystal_dumpling", () ->
-            new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().stacksTo(16).craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
+            new PackagedItem(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().stacksTo(16).craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
             .food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.6F).build())));
     public static final DeferredHolder<Item, Item> GLOW_SQUID = registerItem("glow_squid", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.2F)
@@ -130,7 +130,7 @@ public class ModItems {
                     .build())));
     public static final DeferredHolder<Item, Item> ROASTED_SQUID = registerItem("roasted_squid", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F).build())));
-    public static final DeferredHolder<Item, Item> SAUCE_MASHED_POTATO = registerItem("sauce_mashed_potato", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> SAUCE_MASHED_POTATO = registerItem("sauce_mashed_potato", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F).build())
             .craftRemainder(Items.BOWL)
             .stacksTo(16)));
@@ -142,55 +142,55 @@ public class ModItems {
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).build())));
     public static final DeferredHolder<Item, Item> BLACK_TRUFFLE = registerItem("black_truffle", () -> new SeasoningItem(new Item.Properties(),
             new MobEffectInstance(MobEffects.ABSORPTION,15 * 20,0)){
-        public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context){
-            if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-                tooltip.accept(TextUtil.getShiftText(true));
-                tooltip.accept(Component.literal(" "));
-                TextUtil.generateToolTip(Component.translatable(TextUtil.TRUFFLE)).forEach(tooltip);
+        public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag context){
+            if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+                tooltip.add(TextUtil.getShiftText(true));
+                tooltip.add(Component.literal(" "));
+                TextUtil.generateToolTip(Component.translatable(TextUtil.TRUFFLE)).forEach(tooltip::add);
             }else {
-                tooltip.accept(TextUtil.getShiftText(false));
+                tooltip.add(TextUtil.getShiftText(false));
             }
         }
     });
     public static final DeferredHolder<Item, Item> WHITE_TRUFFLE = registerItem("white_truffle", () -> new SeasoningItem(new Item.Properties(),
             new MobEffectInstance(MobEffects.ABSORPTION,8 * 20,1)){
-        public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context){
-            if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-                tooltip.accept(TextUtil.getShiftText(true));
-                tooltip.accept(Component.literal(" "));
-                TextUtil.generateToolTip(Component.translatable(TextUtil.TRUFFLE)).forEach(tooltip);
+        public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag context){
+            if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+                tooltip.add(TextUtil.getShiftText(true));
+                tooltip.add(Component.literal(" "));
+                TextUtil.generateToolTip(Component.translatable(TextUtil.TRUFFLE)).forEach(tooltip::add);
             }else {
-                tooltip.accept(TextUtil.getShiftText(false));
+                tooltip.add(TextUtil.getShiftText(false));
             }
         }
     });
     public static final DeferredHolder<Item, Item> CUTTLEBONE = registerItem("cuttlebone", () -> new SeasoningItem(new Item.Properties(),
             new MobEffectInstance(MobEffects.REGENERATION,8 * 20,0),
             new MobEffectInstance(MobEffects.WATER_BREATHING, 30 * 20,0)){
-        public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context){
-            if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-                tooltip.accept(TextUtil.getShiftText(true));
-                tooltip.accept(Component.literal(" "));
-                TextUtil.generateToolTip(Component.translatable(TextUtil.CUTTLEBONE)).forEach(tooltip);
+        public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag context){
+            if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+                tooltip.add(TextUtil.getShiftText(true));
+                tooltip.add(Component.literal(" "));
+                TextUtil.generateToolTip(Component.translatable(TextUtil.CUTTLEBONE)).forEach(tooltip::add);
             }else {
-                tooltip.accept(TextUtil.getShiftText(false));
+                tooltip.add(TextUtil.getShiftText(false));
             }
-            super.appendHoverText(stack, level, display, tooltip, context);
+            super.appendHoverText(stack, level, tooltip, context);
         }
     });
     public static final DeferredHolder<Item, Item> GLOW_CUTTLEBONE = registerItem("glow_cuttlebone", () -> new SeasoningItem(new Item.Properties(),
             new MobEffectInstance(MobEffects.REGENERATION,8 * 20,1),
             new MobEffectInstance(MobEffects.WATER_BREATHING, 45 * 20,0),
             new MobEffectInstance(MobEffects.GLOWING,180 * 20,0)){
-        public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context){
-            if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-                tooltip.accept(TextUtil.getShiftText(true));
-                tooltip.accept(Component.literal(" "));
-                TextUtil.generateToolTip(Component.translatable(TextUtil.CUTTLEBONE)).forEach(tooltip);
+        public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag context){
+            if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+                tooltip.add(TextUtil.getShiftText(true));
+                tooltip.add(Component.literal(" "));
+                TextUtil.generateToolTip(Component.translatable(TextUtil.CUTTLEBONE)).forEach(tooltip::add);
             }else {
-                tooltip.accept(TextUtil.getShiftText(false));
+                tooltip.add(TextUtil.getShiftText(false));
             }
-            super.appendHoverText(stack, level, display, tooltip, context);
+            super.appendHoverText(stack, level, tooltip, context);
         }
     });
     public static final DeferredHolder<Item, Item> COPPER_KNIFE = registerItem("copper_knife",
@@ -213,7 +213,7 @@ public class ModItems {
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F)
                     .build())));
     public static final DeferredHolder<Item, Item> SUNFLOWER_SEED = registerItem("sunflower_seed", () -> new SunFlowerSeedItem());
-    public static final DeferredHolder<Item, Item> TRUFFLE_EGG_TART = ITEMS.register("truffle_egg_tart", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> TRUFFLE_EGG_TART = ITEMS.register("truffle_egg_tart", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F).build())));
     public static final DeferredHolder<Item, Item> ICE_BRICK = registerItem("ice_brick", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> PUDDING_WIP_1 = registerItem("pudding_wip_1", () -> new Item(new Item.Properties()
@@ -222,7 +222,7 @@ public class ModItems {
             .food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build())));
     public static final DeferredHolder<Item, Item> MOUSSE_WIP = registerItem("mousse_wip", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build())));
-    public static final DeferredHolder<Item, Item> KNEADING_STICK = registerItem("kneading_stick", () -> new KneadingStickItem(net.minecraft.world.item.ToolMaterial.WOOD,2.5f,-2.5f,
+    public static final DeferredHolder<Item, Item> KNEADING_STICK = registerItem("kneading_stick", () -> new KneadingStickItem(net.minecraft.world.item.Tiers.WOOD,2.5f,-2.5f,
             new Item.Properties()));
     public static final DeferredHolder<Item, Item> WHEAT_FLOUR = registerItem("wheat_flour", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F)
@@ -232,22 +232,22 @@ public class ModItems {
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5F).build())));
     public static final DeferredHolder<Item, Item> SUNFLOWER_SEED_PULP = registerItem("sunflower_seed_pulp", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).build())));
-    public static final DeferredHolder<Item, Item> CROWBAR = registerItem("crowbar", () -> new CrowbarItem(net.minecraft.world.item.ToolMaterial.IRON,7.5f,-3.6f));
-    public static final DeferredHolder<Item, Item> SPATULA = registerItem("spatula", () -> new SpatulaItem(net.minecraft.world.item.ToolMaterial.IRON,2.5f,-2.8f));
+    public static final DeferredHolder<Item, Item> CROWBAR = registerItem("crowbar", () -> new CrowbarItem(net.minecraft.world.item.Tiers.IRON,7.5f,-3.6f));
+    public static final DeferredHolder<Item, Item> SPATULA = registerItem("spatula", () -> new SpatulaItem(net.minecraft.world.item.Tiers.IRON,2.5f,-2.8f));
     public static final DeferredHolder<Item, Item> ROASTED_SUNFLOWER_SEED = registerItem("roasted_sunflower_seed", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.2f).build())));
     public static final DeferredHolder<Item, Item> FILTER = registerItem("filter", () -> new Item(new Item.Properties()
-            .durability(ModToolMaterials.STRING.durability())){
+            .durability(ModToolMaterials.STRING.getUses())){
 
-        public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context) {
-            if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-                tooltip.accept(TextUtil.getShiftText(true));
-                tooltip.accept(Component.literal(" "));
-                TextUtil.generateToolTip(Component.translatable(TextUtil.FILTER)).forEach(tooltip);
+        public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag context) {
+            if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+                tooltip.add(TextUtil.getShiftText(true));
+                tooltip.add(Component.literal(" "));
+                TextUtil.generateToolTip(Component.translatable(TextUtil.FILTER)).forEach(tooltip::add);
             } else {
-                tooltip.accept(TextUtil.getShiftText(false));
+                tooltip.add(TextUtil.getShiftText(false));
             }
-            super.appendHoverText(stack, world, display, tooltip, context);
+            super.appendHoverText(stack, world, tooltip, context);
         }
     });
     public static final DeferredHolder<Item, Item> OIL_IMPURITY = registerItem("oil_impurity",() -> new Item(new Item.Properties()));
@@ -370,25 +370,25 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> DEEP_FRIED_BUN = registerItem("deep_fried_bun",() -> new Item(
             new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.2f).build())
     ));
-    public static final DeferredHolder<Item, Item> EGG_BOWL = registerItem("egg_bowl",() -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),
+    public static final DeferredHolder<Item, Item> EGG_BOWL = registerItem("egg_bowl",() -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),
             new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16).food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build())
     ));
-    public static final DeferredHolder<Item, Item> CHERRY_EGG = registerItem("cherry_egg",() -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),
+    public static final DeferredHolder<Item, Item> CHERRY_EGG = registerItem("cherry_egg",() -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),
             new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16).food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.1f).build())
     ));
-    public static final DeferredHolder<Item, Item> FISH_EGG = registerItem("fish_egg",() -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),
+    public static final DeferredHolder<Item, Item> FISH_EGG = registerItem("fish_egg",() -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),
             new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16).food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.1f).build())
     ));
-    public static final DeferredHolder<Item, Item> STEAMED_EGG = registerItem("steamed_egg",() -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),
+    public static final DeferredHolder<Item, Item> STEAMED_EGG = registerItem("steamed_egg",() -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),
             new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16).food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.3f).build())
     ));
-    public static final DeferredHolder<Item, Item> STEAMED_CHERRY_EGG = registerItem("steamed_cherry_egg",() -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),
+    public static final DeferredHolder<Item, Item> STEAMED_CHERRY_EGG = registerItem("steamed_cherry_egg",() -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),
             new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16).food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.3f).build())
     ));
-    public static final DeferredHolder<Item, Item> STEAMED_FISH_EGG = registerItem("steamed_fish_egg",() -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),
+    public static final DeferredHolder<Item, Item> STEAMED_FISH_EGG = registerItem("steamed_fish_egg",() -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),
             new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16).food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.4f).build())
     ));
-    public static final DeferredHolder<Item, Item> BEEF_TOMATO_CUP = ITEMS.register("beef_tomato_cup", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),
+    public static final DeferredHolder<Item, Item> BEEF_TOMATO_CUP = ITEMS.register("beef_tomato_cup", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),
             new Item.Properties().stacksTo(16).craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
                     .food(new FoodProperties.Builder().nutrition(13).saturationModifier(0.6f).build())
     ));
@@ -398,20 +398,20 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> JAR = registerItem("jar",() -> new Item(
             new Item.Properties().stacksTo(16))
     );
-    public static final DeferredHolder<Item, Item> CARAMEL = ITEMS.register("caramel", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "jar"),
+    public static final DeferredHolder<Item, Item> CARAMEL = ITEMS.register("caramel", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "jar"),
             new Item.Properties().stacksTo(16).craftRemainder(ModItems.JAR.get()).food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.2f).build()))
     );
     public static final DeferredHolder<Item, Item> CARAMEL_PUDDING = ITEMS.register("caramel_pudding", () -> new BlockItem(ModBlocks.CARAMEL_PUDDING.get(),new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).build())));
-    public static final DeferredHolder<Item, Item> CHEESE_BAKED_POTATO = registerItem("cheese_baked_potato", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> CHEESE_BAKED_POTATO = registerItem("cheese_baked_potato", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.4F).build())));
     public static final DeferredHolder<Item, Item> CHEESE_RICE_BALL = registerItem("cheese_rice_ball", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.5F).build())));
-    public static final DeferredHolder<Item, Item> CHOCOLATE_SAUCE = ITEMS.register("chocolate_sauce", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "jar"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> CHOCOLATE_SAUCE = ITEMS.register("chocolate_sauce", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "jar"),new Item.Properties()
             .stacksTo(16).craftRemainder(ModItems.JAR.get()).food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.3F).build())));
-    public static final DeferredHolder<Item, Item> SHRIMP_PASTE = registerItem("shrimp_paste", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> SHRIMP_PASTE = registerItem("shrimp_paste", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
             .stacksTo(16).food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build())));
-    public static final DeferredHolder<Item, Item> MIXED_SHRIMP_PASTE = registerItem("mixed_shrimp_paste", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> MIXED_SHRIMP_PASTE = registerItem("mixed_shrimp_paste", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
             .craftRemainder(Items.BOWL).stacksTo(16).food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.1F).build())));
     public static final DeferredHolder<Item, Item> DEEP_FRIED_SHRIMP_CAKE = registerItem("deep_fried_shrimp_cake", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.3F).build())));
@@ -421,7 +421,7 @@ public class ModItems {
             .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.2F).build())));
     public static final DeferredHolder<Item, Item> CHERRY_PUDDING = registerItem("cherry_pudding", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.3F).build())));
-    public static final DeferredHolder<Item, Item> ICE_LOLLY = registerItem("ice_lolly", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> ICE_LOLLY = registerItem("ice_lolly", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.2F).build())));
     public static final DeferredHolder<Item, Item> PACKAGING_BAG = registerItem("packaging_bag", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> DIRTY_PACKAGING_BAG = registerItem("dirty_packaging_bag", () -> new Item(new Item.Properties()));
@@ -429,7 +429,7 @@ public class ModItems {
             .food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).build())));
     public static final DeferredHolder<Item, Item> DEEP_FRIED_POTATO_CHIPS = registerItem("deep_fried_potato_chips", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).build())));
-    public static final DeferredHolder<Item, Item> FRENCH_FRIES = ITEMS.register("french_fries", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "dirty_packaging_bag"),
+    public static final DeferredHolder<Item, Item> FRENCH_FRIES = ITEMS.register("french_fries", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "dirty_packaging_bag"),
             new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3F).build())));
     public static final DeferredHolder<Item, Item> FRIED_CHICKEN = registerItem("fried_chicken", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(11).saturationModifier(0.5F).build())));
@@ -437,17 +437,17 @@ public class ModItems {
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.2F).build())));
     public static final DeferredHolder<Item, Item> FRIED_RED_MUSHROOM = registerItem("fried_red_mushroom", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build())));
-    public static final DeferredHolder<Item, Item> CREAM_OF_MUSHROOM_SOUP = registerItem("cream_of_mushroom_soup", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> CREAM_OF_MUSHROOM_SOUP = registerItem("cream_of_mushroom_soup", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
             .stacksTo(16).food(new FoodProperties.Builder().nutrition(12).saturationModifier(0.5F).build())));
-    public static final DeferredHolder<Item, Item> FRENCH_ONION_SOUP = registerItem("french_onion_soup", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> FRENCH_ONION_SOUP = registerItem("french_onion_soup", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties()
             .stacksTo(16).food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.6F).build())));
-    public static final DeferredHolder<Item, Item> CHERRY_ICE_LOLLY = registerItem("cherry_ice_lolly", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> CHERRY_ICE_LOLLY = registerItem("cherry_ice_lolly", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3F).build())));
-    public static final DeferredHolder<Item, Item> MATCHA_ICE_LOLLY = registerItem("matcha_ice_lolly", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> MATCHA_ICE_LOLLY = registerItem("matcha_ice_lolly", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3F)
                     
                     .build())));
-    public static final DeferredHolder<Item, Item> WITHER_ICE_LOLLY = registerItem("wither_ice_lolly", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> WITHER_ICE_LOLLY = registerItem("wither_ice_lolly", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3F)
                     
                     
@@ -457,14 +457,14 @@ public class ModItems {
                     
                     
                     .build())));
-    public static final DeferredHolder<Item, Item> GLOW_SQUID_TENTACLE_KEBABS = registerItem("glow_squid_tentacle_kebabs", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> GLOW_SQUID_TENTACLE_KEBABS = registerItem("glow_squid_tentacle_kebabs", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.3F)
                     
                     
                     
                     
                     .build())));
-    public static final DeferredHolder<Item, Item> RAW_GLOW_SQUID_TENTACLE_KEBABS = registerItem("raw_glow_squid_tentacle_kebabs", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> RAW_GLOW_SQUID_TENTACLE_KEBABS = registerItem("raw_glow_squid_tentacle_kebabs", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.2F)
                     
                     
@@ -474,12 +474,12 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> SQUID_TENTACLE = registerItem("squid_tentacle", () -> new Item(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F)
                     .build())));
-    public static final DeferredHolder<Item, Item> SQUID_TENTACLE_KEBABS = registerItem("squid_tentacle_kebabs", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> SQUID_TENTACLE_KEBABS = registerItem("squid_tentacle_kebabs", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.3F)
                     
                     
                     .build())));
-    public static final DeferredHolder<Item, Item> RAW_SQUID_TENTACLE_KEBABS = registerItem("raw_squid_tentacle_kebabs", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
+    public static final DeferredHolder<Item, Item> RAW_SQUID_TENTACLE_KEBABS = registerItem("raw_squid_tentacle_kebabs", () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.2F)
                     
                     
@@ -522,9 +522,9 @@ public class ModItems {
                             
                             
                             .build())){
-                public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context) {
-                    tooltip.accept(Component.translatable(TextUtil.TURNIP).withStyle(ChatFormatting.DARK_RED));
-                    super.appendHoverText(stack, level, display, tooltip, context);
+                public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag context) {
+                    tooltip.add(Component.translatable(TextUtil.TURNIP).withStyle(ChatFormatting.DARK_RED));
+                    super.appendHoverText(stack, level, tooltip, context);
                 }
                 public InteractionResult useOn(net.minecraft.world.item.context.UseOnContext context) {
                     Level level = context.getLevel();
@@ -587,7 +587,7 @@ public class ModItems {
             new MobEffectInstance(MobEffects.DOLPHINS_GRACE,30 * 20,0)));
     public static final DeferredHolder<Item, Item> GARLIC_PUREE =  registerItem("garlic_puree",() -> new SeasoningItem(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build()),
-            new MobEffectInstance(MobEffects.RESISTANCE,30 * 20,0)));
+            new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,30 * 20,0)));
     public static final DeferredHolder<Item, Item> STONE_MORTAR =  registerItem("stone_mortar",() -> new StoneMortarItem(ModToolMaterials.STONE,new Item.Properties()));
     public static final DeferredHolder<Item, Item> MATCHA =  registerItem("matcha",() -> new SeasoningItem(new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F)
@@ -596,41 +596,41 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> SEA_SALT_LEMON = ITEMS.register("sea_salt_lemon", () ->
             new JuiceItem(5,0.3f,ModBlocks.GLASS_CUP.get().asItem(),
                     new MobEffectInstance(MobEffects.WATER_BREATHING,30 * 20,0),
-                    new MobEffectInstance(MobEffects.JUMP_BOOST,15 * 20,0)));
+                    new MobEffectInstance(MobEffects.JUMP,15 * 20,0)));
     public static final DeferredHolder<Item, Item> MANGO_MILK_TEA = ITEMS.register("mango_milk_tea", () ->
             new JuiceItem(5,0.3f,ModBlocks.GLASS_CUP.get().asItem(),
-                    new MobEffectInstance(MobEffects.SPEED,30 * 20,0),
+                    new MobEffectInstance(MobEffects.MOVEMENT_SPEED,30 * 20,0),
                     new MobEffectInstance(MobEffects.NIGHT_VISION,30 * 20,0)));
     public static final DeferredHolder<Item, Item> STEAMED_PUMPKIN_IN_BOWL = registerItem("steamed_pumpkin_in_bowl",
-            () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties().stacksTo(16).craftRemainder(Items.BOWL)
+            () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "bowl"),new Item.Properties().stacksTo(16).craftRemainder(Items.BOWL)
                     .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.5f).build())));
     public static final DeferredHolder<Item, Item> STEAMED_PUMPKIN_WIP = ITEMS.register("steamed_pumpkin_wip", () ->
-            new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().stacksTo(16).craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
+            new PackagedItem(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().stacksTo(16).craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
                     .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3f)
                             .build())));
     public static final DeferredHolder<Item, Item> CHOCOLATE_CRUNCH_ICE_LOLLY = registerItem("chocolate_crunch_ice_lolly",
-            () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties().craftRemainder(Items.STICK)
+            () -> new PackagedItem(ResourceLocation.fromNamespaceAndPath("minecraft", "stick"),new Item.Properties().craftRemainder(Items.STICK)
                     .food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.4f).build())));
     public static final DeferredHolder<Item, Item> STEAMED_STUFFED_BUN_WIP = ITEMS.register("steamed_stuffed_bun_wip", () ->
-            new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
+            new PackagedItem(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
                     .stacksTo(16).food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.2f).build())));
     public static final DeferredHolder<Item, Item> STEAMED_STUFFED_BUN = ITEMS.register("steamed_stuffed_bun", () ->
-            new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
+            new PackagedItem(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
                     .stacksTo(16).food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.3f).build())));
     public static final DeferredHolder<Item, Item> VEGETABLE_STEAMED_STUFFED_BUN_WIP = ITEMS.register("vegetable_steamed_stuffed_bun_wip", () ->
-            new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
+            new PackagedItem(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
                     .stacksTo(16).food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build())));
     public static final DeferredHolder<Item, Item> VEGETABLE_STEAMED_STUFFED_BUN = ITEMS.register("vegetable_steamed_stuffed_bun", () ->
-            new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
+            new PackagedItem(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
                     .stacksTo(16).food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3f).build())));
     public static final DeferredHolder<Item, Item> SHAOMAI_WIP = ITEMS.register("shaomai_wip", () ->
-            new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
+            new PackagedItem(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
                     .stacksTo(16).food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).build())));
     public static final DeferredHolder<Item, Item> SHAOMAI = ITEMS.register("shaomai", () ->
-            new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
+            new PackagedItem(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
                     .stacksTo(16).food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.5f).build())));
     public static final DeferredHolder<Item, Item> BLACK_PEPPER_STEAK = ITEMS.register("black_pepper_steak", () ->
-            new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
+            new PackagedItem(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),new Item.Properties().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
                     .stacksTo(16).food(new FoodProperties.Builder().nutrition(11).saturationModifier(0.4f).build())));
     public static final DeferredHolder<Item, Item> HOLDER = registerItem("holder", () -> new HolderItem());
     public static final DeferredHolder<Item, Item> HOLDER_BASE = registerItem("holder_base", () -> new Item(new Item.Properties().stacksTo(1)));

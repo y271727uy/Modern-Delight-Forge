@@ -34,11 +34,11 @@ import net.minecraft.world.Containers;
 import net.minecraft.core.registries.BuiltInRegistries;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import com.geckolib.animatable.GeoBlockEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animatable.GeoBlockEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
 
 import java.util.Optional;
 
@@ -54,7 +54,7 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
     private static final RawAnimation WORK = RawAnimation.begin().thenLoop("work");
     private static final RawAnimation FULL = RawAnimation.begin().thenPlay("full");
 
-    private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
+    private final AnimatableInstanceCache cache = software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     private int cachedPower = 0;
     private int progress = 0;
     private boolean scream = false;
@@ -81,7 +81,7 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
     }
 
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> {
+        controllers.add(new AnimationController<>(this, "main", state -> {
             if (this.getBlockState().getValue(JuiceExtractorBlock.IS_WORKING)) {
                 return state.setAndContinue(WORK);
             } else if (this.getBlockState().getValue(JuiceExtractorBlock.IS_FULL)){
@@ -95,8 +95,8 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
     }
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
@@ -108,7 +108,7 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
     }
 
     public void use(Level world, BlockPos bPos, Player player) {
-        if (world.isClientSide() || world.getBlockState(bPos).getValue(JuiceExtractorBlock.IS_WORKING)){
+        if (world.isClientSide || world.getBlockState(bPos).getValue(JuiceExtractorBlock.IS_WORKING)){
             return;
         }
         InteractionHand hand = player.getUsedItemHand();
@@ -239,7 +239,7 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
     }
 
     public static void tick(Level world, BlockPos bPos, BlockState state, JuiceExtractorBlockEntity entity) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         if (entity.cachedPower != 0){
@@ -329,7 +329,7 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
 
     public void setChanged() {
         super.setChanged();
-        if (level != null && !level.isClientSide()) {
+        if (level != null && !level.isClientSide) {
             BlockState state = getBlockState();
             level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_ALL);
         }

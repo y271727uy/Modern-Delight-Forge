@@ -5,7 +5,7 @@ import com.y271727uy.moderndelight.block.ModBlocks;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
@@ -25,7 +25,7 @@ public class ModConfiguredFeatures {
     
     private static ResourceKey<ConfiguredFeature<?, ?>> createKey(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, 
-                Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, name));
+                ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, name));
     }
     
     // Note: In Forge 1.20.1, configured features are typically registered through JSON files

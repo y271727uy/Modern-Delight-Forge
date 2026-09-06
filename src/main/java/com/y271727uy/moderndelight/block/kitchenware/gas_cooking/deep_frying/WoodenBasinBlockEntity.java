@@ -42,7 +42,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.Containers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 
@@ -83,11 +83,11 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     public WoodenBasinBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.WOODEN_BASIN_BLOCK_ENTITY.get(), pos, state);
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
     }
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
     }
     public void playSound(SoundEvent sound, float volume, boolean isRandom) {
         if (isRandom){
@@ -117,7 +117,7 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     }
     
     public boolean onLandedUpon(Level world, LivingEntity entity) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return false;
         }
         SimpleContainer inv = new SimpleContainer(1);
@@ -143,7 +143,7 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
                 if (damage < getItem(FILTER_SLOT).getMaxDamage()){
                     getItem(FILTER_SLOT).setDamageValue(damage+1);
                 } else {
-                    playSound(SoundEvents.ITEM_BREAK.value(),1.2f,true);
+                    playSound(SoundEvents.ITEM_BREAK,1.2f,true);
                     setItem(FILTER_SLOT,ItemStack.EMPTY);
                 }
                 playSound(SoundEvents.HONEY_BLOCK_BREAK,1.8f,true);
@@ -226,7 +226,7 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     }
     
     public void tick(Level world, BlockPos pos, BlockState state) {
-        if(world.isClientSide()){
+        if(world.isClientSide){
             return;
         }
         if (getItem(INPUT_SLOT).getItem().equals(Items.BUCKET) &&

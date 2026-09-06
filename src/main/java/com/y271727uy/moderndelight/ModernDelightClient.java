@@ -29,7 +29,7 @@ import com.y271727uy.moderndelight.networking.NetworkHandler;
 import com.y271727uy.moderndelight.screen.ModScreenHandlers;
 import com.y271727uy.moderndelight.screen.custom.*;
 import com.y271727uy.moderndelight.util.enums.SpecialIngredient;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -45,7 +45,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
-@EventBusSubscriber(modid = ModernDelightMain.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = ModernDelightMain.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 @SuppressWarnings("unused")
 public class ModernDelightClient {
     @SubscribeEvent
@@ -114,11 +114,11 @@ public class ModernDelightClient {
     }
 
     private static boolean hasWater(ItemStack stack) {
-        return com.y271727uy.moderndelight.util.ItemNbt.has(stack) && com.y271727uy.moderndelight.util.ItemNbt.get(stack).contains("has_water") && com.y271727uy.moderndelight.util.ItemNbt.get(stack).getBooleanOr("has_water", false);
+        return com.y271727uy.moderndelight.util.ItemNbt.has(stack) && com.y271727uy.moderndelight.util.ItemNbt.get(stack).contains("has_water") && com.y271727uy.moderndelight.util.ItemNbt.get(stack).getBoolean("has_water");
     }
 
     private static boolean hasQuicklime(ItemStack stack) {
-        return com.y271727uy.moderndelight.util.ItemNbt.has(stack) && com.y271727uy.moderndelight.util.ItemNbt.get(stack).contains("has_quicklime") && com.y271727uy.moderndelight.util.ItemNbt.get(stack).getBooleanOr("has_quicklime", false);
+        return com.y271727uy.moderndelight.util.ItemNbt.has(stack) && com.y271727uy.moderndelight.util.ItemNbt.get(stack).contains("has_quicklime") && com.y271727uy.moderndelight.util.ItemNbt.get(stack).getBoolean("has_quicklime");
     }
 
     private static SpecialIngredient getNoodleType(ItemStack stack) {
@@ -157,20 +157,20 @@ public class ModernDelightClient {
         if (!com.y271727uy.moderndelight.util.ItemNbt.has(stack) || !com.y271727uy.moderndelight.util.ItemNbt.get(stack).contains("noodles_data")) {
             return null;
         }
-        net.minecraft.nbt.CompoundTag noodleTag = com.y271727uy.moderndelight.util.ItemNbt.get(stack).getCompoundOrEmpty("noodles_data");
+        net.minecraft.nbt.CompoundTag noodleTag = com.y271727uy.moderndelight.util.ItemNbt.get(stack).getCompound("noodles_data");
         ItemStack noodles = net.minecraft.world.item.ItemStack.EMPTY;
         if (com.y271727uy.moderndelight.util.ItemNbt.get(noodles) == null || !com.y271727uy.moderndelight.util.ItemNbt.get(noodles).contains("instant_noodles_ingredients")) {
             return null;
         }
-        net.minecraft.nbt.CompoundTag ingredientTag = com.y271727uy.moderndelight.util.ItemNbt.get(noodles).getCompoundOrEmpty("instant_noodles_ingredients");
+        net.minecraft.nbt.CompoundTag ingredientTag = com.y271727uy.moderndelight.util.ItemNbt.get(noodles).getCompound("instant_noodles_ingredients");
         java.util.List<Item> items = new java.util.ArrayList<>();
         for (int i = 1; i <= 7; i++) {
             if (ingredientTag.contains("ingredients_" + i)) {
-                String registerKey = ingredientTag.getStringOr("ingredients_" + i, "");
+                String registerKey = ingredientTag.getString("ingredients_" + i);
                 if (!registerKey.isEmpty()) {
-                    Identifier id = Identifier.tryParse(registerKey);
+                    ResourceLocation id = ResourceLocation.tryParse(registerKey);
                     if (id != null) {
-                        Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(id);
+                        Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
                         if (item != Items.AIR) {
                             items.add(item);
                         }

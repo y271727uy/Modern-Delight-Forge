@@ -56,20 +56,20 @@ public class ACDCConverterBlock extends BaseEntityBlock {
         return (direction == Direction.WEST || direction == Direction.EAST) ? TYPE_X : TYPE_Z;
     }
     
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-            tooltip.accept(TextUtil.getShiftText(true));
-            tooltip.accept(TextUtil.getAltText(false));
-            tooltip.accept(Component.literal(" "));
-            TextUtil.generateToolTip(Component.translatable(TextUtil.ACDCC)).forEach(tooltip);
-        } else if (net.minecraft.client.Minecraft.getInstance().hasAltDown()) {
-            tooltip.accept(TextUtil.getShiftText(false));
-            tooltip.accept(TextUtil.getAltText(true));
-            tooltip.accept(Component.literal(" "));
-            tooltip.accept(TextUtil.getDCSto("3000"));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(TextUtil.getAltText(false));
+            tooltip.add(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.ACDCC)).forEach(tooltip::add);
+        } else if (net.minecraft.client.gui.screens.Screen.hasAltDown()) {
+            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getAltText(true));
+            tooltip.add(Component.literal(" "));
+            tooltip.add(TextUtil.getDCSto("3000"));
         } else {
-            tooltip.accept(TextUtil.getShiftText(false));
-            tooltip.accept(TextUtil.getAltText(false));
+            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getAltText(false));
         }
     }
     
@@ -79,7 +79,7 @@ public class ACDCConverterBlock extends BaseEntityBlock {
     }
 
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!world.isClientSide()){
+        if (!world.isClientSide){
             if (MiscUtil.isPlayerHoldingCrowbar(player)) {
                 Direction dir = state.getValue(FACING);
                 switch (dir){
@@ -124,8 +124,8 @@ public class ACDCConverterBlock extends BaseEntityBlock {
     public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ACDCConverterBlockEntity(pos, state);
     }
-    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
-        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
     @Nullable
     public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level world, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {

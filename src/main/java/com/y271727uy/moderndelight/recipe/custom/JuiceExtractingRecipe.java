@@ -10,23 +10,24 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
 public class JuiceExtractingRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
-    private final Identifier id;
+    private final ResourceLocation id;
     final int progress;
     final ItemStack output;
     final NonNullList<Ingredient> input;
     final Item container;
-    public JuiceExtractingRecipe(Identifier id, NonNullList<Ingredient> ingredients, ItemStack itemStack, int progress, Item container){
+    public JuiceExtractingRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack itemStack, int progress, Item container){
         this.id = id;
         this.output = itemStack;
         this.input = ingredients;
@@ -35,7 +36,7 @@ public class JuiceExtractingRecipe implements Recipe<net.minecraft.world.item.cr
     }
 
     public JuiceExtractingRecipe(NonNullList<Ingredient> ingredients, ItemStack itemStack) {
-        this(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "juice_extracting"), ingredients, itemStack, 200, Items.GLASS_BOTTLE);
+        this(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "juice_extracting"), ingredients, itemStack, 200, Items.GLASS_BOTTLE);
     }
 
     public ItemStack getOutput() {
@@ -52,7 +53,7 @@ public class JuiceExtractingRecipe implements Recipe<net.minecraft.world.item.cr
         }
         return i == this.input.size();
     }
-    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory) {
+    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory, net.minecraft.core.HolderLookup.Provider registries) {
         return output.copy();
     }
 
@@ -80,7 +81,7 @@ public class JuiceExtractingRecipe implements Recipe<net.minecraft.world.item.cr
 
 
     public RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getSerializer() {
-        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) Serializer.HOLDER;
+        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) Serializer.INSTANCE;
     }
 
     public RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getType() {
@@ -90,28 +91,20 @@ public class JuiceExtractingRecipe implements Recipe<net.minecraft.world.item.cr
     public boolean showNotification() {
         return true;
     }
-    public String group() {
-        return "";
-    }
-    public net.minecraft.world.item.crafting.PlacementInfo placementInfo() {
-        return net.minecraft.world.item.crafting.PlacementInfo.NOT_PLACEABLE;
-    }
-    public net.minecraft.world.item.crafting.RecipeBookCategory recipeBookCategory() {
-        return net.minecraft.world.item.crafting.RecipeBookCategories.CRAFTING_MISC;
-    }
     public static class Type implements RecipeType<JuiceExtractingRecipe>{
         private Type() {}
         public static final JuiceExtractingRecipe.Type INSTANCE = new JuiceExtractingRecipe.Type();
         public static final String ID  = "juice_extracting";
     }
-    public static class Serializer {
+    public static class Serializer implements net.minecraft.world.item.crafting.RecipeSerializer<JuiceExtractingRecipe> {
         public static final com.mojang.serialization.MapCodec<JuiceExtractingRecipe> CODEC = com.y271727uy.moderndelight.recipe.RecipeCodecs.ingredientsAndOutput(
                 JuiceExtractingRecipe::getIngredients, JuiceExtractingRecipe::getOutput, JuiceExtractingRecipe::new);
         public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, JuiceExtractingRecipe> STREAM_CODEC =
                 com.y271727uy.moderndelight.recipe.RecipeCodecs.stream(
                         JuiceExtractingRecipe::getIngredients, JuiceExtractingRecipe::getOutput, JuiceExtractingRecipe::new);
-        public static final RecipeSerializer<JuiceExtractingRecipe> HOLDER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
-        public static final RecipeSerializer<?> INSTANCE = HOLDER;
+        public MapCodec<JuiceExtractingRecipe> codec() { return CODEC; }
+        public net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, JuiceExtractingRecipe> streamCodec() { return STREAM_CODEC; }
+        public static final Serializer INSTANCE = new Serializer();
         public static final String ID = "JuiceExtractingRecipe";
     }
 }

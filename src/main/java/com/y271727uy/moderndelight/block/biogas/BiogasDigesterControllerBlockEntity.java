@@ -50,10 +50,10 @@ public class BiogasDigesterControllerBlockEntity extends BlockEntity implements 
         };
     }
 
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
-        output.putInt("biogas_digester_controller.gasValue", gasValue);
-        output.putInt("biogas_digester_controller.maxGasValue", maxGasValue);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
+        nbt.putInt("biogas_digester_controller.gasValue", gasValue);
+        nbt.putInt("biogas_digester_controller.maxGasValue", maxGasValue);
     }
 
     public boolean isChecked() {
@@ -80,10 +80,10 @@ public class BiogasDigesterControllerBlockEntity extends BlockEntity implements 
         return size;
     }
 
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
-        gasValue = input.getIntOr("biogas_digester_controller.gasValue", 0);
-        maxGasValue = input.getIntOr("biogas_digester_controller.maxGasValue", 0);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
+        gasValue = nbt.getInt("biogas_digester_controller.gasValue");
+        maxGasValue = nbt.getInt("biogas_digester_controller.maxGasValue");
     }
 
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
@@ -102,7 +102,7 @@ public class BiogasDigesterControllerBlockEntity extends BlockEntity implements 
     private int time = 60;
 
     public void tick(Level world, BlockPos pos) {
-        if (world.isClientSide()) {
+        if (world.isClientSide) {
             return;
         }
         time--;

@@ -19,7 +19,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -40,10 +40,10 @@ public class CrowbarItem extends Item {
             net.minecraft.world.item.enchantment.Enchantments.FIRE_ASPECT,
             net.minecraft.world.item.enchantment.Enchantments.LOOTING,
             net.minecraft.world.item.enchantment.Enchantments.UNBREAKING);
-    public CrowbarItem(ToolMaterial material, float attackDamage, float attackSpeed) {
-        super(new Item.Properties().durability(material.durability()).attributes(net.minecraft.world.item.component.ItemAttributeModifiers.builder()
-                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(net.minecraft.resources.Identifier.fromNamespaceAndPath("moderndelight", "attack_damage"), attackDamage + material.attackDamageBonus(), AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
-                .add(Attributes.ATTACK_SPEED, new AttributeModifier(net.minecraft.resources.Identifier.fromNamespaceAndPath("moderndelight", "attack_speed"), attackSpeed, AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+    public CrowbarItem(Tier material, float attackDamage, float attackSpeed) {
+        super(new Item.Properties().durability(material.getUses()).attributes(net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("moderndelight", "attack_damage"), attackDamage + material.getAttackDamageBonus(), AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_SPEED, new AttributeModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("moderndelight", "attack_speed"), attackSpeed, AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
                 .build()));
         this.attributeModifiers = ImmutableMultimap.of();
     }
@@ -52,19 +52,19 @@ public class CrowbarItem extends Item {
         return enchantment.unwrapKey().map(ALLOWED_ENCHANTMENTS::contains).orElse(false);
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context){
-        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-            tooltip.accept(TextUtil.getShiftText(true));
-            tooltip.accept(Component.literal(" "));
-            tooltip.accept(Component.translatable("moderndelight.tooltips.crowbar").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag context){
+        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(Component.literal(" "));
+            tooltip.add(Component.translatable("moderndelight.tooltips.crowbar").withStyle(ChatFormatting.GRAY));
         }else {
-            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getShiftText(false));
         }
-        super.appendHoverText(stack, level, display, tooltip, context);
+        super.appendHoverText(stack, level, tooltip, context);
     }
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
-        if (level.isClientSide()){
+        if (level.isClientSide){
             return InteractionResult.SUCCESS;
         }
         BlockPos blockPos = context.getClickedPos();
@@ -100,12 +100,13 @@ public class CrowbarItem extends Item {
         return InteractionResult.CONSUME;
     }
 
-    public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+    public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         stack.hurtAndBreak(3, attacker, EquipmentSlot.MAINHAND);
+            return true;
     }
 
     public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity miner) {
-        if (!level.isClientSide() && state.getDestroySpeed(level, pos) != 0.0F) {
+        if (!level.isClientSide && state.getDestroySpeed(level, pos) != 0.0F) {
             stack.hurtAndBreak(2, miner, EquipmentSlot.MAINHAND);
         }
         return true;

@@ -9,7 +9,7 @@ import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 import javax.annotation.Nullable;
@@ -18,12 +18,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EMIFreezingRecipe implements EmiRecipe {
-    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/freezer.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/freezer.png");
     public static final EmiStack WORKSTATION = EmiStack.of(ModBlocks.FREEZER.get());
     public static final EmiRecipeCategory CATEGORY
-            = new EmiRecipeCategory(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "freezing"), WORKSTATION);
+            = new EmiRecipeCategory(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "freezing"), WORKSTATION);
 
-    private final Identifier id;
+    private final ResourceLocation id;
     private final List<EmiIngredient> input;
     private final List<EmiStack> output;
     private final List<EmiIngredient> coolItems = new ArrayList<>();
@@ -46,7 +46,7 @@ public class EMIFreezingRecipe implements EmiRecipe {
         return CATEGORY;
     }
 
-    public @Nullable Identifier getId() {
+    public @Nullable ResourceLocation getId() {
         return id;
     }
 

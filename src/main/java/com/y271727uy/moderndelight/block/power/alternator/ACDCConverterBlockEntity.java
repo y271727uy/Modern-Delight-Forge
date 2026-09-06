@@ -110,7 +110,7 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
     }
 
     public void tick(Level world, ACDCConverterBlockEntity blockEntity, BlockState state) {
-        if (world.isClientSide()) {
+        if (world.isClientSide) {
             return;
         }
         if (world.getGameTime() % 20L == 0L) {
@@ -184,11 +184,11 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
         }
         return false;
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
     }
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
     }
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);

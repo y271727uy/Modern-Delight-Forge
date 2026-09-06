@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.SimpleContainer;
 import org.apache.commons.compress.utils.Lists;
 import net.neoforged.api.distmarker.Dist;
@@ -22,7 +22,7 @@ import java.util.Optional;
 
 @OnlyIn(Dist.CLIENT)
 public class CuisineTableScreen extends AbstractContainerScreen<CuisineTableScreenHandler> {
-    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/cuisine_table_gui.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/cuisine_table_gui.png");
     private int selectedRecipe;
     private List<CuisineRecipe> availableRecipes;
     private int index;
@@ -41,6 +41,8 @@ public class CuisineTableScreen extends AbstractContainerScreen<CuisineTableScre
     protected void init() {
         super.init();
         titleLabelX = (imageWidth - font.width(title)) / 2;
+    }
+    protected void renderBg(net.minecraft.client.gui.GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
     }
     public boolean hasRecipe(){
         SimpleContainer tempINV = new SimpleContainer(2);
@@ -85,9 +87,6 @@ public class CuisineTableScreen extends AbstractContainerScreen<CuisineTableScre
         } else {
             menu.populateResult(ItemStack.EMPTY);
         }
-    }
-    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
-        return super.mouseClicked(event, doubleClick);
     }
 
     public void onClose() {

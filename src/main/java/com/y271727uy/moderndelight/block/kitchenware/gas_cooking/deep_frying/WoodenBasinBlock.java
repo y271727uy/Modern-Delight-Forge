@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.kitchenware.gas_cooking.deep_frying;
 
 
-import net.minecraft.world.level.ScheduledTickAccess;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.world.Containers;
@@ -18,7 +17,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -78,15 +77,15 @@ public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterlogg
         builder.add(WATERLOGGED);
     }
     
-    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos posFrom, BlockState newState, net.minecraft.util.RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState newState, net.minecraft.world.level.LevelAccessor world, BlockPos pos, BlockPos posFrom) {
         if (Boolean.TRUE.equals(state.getValue(WATERLOGGED))) {
-            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
+            world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
         }
         return direction == Direction.DOWN && !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState()
-                : super.updateShape(state, world, ticks, pos, direction, posFrom, newState, random);
+                : super.updateShape(state, direction, newState, world, pos, posFrom);
     }
-    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
-        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
     public FluidState getFluidState(BlockState state) {
         return Boolean.TRUE.equals(state.getValue(WATERLOGGED)) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
@@ -98,7 +97,7 @@ public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterlogg
     }
     
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!world.isClientSide()){
+        if (!world.isClientSide){
             var screenHandlerFactory = ((WoodenBasinBlockEntity) world.getBlockEntity(pos));
             if (screenHandlerFactory != null && player instanceof ServerPlayer serverPlayer){
                 serverPlayer.openMenu(screenHandlerFactory, buf -> buf.writeBlockPos(pos));
@@ -108,7 +107,7 @@ public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterlogg
     }
     
     public void fallOn(Level world, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
-        if (!world.isClientSide() && world.getRandom().nextFloat() < fallDistance - 0.5f && entity instanceof LivingEntity && (entity instanceof Player || true) && entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight() > 0.512f) {
+        if (!world.isClientSide && world.getRandom().nextFloat() < fallDistance - 0.5f && entity instanceof LivingEntity && (entity instanceof Player || true) && entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight() > 0.512f) {
             if (world.getBlockEntity(pos) instanceof WoodenBasinBlockEntity blockEntity) {
                 blockEntity.onLandedUpon(world, (LivingEntity) entity);
             }
@@ -117,9 +116,9 @@ public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterlogg
     }
 
     public void stepOn(Level world, BlockPos pos, BlockState state, Entity entity) {
-        if (!world.isClientSide() && canPress(world, entity)) {
+        if (!world.isClientSide && canPress(world, entity)) {
             long gameTime = world.getGameTime();
-            long lastPressTick = entity.getPersistentData().getLongOr(LAST_PRESS_TICK_KEY, 0L);
+            long lastPressTick = entity.getPersistentData().getLong(LAST_PRESS_TICK_KEY);
             if (gameTime - lastPressTick >= 20 && world.getBlockEntity(pos) instanceof WoodenBasinBlockEntity blockEntity
                     && blockEntity.onLandedUpon(world, (LivingEntity) entity)) {
                 entity.getPersistentData().putLong(LAST_PRESS_TICK_KEY, gameTime);
@@ -134,13 +133,13 @@ public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterlogg
                 && entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight() > 0.512f;
     }
     
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-            tooltip.accept(TextUtil.getShiftText(true));
-            tooltip.accept(Component.literal(" "));
-            TextUtil.generateToolTip(Component.translatable(TextUtil.WOODEN_BASIN)).forEach(tooltip);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.WOODEN_BASIN)).forEach(tooltip::add);
         } else {
-            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getShiftText(false));
         }
     }
     

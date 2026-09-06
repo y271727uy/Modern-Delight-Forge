@@ -6,12 +6,12 @@ import com.y271727uy.moderndelight.screen.util.FluidStackRenderer;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.Optional;
 
 public class WoodenBasinScreen extends AbstractContainerScreen<WoodenBasinScreenHandler> {
-    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/wooden_basin_gui.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/wooden_basin_gui.png");
     public WoodenBasinScreen(WoodenBasinScreenHandler menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
     }
@@ -20,6 +20,8 @@ public class WoodenBasinScreen extends AbstractContainerScreen<WoodenBasinScreen
         super.init();
         titleLabelX = (imageWidth - font.width(title)) / 2;
         assignFluidStackRenderer();
+    }
+    protected void renderBg(net.minecraft.client.gui.GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
     }
     boolean b;
 

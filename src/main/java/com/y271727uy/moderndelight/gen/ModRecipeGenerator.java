@@ -8,7 +8,7 @@ import com.y271727uy.moderndelight.ModernDelightMain;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import java.io.IOException;
@@ -43,7 +43,7 @@ public final class ModRecipeGenerator implements DataProvider {
 			paths.filter(Files::isRegularFile)
 					.filter(path -> path.toString().endsWith(".json"))
 					.forEach(path -> {
-						Identifier id = toOutputId(path);
+						ResourceLocation id = toOutputId(path);
 						JsonElement transformed = rewriteRecipe(readJson(path));
 						futures.add(DataProvider.saveStable(cachedOutput, transformed, output.json(id)));
 					});
@@ -66,13 +66,13 @@ public final class ModRecipeGenerator implements DataProvider {
 		}
 	}
 
-	private Identifier toOutputId(Path sourcePath) {
+	private ResourceLocation toOutputId(Path sourcePath) {
 		Path relative = SOURCE_ROOT.relativize(sourcePath);
 		String path = relative.toString().replace('\\', '/');
 		if (path.endsWith(".json")) {
 			path = path.substring(0, path.length() - 5);
 		}
-		return Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, path);
+		return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, path);
 	}
 
 	private JsonElement rewriteRecipe(JsonElement element) {

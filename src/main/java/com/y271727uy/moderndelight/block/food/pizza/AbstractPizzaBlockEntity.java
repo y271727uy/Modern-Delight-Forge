@@ -32,14 +32,14 @@ public abstract class AbstractPizzaBlockEntity extends BlockEntity implements Im
         return pizzaInv;
     }
 
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
-        ContainerHelper.saveAllItems(output, pizzaInv);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
+        ContainerHelper.saveAllItems(nbt, pizzaInv, registries);
     }
 
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
-        ContainerHelper.loadAllItems(input, pizzaInv);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
+        ContainerHelper.loadAllItems(nbt, pizzaInv, registries);
     }
 
     public void setChanged() {

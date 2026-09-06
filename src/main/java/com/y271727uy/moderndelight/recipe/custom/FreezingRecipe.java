@@ -6,32 +6,33 @@ import com.y271727uy.moderndelight.block.ModBlocks;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 
 public class FreezingRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
-    private final Identifier id;
+    private final ResourceLocation id;
     private final ItemStack output;
     private final NonNullList<Ingredient> recipeItems;
         public ItemStack getOutput() { return output; }
 
     public FreezingRecipe(NonNullList<Ingredient> ingredients, ItemStack itemStack){
-        this(net.minecraft.resources.Identifier.parse("moderndelight:generated"), ingredients, itemStack);
+        this(net.minecraft.resources.ResourceLocation.parse("moderndelight:generated"), ingredients, itemStack);
     }
 
-    public FreezingRecipe(Identifier id, NonNullList<Ingredient> ingredients, ItemStack itemStack){
+    public FreezingRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack itemStack){
         this.id = id;
         this.output = itemStack;
         this.recipeItems = ingredients;
     }
 
     public boolean matches(net.minecraft.world.item.crafting.RecipeInput inventory, Level world) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return false;
         }
 
@@ -40,7 +41,7 @@ public class FreezingRecipe implements Recipe<net.minecraft.world.item.crafting.
                 recipeItems.get(2).test(inventory.getItem(2));
     }
 
-    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory) {
+    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory, net.minecraft.core.HolderLookup.Provider registries) {
         return output.copy();
     }
 
@@ -62,7 +63,7 @@ public class FreezingRecipe implements Recipe<net.minecraft.world.item.crafting.
 
 
     public RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getSerializer() {
-        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) Serializer.HOLDER;
+        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) Serializer.INSTANCE;
     }
 
     public RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getType() {
@@ -72,28 +73,20 @@ public class FreezingRecipe implements Recipe<net.minecraft.world.item.crafting.
     public boolean showNotification() {
         return true;
     }
-    public String group() {
-        return "";
-    }
-    public net.minecraft.world.item.crafting.PlacementInfo placementInfo() {
-        return net.minecraft.world.item.crafting.PlacementInfo.NOT_PLACEABLE;
-    }
-    public net.minecraft.world.item.crafting.RecipeBookCategory recipeBookCategory() {
-        return net.minecraft.world.item.crafting.RecipeBookCategories.CRAFTING_MISC;
-    }
     public static class Type implements RecipeType<FreezingRecipe>{
         private Type() {}
         public static final Type INSTANCE = new Type();
         public static final String ID  = "freezing";
     }
-    public static class Serializer {
+    public static class Serializer implements net.minecraft.world.item.crafting.RecipeSerializer<FreezingRecipe> {
         public static final com.mojang.serialization.MapCodec<FreezingRecipe> CODEC = com.y271727uy.moderndelight.recipe.RecipeCodecs.ingredientsAndOutput(
                 FreezingRecipe::getIngredients, FreezingRecipe::getOutput, FreezingRecipe::new);
         public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, FreezingRecipe> STREAM_CODEC =
                 com.y271727uy.moderndelight.recipe.RecipeCodecs.stream(
                         FreezingRecipe::getIngredients, FreezingRecipe::getOutput, FreezingRecipe::new);
-        public static final RecipeSerializer<FreezingRecipe> HOLDER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
-        public static final RecipeSerializer<?> INSTANCE = HOLDER;
+        public MapCodec<FreezingRecipe> codec() { return CODEC; }
+        public net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, FreezingRecipe> streamCodec() { return STREAM_CODEC; }
+        public static final Serializer INSTANCE = new Serializer();
         public static final String ID = "FreezingRecipe";
     }
 }

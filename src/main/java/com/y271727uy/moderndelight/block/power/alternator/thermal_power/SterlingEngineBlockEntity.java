@@ -9,12 +9,12 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import com.geckolib.animatable.GeoBlockEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.util.RenderUtil;
+import software.bernie.geckolib.animatable.GeoBlockEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.RenderUtil;
 
 public class SterlingEngineBlockEntity extends BlockEntity implements GeoBlockEntity {
     public SterlingEngineBlockEntity(BlockPos pos, BlockState state) {
@@ -24,12 +24,12 @@ public class SterlingEngineBlockEntity extends BlockEntity implements GeoBlockEn
     private static final RawAnimation IDLE = RawAnimation.begin().thenPlay("start").thenLoop("idle");
     private static final RawAnimation STOPPING = RawAnimation.begin().thenPlay("stop");
 
-    private AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
+    private AnimatableInstanceCache cache = software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     private boolean hasStart = false;
     private int ticker = 30;
     
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> {
+        controllers.add(new AnimationController<>(this, "main", state -> {
             Level world1 = this.getLevel();
             BlockPos pos1 = this.getBlockPos().below();
             if (world1 != null){
@@ -67,7 +67,7 @@ public class SterlingEngineBlockEntity extends BlockEntity implements GeoBlockEn
     }
     
     public void tick(Level world, BlockPos pos, BlockState state) {
-        if (!world.isClientSide()){
+        if (!world.isClientSide){
             boolean working = isHeatSourceWorking(world, pos.below());
             if (state.getValue(SterlingEngineBlock.IS_WORKING) != working) {
                 world.setBlock(pos, state.setValue(SterlingEngineBlock.IS_WORKING, working), 3);

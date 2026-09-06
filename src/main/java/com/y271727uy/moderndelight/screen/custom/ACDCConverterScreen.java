@@ -8,13 +8,13 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class ACDCConverterScreen extends AbstractContainerScreen<ACDCConverterScreenHandler> {
-    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/acdcc_gui.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/acdcc_gui.png");
     public ACDCConverterScreen(ACDCConverterScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, title);
     }
@@ -32,8 +32,7 @@ public class ACDCConverterScreen extends AbstractContainerScreen<ACDCConverterSc
         super.init();
         titleLabelX = (imageWidth - font.width(title)) / 2;
     }
-    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
-        return super.mouseClicked(event, doubleClick);
+    protected void renderBg(net.minecraft.client.gui.GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
     }
 
 

@@ -13,11 +13,11 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 public class MixWithWaterRecipeCategory implements IRecipeCategory<MixWithWaterRecipe> {
-    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/water_glass_bowl.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/water_glass_bowl.png");
     public static final RecipeType<MixWithWaterRecipe> TYPE = RecipeType.create(ModernDelightMain.MOD_ID, "mix_with_water", MixWithWaterRecipe.class);
     private final IDrawable background;
     private final IDrawable icon;

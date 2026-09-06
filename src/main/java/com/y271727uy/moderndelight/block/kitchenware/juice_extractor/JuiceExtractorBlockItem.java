@@ -3,13 +3,13 @@ package com.y271727uy.moderndelight.block.kitchenware.juice_extractor;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import com.geckolib.animatable.GeoItem;
-import com.geckolib.animatable.SingletonGeoAnimatable;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
+import software.bernie.geckolib.animatable.client.GeoRenderProvider;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
 
 import java.util.function.Consumer;
 
@@ -19,13 +19,13 @@ public class JuiceExtractorBlockItem extends BlockItem implements GeoItem {
         SingletonGeoAnimatable.registerSyncedAnimatable(this);
     }
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
-    private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
+    private final AnimatableInstanceCache cache = software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
 
-    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        consumer.accept(new IClientItemExtensions() {
+    public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
+        consumer.accept(new GeoRenderProvider() {
             private JuiceExtractorBlockItemRenderer renderer;
 
-            public JuiceExtractorBlockItemRenderer getCustomRenderer() {
+            public JuiceExtractorBlockItemRenderer getGeoItemRenderer() {
                 if (this.renderer == null)
                     this.renderer = new JuiceExtractorBlockItemRenderer();
                 return this.renderer;
@@ -34,7 +34,7 @@ public class JuiceExtractorBlockItem extends BlockItem implements GeoItem {
     }
 
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> state.setAndContinue(IDLE)));
+        controllers.add(new AnimationController<>(this, "main", state -> state.setAndContinue(IDLE)));
     }
 
     public AnimatableInstanceCache getAnimatableInstanceCache() {

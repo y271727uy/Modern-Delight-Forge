@@ -14,14 +14,14 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.List;
 
 public class PizzaRecipeCategory implements IRecipeCategory<PizzaRecipeCategory.PizzaRecipe> {
-    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/pizza.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/pizza.png");
     public static final RecipeType<PizzaRecipe> TYPE = RecipeType.create(ModernDelightMain.MOD_ID, "pizza", PizzaRecipe.class);
     private final IDrawable background;
     private final IDrawable icon;

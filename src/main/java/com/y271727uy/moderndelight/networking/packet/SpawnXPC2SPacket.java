@@ -5,7 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -15,7 +15,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record SpawnXPC2SPacket(BlockPos pos) implements CustomPacketPayload {
     public static final Type<SpawnXPC2SPacket> TYPE =
-            new Type<>(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "spawn_xp"));
+            new Type<>(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "spawn_xp"));
     public static final StreamCodec<RegistryFriendlyByteBuf, SpawnXPC2SPacket> STREAM_CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, SpawnXPC2SPacket::pos,
             SpawnXPC2SPacket::new

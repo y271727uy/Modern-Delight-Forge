@@ -14,7 +14,7 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -22,7 +22,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import java.util.List;
 
 public class IceCreamRecipeCategory implements IRecipeCategory<IceCreamRecipeCategory.IceCreamRecipe> {
-    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/ice_cream.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/ice_cream.png");
     public static final RecipeType<IceCreamRecipe> TYPE = RecipeType.create(ModernDelightMain.MOD_ID, "ice_cream_making", IceCreamRecipe.class);
     private final IDrawable background;
     private final IDrawable icon;

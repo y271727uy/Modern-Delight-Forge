@@ -96,8 +96,8 @@ public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft
         inventory.clear();
         setChanged();
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
     }
     public Component getDisplayName() {
         return Component.translatable(NAME);
@@ -111,7 +111,7 @@ public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft
     }
     
     public void tick(Level world, BlockPos pos, BlockState state) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         if (world.getGameTime() % 20L == 0L){

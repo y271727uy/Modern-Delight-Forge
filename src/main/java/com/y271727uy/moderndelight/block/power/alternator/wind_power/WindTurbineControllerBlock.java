@@ -83,20 +83,20 @@ public class WindTurbineControllerBlock extends BaseEntityBlock {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
     
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-            tooltip.accept(TextUtil.getShiftText(true));
-            tooltip.accept(TextUtil.getAltText(false));
-            tooltip.accept(Component.literal(" "));
-            TextUtil.generateToolTip(Component.translatable(TextUtil.WTC)).forEach(tooltip);
-        } else if (net.minecraft.client.Minecraft.getInstance().hasAltDown()) {
-            tooltip.accept(TextUtil.getShiftText(false));
-            tooltip.accept(TextUtil.getAltText(true));
-            tooltip.accept(Component.literal(" "));
-            tooltip.accept(TextUtil.getACGen("0~"+(int)((float) 319 / 3 * WindTurbineControllerBlockEntity.getMultiplier())));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(TextUtil.getAltText(false));
+            tooltip.add(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.WTC)).forEach(tooltip::add);
+        } else if (net.minecraft.client.gui.screens.Screen.hasAltDown()) {
+            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getAltText(true));
+            tooltip.add(Component.literal(" "));
+            tooltip.add(TextUtil.getACGen("0~"+(int)((float) 319 / 3 * WindTurbineControllerBlockEntity.getMultiplier())));
         } else {
-            tooltip.accept(TextUtil.getShiftText(false));
-            tooltip.accept(TextUtil.getAltText(false));
+            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getAltText(false));
         }
     }
     
@@ -106,7 +106,7 @@ public class WindTurbineControllerBlock extends BaseEntityBlock {
     }
 
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!world.isClientSide()){
+        if (!world.isClientSide){
             if (MiscUtil.isPlayerHoldingCrowbar(player)){
                 Direction dir = state.getValue(FACING);
                 switch (dir){

@@ -8,17 +8,17 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public class PackagedItem extends Item {
-    private final Identifier packageItemId;
-    public PackagedItem(Identifier packageItemId, Properties properties) {
+    private final ResourceLocation packageItemId;
+    public PackagedItem(ResourceLocation packageItemId, Properties properties) {
         super(properties);
         this.packageItemId = packageItemId;
     }
 
     public Item getPackageItem() {
-        return BuiltInRegistries.ITEM.getValue(packageItemId);
+        return BuiltInRegistries.ITEM.get(packageItemId);
     }
 
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {

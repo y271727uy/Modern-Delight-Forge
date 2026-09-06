@@ -8,13 +8,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -28,13 +29,13 @@ public class GlassCupOfTeaBlockItem extends BlockItem implements Drinkable {
         super(block, new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3f).build()));
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context) {
-        tooltip.accept(Component.translatable(TextUtil.CAN_PLACE).withStyle(ChatFormatting.GRAY));
-        super.appendHoverText(stack, level, display, tooltip, context);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag context) {
+        tooltip.add(Component.translatable(TextUtil.CAN_PLACE).withStyle(ChatFormatting.GRAY));
+        super.appendHoverText(stack, level, tooltip, context);
     }
 
-    public ItemUseAnimation getUseAnimation(ItemStack stack) {
-        return ItemUseAnimation.DRINK;
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.DRINK;
     }
 
     public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
@@ -42,7 +43,7 @@ public class GlassCupOfTeaBlockItem extends BlockItem implements Drinkable {
     }
 
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
-        if (user instanceof Player player && !level.isClientSide()) {
+        if (user instanceof Player player && !level.isClientSide) {
             drink(level, player);
             player.getInventory().add(new ItemStack(ModBlocks.GLASS_CUP.get().asItem()));
             player.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
@@ -65,8 +66,8 @@ public class GlassCupOfTeaBlockItem extends BlockItem implements Drinkable {
         return ((GlassCupOfTeaBlock) getBlock()).getEffects();
     }
 
-    public InteractionResult use(Level level, Player user, InteractionHand hand) {
-        return getItemStackTypedActionResult(user, hand);
+    public InteractionResultHolder<ItemStack> use(Level level, Player user, InteractionHand hand) {
+        return new InteractionResultHolder<>(getItemStackTypedActionResult(user, hand), user.getItemInHand(hand));
     }
 }
 

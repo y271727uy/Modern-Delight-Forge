@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.kitchenware.gas_cooking;
 
 
-import net.minecraft.world.level.ScheduledTickAccess;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.kitchenware.gas_cooking.gas_cooking_stove.BurningGasCookingStoveBlockEntity;
 import com.y271727uy.moderndelight.util.TextUtil;
@@ -76,8 +75,8 @@ public class BakingTrayBlock extends BaseEntityBlock implements SimpleWaterlogge
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
-    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
-        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
     public FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
@@ -89,13 +88,13 @@ public class BakingTrayBlock extends BaseEntityBlock implements SimpleWaterlogge
         return this.defaultBlockState().setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
     }
     
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-            tooltip.accept(TextUtil.getShiftText(true));
-            tooltip.accept(Component.literal(" "));
-            TextUtil.generateToolTip(Component.translatable(TextUtil.BAKING_TRAY)).forEach(tooltip);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.BAKING_TRAY)).forEach(tooltip::add);
         } else {
-            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getShiftText(false));
         }
     }
     
@@ -125,12 +124,12 @@ public class BakingTrayBlock extends BaseEntityBlock implements SimpleWaterlogge
         super.stepOn(world, pos, state, entity);
     }
 
-    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos posFrom, BlockState newState, net.minecraft.util.RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState newState, net.minecraft.world.level.LevelAccessor world, BlockPos pos, BlockPos posFrom) {
         if (state.getValue(WATERLOGGED)) {
-            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
+            world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
         }
         return direction == Direction.DOWN && !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState()
-                : super.updateShape(state, world, ticks, pos, direction, posFrom, newState, random);
+                : super.updateShape(state, direction, newState, world, pos, posFrom);
     }
 
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {

@@ -10,7 +10,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -19,7 +19,7 @@ import java.util.Objects;
 
 @OnlyIn(Dist.CLIENT)
 public class PhotovoltaicGeneratorScreen extends AbstractContainerScreen<PhotovoltaicGeneratorScreenHandler> {
-    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/photovoltaic_generator_gui.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/photovoltaic_generator_gui.png");
     public PhotovoltaicGeneratorScreen(PhotovoltaicGeneratorScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, title);
     }
@@ -27,12 +27,9 @@ public class PhotovoltaicGeneratorScreen extends AbstractContainerScreen<Photovo
         super.init();
         titleLabelX = (imageWidth - font.width(title)) / 2;
     }
-    boolean b;
-
-
-    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
-        return super.mouseClicked(event, doubleClick);
+    protected void renderBg(net.minecraft.client.gui.GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
     }
+    boolean b;
 
 
 
@@ -44,7 +41,7 @@ public class PhotovoltaicGeneratorScreen extends AbstractContainerScreen<Photovo
             this.parent = parent;
             this.blockEntity = blockEntity;
         }
-        private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/photovoltaic_generator_gui.png");
+        private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/photovoltaic_generator_gui.png");
         private final int imageWidth = 176;
         private final int imageHeight = 77;
         private int x;
@@ -63,9 +60,5 @@ public class PhotovoltaicGeneratorScreen extends AbstractContainerScreen<Photovo
         public boolean isPauseScreen() {
             return false;
         }
-
-    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
-        return super.mouseClicked(event, doubleClick);
-    }
     }
 }

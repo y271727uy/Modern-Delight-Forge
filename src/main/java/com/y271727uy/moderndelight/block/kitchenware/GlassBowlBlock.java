@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.kitchenware;
 
 
-import net.minecraft.world.level.ScheduledTickAccess;
 import com.y271727uy.moderndelight.item.food.PackagedItem;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -42,7 +41,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.GameRules;
 import javax.annotation.Nullable;
 
 import java.util.List;
@@ -60,13 +59,13 @@ public class GlassBowlBlock extends BaseEntityBlock implements SimpleWaterlogged
         registerDefaultState(this.getStateDefinition().any()
                 .setValue(HAS_ITEM, false).setValue(WATERLOGGED,false).setValue(HAS_WATER, false));
     }
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-            tooltip.accept(TextUtil.getShiftText(true));
-            tooltip.accept(Component.literal(" "));
-            TextUtil.generateToolTip(Component.translatable(TextUtil.GLASS_BOWL)).forEach(tooltip);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.GLASS_BOWL)).forEach(tooltip::add);
         } else {
-            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getShiftText(false));
         }
     }
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -96,8 +95,8 @@ public class GlassBowlBlock extends BaseEntityBlock implements SimpleWaterlogged
         }
         return InteractionResult.FAIL;
     }
-    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
-        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
     public FluidState getFluidState(BlockState state) {
         return Boolean.TRUE.equals(state.getValue(WATERLOGGED)) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
@@ -108,9 +107,9 @@ public class GlassBowlBlock extends BaseEntityBlock implements SimpleWaterlogged
         boolean isInWater = fluidState.getType() == Fluids.WATER;
         return this.defaultBlockState().setValue(WATERLOGGED, isInWater).setValue(HAS_WATER, isInWater);
     }
-    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos posFrom, BlockState newState, net.minecraft.util.RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState newState, net.minecraft.world.level.LevelAccessor world, BlockPos pos, BlockPos posFrom) {
         if (Boolean.TRUE.equals(state.getValue(WATERLOGGED))) {
-            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
+            world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
         }
         updateBlock(state, (Level) world,pos);
         return direction == Direction.DOWN && !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState()
@@ -123,7 +122,7 @@ public class GlassBowlBlock extends BaseEntityBlock implements SimpleWaterlogged
     }
 
     private static void updateBlock(BlockState state, Level world, BlockPos pos) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         if (world.getBlockEntity(pos) instanceof GlassBowlBlockEntity blockEntity){
@@ -162,7 +161,7 @@ public class GlassBowlBlock extends BaseEntityBlock implements SimpleWaterlogged
         world.destroyBlock(pos, true);
     }
     public void fallOn(Level world, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
-        if (!world.isClientSide() && world.getRandom().nextFloat() < fallDistance - 0.5f && entity instanceof LivingEntity && (entity instanceof Player || true) && entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight() > 0.512f) {
+        if (!world.isClientSide && world.getRandom().nextFloat() < fallDistance - 0.5f && entity instanceof LivingEntity && (entity instanceof Player || true) && entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight() > 0.512f) {
             destroyGlassBowl(world, pos);
        }
         super.fallOn(world, state, pos, entity, fallDistance);

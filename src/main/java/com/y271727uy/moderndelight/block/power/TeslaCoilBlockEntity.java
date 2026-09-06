@@ -71,7 +71,7 @@ public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
     private int ticker = 60;
     
     public void tick(Level world, BlockPos pos, BlockState state) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         this.ticker--;
@@ -188,16 +188,16 @@ public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
         }
     }
 
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
-        output.putInt("tesla_coil.showParticle", this.showPractical);
-        output.putInt("tesla_coil.ticker", this.ticker);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
+        nbt.putInt("tesla_coil.showParticle", this.showPractical);
+        nbt.putInt("tesla_coil.ticker", this.ticker);
     }
 
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
-        this.showPractical = input.getIntOr("tesla_coil.showParticle", 0);
-        this.ticker = input.getIntOr("tesla_coil.ticker", 0);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
+        this.showPractical = nbt.getInt("tesla_coil.showParticle");
+        this.ticker = nbt.getInt("tesla_coil.ticker");
     }
 
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {

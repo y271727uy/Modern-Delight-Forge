@@ -86,8 +86,8 @@ public class DeepFryBasketBlock extends BaseEntityBlock {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        CompoundTag nbtCompound = Optional.ofNullable(stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA)).map(d -> d.copyTagWithoutId()).orElse(null);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+        CompoundTag nbtCompound = Optional.ofNullable(stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA)).map(d -> d.copyTag()).orElse(null);
         if (nbtCompound != null) {
             if (nbtCompound.contains("Items")) {
                 net.minecraft.core.NonNullList<ItemStack> defaultedList = net.minecraft.core.NonNullList.withSize(4, ItemStack.EMPTY);
@@ -95,7 +95,7 @@ public class DeepFryBasketBlock extends BaseEntityBlock {
                 for (ItemStack itemStack : defaultedList) {
                     if (!itemStack.isEmpty()) {
                         Component mutableText = itemStack.getHoverName().copy();
-                        tooltip.accept(Component.literal(mutableText.getString() + " x" + itemStack.getCount()));
+                        tooltip.add(Component.literal(mutableText.getString() + " x" + itemStack.getCount()));
                     }
                 }
             }
@@ -133,7 +133,7 @@ public class DeepFryBasketBlock extends BaseEntityBlock {
     }
 
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return InteractionResult.SUCCESS;
         }
         if (MiscUtil.isPlayerHoldingCrowbar(player)){

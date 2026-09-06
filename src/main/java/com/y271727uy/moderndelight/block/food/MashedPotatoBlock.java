@@ -84,7 +84,7 @@ public class MashedPotatoBlock extends Block {
         int bites = state.getValue(LEVEL);
 
         if (heldStack.is(Items.BOWL)) {
-            if (!level.isClientSide()) {
+            if (!level.isClientSide) {
                 if (heldStack.getCount() == 1) {
                     player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ModItems.MASHED_POTATO.get().getDefaultInstance());
                 } else {
@@ -106,7 +106,7 @@ public class MashedPotatoBlock extends Block {
             return InteractionResult.PASS;
         }
 
-        if (!level.isClientSide()) {
+        if (!level.isClientSide) {
             player.awardStat(Stats.EAT_CAKE_SLICE);
             player.getFoodData().eat(1, 0.3F);
             level.gameEvent(player, GameEvent.EAT, pos);

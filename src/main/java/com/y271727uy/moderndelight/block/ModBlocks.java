@@ -133,12 +133,12 @@ public class ModBlocks {
     public static final DeferredHolder<Block, Block> CARAMEL_PUDDING = registerBlockWithoutItem("caramel_pudding", CaramelPuddingBlock::new);
     public static final DeferredHolder<Block, Block> FISH_AND_CHIPS = registerBlockWithoutItem("fish_and_chips", FishAndChipsBlock::new);
     public static final DeferredHolder<Block, Block> WILD_PEPPER_CROP = registerBlock("wild_pepper_crop", () -> new PlantBlock(
-            BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).noOcclusion().noCollision()
+            BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).noOcclusion().noCollission()
     ));
     public static final DeferredHolder<Block, Block> GARLIC_CROP = registerBlockWithoutItem("garlic_crop",
             () -> new GarlicCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.POTATOES)));
     public static final DeferredHolder<Block, Block> WILD_GARLIC = registerBlock("wild_garlic", () -> new PlantBlock(
-            BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).noOcclusion().noCollision()
+            BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION).noOcclusion().noCollission()
     ));
     public static final DeferredHolder<Block, Block> CHARGING_POST = registerBlock("charging_post", ChargingPostBlock::new);
     public static final DeferredHolder<Block, Block> JUICE_EXTRACTOR = registerBlockWithoutItem("juice_extractor",
@@ -146,12 +146,12 @@ public class ModBlocks {
     public static final DeferredHolder<Block, Block> GLASS_CUP = registerBlockWithoutItem("glass_cup", GlassCupBlock::new);
     public static final DeferredHolder<Block, Block> CHERRY_MILK_TEA = registerBlockWithoutItem("cherry_milk_tea",
             () -> new GlassCupOfTeaBlock(5,0.3f,
-                    new MobEffectInstance(MobEffects.STRENGTH,10 * 20,0),
-                    new MobEffectInstance(MobEffects.HASTE,60 * 20,0)));
+                    new MobEffectInstance(MobEffects.DAMAGE_BOOST,10 * 20,0),
+                    new MobEffectInstance(MobEffects.DIG_SPEED,60 * 20,0)));
     public static final DeferredHolder<Block, Block> ROSE_ICE_TEA = registerBlockWithoutItem("rose_ice_tea",
             () -> new GlassCupOfTeaBlock(5,0.3f,
-                    new MobEffectInstance(MobEffects.RESISTANCE,20 * 20,0),
-                    new MobEffectInstance(MobEffects.SPEED,60 * 20,0)));
+                    new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,20 * 20,0),
+                    new MobEffectInstance(MobEffects.MOVEMENT_SPEED,60 * 20,0)));
     public static final DeferredHolder<Block, Block> LIQUEFIED_BIOGAS_FLUID_BLOCK = registerBlockWithoutItem("liquefied_biogas_fluid",
             () -> new LiquidBlock(ModFluid.STILL_LIQUEFIED_BIOGAS.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)));
     public static final DeferredHolder<Block, Block> WOODEN_PLATE = registerBlock("wooden_plate",

@@ -17,21 +17,22 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import com.geckolib.animatable.GeoItem;
-import com.geckolib.animatable.SingletonGeoAnimatable;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
+import software.bernie.geckolib.animatable.client.GeoRenderProvider;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
 
 import java.util.List;
 import java.util.Optional;
@@ -41,7 +42,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 public class ElectricWhiskItem extends Item implements GeoItem {
-    private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
+    private final AnimatableInstanceCache cache = software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     private static final RawAnimation WORKING = RawAnimation.begin().thenPlay("working");
     
     public ElectricWhiskItem() {
@@ -76,10 +77,10 @@ public class ElectricWhiskItem extends Item implements GeoItem {
         }
         CompoundTag tag = com.y271727uy.moderndelight.util.ItemNbt.getOrCreate(itemStack);
         if (tag.contains("energy")) {
-            return Math.max(0, Math.min(tag.getIntOr("energy", 0), MAX_ENERGY));
+            return Math.max(0, Math.min(tag.getInt("energy"), MAX_ENERGY));
         }
         if (tag.contains("power")) {
-            int migratedEnergy = Math.max(0, Math.min((int) Math.min(Integer.MAX_VALUE, tag.getLongOr("power", 0L) * 10L), MAX_ENERGY));
+            int migratedEnergy = Math.max(0, Math.min((int) Math.min(Integer.MAX_VALUE, tag.getLong("power") * 10L), MAX_ENERGY));
             tag.putInt("energy", migratedEnergy);
             tag.putLong("power", migratedEnergy / 10L);
             return migratedEnergy;
@@ -99,29 +100,29 @@ public class ElectricWhiskItem extends Item implements GeoItem {
         tag.putLong("power", clampedEnergy / 10L);
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context) {
-        tooltip.accept(Component.translatable(BatteryBlockItem.TOOLTIP_TEXT).withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.accept(Component.literal(getStoredEnergy(stack) + "/" + MAX_ENERGY + " FE").withStyle(ChatFormatting.GRAY));
-        if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
-            tooltip.accept(TextUtil.getShiftText(true));
-            tooltip.accept(TextUtil.getAltText(false));
-            tooltip.accept(Component.literal(" "));
-            tooltip.accept(Component.translatable("moderndelight.tooltips.electric_whisk").withStyle(ChatFormatting.GRAY));
-        } else if (net.minecraft.client.Minecraft.getInstance().hasAltDown()) {
-            tooltip.accept(TextUtil.getShiftText(false));
-            tooltip.accept(TextUtil.getAltText(true));
-            tooltip.accept(Component.literal(" "));
-            tooltip.accept(TextUtil.getDCCom("20"));
-            tooltip.accept(TextUtil.getDCSto(String.valueOf(MAX_ENERGY)));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag context) {
+        tooltip.add(Component.translatable(BatteryBlockItem.TOOLTIP_TEXT).withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.literal(getStoredEnergy(stack) + "/" + MAX_ENERGY + " FE").withStyle(ChatFormatting.GRAY));
+        if (net.minecraft.client.gui.screens.Screen.hasShiftDown()) {
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(TextUtil.getAltText(false));
+            tooltip.add(Component.literal(" "));
+            tooltip.add(Component.translatable("moderndelight.tooltips.electric_whisk").withStyle(ChatFormatting.GRAY));
+        } else if (net.minecraft.client.gui.screens.Screen.hasAltDown()) {
+            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getAltText(true));
+            tooltip.add(Component.literal(" "));
+            tooltip.add(TextUtil.getDCCom("20"));
+            tooltip.add(TextUtil.getDCSto(String.valueOf(MAX_ENERGY)));
         } else {
-            tooltip.accept(TextUtil.getShiftText(false));
-            tooltip.accept(TextUtil.getAltText(false));
+            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getAltText(false));
         }
-        super.appendHoverText(stack, level, display, tooltip, context);
+        super.appendHoverText(stack, level, tooltip, context);
     }
 
-    public ItemUseAnimation getUseAnimation(ItemStack stack) {
-        return ItemUseAnimation.NONE;
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.NONE;
     }
 
     public void modifyNearbyItemEntities(Player player, ItemStack stack, Level level) {
@@ -185,13 +186,13 @@ public class ElectricWhiskItem extends Item implements GeoItem {
         }
     }
 
-    public InteractionResult use(Level level, Player user, InteractionHand hand) {
-        if (level.isClientSide()) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player user, InteractionHand hand) {
+        if (level.isClientSide) {
             playAnimation(user.getItemInHand(hand));
         } else {
             modifyNearbyItemEntities(user, user.getItemInHand(hand), level);
         }
-        return InteractionResult.SUCCESS;
+        return new InteractionResultHolder<>(InteractionResult.SUCCESS, user.getItemInHand(hand));
     }
 
     public boolean isWorking() {
@@ -218,11 +219,11 @@ public class ElectricWhiskItem extends Item implements GeoItem {
         return true;
     }
 
-    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        consumer.accept(new IClientItemExtensions() {
+    public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
+        consumer.accept(new GeoRenderProvider() {
             private ElectricWhiskItemRenderer renderer;
 
-            public ElectricWhiskItemRenderer getCustomRenderer() {
+            public ElectricWhiskItemRenderer getGeoItemRenderer() {
                 if (this.renderer == null)
                     this.renderer = new ElectricWhiskItemRenderer();
                 return this.renderer;
@@ -231,7 +232,7 @@ public class ElectricWhiskItem extends Item implements GeoItem {
     }
 
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> {
+        controllers.add(new AnimationController<>(this, "main", state -> {
             if (isWorking) {
                 return state.setAndContinue(WORKING);
             }

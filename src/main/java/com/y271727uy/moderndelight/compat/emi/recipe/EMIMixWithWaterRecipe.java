@@ -8,17 +8,17 @@ import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nullable;
 
 import java.util.List;
 
 public class EMIMixWithWaterRecipe implements EmiRecipe {
-    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/water_glass_bowl.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/water_glass_bowl.png");
     public static final EmiStack WORKSTATION = EmiStack.of(ModBlocks.GLASS_BOWL.get());
     public static final EmiRecipeCategory CATEGORY
-            = new EmiRecipeCategory(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "mix_with_water"), WORKSTATION);
-    private final Identifier id;
+            = new EmiRecipeCategory(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "mix_with_water"), WORKSTATION);
+    private final ResourceLocation id;
     private final List<EmiIngredient> input;
     private final List<EmiStack> output;
 
@@ -32,7 +32,7 @@ public class EMIMixWithWaterRecipe implements EmiRecipe {
         return CATEGORY;
     }
 
-    public @Nullable Identifier getId() {
+    public @Nullable ResourceLocation getId() {
         return id;
     }
 

@@ -19,7 +19,7 @@ public class BurningGasCookingStoveBlockEntity extends BlockEntity {
         super(ModBlockEntities.BURNING_GAS_COOKING_STOVE_BLOCK_ENTITY.get(), pos, state);
     }
     public void tick(Level world, BlockPos pos,BlockState state) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         if (world.getRandom().nextFloat() < 0.15f && world.getGameTime() % 240L == 0L){

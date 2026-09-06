@@ -86,22 +86,22 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         };
     }
 
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
         this.inventory.clear();
         
-        coolTime = input.getIntOr("freezer.coolTime", 0);
-        maxCoolTime = input.getIntOr("freezer.maxCoolTime", 0);
-        experiences = input.getIntOr("freezer.experiences", 0);
+        coolTime = nbt.getInt("freezer.coolTime");
+        maxCoolTime = nbt.getInt("freezer.maxCoolTime");
+        experiences = nbt.getInt("freezer.experiences");
     }
 
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
-        net.minecraft.world.ContainerHelper.saveAllItems(output, this.inventory);
-        output.putInt("freezer.progress", progress);
-        output.putInt("freezer.coolTime", coolTime);
-        output.putInt("freezer.maxCoolTime", maxCoolTime);
-        output.putInt("freezer.experiences", experiences);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
+        net.minecraft.world.ContainerHelper.saveAllItems(nbt, this.inventory, registries);
+        nbt.putInt("freezer.progress", progress);
+        nbt.putInt("freezer.coolTime", coolTime);
+        nbt.putInt("freezer.maxCoolTime", maxCoolTime);
+        nbt.putInt("freezer.experiences", experiences);
     }
 
     public Component getDisplayName() {
@@ -114,7 +114,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     }
 
     public static void tick(Level world, BlockPos pos, BlockState state, FreezerBlockEntity entity){
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         if (entity.isCool()){

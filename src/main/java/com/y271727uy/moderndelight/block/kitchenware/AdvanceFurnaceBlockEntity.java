@@ -95,31 +95,31 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
         };
     }
 
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
         
-        progress_2 = input.getIntOr("advance_furnace.progress_2", 0);
-        progress_3 = input.getIntOr("advance_furnace.progress_3", 0);
-        progress_4 = input.getIntOr("advance_furnace.progress_4", 0);
-        burnTime = input.getIntOr("advance_furnace.burnTime", 0);
-        maxBurnTime = input.getIntOr("advance_furnace.maxBurnTime", 0);
-        experience = input.getIntOr("advance_furnace.experience", 0);
-        cachedBurnTime = input.getIntOr("advance_furnace.cachedBurnTime", 0);
-        cachedMaxBurnTime = input.getIntOr("advance_furnace.cachedMaxBurnTime", 0);
+        progress_2 = nbt.getInt("advance_furnace.progress_2");
+        progress_3 = nbt.getInt("advance_furnace.progress_3");
+        progress_4 = nbt.getInt("advance_furnace.progress_4");
+        burnTime = nbt.getInt("advance_furnace.burnTime");
+        maxBurnTime = nbt.getInt("advance_furnace.maxBurnTime");
+        experience = nbt.getInt("advance_furnace.experience");
+        cachedBurnTime = nbt.getInt("advance_furnace.cachedBurnTime");
+        cachedMaxBurnTime = nbt.getInt("advance_furnace.cachedMaxBurnTime");
     }
 
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
-        ContainerHelper.saveAllItems(output, inventory);
-        output.putInt("advance_furnace.progress_1", progress_1);
-        output.putInt("advance_furnace.progress_2", progress_2);
-        output.putInt("advance_furnace.progress_3", progress_3);
-        output.putInt("advance_furnace.progress_4", progress_4);
-        output.putInt("advance_furnace.burnTime", burnTime);
-        output.putInt("advance_furnace.maxBurnTime", maxBurnTime);
-        output.putInt("advance_furnace.experience", experience);
-        output.putInt("advance_furnace.cachedBurnTime", cachedBurnTime);
-        output.putInt("advance_furnace.cachedMaxBurnTime", cachedMaxBurnTime);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
+        ContainerHelper.saveAllItems(nbt, inventory, registries);
+        nbt.putInt("advance_furnace.progress_1", progress_1);
+        nbt.putInt("advance_furnace.progress_2", progress_2);
+        nbt.putInt("advance_furnace.progress_3", progress_3);
+        nbt.putInt("advance_furnace.progress_4", progress_4);
+        nbt.putInt("advance_furnace.burnTime", burnTime);
+        nbt.putInt("advance_furnace.maxBurnTime", maxBurnTime);
+        nbt.putInt("advance_furnace.experience", experience);
+        nbt.putInt("advance_furnace.cachedBurnTime", cachedBurnTime);
+        nbt.putInt("advance_furnace.cachedMaxBurnTime", cachedMaxBurnTime);
     }
 
     public Component getDisplayName() {
@@ -135,7 +135,7 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
     private boolean alwaysBurning = false;
 
     public static void tick(Level world, BlockPos pos, BlockState state, AdvanceFurnaceBlockEntity entity) {
-        if (world.isClientSide()) {
+        if (world.isClientSide) {
             return;
         }
         entity.tickCounter--;
@@ -223,12 +223,12 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
     }
 
     public static boolean canUseAsFuel(ItemStack stack) {
-        return stack.getBurnTime(null, null) > 0;
+        return stack.getBurnTime(null) > 0;
     }
 
     private int getFuelTime(ItemStack fuel) {
         if (fuel.isEmpty()) return 0;
-        return fuel.getBurnTime(null, null);
+        return fuel.getBurnTime(null);
     }
 
     private boolean isFuelBurning() {
@@ -252,7 +252,7 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
         if (match.isPresent()) {
             SmeltingRecipe recipe = match.get();
             experience += 0;
-            ItemStack result = recipe.assemble(new net.minecraft.world.item.crafting.SingleRecipeInput(input));
+            ItemStack result = recipe.assemble(new net.minecraft.world.item.crafting.SingleRecipeInput(input), level.registryAccess());
             ItemStack currentOutput = getItem(outputSlot);
             if (currentOutput.isEmpty()) {
                 setItem(outputSlot, result.copy());
@@ -311,7 +311,7 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
                 .getRecipeFor(RecipeType.SMELTING, new net.minecraft.world.item.crafting.SingleRecipeInput(input), entity.level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         
         if (match.isPresent()) {
-            ItemStack output = match.get().assemble(new net.minecraft.world.item.crafting.SingleRecipeInput(input));
+            ItemStack output = match.get().assemble(new net.minecraft.world.item.crafting.SingleRecipeInput(input), level.registryAccess());
             return canInsertAmountIntoOutputSlot(output, outputSlot) && canInsertItemIntoOutputSlot(output.getItem(), outputSlot);
         }
         return false;

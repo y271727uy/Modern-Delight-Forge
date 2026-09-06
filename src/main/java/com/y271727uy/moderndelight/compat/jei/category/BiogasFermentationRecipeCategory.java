@@ -14,7 +14,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -22,7 +22,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import java.util.List;
 
 public class BiogasFermentationRecipeCategory implements IRecipeCategory<BiogasFermentationRecipeCategory.BiogasRecipe> {
-    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/biogas_fermentation.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/biogas_fermentation.png");
     public static final RecipeType<BiogasRecipe> TYPE = RecipeType.create(ModernDelightMain.MOD_ID, "biogas_fermentation", BiogasRecipe.class);
     private final IDrawable background;
     private final IDrawable icon;

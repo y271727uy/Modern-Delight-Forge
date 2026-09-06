@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.food;
 
 
-import net.minecraft.world.level.ScheduledTickAccess;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.item.ModItems;
 import com.y271727uy.moderndelight.util.TextUtil;
@@ -64,8 +63,8 @@ public class SteamedPumpkinBlock extends Block {
         return RenderShape.MODEL;
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        tooltip.accept(Component.translatable(TextUtil.CAN_PLACE).withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+        tooltip.add(Component.translatable(TextUtil.CAN_PLACE).withStyle(ChatFormatting.GRAY));
     }
 
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -73,7 +72,7 @@ public class SteamedPumpkinBlock extends Block {
         int bites = state.getValue(BITES);
 
         if (heldStack.is(Items.BOWL)) {
-            if (!level.isClientSide()) {
+            if (!level.isClientSide) {
                 if (heldStack.getCount() == 1) {
                     player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ModItems.STEAMED_PUMPKIN_IN_BOWL.get().getDefaultInstance());
                 } else {
@@ -94,11 +93,11 @@ public class SteamedPumpkinBlock extends Block {
             return InteractionResult.PASS;
         }
 
-        if (!level.isClientSide()) {
+        if (!level.isClientSide) {
             player.awardStat(Stats.EAT_CAKE_SLICE);
             player.getFoodData().eat(6, 0.5F);
             level.gameEvent(player, GameEvent.EAT, pos);
-            level.playSound(null, pos, SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 2.3F, level.getRandom().nextFloat() + 0.6F);
+            level.playSound(null, pos, SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 2.3F, level.getRandom().nextFloat() + 0.6F);
             if (bites < 3) {
                 level.setBlock(pos, state.setValue(BITES, bites + 1), 3);
             } else {
@@ -117,8 +116,8 @@ public class SteamedPumpkinBlock extends Block {
         return this.canPlaceOnTop(world.getBlockState(blockPos), world, blockPos);
     }
 
-    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, net.minecraft.world.level.LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
         return direction == Direction.DOWN && !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState()
-                : super.updateShape(state, world, ticks, pos, direction, neighborPos, neighborState, random);
+                : super.updateShape(state, direction, neighborState, world, pos, neighborPos);
     }
 }

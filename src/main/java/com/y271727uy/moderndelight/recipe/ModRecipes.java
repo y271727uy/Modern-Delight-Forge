@@ -4,7 +4,7 @@ package com.y271727uy.moderndelight.recipe;
 import net.minecraft.core.registries.Registries;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.recipe.custom.*;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.bus.api.IEventBus;

@@ -64,7 +64,7 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
 
     private static void writeBlockEntityData(ItemStack stack, BatteryBlockEntity blockEntity, AbstractBatteryBlock batteryBlock) {
         CompoundTag tag = blockEntity.saveWithoutMetadata(blockEntity.getLevel() != null ? blockEntity.getLevel().registryAccess() : net.minecraft.core.RegistryAccess.EMPTY);
-        int energy = Mth.clamp(tag.getIntOr(BATTERY_ENERGY_TAG, 0), 0, getMaxEnergy(batteryBlock));
+        int energy = Mth.clamp(tag.getInt(BATTERY_ENERGY_TAG), 0, getMaxEnergy(batteryBlock));
         tag.putInt(BATTERY_ENERGY_TAG, energy);
         tag.putLong(BATTERY_POWER_TAG, energy / 10L);
         tag.putLong(BATTERY_MAX_POWER_TAG, batteryBlock.getMaxPower());
@@ -78,10 +78,10 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
                 if (nbt != null) {
                     int maxEnergy = getMaxEnergy(batteryBlock);
                     if (nbt.contains(BATTERY_ENERGY_TAG)) {
-                        return Mth.clamp(nbt.getIntOr(BATTERY_ENERGY_TAG, 0), 0, maxEnergy);
+                        return Mth.clamp(nbt.getInt(BATTERY_ENERGY_TAG), 0, maxEnergy);
                     }
                     if (nbt.contains(BATTERY_POWER_TAG)) {
-                        return Mth.clamp(toEnergy(nbt.getLongOr(BATTERY_POWER_TAG, 0L)), 0, maxEnergy);
+                        return Mth.clamp(toEnergy(nbt.getLong(BATTERY_POWER_TAG)), 0, maxEnergy);
                     }
                 }
             }
@@ -190,11 +190,11 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
         }
         int maxEnergy = getMaxEnergy(batteryBlock);
         if (nbtCompound.contains(BATTERY_ENERGY_TAG)) {
-            int normalizedEnergy = Mth.clamp(nbtCompound.getIntOr(BATTERY_ENERGY_TAG, 0), 0, maxEnergy);
+            int normalizedEnergy = Mth.clamp(nbtCompound.getInt(BATTERY_ENERGY_TAG), 0, maxEnergy);
             nbtCompound.putInt(BATTERY_ENERGY_TAG, normalizedEnergy);
             nbtCompound.putLong(BATTERY_POWER_TAG, normalizedEnergy / 10L);
         } else if (nbtCompound.contains(BATTERY_POWER_TAG)) {
-            int normalizedEnergy = Mth.clamp(toEnergy(nbtCompound.getLongOr(BATTERY_POWER_TAG, 0L)), 0, maxEnergy);
+            int normalizedEnergy = Mth.clamp(toEnergy(nbtCompound.getLong(BATTERY_POWER_TAG)), 0, maxEnergy);
             nbtCompound.putInt(BATTERY_ENERGY_TAG, normalizedEnergy);
             nbtCompound.putLong(BATTERY_POWER_TAG, normalizedEnergy / 10L);
         }

@@ -63,7 +63,7 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
     public static final String PHOTOVOLTAIC_GENERATOR_NAME = "display_name.moderndelight.photovoltaic_generator_name";
     
     public void tick(Level world, PhotovoltaicGeneratorBlockEntity blockEntity) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         if (world.getGameTime() % 20L == 0L){
@@ -140,11 +140,11 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
         long timeOfDay = 0 % 24000L;
         return timeOfDay >= 4283 && timeOfDay < 7700;
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
     }
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
     }
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);

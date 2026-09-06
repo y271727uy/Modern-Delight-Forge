@@ -4,12 +4,12 @@ import com.y271727uy.moderndelight.block.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import com.geckolib.animatable.GeoBlockEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
-import com.geckolib.util.RenderUtil;
+import software.bernie.geckolib.animatable.GeoBlockEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.RenderUtil;
 
 public class FishAndChipsBlockEntity extends BlockEntity implements GeoBlockEntity {
     public FishAndChipsBlockEntity(BlockPos pos, BlockState state) {
@@ -22,9 +22,9 @@ public class FishAndChipsBlockEntity extends BlockEntity implements GeoBlockEnti
     public double getTick(Object blockEntity) {
         return 0;
     }
-    private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
+    private final AnimatableInstanceCache cache = software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> {
+        controllers.add(new AnimationController<>(this, "main", state -> {
             BlockState blockState = this.getBlockState();
             int i = blockState.getValue(FishAndChipsBlock.BITES);
             switch (i){

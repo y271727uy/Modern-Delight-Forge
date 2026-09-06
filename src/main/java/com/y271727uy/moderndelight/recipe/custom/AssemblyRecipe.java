@@ -5,21 +5,22 @@ import com.google.gson.JsonObject;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.GsonHelper;
 
 public class AssemblyRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
-    private final Identifier id;
+    private final ResourceLocation id;
     private final ItemStack output;
     private final Ingredient[] recipeItems;
     private final int mini_game_type;
     private final int goal;
     
-    public AssemblyRecipe(Identifier id, Ingredient[] ingredients, ItemStack output, int mini_game_type, int goal){
+    public AssemblyRecipe(ResourceLocation id, Ingredient[] ingredients, ItemStack output, int mini_game_type, int goal){
         this.id = id;
         this.output = output;
         this.recipeItems = ingredients;
@@ -28,7 +29,7 @@ public class AssemblyRecipe implements Recipe<net.minecraft.world.item.crafting.
     }
 
     public AssemblyRecipe(NonNullList<Ingredient> ingredients, ItemStack output) {
-        this(Identifier.parse("moderndelight:generated"), ingredients.toArray(Ingredient[]::new), output, 0, 0);
+        this(ResourceLocation.parse("moderndelight:generated"), ingredients.toArray(Ingredient[]::new), output, 0, 0);
     }
 
     public ItemStack getOutput() {
@@ -45,7 +46,7 @@ public class AssemblyRecipe implements Recipe<net.minecraft.world.item.crafting.
                 recipeItems[5].test(inventory.getItem(5));
     }
 
-    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory) {
+    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory, net.minecraft.core.HolderLookup.Provider registries) {
         return output.copy();
     }
     
@@ -90,29 +91,21 @@ public class AssemblyRecipe implements Recipe<net.minecraft.world.item.crafting.
     public boolean showNotification() {
         return true;
     }
-    public String group() {
-        return "";
-    }
-    public net.minecraft.world.item.crafting.PlacementInfo placementInfo() {
-        return net.minecraft.world.item.crafting.PlacementInfo.NOT_PLACEABLE;
-    }
-    public net.minecraft.world.item.crafting.RecipeBookCategory recipeBookCategory() {
-        return net.minecraft.world.item.crafting.RecipeBookCategories.CRAFTING_MISC;
-    }
     public static class Type implements RecipeType<AssemblyRecipe>{
         private Type() {}
         public static final AssemblyRecipe.Type INSTANCE = new AssemblyRecipe.Type();
         public static final String ID  = "assembly";
     }
     
-    public static class Serializer {
+    public static class Serializer implements net.minecraft.world.item.crafting.RecipeSerializer<AssemblyRecipe> {
         public static final com.mojang.serialization.MapCodec<AssemblyRecipe> CODEC = com.y271727uy.moderndelight.recipe.RecipeCodecs.ingredientsAndOutput(
                 AssemblyRecipe::getIngredients, AssemblyRecipe::getOutput, AssemblyRecipe::new);
         public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, AssemblyRecipe> STREAM_CODEC =
                 com.y271727uy.moderndelight.recipe.RecipeCodecs.stream(
                         AssemblyRecipe::getIngredients, AssemblyRecipe::getOutput, AssemblyRecipe::new);
-        public static final RecipeSerializer<AssemblyRecipe> HOLDER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
-        public static final RecipeSerializer<?> INSTANCE = HOLDER;
+        public MapCodec<AssemblyRecipe> codec() { return CODEC; }
+        public net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, AssemblyRecipe> streamCodec() { return STREAM_CODEC; }
+        public static final Serializer INSTANCE = new Serializer();
         public static final String ID = "AssemblyRecipe";
     }
 }

@@ -88,15 +88,15 @@ public class CuisineTableBlockEntity extends BlockEntity implements net.minecraf
         return new com.y271727uy.moderndelight.screen.custom.CuisineTableScreenHandler(syncId, playerInventory, this);
     }
 
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
-        ContainerHelper.saveAllItems(output, inventory);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
+        ContainerHelper.saveAllItems(nbt, inventory, registries);
     }
 
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
         this.inventory.clear();
-        ContainerHelper.loadAllItems(input, inventory);
+        ContainerHelper.loadAllItems(nbt, inventory, registries);
     }
 
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {

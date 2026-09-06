@@ -10,7 +10,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
-@EventBusSubscriber(modid = ModernDelightMain.MOD_ID)
+@EventBusSubscriber(modid = ModernDelightMain.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public final class ModCapabilities {
     private ModCapabilities() {
     }
@@ -41,14 +41,14 @@ public final class ModCapabilities {
         registerEnergy(event, ModBlockEntities.WIND_TURBINE_CONTROLLER_BLOCK_ENTITY.get());
         registerEnergy(event, ModBlockEntities.FARADAY_GENERATOR_BLOCK_ENTITY.get());
 
-        event.registerItem(Capabilities.Energy.ITEM, (stack, ctx) -> null, ModItems.ELECTRIC_WHISK.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> null, ModItems.ELECTRIC_WHISK.get());
     }
 
     private static <T extends BlockEntity> void registerItemHandler(RegisterCapabilitiesEvent event, BlockEntityType<T> type) {
-        event.registerBlockEntity(Capabilities.Item.BLOCK, type, (be, side) -> null);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> null);
     }
 
     private static <T extends BlockEntity> void registerEnergy(RegisterCapabilitiesEvent event, BlockEntityType<T> type) {
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, type, (be, side) -> null);
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type, (be, side) -> null);
     }
 }

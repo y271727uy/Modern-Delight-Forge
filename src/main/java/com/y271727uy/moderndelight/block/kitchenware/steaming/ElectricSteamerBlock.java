@@ -54,20 +54,20 @@ public class ElectricSteamerBlock extends BaseEntityBlock {
     public static final BooleanProperty IS_WORKING = BooleanProperty.create("is_working");
     private static final VoxelShape SHAPED = Block.box(2,0,2,14,16,14);
     
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-            tooltip.accept(TextUtil.getShiftText(true));
-            tooltip.accept(TextUtil.getAltText(false));
-            tooltip.accept(Component.literal(" "));
-            TextUtil.generateToolTip(Component.translatable(TextUtil.ELECTRIC_STEAMER)).forEach(tooltip);
-        } else if (net.minecraft.client.Minecraft.getInstance().hasAltDown()) {
-            tooltip.accept(TextUtil.getShiftText(false));
-            tooltip.accept(TextUtil.getAltText(true));
-            tooltip.accept(Component.literal(" "));
-            tooltip.accept(TextUtil.getACCom("10"));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(TextUtil.getAltText(false));
+            tooltip.add(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.ELECTRIC_STEAMER)).forEach(tooltip::add);
+        } else if (net.minecraft.client.gui.screens.Screen.hasAltDown()) {
+            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getAltText(true));
+            tooltip.add(Component.literal(" "));
+            tooltip.add(TextUtil.getACCom("10"));
         } else {
-            tooltip.accept(TextUtil.getShiftText(false));
-            tooltip.accept(TextUtil.getAltText(false));
+            tooltip.add(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getAltText(false));
         }
     }
 
@@ -99,8 +99,8 @@ public class ElectricSteamerBlock extends BaseEntityBlock {
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
-    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
-        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
     @Nullable
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -108,7 +108,7 @@ public class ElectricSteamerBlock extends BaseEntityBlock {
     }
 
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return InteractionResult.SUCCESS;
         }
         if (MiscUtil.isPlayerHoldingCrowbar(player)){

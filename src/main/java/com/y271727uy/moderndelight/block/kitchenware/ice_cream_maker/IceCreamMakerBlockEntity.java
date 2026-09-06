@@ -25,11 +25,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
 import javax.annotation.Nullable;
-import com.geckolib.animatable.GeoBlockEntity;
-import com.geckolib.animatable.instance.AnimatableInstanceCache;
-import com.geckolib.animatable.manager.AnimatableManager;
-import com.geckolib.animation.AnimationController;
-import com.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animatable.GeoBlockEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -64,7 +64,7 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
             }
         };
     }
-    private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
+    private final AnimatableInstanceCache cache = software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     private final ContainerData propertyDelegate;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     private static final RawAnimation START = RawAnimation.begin().thenPlay("start");
@@ -77,7 +77,7 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(5, ItemStack.EMPTY);
     private int ticker = 0;
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> {
+        controllers.add(new AnimationController<>(this, "main", state -> {
             if (Objects.requireNonNull(this.getBlockState().getValue(IceCreamMakerBlock.START))) {
                 return state.setAndContinue(START);
             } else {
@@ -91,7 +91,7 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
     }
 
     public void tick(Level world, BlockPos pos, BlockState state) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         if (isPowered > 0){
@@ -191,11 +191,11 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
     }
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
     }
     public long getConsumedValue() {
         return 20;

@@ -9,7 +9,7 @@ import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import javax.annotation.Nullable;
@@ -18,10 +18,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EMIIceCreamRecipe implements EmiRecipe {
-    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/ice_cream.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/ice_cream.png");
     public static final EmiStack WORKSTATION = EmiStack.of(ModBlocks.ICE_CREAM_MAKER.get());
     public static final EmiRecipeCategory CATEGORY
-            = new EmiRecipeCategory(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "ice_cream_making"), WORKSTATION);
+            = new EmiRecipeCategory(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "ice_cream_making"), WORKSTATION);
 
     private final List<EmiIngredient> input;
     private final List<EmiStack> output;
@@ -39,8 +39,8 @@ public class EMIIceCreamRecipe implements EmiRecipe {
         return CATEGORY;
     }
 
-    public @Nullable Identifier getId() {
-        return Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "ice_cream_making");
+    public @Nullable ResourceLocation getId() {
+        return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "ice_cream_making");
     }
 
     public List<EmiIngredient> getInputs() {

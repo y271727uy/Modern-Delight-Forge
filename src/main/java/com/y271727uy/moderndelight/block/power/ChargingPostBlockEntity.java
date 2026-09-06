@@ -110,7 +110,7 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
     }
 
     public void tick(Level world) {
-        if (world.isClientSide()) {
+        if (world.isClientSide) {
             return;
         }
         if (world.getGameTime() % 20L == 0) {
@@ -142,8 +142,8 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
     }
     public Component getDisplayName() {
         return Component.literal(ModBlocks.CHARGING_POST.get().getName().getString());
@@ -163,7 +163,7 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
     }
 
     public void setChanged() {
-        if (level != null && !level.isClientSide()) {
+        if (level != null && !level.isClientSide) {
             ItemStackSyncS2CPacket.send(worldPosition, inventory, level);
         }
         super.setChanged();

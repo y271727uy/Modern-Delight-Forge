@@ -8,7 +8,7 @@ import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
@@ -18,12 +18,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EMISteamingRecipe implements EmiRecipe {
-    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/steaming.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/steaming.png");
     public static final EmiStack WORKSTATION = EmiStack.of(ModBlocks.BAMBOO_GRATE.get());
     public static final EmiRecipeCategory CATEGORY
-            = new EmiRecipeCategory(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "steaming"), WORKSTATION);
+            = new EmiRecipeCategory(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "steaming"), WORKSTATION);
 
-    private final Identifier id;
+    private final ResourceLocation id;
     private final List<EmiIngredient> input;
     private final List<EmiStack> output;
 
@@ -45,7 +45,7 @@ public class EMISteamingRecipe implements EmiRecipe {
         return CATEGORY;
     }
 
-    public @Nullable Identifier getId() {
+    public @Nullable ResourceLocation getId() {
         return id;
     }
 

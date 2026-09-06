@@ -11,12 +11,13 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ToolMaterial;
-import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
@@ -28,16 +29,16 @@ import java.util.List;
 import java.util.Optional;
 
 public class StoneMortarItem extends Item {
-    public StoneMortarItem(ToolMaterial material, Properties properties) {
-        super(properties.durability(material.durability()));
+    public StoneMortarItem(Tier material, Properties properties) {
+        super(properties.durability(material.getUses()));
     }
     
         public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
         return false;
     }
 
-    public ItemUseAnimation getUseAnimation(ItemStack stack) {
-        return ItemUseAnimation.EAT;
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.EAT;
     }
 
     public SoundEvent getEatingSound() {
@@ -49,7 +50,7 @@ public class StoneMortarItem extends Item {
     }
 
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
-        if (user instanceof Player player && !level.isClientSide()){
+        if (user instanceof Player player && !level.isClientSide){
             CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.getElement(stack, "crafting_stack");
             if (nbt != null){
                 ItemStack input = net.minecraft.world.item.ItemStack.EMPTY;
@@ -69,8 +70,8 @@ public class StoneMortarItem extends Item {
         return stack;
     }
 
-    public boolean releaseUsing(ItemStack stack, Level level, LivingEntity user, int remainingUseTicks) {
-        if (!level.isClientSide() && user instanceof Player player){
+    public void releaseUsing(ItemStack stack, Level level, LivingEntity user, int remainingUseTicks) {
+        if (!level.isClientSide && user instanceof Player player){
             CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.getElement(stack, "crafting_stack");
             if (nbt != null){
                 ItemStack input = net.minecraft.world.item.ItemStack.EMPTY;
@@ -81,7 +82,6 @@ public class StoneMortarItem extends Item {
             com.y271727uy.moderndelight.util.ItemNbt.update(stack, tag -> tag.remove("crafting_stack"));
         }
         super.releaseUsing(stack, level, user, remainingUseTicks);
-        return true;
     }
 
     private static List<ItemStack> craft(ItemStack stack, Level level, int fine_grindingLevel){
@@ -115,7 +115,7 @@ public class StoneMortarItem extends Item {
                 .getRecipeFor(GrindingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inventory), level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         return match.isPresent();
     }
-    public InteractionResult use(Level level, Player user, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player user, InteractionHand hand) {
         ItemStack thisStack = user.getItemInHand(hand);
         ItemStack cachedStack = getInsideStack(thisStack);
         if (cachedStack.isEmpty()){
@@ -126,7 +126,7 @@ public class StoneMortarItem extends Item {
                 input = user.getMainHandItem();
             }
             if (hasRecipe(input,level)){
-                if (!level.isClientSide()){
+                if (!level.isClientSide){
                     CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.getOrCreateElement(thisStack, "crafting_stack");
                     ItemStack newInput = input.copy();
                     newInput.setCount(1);
@@ -134,18 +134,18 @@ public class StoneMortarItem extends Item {
                     input.shrink(1);
                     user.startUsingItem(hand);
                 }
-                return InteractionResult.SUCCESS;
+                return new InteractionResultHolder<>(InteractionResult.SUCCESS, user.getItemInHand(hand));
             }
         } else {
-            if (!level.isClientSide()){
+            if (!level.isClientSide){
                 user.getInventory().add(cachedStack);
                 com.y271727uy.moderndelight.util.ItemNbt.update(thisStack, tag -> tag.remove("crafting_stack"));
                 BlockPos pos = user.blockPosition();
                 level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS,1.0f,level.getRandom().nextFloat() + 0.8f);
             }
-            return InteractionResult.SUCCESS;
+            return new InteractionResultHolder<>(InteractionResult.SUCCESS, user.getItemInHand(hand));
         }
-        return InteractionResult.FAIL;
+        return new InteractionResultHolder<>(InteractionResult.FAIL, user.getItemInHand(hand));
     }
     public static ItemStack getInsideStack(ItemStack stack){
         CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.getElement(stack, "crafting_stack");

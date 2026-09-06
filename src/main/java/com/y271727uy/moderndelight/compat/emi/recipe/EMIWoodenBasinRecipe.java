@@ -9,20 +9,20 @@ import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import javax.annotation.Nullable;
 
 import java.util.List;
 
 public class EMIWoodenBasinRecipe implements EmiRecipe {
-    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/wooden_basin.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/wooden_basin.png");
     public static final EmiStack WORKSTATION = EmiStack.of(ModBlocks.WOODEN_BASIN.get());
     public static final EmiRecipeCategory CATEGORY
-            = new EmiRecipeCategory(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "oil_extraction"), WORKSTATION);
+            = new EmiRecipeCategory(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "oil_extraction"), WORKSTATION);
 
     private final List<EmiIngredient> input;
     private final List<EmiStack> output;
-    private final Identifier id;
+    private final ResourceLocation id;
     public EMIWoodenBasinRecipe(net.minecraft.world.item.crafting.RecipeHolder<SqueezeRecipe> holder) {
         SqueezeRecipe recipe = holder.value();
         this.input = List.of(EmiIngredient.of(recipe.getIngredients().get(0)));
@@ -35,7 +35,7 @@ public class EMIWoodenBasinRecipe implements EmiRecipe {
         return CATEGORY;
     }
 
-    public @Nullable Identifier getId() {
+    public @Nullable ResourceLocation getId() {
         return id;
     }
 

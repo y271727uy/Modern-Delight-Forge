@@ -90,8 +90,8 @@ public class DeepFryerBlock extends BaseEntityBlock {
     public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
-    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
-        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
     public void animateTick(BlockState state, Level world, BlockPos pos, net.minecraft.util.RandomSource random) {
         if (state.getValue(DeepFryerBlock.HAS_OIL) && state.getValue(DeepFryerBlock.RUNNING)){
@@ -134,7 +134,7 @@ public class DeepFryerBlock extends BaseEntityBlock {
                 }
                 world.playSound(null,pos, net.minecraft.sounds.SoundEvents.WOODEN_TRAPDOOR_OPEN, net.minecraft.sounds.SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat()+0.8f);
             } else if (player.isShiftKeyDown()){
-                if (!world.isClientSide() && player instanceof ServerPlayer serverPlayer){
+                if (!world.isClientSide && player instanceof ServerPlayer serverPlayer){
                     serverPlayer.openMenu(entity, pos);
                 }
             } else {
@@ -143,7 +143,7 @@ public class DeepFryerBlock extends BaseEntityBlock {
                 } else if (hit.getDirection().equals(Direction.UP)){
                     entity.use(state,world,pos,player);
                 } else {
-                    if (!world.isClientSide() && player instanceof ServerPlayer serverPlayer){
+                    if (!world.isClientSide && player instanceof ServerPlayer serverPlayer){
                         serverPlayer.openMenu(entity, pos);
                     }
                 }
@@ -152,13 +152,13 @@ public class DeepFryerBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
     
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-            tooltip.accept(TextUtil.getShiftText(true));
-            tooltip.accept(Component.literal(" "));
-            TextUtil.generateToolTip(Component.translatable(TextUtil.DEEP_FRYER)).forEach(tooltip);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.DEEP_FRYER)).forEach(tooltip::add);
         } else {
-            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getShiftText(false));
         }
     }
     

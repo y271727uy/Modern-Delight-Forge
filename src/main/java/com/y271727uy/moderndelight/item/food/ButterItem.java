@@ -9,6 +9,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -22,12 +23,12 @@ public class ButterItem extends Item {
     public ButterItem(Properties properties) {
         super(properties);
     }
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack heldStack = player.getMainHandItem();
-        player.getCooldowns().addCooldown(new net.minecraft.world.item.ItemStack(this), 10);
+        player.getCooldowns().addCooldown(this, 10);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.ENTITY_BUTTER_SHOOT.get(),
                 SoundSource.NEUTRAL, 1.5f, 0.4f / level.getRandom().nextFloat() * 0.4f + 0.8f);
-        if (!level.isClientSide()) {
+        if (!level.isClientSide) {
             ButterEntity projectile = new ButterEntity(level, player);
             projectile.setItem(heldStack);
             projectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 1.5F, 1.0F);
@@ -39,16 +40,16 @@ public class ButterItem extends Item {
             heldStack.shrink(1);
         }
 
-        return InteractionResult.SUCCESS;
+        return new InteractionResultHolder<>(InteractionResult.SUCCESS, player.getItemInHand(hand));
     }
-    public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context){
-        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-            tooltip.accept(Component.translatable("moderndelight.tooltips.shift_front").withStyle(ChatFormatting.DARK_GRAY));
-            tooltip.accept(Component.literal(" "));
-            tooltip.accept(Component.translatable("moderndelight.tooltips.butter").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag context){
+        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+            tooltip.add(Component.translatable("moderndelight.tooltips.shift_front").withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.add(Component.literal(" "));
+            tooltip.add(Component.translatable("moderndelight.tooltips.butter").withStyle(ChatFormatting.GRAY));
         }else {
-            tooltip.accept(Component.translatable("moderndelight.tooltips.shift_front").withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.add(Component.translatable("moderndelight.tooltips.shift_front").withStyle(ChatFormatting.DARK_GRAY));
         }
-        super.appendHoverText(stack, level, display, tooltip, context);
+        super.appendHoverText(stack, level, tooltip, context);
     }
 }

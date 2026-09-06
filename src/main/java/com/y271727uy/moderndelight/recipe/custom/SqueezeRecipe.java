@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.recipe.custom;
 
+import com.mojang.serialization.MapCodec;
+
 
 import net.minecraft.core.registries.Registries;
 import com.google.gson.JsonArray;
@@ -11,7 +13,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
@@ -24,14 +26,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 
 public class SqueezeRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
-    private final Identifier id;
+    private final ResourceLocation id;
     private final ItemStack outputItem;
     private final NonNullList<Ingredient> ingredients;
     private final FluidStack outputFluid;
     private final boolean isDanger;
     private final boolean doCreateFire;
 
-    public SqueezeRecipe(Identifier id, NonNullList<Ingredient> ingredients, ItemStack outputItem, FluidStack outputFluid, boolean isDanger, boolean doCreateFire){
+    public SqueezeRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack outputItem, FluidStack outputFluid, boolean isDanger, boolean doCreateFire){
         this.id = id;
         this.outputItem = outputItem;
         this.ingredients = ingredients;
@@ -41,7 +43,7 @@ public class SqueezeRecipe implements Recipe<net.minecraft.world.item.crafting.R
     }
 
     public SqueezeRecipe(NonNullList<Ingredient> ingredients, ItemStack outputItem) {
-        this(Identifier.parse("moderndelight:generated"), ingredients, outputItem,
+        this(ResourceLocation.parse("moderndelight:generated"), ingredients, outputItem,
                 new FluidStack(net.neoforged.neoforge.fluids.FluidStack.EMPTY, 0), false, false);
     }
 
@@ -50,7 +52,7 @@ public class SqueezeRecipe implements Recipe<net.minecraft.world.item.crafting.R
     }
 
     public boolean matches(net.minecraft.world.item.crafting.RecipeInput inventory, Level level) {
-        if (level.isClientSide()) {
+        if (level.isClientSide) {
             return false;
         }
         return !ingredients.isEmpty() && ingredients.get(0).test(inventory.getItem(0));
@@ -64,7 +66,7 @@ public class SqueezeRecipe implements Recipe<net.minecraft.world.item.crafting.R
         return doCreateFire;
     }
 
-    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory) {
+    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory, net.minecraft.core.HolderLookup.Provider registries) {
         return outputItem.copy();
     }
 
@@ -100,28 +102,20 @@ public class SqueezeRecipe implements Recipe<net.minecraft.world.item.crafting.R
     public boolean showNotification() {
         return true;
     }
-    public String group() {
-        return "";
-    }
-    public net.minecraft.world.item.crafting.PlacementInfo placementInfo() {
-        return net.minecraft.world.item.crafting.PlacementInfo.NOT_PLACEABLE;
-    }
-    public net.minecraft.world.item.crafting.RecipeBookCategory recipeBookCategory() {
-        return net.minecraft.world.item.crafting.RecipeBookCategories.CRAFTING_MISC;
-    }
     public static class Type implements RecipeType<SqueezeRecipe>{
         private Type() {}
         public static final SqueezeRecipe.Type INSTANCE = new SqueezeRecipe.Type();
         public static final String ID  = "squeeze";
     }
-    public static class Serializer {
+    public static class Serializer implements net.minecraft.world.item.crafting.RecipeSerializer<SqueezeRecipe> {
         public static final com.mojang.serialization.MapCodec<SqueezeRecipe> CODEC = com.y271727uy.moderndelight.recipe.RecipeCodecs.ingredientsAndOutput(
                 SqueezeRecipe::getIngredients, SqueezeRecipe::getOutput, SqueezeRecipe::new);
         public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, SqueezeRecipe> STREAM_CODEC =
                 com.y271727uy.moderndelight.recipe.RecipeCodecs.stream(
                         SqueezeRecipe::getIngredients, SqueezeRecipe::getOutput, SqueezeRecipe::new);
-        public static final RecipeSerializer<SqueezeRecipe> HOLDER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
-        public static final RecipeSerializer<?> INSTANCE = HOLDER;
+        public MapCodec<SqueezeRecipe> codec() { return CODEC; }
+        public net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, SqueezeRecipe> streamCodec() { return STREAM_CODEC; }
+        public static final Serializer INSTANCE = new Serializer();
         public static final String ID = "SqueezeRecipe";
     }
 }

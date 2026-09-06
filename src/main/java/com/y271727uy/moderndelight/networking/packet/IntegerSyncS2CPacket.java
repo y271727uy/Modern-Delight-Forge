@@ -7,14 +7,14 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record IntegerSyncS2CPacket(int value, BlockPos pos) implements CustomPacketPayload {
     public static final Type<IntegerSyncS2CPacket> TYPE =
-            new Type<>(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "int_sync"));
+            new Type<>(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "int_sync"));
     public static final StreamCodec<RegistryFriendlyByteBuf, IntegerSyncS2CPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, IntegerSyncS2CPacket::value,
             BlockPos.STREAM_CODEC, IntegerSyncS2CPacket::pos,
@@ -41,7 +41,7 @@ public record IntegerSyncS2CPacket(int value, BlockPos pos) implements CustomPac
     }
 
     public static void send(BlockPos pos, int value, Level world) {
-        if (!world.isClientSide()) {
+        if (!world.isClientSide) {
             PacketDistributor.sendToAllPlayers(new IntegerSyncS2CPacket(value, pos));
         }
     }

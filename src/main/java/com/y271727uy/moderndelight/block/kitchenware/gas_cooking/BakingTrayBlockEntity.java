@@ -55,7 +55,7 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
     }
     
     public void use(Player player, Level world) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         boolean isMainHand = player.getOffhandItem().isEmpty();
@@ -118,7 +118,7 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
     }
 
     private void spawnItem(Level world, int slot){
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         net.minecraft.world.Containers.dropItemStack(world, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), this.getItem(slot));
@@ -139,11 +139,11 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
             playSound(SoundEvents.ITEM_PICKUP, 1.0f, true);
         }
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
     }
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
     }
     public void setChanged() {
         if (level != null) {
@@ -175,7 +175,7 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
     }
     
     public void tick(Level world, BlockPos pos) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         if (coolTime != 0){

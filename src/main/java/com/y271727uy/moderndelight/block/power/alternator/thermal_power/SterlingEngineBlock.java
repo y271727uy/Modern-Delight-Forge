@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.power.alternator.thermal_power;
 
 
-import net.minecraft.world.level.ScheduledTickAccess;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.kitchenware.AdvanceFurnaceBlock;
 import com.y271727uy.moderndelight.block.kitchenware.OvenBlock;
@@ -57,13 +56,13 @@ public class SterlingEngineBlock extends BaseEntityBlock {
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SMALL_SOUND, false).setValue(IS_WORKING, false));
     }
     
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-            tooltip.accept(TextUtil.getShiftText(true));
-            tooltip.accept(Component.literal(" "));
-            TextUtil.generateToolTip(Component.translatable(TextUtil.STERLING_ENGINE)).forEach(tooltip);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.STERLING_ENGINE)).forEach(tooltip::add);
         } else {
-            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getShiftText(false));
         }
     }
 
@@ -104,7 +103,7 @@ public class SterlingEngineBlock extends BaseEntityBlock {
     }
 
     public void playerDestroy(Level world, Player player, BlockPos pos, BlockState state, @Nullable net.minecraft.world.level.block.entity.BlockEntity blockEntity, ItemStack tool) {
-        if (!world.isClientSide()){
+        if (!world.isClientSide){
             if (state.getValue(SMALL_SOUND)){
                 net.minecraft.world.Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(Items.SPONGE));
             }
@@ -132,9 +131,9 @@ public class SterlingEngineBlock extends BaseEntityBlock {
                 block instanceof AdvanceFurnaceBlock;
     }
     
-    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, net.minecraft.world.level.LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
         return direction == Direction.DOWN && !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState()
-                : super.updateShape(state, world, ticks, pos, direction, neighborPos, neighborState, random);
+                : super.updateShape(state, direction, neighborState, world, pos, neighborPos);
     }
     
     public BlockState mirror(BlockState state, Mirror mirror) {
@@ -143,7 +142,7 @@ public class SterlingEngineBlock extends BaseEntityBlock {
 
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (MiscUtil.isPlayerHoldingCrowbar(player)){
-            if (!world.isClientSide()){
+            if (!world.isClientSide){
                 if (state.getValue(SMALL_SOUND)){
                     world.setBlock(pos, state.setValue(SMALL_SOUND, false), 3);
                     world.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundType.GRASS.getBreakSound(), SoundSource.BLOCKS, 1.0f, world.getRandom().nextFloat()+0.8f);
@@ -162,7 +161,7 @@ public class SterlingEngineBlock extends BaseEntityBlock {
             }
             return InteractionResult.SUCCESS;
         } else if (player.getMainHandItem().is(Items.SPONGE) && !state.getValue(SMALL_SOUND)) {
-            if (!world.isClientSide()){
+            if (!world.isClientSide){
                 player.getMainHandItem().shrink(1);
                 world.setBlock(pos, state.setValue(SMALL_SOUND, true), 3);
                 world.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundType.GRASS.getPlaceSound(), SoundSource.BLOCKS, 1.0f, world.getRandom().nextFloat()+0.8f);

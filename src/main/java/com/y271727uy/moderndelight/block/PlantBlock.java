@@ -11,5 +11,10 @@ public class PlantBlock extends BushBlock {
         super(properties);
     }
 
+    @Override
+    protected MapCodec<? extends BushBlock> codec() {
+        return CODEC;
+    }
+
 }
 

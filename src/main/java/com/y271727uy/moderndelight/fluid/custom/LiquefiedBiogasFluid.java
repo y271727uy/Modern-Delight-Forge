@@ -68,7 +68,7 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
         List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, box);
         for (LivingEntity entity : entities) {
             if (entity != null) {
-                entity.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 40 * 20, 0));
+                entity.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 40 * 20, 0));
                 entity.addEffect(new MobEffectInstance(MobEffects.POISON, 30 * 20, 0));
             }
         }
@@ -79,7 +79,7 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
     }
 
     public void randomTick(Level level, BlockPos pos, FluidState state, RandomSource random) {
-        if (!level.isClientSide()) {
+        if (!level.isClientSide) {
             for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
                 BlockPos offsetPos = pos.relative(dir);
                 if (GasCanisterBlockEntity.isDangerBlock(level.getBlockState(offsetPos).getBlock())) {
@@ -132,7 +132,7 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
         }
 
         public void randomTick(Level level, BlockPos pos, FluidState state, RandomSource random) {
-            if (!level.isClientSide()) {
+            if (!level.isClientSide) {
                 level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.0f, 0.5f + random.nextFloat());
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
             }

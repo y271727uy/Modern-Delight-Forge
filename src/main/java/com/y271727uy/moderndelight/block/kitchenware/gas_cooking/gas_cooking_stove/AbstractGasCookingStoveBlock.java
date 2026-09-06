@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.kitchenware.gas_cooking.gas_cooking_stove;
 
 
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
@@ -47,13 +46,13 @@ public abstract class AbstractGasCookingStoveBlock extends BaseEntityBlock imple
                 .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER), context.getLevel(), context.getClickedPos());
     }
     
-    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos posFrom, BlockState newState, net.minecraft.util.RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState newState, net.minecraft.world.level.LevelAccessor world, BlockPos pos, BlockPos posFrom) {
         if (Boolean.TRUE.equals(state.getValue(WATERLOGGED))) {
-            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
+            world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
         }
         BlockState updatedState = updateBracket(state, world, pos);
         return direction == Direction.DOWN && !updatedState.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState()
-                : super.updateShape(updatedState, world, ticks, pos, direction, posFrom, newState, random);
+                : super.updateShape(updatedState, direction, newState, world, pos, posFrom);
     }
     
     public FluidState getFluidState(BlockState state) {

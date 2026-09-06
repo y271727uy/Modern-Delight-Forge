@@ -49,12 +49,12 @@ public final class ItemNbt {
         if (root == null || !root.contains(key)) {
             return null;
         }
-        return root.getCompoundOrEmpty(key);
+        return root.getCompound(key);
     }
 
     public static CompoundTag getOrCreateElement(ItemStack stack, String key) {
         CompoundTag root = getOrCreate(stack);
-        CompoundTag child = root.getCompoundOrEmpty(key);
+        CompoundTag child = root.getCompound(key);
         root.put(key, child);
         set(stack, root);
         return child;
@@ -63,6 +63,6 @@ public final class ItemNbt {
     @Nullable
     public static CompoundTag getBlockEntityData(ItemStack stack) {
         var data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
-        return data == null ? null : data.copyTagWithoutId();
+        return data == null ? null : data.copyTag();
     }
 }

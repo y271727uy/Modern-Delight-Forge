@@ -14,7 +14,7 @@ public final class ModernDelightForgeEvents {
 
     @SubscribeEvent
     public static void onFinishUsingItem(LivingEntityUseItemEvent.Finish event) {
-        if (event.getEntity().level().isClientSide()) {
+        if (event.getEntity().level().isClientSide) {
             return;
         }
         MiscUtil.applyFoodEffects(event.getItem(), event.getEntity());

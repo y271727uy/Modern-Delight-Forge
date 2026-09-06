@@ -12,7 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
@@ -39,13 +39,13 @@ public final class ModBlockLootGenerator implements DataProvider {
 	public CompletableFuture<?> run(CachedOutput cachedOutput) {
 		List<CompletableFuture<?>> futures = new ArrayList<>();
 		for (Block block : blocks) {
-			Identifier blockId = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block);
-			Identifier itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(block.asItem());
+			ResourceLocation blockId = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block);
+			ResourceLocation itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(block.asItem());
 			if (blockId == null || itemId == null) {
 				continue;
 			}
 			JsonObject lootTable = createSelfDropLootTable(itemId);
-			Path path = output.json(Identifier.fromNamespaceAndPath(blockId.getNamespace(), "blocks/" + blockId.getPath()));
+			Path path = output.json(ResourceLocation.fromNamespaceAndPath(blockId.getNamespace(), "blocks/" + blockId.getPath()));
 			futures.add(DataProvider.saveStable(cachedOutput, lootTable, path));
 		}
 		return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
@@ -78,7 +78,7 @@ public final class ModBlockLootGenerator implements DataProvider {
 		return lootable;
 	}
 
-	private JsonObject createSelfDropLootTable(Identifier itemId) {
+	private JsonObject createSelfDropLootTable(ResourceLocation itemId) {
 		JsonObject table = new JsonObject();
 		table.addProperty("type", "minecraft:block");
 

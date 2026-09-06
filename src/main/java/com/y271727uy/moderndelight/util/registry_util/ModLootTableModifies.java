@@ -2,7 +2,7 @@ package com.y271727uy.moderndelight.util.registry_util;
 
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.item.ModItems;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -17,21 +17,21 @@ import net.neoforged.fml.common.Mod;
 
 @EventBusSubscriber(modid = ModernDelightMain.MOD_ID)
 public class ModLootTableModifies {
-    public static final Identifier SQUID_ID = Identifier.fromNamespaceAndPath("minecraft", "entities/squid");
-    public static final Identifier GLOW_SQUID_ID = Identifier.fromNamespaceAndPath("minecraft", "entities/glow_squid");
-    public static final Identifier PODZOL_ID = Identifier.fromNamespaceAndPath("minecraft", "blocks/podzol");
-    public static final Identifier CHERRY_LEAVES_ID = Identifier.fromNamespaceAndPath("minecraft", "blocks/cherry_leaves");
-    public static final Identifier SHIPWRECK_SUPPLY_ID = Identifier.fromNamespaceAndPath("minecraft", "chests/shipwreck_supply");
-    public static final Identifier VILLAGE_DESERT_HOUSE_ID = Identifier.fromNamespaceAndPath("minecraft", "chests/village/village_desert_house");
-    public static final Identifier VILLAGE_SAVANNA_HOUSE_ID = Identifier.fromNamespaceAndPath("minecraft", "chests/village/village_savanna_house");
-    public static final Identifier ABANDONED_MINESHAFT_ID = Identifier.fromNamespaceAndPath("minecraft", "chests/abandoned_mineshaft");
-    public static final Identifier FISH_ID = Identifier.fromNamespaceAndPath("minecraft", "gameplay/fishing/fish");
-    public static final Identifier BLUE_ICE_ID = Identifier.fromNamespaceAndPath("minecraft", "blocks/blue_ice");
-    public static final Identifier ICE_ID = Identifier.fromNamespaceAndPath("minecraft", "blocks/ice");
-    public static final Identifier PACKED_ICE_ID = Identifier.fromNamespaceAndPath("minecraft", "blocks/packed_ice");
-    public static final Identifier VILLAGE_BUTCHER_ID = Identifier.fromNamespaceAndPath("minecraft", "chests/village/village_butcher");
-    public static final Identifier VILLAGE_PLAINS_HOUSE_ID = Identifier.fromNamespaceAndPath("minecraft", "chests/village/village_plains_house");
-    public static final Identifier PILLAGER_OUTPOST_ID = Identifier.fromNamespaceAndPath("minecraft", "chests/pillager_outpost");
+    public static final ResourceLocation SQUID_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "entities/squid");
+    public static final ResourceLocation GLOW_SQUID_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "entities/glow_squid");
+    public static final ResourceLocation PODZOL_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "blocks/podzol");
+    public static final ResourceLocation CHERRY_LEAVES_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "blocks/cherry_leaves");
+    public static final ResourceLocation SHIPWRECK_SUPPLY_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "chests/shipwreck_supply");
+    public static final ResourceLocation VILLAGE_DESERT_HOUSE_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "chests/village/village_desert_house");
+    public static final ResourceLocation VILLAGE_SAVANNA_HOUSE_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "chests/village/village_savanna_house");
+    public static final ResourceLocation ABANDONED_MINESHAFT_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "chests/abandoned_mineshaft");
+    public static final ResourceLocation FISH_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "gameplay/fishing/fish");
+    public static final ResourceLocation BLUE_ICE_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "blocks/blue_ice");
+    public static final ResourceLocation ICE_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "blocks/ice");
+    public static final ResourceLocation PACKED_ICE_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "blocks/packed_ice");
+    public static final ResourceLocation VILLAGE_BUTCHER_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "chests/village/village_butcher");
+    public static final ResourceLocation VILLAGE_PLAINS_HOUSE_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "chests/village/village_plains_house");
+    public static final ResourceLocation PILLAGER_OUTPOST_ID = ResourceLocation.fromNamespaceAndPath("minecraft", "chests/pillager_outpost");
 
     public static void modifyLootTables() {
         ModernDelightMain.LOGGER.info("Registering loot table modifiers for " + ModernDelightMain.MOD_ID);
@@ -42,7 +42,7 @@ public class ModLootTableModifies {
         modifyLootTable(event.getName(), event.getTable());
     }
 
-    private static void modifyLootTable(Identifier id, LootTable table) {
+    private static void modifyLootTable(ResourceLocation id, LootTable table) {
         if (SQUID_ID.equals(id)) {
             addPool(table, 1.0F, ModItems.SQUID.get(), UniformGenerator.between(1.0F, 1.0F));
         }

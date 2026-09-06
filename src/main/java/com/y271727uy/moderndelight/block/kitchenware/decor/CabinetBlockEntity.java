@@ -31,14 +31,12 @@ public class CabinetBlockEntity extends BlockEntity implements MenuProvider, Imp
     public Component getDisplayName() {
         return Component.translatable(CABINET_NAME);
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
     }
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
-        for (int i = 0; i < inventory.size(); i++) {
-            inventory.set(i, input.read("Item" + i, net.minecraft.world.item.ItemStack.CODEC).orElse(net.minecraft.world.item.ItemStack.EMPTY));
-        }
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
+        net.minecraft.world.ContainerHelper.loadAllItems(nbt, inventory, registries);
     }
     
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {

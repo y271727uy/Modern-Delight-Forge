@@ -34,11 +34,11 @@ public class WoodenPlateBlockEntity extends BlockEntity implements ImplementedIn
     public NonNullList<ItemStack> getItems() {
         return inventory;
     }
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
     }
     public int getRotate() {
         return rotate;
@@ -50,7 +50,7 @@ public class WoodenPlateBlockEntity extends BlockEntity implements ImplementedIn
 
     public void setChanged() {
         if (level != null) {
-            if (!level.isClientSide()){
+            if (!level.isClientSide){
                 if (!getItem(0).isEmpty()){
                     if (getItem(0).getCount() > 1){
                         ItemStack copy = getItem(0).copy();
@@ -61,7 +61,7 @@ public class WoodenPlateBlockEntity extends BlockEntity implements ImplementedIn
                 }
             }
             level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
-            if (!level.isClientSide()) {
+            if (!level.isClientSide) {
                 updateShowingState();
                 level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
             }
@@ -79,7 +79,7 @@ public class WoodenPlateBlockEntity extends BlockEntity implements ImplementedIn
     }
 
     private void updateShowingState() {
-        if (level != null && !level.isClientSide() && getBlockState().hasProperty(WoodenPlateBlock.SHOWING_ITEM)) {
+        if (level != null && !level.isClientSide && getBlockState().hasProperty(WoodenPlateBlock.SHOWING_ITEM)) {
             ShowAbleItems value = getItem(0).isEmpty() ? ShowAbleItems.EMPTY : ShowAbleItems.getValue(getItem(0).getItem());
             if (getBlockState().getValue(WoodenPlateBlock.SHOWING_ITEM) != value) {
                 level.setBlock(worldPosition, getBlockState().setValue(WoodenPlateBlock.SHOWING_ITEM, value), 3);

@@ -10,7 +10,7 @@ import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
@@ -161,7 +161,7 @@ public final class ModBlockTagGenerator implements DataProvider {
 		tag.addProperty("replace", false);
 		JsonArray values = new JsonArray();
 		for (Block block : blocks) {
-			Identifier blockId = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block);
+			ResourceLocation blockId = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block);
 			if (blockId != null) {
 				values.add(blockId.toString());
 			}

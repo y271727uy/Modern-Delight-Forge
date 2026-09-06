@@ -10,7 +10,7 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -21,10 +21,10 @@ import java.util.List;
 
 public class EMIBiogasFermentationRecipe implements EmiRecipe {
     private static final String FOOD_TRANSLATION_KEY = "moderndelight.rei_plugin.biogas_fermentation.food";
-    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/biogas_fermentation.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/biogas_fermentation.png");
     public static final EmiStack WORKSTATION = EmiStack.of(ModBlocks.BIOGAS_DIGESTER_CONTROLLER.get());
     public static final EmiRecipeCategory CATEGORY
-            = new EmiRecipeCategory(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "biogas_fermentation"), WORKSTATION);
+            = new EmiRecipeCategory(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "biogas_fermentation"), WORKSTATION);
 
     private final List<EmiIngredient> input;
     private final List<EmiStack> output;
@@ -43,8 +43,8 @@ public class EMIBiogasFermentationRecipe implements EmiRecipe {
         return CATEGORY;
     }
 
-    public @Nullable Identifier getId() {
-        return Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "biogas_fermentation");
+    public @Nullable ResourceLocation getId() {
+        return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "biogas_fermentation");
     }
 
     public List<EmiIngredient> getInputs() {

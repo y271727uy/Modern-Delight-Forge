@@ -8,9 +8,10 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -20,7 +21,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
@@ -41,37 +42,37 @@ public class CookedPortablePotItem extends Item {
         return super.getDescriptionId();
     }
 
-    public ItemUseAnimation getUseAnimation(ItemStack stack) {
-        return ItemUseAnimation.EAT;
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.EAT;
     }
 
     public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity entity) {
         return 32;
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag flag) {
         CompoundTag tag = com.y271727uy.moderndelight.util.ItemNbt.get(stack);
         if (tag != null && tag.contains("noodles_data")) {
             ItemStack noodles = net.minecraft.world.item.ItemStack.EMPTY;
             List<Item> items = PortablePotItem.getWorldNoodleItems(noodles);
             if (items != null) {
-                tooltip.accept(Component.translatable(TextUtil.INGREDIENTS).withStyle(ChatFormatting.DARK_GRAY));
+                tooltip.add(Component.translatable(TextUtil.INGREDIENTS).withStyle(ChatFormatting.DARK_GRAY));
                 for (Item item : items) {
                     if (item != Items.AIR) {
-                        tooltip.accept(Component.translatable(item.getDescriptionId()).withStyle(ChatFormatting.GRAY));
+                        tooltip.add(Component.translatable(item.getDescriptionId()).withStyle(ChatFormatting.GRAY));
                     }
                 }
             }
         }
-        super.appendHoverText(stack, level, display, tooltip, flag);
+        super.appendHoverText(stack, level, tooltip, flag);
     }
 
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
-        if (livingEntity instanceof Player player && !level.isClientSide()) {
+        if (livingEntity instanceof Player player && !level.isClientSide) {
             if (PortablePotItem.isUnhealthy(stack)) {
                 player.getFoodData().eat(3, 0.1F);
                 player.addEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0));
-                player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
             } else {
                 player.getFoodData().eat(8, 1.5F);
             }
@@ -80,13 +81,13 @@ public class CookedPortablePotItem extends Item {
         return stack;
     }
 
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getMainHandItem();
         if (player.canEat(false)) {
             player.startUsingItem(hand);
-            return InteractionResult.SUCCESS;
+            return new InteractionResultHolder<>(InteractionResult.SUCCESS, player.getItemInHand(hand));
         }
-        return InteractionResult.PASS;
+        return new InteractionResultHolder<>(InteractionResult.PASS, player.getItemInHand(hand));
     }
 
     public static boolean isUnhealthy(ItemStack potItem) {
@@ -114,7 +115,7 @@ public class CookedPortablePotItem extends Item {
                 if (stacks.length == 0) {
                     continue;
                 }
-                Identifier name = BuiltInRegistries.ITEM.getKey(stacks[0].getItem());
+                ResourceLocation name = BuiltInRegistries.ITEM.getKey(stacks[0].getItem());
                 noodleIngredients.putString("ingredients_" + i, name.toString());
             } catch (Exception ignored) {
             }

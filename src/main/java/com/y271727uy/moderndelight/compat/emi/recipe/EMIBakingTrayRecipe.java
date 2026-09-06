@@ -8,7 +8,7 @@ import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import javax.annotation.Nullable;
@@ -17,17 +17,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EMIBakingTrayRecipe implements EmiRecipe {
-    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/baking_tray.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/baking_tray.png");
     public static final EmiStack WORKSTATION = EmiStack.of(ModBlocks.BAKING_TRAY.get());
     public static final EmiRecipeCategory CATEGORY
-            = new EmiRecipeCategory(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "stir_frying"), WORKSTATION);
+            = new EmiRecipeCategory(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "stir_frying"), WORKSTATION);
 
-    private final Identifier id;
+    private final ResourceLocation id;
     private final List<EmiIngredient> input;
     private final List<EmiStack> output;
 
     public EMIBakingTrayRecipe(CampfireCookingRecipe recipe) {
-        this.id = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "stir_frying/"+recipe.getOutput().getItem().toString());
+        this.id = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "stir_frying/"+recipe.getOutput().getItem().toString());
         List<EmiIngredient> inputs = new ArrayList<>();
         for (Ingredient ingredient : recipe.getIngredients()){
             inputs.add(EmiIngredient.of(ingredient));
@@ -42,7 +42,7 @@ public class EMIBakingTrayRecipe implements EmiRecipe {
         return CATEGORY;
     }
 
-    public @Nullable Identifier getId() {
+    public @Nullable ResourceLocation getId() {
         return id;
     }
 

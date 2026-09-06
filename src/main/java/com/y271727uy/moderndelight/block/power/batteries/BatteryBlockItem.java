@@ -24,17 +24,17 @@ public class BatteryBlockItem extends BlockItem {
     
     public static final String TOOLTIP_TEXT = "toolTipText.moderndelight.battery_name";
     
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        CompoundTag nbtCompound = Optional.ofNullable(stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA)).map(d -> d.copyTagWithoutId()).orElse(null);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+        CompoundTag nbtCompound = Optional.ofNullable(stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA)).map(d -> d.copyTag()).orElse(null);
         if (nbtCompound != null) {
             if (nbtCompound.contains(AbstractBatteryBlock.BATTERY_POWER_TAG)) {
                 int energy = AbstractBatteryBlock.getBatteryEnergy(stack);
                 int maxEnergy = AbstractBatteryBlock.getBatteryMaxEnergy(stack);
-                tooltip.accept(Component.translatable(TOOLTIP_TEXT).withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
-                tooltip.accept(Component.literal(energy + "/" + maxEnergy + " FE").withStyle(net.minecraft.ChatFormatting.GRAY));
+                tooltip.add(Component.translatable(TOOLTIP_TEXT).withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+                tooltip.add(Component.literal(energy + "/" + maxEnergy + " FE").withStyle(net.minecraft.ChatFormatting.GRAY));
             }
         }
-        super.appendHoverText(stack, world, display, tooltip, options);
+        super.appendHoverText(stack, world, tooltip, options);
     }
 
     public int getBarWidth(ItemStack stack) {

@@ -21,7 +21,7 @@ public abstract class StackEnergyStorage implements IEnergyStorage {
         return new StackEnergyStorage(stack, capacity, capacity, capacity) {
             protected int readEnergy() {
                 var tag = com.y271727uy.moderndelight.util.ItemNbt.get(stack);
-                return tag == null ? 0 : tag.getIntOr("energy", 0);
+                return tag == null ? 0 : tag.getInt("energy");
             }
 
             protected void writeEnergy(int energy) {

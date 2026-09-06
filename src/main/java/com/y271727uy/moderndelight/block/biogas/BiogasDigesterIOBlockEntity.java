@@ -21,7 +21,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.network.chat.Component;
@@ -71,23 +71,23 @@ public class BiogasDigesterIOBlockEntity extends BlockEntity implements Implemen
         return inventory;
     }
 
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
-        ContainerHelper.saveAllItems(output, inventory);
-        output.putInt("biogas_digester_io.progress", progress);
-        output.putInt("biogas_digester_io.maxProgress", maxProgress);
-        output.putBoolean("biogas_digester_io.isCrafting", isCrafting);
-        output.putInt("biogas_digester_io.tempGasValue", tempGasValue);
-        output.putInt("biogas_digester_io.counter", counter);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
+        ContainerHelper.saveAllItems(nbt, inventory, registries);
+        nbt.putInt("biogas_digester_io.progress", progress);
+        nbt.putInt("biogas_digester_io.maxProgress", maxProgress);
+        nbt.putBoolean("biogas_digester_io.isCrafting", isCrafting);
+        nbt.putInt("biogas_digester_io.tempGasValue", tempGasValue);
+        nbt.putInt("biogas_digester_io.counter", counter);
     }
 
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
         
-        maxProgress = input.getIntOr("biogas_digester_io.maxProgress", 0);
-        isCrafting = input.getBooleanOr("biogas_digester_io.isCrafting", false);
-        tempGasValue = input.getIntOr("biogas_digester_io.tempGasValue", 0);
-        counter = input.getIntOr("biogas_digester_io.counter", 0);
+        maxProgress = nbt.getInt("biogas_digester_io.maxProgress");
+        isCrafting = nbt.getBoolean("biogas_digester_io.isCrafting");
+        tempGasValue = nbt.getInt("biogas_digester_io.tempGasValue");
+        counter = nbt.getInt("biogas_digester_io.counter");
     }
 
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
@@ -105,7 +105,7 @@ public class BiogasDigesterIOBlockEntity extends BlockEntity implements Implemen
     }
 
     public void tick(Level world, BlockPos pos, BiogasDigesterIOBlockEntity blockEntity) {
-        if (world.isClientSide()) {
+        if (world.isClientSide) {
             return;
         }
         if (world.getBlockEntity(pos.below()) instanceof BiogasDigesterControllerBlockEntity entity) {
@@ -192,8 +192,8 @@ public class BiogasDigesterIOBlockEntity extends BlockEntity implements Implemen
     public static Item getDigestate() {
         try {
             String value = ModConfig.getDigestate();
-            Identifier id = Identifier.tryParse(value);
-            return id != null ? BuiltInRegistries.ITEM.getValue(id) : Items.BONE_MEAL;
+            ResourceLocation id = ResourceLocation.tryParse(value);
+            return id != null ? BuiltInRegistries.ITEM.get(id) : Items.BONE_MEAL;
         } catch (Throwable ignored) {
             return Items.BONE_MEAL;
         }

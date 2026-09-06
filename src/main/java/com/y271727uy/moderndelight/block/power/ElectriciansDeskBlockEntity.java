@@ -97,14 +97,14 @@ public class ElectriciansDeskBlockEntity extends BlockEntity implements net.mine
         return new ElectriciansDeskScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
     }
 
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
-        ContainerHelper.saveAllItems(output, inventory);
-        output.putInt("electricians_desk.canCraft", this.canCraft);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
+        ContainerHelper.saveAllItems(nbt, inventory, registries);
+        nbt.putInt("electricians_desk.canCraft", this.canCraft);
     }
 
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
         this.inventory.clear();
         
     }

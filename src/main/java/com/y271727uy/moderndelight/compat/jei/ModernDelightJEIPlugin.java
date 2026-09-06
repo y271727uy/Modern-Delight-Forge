@@ -12,7 +12,7 @@ import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.constants.RecipeTypes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -21,9 +21,9 @@ import net.minecraft.world.item.crafting.RecipeType;
 @JeiPlugin
 public class ModernDelightJEIPlugin implements IModPlugin {
 
-    private static final Identifier UID = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "jei_plugin");
+    private static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "jei_plugin");
 
-    public Identifier getPluginUid() {
+    public ResourceLocation getPluginUid() {
         return UID;
     }
 

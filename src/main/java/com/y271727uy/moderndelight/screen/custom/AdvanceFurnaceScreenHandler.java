@@ -95,7 +95,7 @@ public class AdvanceFurnaceScreenHandler extends AbstractContainerMenu {
                 if (!this.moveItemStackTo(originalStack, this.inventory.getContainerSize(), this.slots.size(), true)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (originalStack.getBurnTime(null, null) > 0){
+            } else if (originalStack.getBurnTime(null) > 0){
                 if (!this.moveItemStackTo(originalStack, 8, 9, false)) {
                     return ItemStack.EMPTY;
                 }

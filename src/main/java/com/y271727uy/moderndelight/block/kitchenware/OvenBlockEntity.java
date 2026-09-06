@@ -99,25 +99,25 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
         return saveWithoutMetadata(registries);
     }
 
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
-        net.minecraft.world.ContainerHelper.saveAllItems(output, inventory);
-        output.putInt("oven.progress",progress);
-        output.putInt("oven.fuelTime", burnTime);
-        output.putInt("oven.maxFuelTime", maxBurnTime);
-        output.putInt("oven.experiences", experiences);
-        output.putInt("oven.cachedBurnTime", cachedBurnTime);
-        output.putInt("oven.cachedMaxBurnTime", cachedMaxBurnTime);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
+        net.minecraft.world.ContainerHelper.saveAllItems(nbt, inventory, registries);
+        nbt.putInt("oven.progress",progress);
+        nbt.putInt("oven.fuelTime", burnTime);
+        nbt.putInt("oven.maxFuelTime", maxBurnTime);
+        nbt.putInt("oven.experiences", experiences);
+        nbt.putInt("oven.cachedBurnTime", cachedBurnTime);
+        nbt.putInt("oven.cachedMaxBurnTime", cachedMaxBurnTime);
     }
 
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
         
-        burnTime = input.getIntOr("oven.fuelTime", 0);
-        maxBurnTime = input.getIntOr("oven.maxFuelTime", 0);
-        experiences = input.getIntOr("oven.experiences", 0);
-        cachedBurnTime = input.getIntOr("oven.cachedBurnTime", 0);
-        cachedMaxBurnTime = input.getIntOr("oven.cachedMaxBurnTime", 0);
+        burnTime = nbt.getInt("oven.fuelTime");
+        maxBurnTime = nbt.getInt("oven.maxFuelTime");
+        experiences = nbt.getInt("oven.experiences");
+        cachedBurnTime = nbt.getInt("oven.cachedBurnTime");
+        cachedMaxBurnTime = nbt.getInt("oven.cachedMaxBurnTime");
     }
 
     public NonNullList<ItemStack> getItems() {
@@ -142,7 +142,7 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
     }
 
     public void tick(Level world, BlockPos pos, BlockState state, OvenBlockEntity entity) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         if (world.getBlockEntity(pos.below()) instanceof BurningGasCookingStoveBlockEntity){
@@ -214,13 +214,13 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
         }
     }
     public static boolean canUseAsFuel(ItemStack stack) {
-        return stack.getBurnTime(null, null) > 0;
+        return stack.getBurnTime(null) > 0;
     }
     private int getFuelTime(ItemStack fuel){
         if (fuel.isEmpty()) {
             return 0;
         }
-        return fuel.getBurnTime(null, null);
+        return fuel.getBurnTime(null);
     }
     private boolean isFuelBurning() {
         return this.burnTime > 0;

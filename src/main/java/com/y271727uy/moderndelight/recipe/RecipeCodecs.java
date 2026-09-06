@@ -42,7 +42,7 @@ public final class RecipeCodecs {
             ItemStack.STREAM_CODEC.encode(buf, output.apply(recipe));
         }, buf -> {
             int size = buf.readVarInt();
-            NonNullList<Ingredient> list = NonNullList.withSize(size, Ingredient.of());
+            NonNullList<Ingredient> list = NonNullList.withSize(size, Ingredient.EMPTY);
             for (int i = 0; i < size; i++) {
                 list.set(i, Ingredient.CONTENTS_STREAM_CODEC.decode(buf));
             }

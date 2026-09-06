@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.kitchenware.decor;
 
 
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -88,7 +87,7 @@ public class KitchenUtensilHolderBlock extends BaseEntityBlock {
         return null;
     }
 
-    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, net.minecraft.world.level.LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
         return direction.getOpposite() == state.getValue(FACING) && !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState() : state;
     }
 
@@ -106,7 +105,7 @@ public class KitchenUtensilHolderBlock extends BaseEntityBlock {
     }
 
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!world.isClientSide()){
+        if (!world.isClientSide){
             if (world.getBlockEntity(pos) instanceof KitchenUtensilHolderBlockEntity container){
                 container.use(player, InteractionHand.MAIN_HAND);
             }
@@ -114,8 +113,8 @@ public class KitchenUtensilHolderBlock extends BaseEntityBlock {
         }
         return InteractionResult.CONSUME;
     }
-    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
-        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;

@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.recipe.custom;
 
+import com.mojang.serialization.MapCodec;
+
 
 import net.minecraft.core.registries.Registries;
 import com.google.gson.JsonArray;
@@ -10,7 +12,7 @@ import com.y271727uy.moderndelight.item.ModItems;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.Container;
 import net.minecraft.world.level.Level;
@@ -27,12 +29,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GrindingRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
-    private final Identifier id;
+    private final ResourceLocation id;
     private final ItemStack output;
     private final ItemStack chancedOutput;
     private final float chance;
     private final NonNullList<Ingredient> recipeItems;
-    public GrindingRecipe(Identifier id, NonNullList<Ingredient> ingredients, ItemStack output, ItemStack chancedOutput, float chance){
+    public GrindingRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack output, ItemStack chancedOutput, float chance){
         this.id = id;
         this.output = output;
         this.recipeItems = ingredients;
@@ -41,7 +43,7 @@ public class GrindingRecipe implements Recipe<net.minecraft.world.item.crafting.
     }
 
     public GrindingRecipe(NonNullList<Ingredient> ingredients, ItemStack output) {
-        this(Identifier.parse("moderndelight:generated"), ingredients, output, ItemStack.EMPTY, 0.0f);
+        this(ResourceLocation.parse("moderndelight:generated"), ingredients, output, ItemStack.EMPTY, 0.0f);
     }
 
     public ItemStack getOutput() {
@@ -60,7 +62,7 @@ public class GrindingRecipe implements Recipe<net.minecraft.world.item.crafting.
         return recipeItems.get(0).test(inventory.getItem(0));
     }
 
-    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory) {
+    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory, net.minecraft.core.HolderLookup.Provider registries) {
         return output.copy();
     }
 
@@ -89,7 +91,7 @@ public class GrindingRecipe implements Recipe<net.minecraft.world.item.crafting.
 
 
     public RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getSerializer() {
-        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) Serializer.HOLDER;
+        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) Serializer.INSTANCE;
     }
 
     public RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getType() {
@@ -99,28 +101,20 @@ public class GrindingRecipe implements Recipe<net.minecraft.world.item.crafting.
     public boolean showNotification() {
         return true;
     }
-    public String group() {
-        return "";
-    }
-    public net.minecraft.world.item.crafting.PlacementInfo placementInfo() {
-        return net.minecraft.world.item.crafting.PlacementInfo.NOT_PLACEABLE;
-    }
-    public net.minecraft.world.item.crafting.RecipeBookCategory recipeBookCategory() {
-        return net.minecraft.world.item.crafting.RecipeBookCategories.CRAFTING_MISC;
-    }
     public static class Type implements RecipeType<GrindingRecipe>{
         private Type() {}
         public static final Type INSTANCE = new Type();
         public static final String ID  = "grinding";
     }
-    public static class Serializer {
+    public static class Serializer implements net.minecraft.world.item.crafting.RecipeSerializer<GrindingRecipe> {
         public static final com.mojang.serialization.MapCodec<GrindingRecipe> CODEC = com.y271727uy.moderndelight.recipe.RecipeCodecs.ingredientsAndOutput(
                 GrindingRecipe::getIngredients, GrindingRecipe::getOutput, GrindingRecipe::new);
         public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, GrindingRecipe> STREAM_CODEC =
                 com.y271727uy.moderndelight.recipe.RecipeCodecs.stream(
                         GrindingRecipe::getIngredients, GrindingRecipe::getOutput, GrindingRecipe::new);
-        public static final RecipeSerializer<GrindingRecipe> HOLDER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
-        public static final RecipeSerializer<?> INSTANCE = HOLDER;
+        public MapCodec<GrindingRecipe> codec() { return CODEC; }
+        public net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, GrindingRecipe> streamCodec() { return STREAM_CODEC; }
+        public static final Serializer INSTANCE = new Serializer();
         public static final String ID = "GrindingRecipe";
     }
 }

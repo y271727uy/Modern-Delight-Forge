@@ -8,7 +8,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -19,7 +19,7 @@ import java.util.List;
 
 public record ItemStackSyncS2CPacket(BlockPos pos, List<ItemStack> items) implements CustomPacketPayload {
     public static final Type<ItemStackSyncS2CPacket> TYPE =
-            new Type<>(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "item_sync"));
+            new Type<>(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "item_sync"));
     public static final StreamCodec<RegistryFriendlyByteBuf, ItemStackSyncS2CPacket> STREAM_CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, ItemStackSyncS2CPacket::pos,
             ItemStack.OPTIONAL_LIST_STREAM_CODEC, ItemStackSyncS2CPacket::items,
@@ -54,7 +54,7 @@ public record ItemStackSyncS2CPacket(BlockPos pos, List<ItemStack> items) implem
     }
 
     public static void send(BlockPos pos, List<ItemStack> list, Level world) {
-        if (!world.isClientSide()) {
+        if (!world.isClientSide) {
             PacketDistributor.sendToAllPlayers(new ItemStackSyncS2CPacket(pos, new ArrayList<>(list)));
         }
     }

@@ -11,10 +11,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickAction;
@@ -38,24 +39,24 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
         super(new net.minecraft.world.item.Item.Properties().stacksTo(1));
     }
 
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getMainHandItem();
         BlockHitResult hit = net.minecraft.world.item.Item.getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
         if (hit.getType() != HitResult.Type.BLOCK) {
-            return InteractionResult.PASS;
+            return new InteractionResultHolder<>(InteractionResult.PASS, player.getItemInHand(hand));
         }
 
         BlockPos pos = hit.getBlockPos();
         if (!level.getFluidState(pos).is(FluidTags.WATER)) {
-            return InteractionResult.PASS;
+            return new InteractionResultHolder<>(InteractionResult.PASS, player.getItemInHand(hand));
         }
 
         if (hasWater(stack)) {
-            return InteractionResult.PASS;
+            return new InteractionResultHolder<>(InteractionResult.PASS, player.getItemInHand(hand));
         }
 
-        if (level.isClientSide()) {
-            return InteractionResult.SUCCESS;
+        if (level.isClientSide) {
+            return new InteractionResultHolder<>(InteractionResult.SUCCESS, player.getItemInHand(hand));
         }
 
         CompoundTag tag = com.y271727uy.moderndelight.util.ItemNbt.getOrCreate(stack);
@@ -69,10 +70,10 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
             cookedTag.put("noodles_data", getOrCreateNoodlesData(tag));
             player.getInventory().placeItemBackInInventory(new ItemStack(ModItems.DIRTY_WRAPPING_PAPER.get()));
             player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, cooked);
-            return InteractionResult.SUCCESS;
+            return new InteractionResultHolder<>(InteractionResult.SUCCESS, player.getItemInHand(hand));
         }
 
-        return InteractionResult.SUCCESS;
+        return new InteractionResultHolder<>(InteractionResult.SUCCESS, player.getItemInHand(hand));
     }
 
     public boolean overrideOtherStackedOnMe(ItemStack pot, ItemStack other, Slot slot, ClickAction action, Player player, SlotAccess access) {
@@ -188,23 +189,23 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
         return super.getDescriptionId();
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
-        tooltip.accept(Component.translatable(hasQuicklime(stack) ? TextUtil.POT_HAS_QUICKLIME : TextUtil.POT_MISS_QUICKLIME)
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable(hasQuicklime(stack) ? TextUtil.POT_HAS_QUICKLIME : TextUtil.POT_MISS_QUICKLIME)
                 .withStyle(hasQuicklime(stack) ? ChatFormatting.GRAY : ChatFormatting.DARK_RED));
-        tooltip.accept(Component.translatable(hasWater(stack) ? TextUtil.POT_HAS_WATER : TextUtil.POT_MISS_WATER)
+        tooltip.add(Component.translatable(hasWater(stack) ? TextUtil.POT_HAS_WATER : TextUtil.POT_MISS_WATER)
                 .withStyle(hasWater(stack) ? ChatFormatting.AQUA : ChatFormatting.DARK_RED));
 
         List<Item> noodles = getWorldNoodleItems(stack);
         if (noodles != null) {
-            tooltip.accept(Component.translatable(TextUtil.INGREDIENTS).withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.add(Component.translatable(TextUtil.INGREDIENTS).withStyle(ChatFormatting.DARK_GRAY));
             for (Item item : noodles) {
                 if (item != Items.AIR) {
-                    tooltip.accept(Component.translatable(item.getDescriptionId()).withStyle(ChatFormatting.GRAY));
+                    tooltip.add(Component.translatable(item.getDescriptionId()).withStyle(ChatFormatting.GRAY));
                 }
             }
         }
 
-        super.appendHoverText(stack, level, display, tooltip, flag);
+        super.appendHoverText(stack, level, tooltip, flag);
     }
 
     public static boolean hasNoodle(ItemStack stack) {
@@ -214,12 +215,12 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
 
     public static boolean hasWater(ItemStack stack) {
         CompoundTag tag = com.y271727uy.moderndelight.util.ItemNbt.get(stack);
-        return tag != null && tag.contains("has_water") && tag.getBooleanOr("has_water", false);
+        return tag != null && tag.contains("has_water") && tag.getBoolean("has_water");
     }
 
     public static boolean hasQuicklime(ItemStack stack) {
         CompoundTag tag = com.y271727uy.moderndelight.util.ItemNbt.get(stack);
-        return tag != null && tag.contains("has_quicklime") && tag.getBooleanOr("has_quicklime", false);
+        return tag != null && tag.contains("has_quicklime") && tag.getBoolean("has_quicklime");
     }
 
     public static String getNoodleTypeKey(ItemStack stack) {
@@ -246,7 +247,7 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
         }
 
         ItemStack noodles = tag.contains("noodles_data") ? net.minecraft.world.item.ItemStack.EMPTY : stack;
-        CompoundTag ingredientTag = com.y271727uy.moderndelight.util.ItemNbt.get(noodles) == null ? null : com.y271727uy.moderndelight.util.ItemNbt.get(noodles).getCompoundOrEmpty("instant_noodles_ingredients");
+        CompoundTag ingredientTag = com.y271727uy.moderndelight.util.ItemNbt.get(noodles) == null ? null : com.y271727uy.moderndelight.util.ItemNbt.get(noodles).getCompound("instant_noodles_ingredients");
         if (ingredientTag == null) {
             return null;
         }
@@ -257,15 +258,15 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
             if (!ingredientTag.contains(key)) {
                 continue;
             }
-            String id = ingredientTag.getStringOr(key, "");
+            String id = ingredientTag.getString(key);
             if (id.isEmpty()) {
                 continue;
             }
-            Identifier location = Identifier.tryParse(id);
+            ResourceLocation location = ResourceLocation.tryParse(id);
             if (location == null) {
                 continue;
             }
-            Item item = BuiltInRegistries.ITEM.getValue(location);
+            Item item = BuiltInRegistries.ITEM.get(location);
             if (item != Items.AIR) {
                 items.add(item);
             }
@@ -313,7 +314,7 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
 
     private static CompoundTag getOrCreateNoodlesData(CompoundTag potTag) {
         if (potTag.contains("noodles_data")) {
-            return potTag.getCompoundOrEmpty("noodles_data").copy();
+            return potTag.getCompound("noodles_data").copy();
         }
         return new CompoundTag();
     }

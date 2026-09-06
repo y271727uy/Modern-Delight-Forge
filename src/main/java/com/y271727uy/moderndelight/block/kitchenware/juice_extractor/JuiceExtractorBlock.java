@@ -62,20 +62,20 @@ public class JuiceExtractorBlock extends BaseEntityBlock {
                 .setValue(IS_WORKING, false));
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-            tooltip.accept((MutableComponent)TextUtil.getShiftText(true));
-            tooltip.accept((MutableComponent)TextUtil.getAltText(false));
-            tooltip.accept(Component.literal(" "));
-            TextUtil.generateToolTip(Component.translatable(TextUtil.JUICE_EXTRACTOR)).forEach(tooltip);
-        } else if (net.minecraft.client.Minecraft.getInstance().hasAltDown()) {
-            tooltip.accept((MutableComponent)TextUtil.getShiftText(false));
-            tooltip.accept((MutableComponent)TextUtil.getAltText(true));
-            tooltip.accept(Component.literal(" "));
-            tooltip.accept((MutableComponent)TextUtil.getACCom("10"));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+            tooltip.add((MutableComponent)TextUtil.getShiftText(true));
+            tooltip.add((MutableComponent)TextUtil.getAltText(false));
+            tooltip.add(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.JUICE_EXTRACTOR)).forEach(tooltip::add);
+        } else if (net.minecraft.client.gui.screens.Screen.hasAltDown()) {
+            tooltip.add((MutableComponent)TextUtil.getShiftText(false));
+            tooltip.add((MutableComponent)TextUtil.getAltText(true));
+            tooltip.add(Component.literal(" "));
+            tooltip.add((MutableComponent)TextUtil.getACCom("10"));
         } else {
-            tooltip.accept((MutableComponent)TextUtil.getShiftText(false));
-            tooltip.accept((MutableComponent)TextUtil.getAltText(false));
+            tooltip.add((MutableComponent)TextUtil.getShiftText(false));
+            tooltip.add((MutableComponent)TextUtil.getAltText(false));
         }
     }
 
@@ -118,8 +118,8 @@ public class JuiceExtractorBlock extends BaseEntityBlock {
             }
         }
     }
-    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
-        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, IS_FULL, IS_WORKING);
@@ -139,7 +139,7 @@ public class JuiceExtractorBlock extends BaseEntityBlock {
     }
 
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return InteractionResult.SUCCESS;
         }
         if (MiscUtil.isPlayerHoldingCrowbar(player)){

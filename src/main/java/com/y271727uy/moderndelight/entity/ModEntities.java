@@ -20,13 +20,13 @@ public class ModEntities {
                     .sized(0.25F, 0.25F)
                     .clientTrackingRange(4)
                     .updateInterval(10)
-                    .build(net.minecraft.resources.ResourceKey.create(Registries.ENTITY_TYPE, net.minecraft.resources.Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "butter"))));
+                    .build("butter"));
     public static final DeferredHolder<EntityType<?>, EntityType<CherryBombEntity>> CHERRY_BOMB = ENTITY_TYPES.register("cherry_bomb",
             () -> EntityType.Builder.<CherryBombEntity>of(CherryBombEntity::new, MobCategory.MISC)
                     .sized(0.25F, 0.25F)
                     .clientTrackingRange(4)
                     .updateInterval(10)
-                    .build(net.minecraft.resources.ResourceKey.create(Registries.ENTITY_TYPE, net.minecraft.resources.Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "cherry_bomb"))));
+                    .build("cherry_bomb"));
 
     public static void registerModEntities(IEventBus eventBus){
         ENTITY_TYPES.register(eventBus);

@@ -18,7 +18,7 @@ public abstract class ModAbstractFluid extends FlowingFluid {
         return fluid == getSource() || fluid == getFlowing();
     }
 
-    protected boolean canConvertToSource(net.minecraft.server.level.ServerLevel level) {
+    protected boolean canConvertToSource(Level level) {
         return false;
     }
 

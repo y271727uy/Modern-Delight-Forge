@@ -3,7 +3,7 @@ package com.y271727uy.moderndelight.sound;
 
 import net.minecraft.core.registries.Registries;
 import com.y271727uy.moderndelight.ModernDelightMain;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -38,12 +38,12 @@ public class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> ITEM_STONE_MORTAR_WORKING = registerVariableRangeSound("item_stone_mortar_working");
 
     public static DeferredHolder<SoundEvent, SoundEvent> registerVariableRangeSound(String name){
-        Identifier id = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, name);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, name);
         return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(id));
     }
 
     public static DeferredHolder<SoundEvent, SoundEvent> registerFixedRangeSound(String name){
-        Identifier id = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, name);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, name);
         return SOUND_EVENTS.register(name, () -> SoundEvent.createFixedRangeEvent(id, 16.0F));
     }
     

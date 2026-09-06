@@ -37,7 +37,7 @@ public enum CreamFlavor {
         }
         List<Integer> integers = new ArrayList<>();
         if (nbt.contains("flavor")){
-            int[] array = nbt.getIntArray("flavor").orElse(new int[0]);
+            int[] array = nbt.getIntArray("flavor");
             for(int i : array){
                 integers.add(i);
             }
@@ -49,7 +49,7 @@ public enum CreamFlavor {
     public static int getHungerFromFlavorNBT(CompoundTag nbt){
         if (nbt != null && nbt.contains("flavor")){
             int count = 0;
-            int[] array = nbt.getIntArray("flavor").orElse(new int[0]);
+            int[] array = nbt.getIntArray("flavor");
             for(int i : array){
                 CreamFlavor creamFlavor = getFlavorByID(i);
                 count += creamFlavor.getHunger();

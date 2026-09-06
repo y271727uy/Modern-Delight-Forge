@@ -18,6 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.level.Level;
 
 import java.util.Arrays;
@@ -30,17 +31,17 @@ public class SeasoningItem extends Item {
         this.effects = Arrays.asList(effects.clone());
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context) {
-        if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
-            tooltip.accept(TextUtil.getShiftText(true));
-            tooltip.accept(Component.literal(" "));
-            tooltip.accept(Component.translatable("moderndelight.tooltips.condiment_tip").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag context) {
+        if (net.minecraft.client.gui.screens.Screen.hasShiftDown()) {
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(Component.literal(" "));
+            tooltip.add(Component.translatable("moderndelight.tooltips.condiment_tip").withStyle(ChatFormatting.GRAY));
         } else {
-            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getShiftText(false));
         }
-        super.appendHoverText(stack, level, display, tooltip, context);
+        super.appendHoverText(stack, level, tooltip, context);
     }
-    public InteractionResult use(Level level, Player user, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player user, InteractionHand hand) {
         ItemStack foodItem;
         ItemStack thisStack = user.getItemInHand(hand);
         if (hand == InteractionHand.OFF_HAND){
@@ -53,15 +54,15 @@ public class SeasoningItem extends Item {
                 ItemStack itemStack = user.getItemInHand(hand);
                 if (user.canEat(thisStack.has(net.minecraft.core.component.DataComponents.FOOD))) {
                     user.startUsingItem(hand);
-                    return InteractionResult.SUCCESS;
+                    return new InteractionResultHolder<>(InteractionResult.SUCCESS, user.getItemInHand(hand));
                 }
             }
         }
         if (foodItem.has(net.minecraft.core.component.DataComponents.FOOD)){
-            if (level.isClientSide()){
-                return InteractionResult.SUCCESS;
+            if (level.isClientSide){
+                return new InteractionResultHolder<>(InteractionResult.SUCCESS, user.getItemInHand(hand));
             } else {
-                user.getCooldowns().addCooldown(new net.minecraft.world.item.ItemStack(this), 20);
+                user.getCooldowns().addCooldown(this, 20);
                 if (foodItem.getItem() instanceof SeasoningItem){
                     user.sendSystemMessage(Component.translatable("moderndelight.tooltips.failed_seasoning"));
                 } else {
@@ -94,11 +95,11 @@ public class SeasoningItem extends Item {
                         user.sendSystemMessage(Component.translatable("moderndelight.tooltips.failed_seasoning"));
                     }
                 }
-                return InteractionResult.SUCCESS;
+                return new InteractionResultHolder<>(InteractionResult.SUCCESS, user.getItemInHand(hand));
             }
         } else {
             user.sendSystemMessage(Component.translatable("moderndelight.tooltips.need_food"));
-            return InteractionResult.PASS;
+            return new InteractionResultHolder<>(InteractionResult.PASS, user.getItemInHand(hand));
         }
     }
     public static int getMaxSeasoning(){

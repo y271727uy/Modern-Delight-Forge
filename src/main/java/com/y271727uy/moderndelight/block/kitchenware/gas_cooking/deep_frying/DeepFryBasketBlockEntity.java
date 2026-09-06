@@ -56,12 +56,12 @@ public class DeepFryBasketBlockEntity extends BlockEntity implements Implemented
             }
         }
     }
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        ContainerHelper.saveAllItems(output, inventory);
-        super.saveAdditional(output);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        ContainerHelper.saveAllItems(nbt, inventory, registries);
+        super.saveAdditional(nbt, registries);
     }
     public void setChanged() {
         if (level != null) {

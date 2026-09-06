@@ -139,7 +139,7 @@ public class ModernDelightMain {
 						}
 						
 						if (world.getBlockEntity(pos) instanceof GasCanisterBlockEntity blockEntity) {
-							CompoundTag nbtCompound = Optional.ofNullable(stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA)).map(d -> d.copyTagWithoutId()).orElse(null);
+							CompoundTag nbtCompound = Optional.ofNullable(stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA)).map(d -> d.copyTag()).orElse(null);
 							if (nbtCompound != null) {
 								/* loadWithComponents skipped */;
 							}

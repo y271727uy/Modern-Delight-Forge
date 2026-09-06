@@ -12,7 +12,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -33,7 +35,7 @@ public class HolderItem extends Item {
 
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
-        if (level.isClientSide()){
+        if (level.isClientSide){
             return InteractionResult.SUCCESS;
         }
         BlockPos blockPos = context.getClickedPos();
@@ -105,10 +107,10 @@ public class HolderItem extends Item {
         com.y271727uy.moderndelight.util.ItemNbt.update(holder, tag -> tag.remove("holding_stack"));
     }
 
-    public InteractionResult use(Level level, Player user, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player user, InteractionHand hand) {
         ItemStack holder = user.getItemInHand(hand);
-        if (level.isClientSide()){
-            return InteractionResult.SUCCESS;
+        if (level.isClientSide){
+            return new InteractionResultHolder<>(InteractionResult.SUCCESS, user.getItemInHand(hand));
         }
         ItemStack otherStack;
         if (hand == InteractionHand.MAIN_HAND){
@@ -127,32 +129,32 @@ public class HolderItem extends Item {
                 ItemStack otherStackHolding = getHoldingStack(otherStack);
                 if (otherStackHolding.getItem() == this){
                     user.sendSystemMessage(Component.translatable("moderndelight.tooltips.prohibit_unlimited_nesting"));
-                    return InteractionResult.SUCCESS;
+                    return new InteractionResultHolder<>(InteractionResult.SUCCESS, user.getItemInHand(hand));
                 }
             }
             if (nbtCompound != null) {
                 if (nbtCompound.contains("Items")) {
                     user.sendSystemMessage(Component.translatable("moderndelight.tooltips.prohibit_unlimited_nesting"));
-                    return InteractionResult.SUCCESS;
+                    return new InteractionResultHolder<>(InteractionResult.SUCCESS, user.getItemInHand(hand));
                 }
             }
             setHoldingStack(otherStack.copy(),holder);
             otherStack.shrink(otherStack.getCount());
             level.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS,1.0f,level.getRandom().nextFloat()+0.8f);
         }
-        return InteractionResult.SUCCESS;
+        return new InteractionResultHolder<>(InteractionResult.SUCCESS, user.getItemInHand(hand));
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag options) {
-        if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
-            tooltip.accept(TextUtil.getShiftText(true));
-            tooltip.accept(Component.literal(" "));
-            tooltip.accept(Component.translatable("moderndelight.tooltips.holder").withStyle(ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag options) {
+        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(Component.literal(" "));
+            tooltip.add(Component.translatable("moderndelight.tooltips.holder").withStyle(ChatFormatting.GRAY));
 
         } else {
-            tooltip.accept(TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getShiftText(false));
         }
-        super.appendHoverText(stack, level, display, tooltip, options);
+        super.appendHoverText(stack, level, tooltip, options);
     }
 
 }

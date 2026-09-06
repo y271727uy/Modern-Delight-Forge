@@ -55,7 +55,7 @@ public class WindTurbineControllerBlockEntity extends BlockEntity implements Men
     }
 
     public void tick(Level world, BlockPos pos, BlockState state) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         switch (state.getValue(WindTurbineControllerBlock.FACING)){
@@ -81,16 +81,16 @@ public class WindTurbineControllerBlockEntity extends BlockEntity implements Men
         this.efficiency = 0;
     }
     
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
-        output.putInt("wind_turbine_controller.isWorking", this.isWorking);
-        output.putInt("wind_turbine_controller.efficiency", this.efficiency);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
+        nbt.putInt("wind_turbine_controller.isWorking", this.isWorking);
+        nbt.putInt("wind_turbine_controller.efficiency", this.efficiency);
     }
 
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
-        this.isWorking = input.getIntOr("wind_turbine_controller.isWorking", 0);
-        this.efficiency = input.getIntOr("wind_turbine_controller.efficiency", 0);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
+        this.isWorking = nbt.getInt("wind_turbine_controller.isWorking");
+        this.efficiency = nbt.getInt("wind_turbine_controller.efficiency");
     }
 
     public Component getDisplayName() {

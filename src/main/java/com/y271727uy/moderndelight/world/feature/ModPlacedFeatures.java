@@ -3,7 +3,7 @@ package com.y271727uy.moderndelight.world.feature;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -18,7 +18,7 @@ public class ModPlacedFeatures {
     
     private static ResourceKey<PlacedFeature> createKey(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, 
-                Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, name));
+                ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, name));
     }
     
     // Note: In Forge 1.20.1, placed features are typically registered through JSON files

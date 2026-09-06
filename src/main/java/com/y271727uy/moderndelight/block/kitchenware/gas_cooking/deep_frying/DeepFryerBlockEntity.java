@@ -119,7 +119,7 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
     public static final String TOO_HOT = "moderndelight.deep_fryer_message.too_hot";
     
     public void useOnButton(BlockState state, Level world){
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         if (!isHeated(state)){
@@ -141,7 +141,7 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
     }
     
     public void use(BlockState state, Level world, BlockPos pos, Player player) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         ItemStack mainHandStack = player.getItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND);
@@ -186,11 +186,11 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
         setChanged();
         world.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_ALL);
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
     }
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
     }
     public Component getDisplayName() {
         return Component.translatable(DEEP_FRYER_NAME);
@@ -298,7 +298,7 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
     int maxProgress = 300;
     
     public void tick(Level world, BlockState state, DeepFryerBlockEntity blockEntity) {
-        if (world.isClientSide()){
+        if (world.isClientSide){
             return;
         }
         if (hasOil()){

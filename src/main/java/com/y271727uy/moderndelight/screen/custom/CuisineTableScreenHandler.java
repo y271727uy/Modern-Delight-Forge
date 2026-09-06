@@ -61,7 +61,7 @@ public class CuisineTableScreenHandler extends AbstractContainerMenu {
             ItemStack originalStack = slot.getItem();
             newStack = originalStack.copy();
             if (invSlot == 2) {
-                originalStack.getItem().onCraftedBy(originalStack, player);
+                originalStack.getItem().onCraftedBy(originalStack, player.level(), player);
                 if (!this.moveItemStackTo(originalStack, 3, this.slots.size(), true)) {
                     return ItemStack.EMPTY;
                 }
@@ -99,7 +99,7 @@ public class CuisineTableScreenHandler extends AbstractContainerMenu {
                 this.inventory.setItem(1, tool);
             } else {
                 this.inventory.setItem(1, ItemStack.EMPTY);
-                level.playSound(null, pos, SoundEvents.ITEM_BREAK.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
         } else {
             this.inventory.removeItem(1, 1);
@@ -109,7 +109,7 @@ public class CuisineTableScreenHandler extends AbstractContainerMenu {
     }
 
     public void removed(Player player) {
-        if (!player.level().isClientSide() && player.level().getBlockEntity(this.blockEntity.getBlockPos()) instanceof CuisineTableBlockEntity entity) {
+        if (!player.level().isClientSide && player.level().getBlockEntity(this.blockEntity.getBlockPos()) instanceof CuisineTableBlockEntity entity) {
             entity.setItem(2, ItemStack.EMPTY);
             entity.setCanOpen(true);
         }

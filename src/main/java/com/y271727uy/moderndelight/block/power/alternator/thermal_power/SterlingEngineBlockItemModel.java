@@ -1,15 +1,15 @@
 package com.y271727uy.moderndelight.block.power.alternator.thermal_power;
 
 import com.y271727uy.moderndelight.ModernDelightMain;
-import net.minecraft.resources.Identifier;
-import com.geckolib.model.DefaultedItemGeoModel;
+import net.minecraft.resources.ResourceLocation;
+import software.bernie.geckolib.model.DefaultedItemGeoModel;
 
 public class SterlingEngineBlockItemModel extends DefaultedItemGeoModel<SterlingEngineBlockItem> {
     public SterlingEngineBlockItemModel() {
-        super(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "sterling_engine_item"));
+        super(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "sterling_engine_item"));
     }
 
-    public Identifier getAnimationResource(SterlingEngineBlockItem animatable) {
-        return Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "animations/sterling_engine.animation.json");
+    public ResourceLocation getAnimationResource(SterlingEngineBlockItem animatable) {
+        return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "animations/sterling_engine.animation.json");
     }
 }

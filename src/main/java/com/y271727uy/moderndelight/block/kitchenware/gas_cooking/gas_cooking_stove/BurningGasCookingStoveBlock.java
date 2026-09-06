@@ -52,7 +52,7 @@ public class BurningGasCookingStoveBlock extends AbstractGasCookingStoveBlock {
     }
     
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!world.isClientSide()){
+        if (!world.isClientSide){
             world.playSound(null, pos.getX() + .5f, pos.getY() + .5f, pos.getZ() + .5f,
                     net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH, net.minecraft.sounds.SoundSource.BLOCKS,
                     1.2f, world.getRandom().nextFloat()+0.5f);

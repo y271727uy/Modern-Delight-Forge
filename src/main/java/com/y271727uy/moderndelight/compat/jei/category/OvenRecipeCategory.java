@@ -14,14 +14,14 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.List;
 
 public class OvenRecipeCategory implements IRecipeCategory<OvenRecipeCategory.OvenRecipe> {
-    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/transform.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/transform.png");
     public static final RecipeType<OvenRecipe> TYPE = RecipeType.create(ModernDelightMain.MOD_ID, "oven_transforming", OvenRecipe.class);
     private final IDrawable background;
     private final IDrawable icon;

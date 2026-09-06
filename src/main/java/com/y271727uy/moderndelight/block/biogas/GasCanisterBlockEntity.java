@@ -25,7 +25,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.server.level.ServerPlayer;
@@ -94,7 +94,7 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
     private int tick = 20;
 
     public void tick(Level world, BlockPos pos, BlockState state, GasCanisterBlockEntity blockEntity) {
-        if (world.isClientSide()) {
+        if (world.isClientSide) {
             return;
         }
         gasValue = (int) FluidStack.convertDropletsToMb(fluidStorage.amount);
@@ -251,13 +251,13 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
     public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int syncId, net.minecraft.world.entity.player.Inventory playerInventory, net.minecraft.world.entity.player.Player player) {
         return new GasCanisterScreenHandler(syncId, playerInventory, this, new net.minecraft.world.inventory.SimpleContainerData(2));
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
     }
     public void setChanged() {
         if (level != null) {
             level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
-            if (!level.isClientSide()) {
+            if (!level.isClientSide) {
                 level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
             }
         }

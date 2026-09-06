@@ -34,7 +34,7 @@ public class PizzaBlock extends AbstractPizzaBlock {
             return InteractionResult.PASS;
         }
 
-        if (!level.isClientSide()) {
+        if (!level.isClientSide) {
             if (level.getBlockEntity(pos) instanceof PizzaBlockEntity entity) {
                 player.awardStat(Stats.EAT_CAKE_SLICE);
                 player.getFoodData().eat(entity.getHunger(), 0.3F);

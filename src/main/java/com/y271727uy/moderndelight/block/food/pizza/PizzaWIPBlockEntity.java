@@ -26,7 +26,7 @@ public class PizzaWIPBlockEntity extends AbstractPizzaBlockEntity {
     }
 
     public void use(Player player, BlockState state, Level level, InteractionHand hand) {
-        if (level.isClientSide()) {
+        if (level.isClientSide) {
             return;
         }
 

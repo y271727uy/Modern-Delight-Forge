@@ -10,10 +10,10 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public class IceCreamMakerScreen extends AbstractContainerScreen<IceCreamMakerScreenHandler> {
-    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/ice_cream_maker_gui.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/ice_cream_maker_gui.png");
     public IceCreamMakerScreen(IceCreamMakerScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, title);
     }
@@ -25,12 +25,9 @@ public class IceCreamMakerScreen extends AbstractContainerScreen<IceCreamMakerSc
         super.init();
         titleLabelX = (imageWidth - font.width(title)) / 2;
     }
+    protected void renderBg(net.minecraft.client.gui.GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+    }
     boolean b1;
     boolean b2;
     boolean b3;
-
-
-    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
-        return super.mouseClicked(event, doubleClick);
-    }
 }

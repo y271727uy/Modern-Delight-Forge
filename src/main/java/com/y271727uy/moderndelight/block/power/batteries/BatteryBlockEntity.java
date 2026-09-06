@@ -29,15 +29,15 @@ public class BatteryBlockEntity extends BlockEntity {
     public IEnergyStorage getEnergyStorage() {
         return this.energyStorage;
     }
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
     }
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 
     public void tick(Level world, BlockPos pos) {
-        if (!world.isClientSide()){
+        if (!world.isClientSide){
             return;
         }
         AbstractBatteryBlock self = (AbstractBatteryBlock) world.getBlockState(pos).getBlock();

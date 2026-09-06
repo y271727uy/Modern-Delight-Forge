@@ -8,7 +8,7 @@ import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -37,12 +37,12 @@ public final class ModernDelightClientEvents {
                 continue;
             }
 
-            String registerKey = nbt.getStringOr("seasoning_" + i, "");
+            String registerKey = nbt.getString("seasoning_" + i);
             if (registerKey.isEmpty()) {
                 continue;
             }
 
-            Identifier id = Identifier.tryParse(registerKey);
+            ResourceLocation id = ResourceLocation.tryParse(registerKey);
             if (id == null) {
                 continue;
             }
