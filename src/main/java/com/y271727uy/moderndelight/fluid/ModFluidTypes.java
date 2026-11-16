@@ -117,4 +117,37 @@ public class ModFluidTypes {
                     });
                 }
             });
+
+    public static final RegistryObject<FluidType> VINEGAR_FLUID_TYPE = waterLike("still_vinegar", 1100, 1010, 0xFF903B0A);
+    public static final RegistryObject<FluidType> ALCOHOL_FLUID_TYPE = waterLike("still_alcohol", 900, 790, 0xB0FFFCD7);
+    public static final RegistryObject<FluidType> MILK_FLUID_TYPE = waterLike("still_milk", 1300, 1030, 0xFFFFFAF0);
+    public static final RegistryObject<FluidType> SOY_MILK_FLUID_TYPE = waterLike("still_soy_milk", 1300, 1030, 0xFFFFF8DC);
+
+    /** A non-drowning, non-source-converting fluid rendered with the tinted vanilla water textures. */
+    private static RegistryObject<FluidType> waterLike(String name, int viscosity, int density, int tint) {
+        return FLUID_TYPES.register(name, () -> new FluidType(FluidType.Properties.create()
+                .descriptionId("block.moderndelight." + name)
+                .canDrown(false)
+                .canExtinguish(false)
+                .canConvertToSource(false)
+                .viscosity(viscosity)
+                .density(density)) {
+            @Override
+            public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
+                consumer.accept(new IClientFluidTypeExtensions() {
+                    private static final ResourceLocation STILL = new ResourceLocation("minecraft:block/water_still");
+                    private static final ResourceLocation FLOW = new ResourceLocation("minecraft:block/water_flow");
+
+                    @Override
+                    public ResourceLocation getStillTexture() { return STILL; }
+
+                    @Override
+                    public ResourceLocation getFlowingTexture() { return FLOW; }
+
+                    @Override
+                    public int getTintColor() { return tint; }
+                });
+            }
+        });
+    }
 }

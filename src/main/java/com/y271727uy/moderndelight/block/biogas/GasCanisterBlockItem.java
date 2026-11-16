@@ -21,53 +21,47 @@ public class GasCanisterBlockItem extends BlockItem {
         super(block, new Item.Properties().stacksTo(16));
     }
 
+    private static long getFluidAmount(ItemStack stack) {
+        CompoundTag nbt = BlockItem.getBlockEntityData(stack);
+        return nbt != null && nbt.contains("gas_canister.fluid_amount") ? nbt.getLong("gas_canister.fluid_amount") : 0;
+    }
+
+    private static FluidVariant getFluidVariant(ItemStack stack) {
+        CompoundTag nbt = BlockItem.getBlockEntityData(stack);
+        if (nbt != null && nbt.contains("gas_canister.fluid_variant", 10)) {
+            return FluidVariant.fromNbt(nbt.getCompound("gas_canister.fluid_variant"));
+        }
+        return FluidVariant.blank();
+    }
+
     @Override
     public boolean isBarVisible(@Nonnull ItemStack stack) {
-        return true;
+        return getFluidAmount(stack) > 0;
     }
 
     @Override
     public int getBarWidth(@Nonnull ItemStack stack) {
-        CompoundTag nbtCompound = BlockItem.getBlockEntityData(stack);
-        if (nbtCompound != null && nbtCompound.contains("gas_canister.fluid_amount")) {
-            long fluidAmount = nbtCompound.getLong("gas_canister.fluid_amount");
-            return (int) Math.min(13.0f * (float) FluidStack.convertDropletsToMb(fluidAmount) / (float) GasCanisterBlockEntity.getMaxCapacity(), 13);
-        }
-        return 0;
+        long fluidAmount = getFluidAmount(stack);
+        return (int) Math.min(13.0f * (float) FluidStack.convertDropletsToMb(fluidAmount) / (float) GasCanisterBlockEntity.getMaxCapacity(), 13);
     }
 
     @Override
     public int getBarColor(@Nonnull ItemStack stack) {
-        CompoundTag nbtCompound = BlockItem.getBlockEntityData(stack);
-        if (nbtCompound != null && nbtCompound.contains("gas_canister.fluid_amount")) {
-            long fluidAmount = nbtCompound.getLong("gas_canister.fluid_amount");
-            float f = (float) FluidStack.convertDropletsToMb(fluidAmount) / (float) GasCanisterBlockEntity.getMaxCapacity();
-            return Mth.color(f, 1.0f - f, 0.0f);
+        FluidVariant variant = getFluidVariant(stack);
+        if (variant.isBlank() || net.minecraftforge.fml.loading.FMLEnvironment.dist != net.minecraftforge.api.distmarker.Dist.CLIENT) {
+            return 0xFFFFFF;
         }
-        return 0x00ff00;
+        return net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions.of(variant.getFluid()).getTintColor() & 0xFFFFFF;
     }
 
     @Override
     public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level level, @Nonnull List<Component> tooltip, @Nonnull TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
-        CompoundTag nbtCompound = BlockItem.getBlockEntityData(stack);
-        if (nbtCompound != null && nbtCompound.contains("gas_canister.fluid_amount")) {
-            long mb = FluidStack.convertDropletsToMb(nbtCompound.getLong("gas_canister.fluid_amount"));
-            Component fluidName = getFluidName(nbtCompound);
-            tooltip.add(Component.literal("Fluid: ").append(fluidName.copy().withStyle(net.minecraft.ChatFormatting.GRAY))
-                    .append(Component.literal(" ").withStyle(net.minecraft.ChatFormatting.GRAY))
-                    .append(Component.literal(String.valueOf(mb)).withStyle(net.minecraft.ChatFormatting.GRAY))
-                    .append(Component.literal("mB").withStyle(net.minecraft.ChatFormatting.GRAY)));
+        long amount = getFluidAmount(stack);
+        FluidVariant variant = getFluidVariant(stack);
+        if (amount > 0 && !variant.isBlank()) {
+            tooltip.add(com.y271727uy.moderndelight.util.TextUtil.getFluidInfoText(new FluidStack(variant, amount),
+                    GasCanisterBlockEntity.getMaxCapacity()));
         }
-    }
-
-    private static Component getFluidName(CompoundTag nbtCompound) {
-        if (nbtCompound.contains("gas_canister.fluid_variant", 10)) {
-            FluidVariant variant = FluidVariant.fromNbt(nbtCompound.getCompound("gas_canister.fluid_variant"));
-            if (!variant.isBlank()) {
-                return Component.translatable(variant.getFluid().getFluidType().getDescriptionId());
-            }
-        }
-        return Component.translatable("block.minecraft.air");
     }
 }

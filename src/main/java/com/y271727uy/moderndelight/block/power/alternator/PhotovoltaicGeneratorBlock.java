@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.power.alternator;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -103,7 +102,7 @@ public class PhotovoltaicGeneratorBlock extends BaseEntityBlock {
     @Override
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!world.isClientSide){
-            if (MiscUtil.isPlayerHoldingCrowbar(player)){
+            if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
                 Direction dir = state.getValue(FACING);
                 switch (dir){
                     case EAST -> world.setBlock(pos, state.setValue(FACING, Direction.SOUTH), 3);
@@ -144,6 +143,6 @@ public class PhotovoltaicGeneratorBlock extends BaseEntityBlock {
     @Override
     public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level world, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.PHOTOVOLTAIC_GENERATOR_BLOCK_ENTITY.get(),
-                (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, blockEntity));
+                (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, state1, blockEntity));
     }
 }

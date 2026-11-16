@@ -1,0 +1,32 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "cookingtime": 260,
+  "experience": 1.5,
+  "container": {
+    "item": "moderndelight:clay_pot"
+  },
+  "ingredients": [
+    {
+      "tag": "forge:crops/chili"
+    },
+    {
+      "tag": "forge:raw_fishes"
+    },
+    {
+      "tag": "c:crops/garlic"
+    },
+    {
+      "item": "moderndelight:sea_salt"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "item": "moderndelight:chili_fish"
+  }
+}

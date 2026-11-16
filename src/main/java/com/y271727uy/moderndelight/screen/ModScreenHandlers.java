@@ -70,6 +70,10 @@ public class ModScreenHandlers {
             MENU_TYPES.register("ice_cream_maker_screen", () -> IForgeMenuType.create(IceCreamMakerScreenHandler::new));
     public static final RegistryObject<MenuType<ChargingPostScreenHandler>> CHARGING_POST_SCREEN_HANDLER =
             MENU_TYPES.register("charging_post_screen", () -> IForgeMenuType.create(ChargingPostScreenHandler::new));
+    public static final RegistryObject<MenuType<IndustrialFermenterScreenHandler>> INDUSTRIAL_FERMENTER_SCREEN_HANDLER =
+            MENU_TYPES.register("industrial_fermenter_screen", () -> IForgeMenuType.create(IndustrialFermenterScreenHandler::new));
+    public static final RegistryObject<MenuType<TrawlerScreenHandler>> TRAWLER_SCREEN_HANDLER =
+            MENU_TYPES.register("trawler_screen", () -> IForgeMenuType.create(TrawlerScreenHandler::new));
 
     public static void registerScreenHandlers(){
         ModernDelightMain.LOGGER.info("Registering Screen Handlers for " + ModernDelightMain.MOD_ID);

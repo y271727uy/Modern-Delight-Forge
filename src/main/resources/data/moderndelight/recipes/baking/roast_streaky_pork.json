@@ -2,7 +2,7 @@
   "type": "moderndelight:oven_baking",
   "ingredients": [
     {
-      "item": "moderndelight:streaky_pork"
+      "tag": "forge:raw_pork"
     },
     {
       "item": "moderndelight:vegetable_oil_bottle"

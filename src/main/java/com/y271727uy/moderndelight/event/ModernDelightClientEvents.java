@@ -6,6 +6,7 @@ import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
@@ -23,6 +24,7 @@ public final class ModernDelightClientEvents {
     @SubscribeEvent
     public static void onItemTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
+        appendFermentQuality(stack, event);
         CompoundTag nbt = stack.getTagElement("modern_delight_seasoning");
         if (nbt == null) {
             return;
@@ -49,6 +51,25 @@ public final class ModernDelightClientEvents {
                 event.getToolTip().addAll(TextUtil.generateToolTip(Component.translatable(item.getDescriptionId()), 11184810));
             }
         }
+    }
+
+    private static void appendFermentQuality(ItemStack stack, ItemTooltipEvent event) {
+        CompoundTag tag = stack.getTag();
+        if (tag == null || !tag.contains("ferment_quality")) {
+            return;
+        }
+        MutableComponent text = Component.translatable(TextUtil.FERMENTING_QUALITY).withStyle(ChatFormatting.DARK_GRAY);
+        text.append(" ");
+        switch (tag.getInt("ferment_quality")) {
+            case -1 -> text.append(Component.translatable(TextUtil.QUALITY_NEG_1).withStyle(ChatFormatting.DARK_RED));
+            case 0 -> text.append(Component.translatable(TextUtil.QUALITY_0).withStyle(ChatFormatting.GOLD));
+            case 1 -> text.append(Component.translatable(TextUtil.QUALITY_1).withStyle(ChatFormatting.DARK_GREEN));
+            case 2 -> text.append(Component.translatable(TextUtil.QUALITY_2).withStyle(ChatFormatting.GREEN));
+            default -> {
+                return;
+            }
+        }
+        event.getToolTip().add(text);
     }
 }
 

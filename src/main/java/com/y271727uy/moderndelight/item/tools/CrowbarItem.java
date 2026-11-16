@@ -53,6 +53,10 @@ public class CrowbarItem extends Item {
         this.attributeModifiers = builder.build();
     }
 
+    public static boolean isPlayerHoldingCrowbar(net.minecraft.world.entity.player.Player player) {
+        return player != null && player.getMainHandItem().is(TagKeys.CROWBARS);
+    }
+
     @Override
     public boolean canApplyAtEnchantingTable(ItemStack stack, net.minecraft.world.item.enchantment.Enchantment enchantment) {
         return ALLOWED_ENCHANTMENTS.contains(enchantment);
@@ -94,6 +98,9 @@ public class CrowbarItem extends Item {
                         SoundSource.BLOCKS,
                         0.3f, level.random.nextFloat()+2.0f);
                 level.destroyBlock(blockPos, true, context.getPlayer());
+                if (context.getPlayer() instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                    com.y271727uy.moderndelight.advancement.ModCriteria.CROWBAR_PRY.trigger(serverPlayer);
+                }
             } else {
                 level.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(),
                         ModSounds.ITEM_CROWBAR_HIT.get(),

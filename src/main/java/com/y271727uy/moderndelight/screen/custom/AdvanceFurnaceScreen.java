@@ -18,7 +18,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 public class AdvanceFurnaceScreen extends AbstractContainerScreen<AdvanceFurnaceScreenHandler> {
     private static final ResourceLocation TEXTURE = new ResourceLocation(ModernDelightMain.MOD_ID,
             "textures/gui/advance_furnace_gui.png");
-    public static final String TOOLTIP = "tooltips.moderndelight.advance_furnace_exp_tooltip";
+    public static final String TOOLTIP = com.y271727uy.moderndelight.util.TextUtil.GET_EXP;
     public AdvanceFurnaceScreen(AdvanceFurnaceScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, title);
     }

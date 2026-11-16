@@ -56,6 +56,10 @@ public class BurningGasCookingStoveBlock extends AbstractGasCookingStoveBlock {
     @Override
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!world.isClientSide){
+            if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer){
+                com.y271727uy.moderndelight.advancement.ModCriteria.FAST_STOVE_CLICK.trigger(serverPlayer,
+                        com.y271727uy.moderndelight.advancement.util.StoveClickTracker.recordClick(serverPlayer.getUUID()));
+            }
             world.playSound(null, pos.getX() + .5f, pos.getY() + .5f, pos.getZ() + .5f,
                     net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH, net.minecraft.sounds.SoundSource.BLOCKS,
                     1.2f, world.random.nextFloat()+0.5f);

@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.kitchenware;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -98,7 +97,7 @@ public class OvenBlock extends Block implements EntityBlock {
         if (!world.isClientSide){
             BlockEntity be = world.getBlockEntity(pos);
             if (be instanceof OvenBlockEntity ovenBE) {
-                if (MiscUtil.isPlayerHoldingCrowbar(player)){
+                if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
                     ovenBE.use(state, world);
                     return InteractionResult.SUCCESS;
                 } else if (player instanceof ServerPlayer serverPlayer) {

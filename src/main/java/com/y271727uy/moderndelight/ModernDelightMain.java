@@ -1,5 +1,6 @@
 package com.y271727uy.moderndelight;
 
+import com.y271727uy.moderndelight.advancement.ModCriteria;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.block.biogas.GasCanisterBlock;
@@ -56,8 +57,10 @@ public class ModernDelightMain {
 		// Register all mod components
 		ModFluidTypes.FLUID_TYPES.register(EVENT_BUS);
 		ModFluid.registerModFluid(EVENT_BUS);
-		ModItems.registerModItems();
+		// Block items first: ModItems uses them (e.g. wooden plate / clay pot) as crafting remainders.
 		ModBlocks.register(EVENT_BUS);
+		ModItems.registerModItems();
+		ModCriteria.register();
 		ModItemGroups.registerCreativeModeTabs();
 		ModBlockEntities.register(EVENT_BUS);
 		ModEntities.registerModEntities(EVENT_BUS);

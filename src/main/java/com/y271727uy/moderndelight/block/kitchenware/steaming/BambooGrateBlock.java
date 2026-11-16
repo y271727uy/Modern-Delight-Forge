@@ -2,7 +2,6 @@ package com.y271727uy.moderndelight.block.kitchenware.steaming;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.ModBlocks;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -161,7 +160,7 @@ public class BambooGrateBlock extends BaseEntityBlock {
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if(!world.isClientSide){
             if(world.getBlockEntity(pos) instanceof BambooGrateBlockEntity blockEntity){
-                if (MiscUtil.isPlayerHoldingCrowbar(player)){
+                if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
                     if (player.isShiftKeyDown()){
                         world.destroyBlock(pos,true);
                     } else {

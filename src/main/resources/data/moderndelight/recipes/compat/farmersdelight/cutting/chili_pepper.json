@@ -1,0 +1,28 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "moderndelight:wild_chili_crop"
+    }
+  ],
+  "tool": {
+    "type": "farmersdelight:tool",
+    "tag": "forge:tools/knives"
+  },
+  "result": [
+    {
+      "item": "moderndelight:chili_pepper",
+      "count": 1
+    },
+    {
+      "item": "moderndelight:chili_seeds",
+      "count": 1
+    }
+  ]
+}

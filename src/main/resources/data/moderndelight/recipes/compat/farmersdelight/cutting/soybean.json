@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "moderndelight:wild_soybean"
+    }
+  ],
+  "tool": {
+    "type": "farmersdelight:tool",
+    "tag": "forge:tools/knives"
+  },
+  "result": [
+    {
+      "item": "moderndelight:soybean",
+      "count": 2
+    }
+  ]
+}

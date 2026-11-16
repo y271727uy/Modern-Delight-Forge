@@ -159,6 +159,9 @@ public class GlassBowlBlockEntity extends BlockEntity implements ImplementedInve
                                             packagedItem.getPackageItem().getDefaultInstance());
                                 }
                                 craft(world);
+                                if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                                    com.y271727uy.moderndelight.advancement.ModCriteria.WHISK.trigger(serverPlayer, outputStack);
+                                }
                                 player.getItemInHand(InteractionHand.MAIN_HAND).hurtAndBreak(1, (LivingEntity) player, p -> p.broadcastBreakEvent(InteractionHand.MAIN_HAND));
                                 setItem(0, ItemStack.EMPTY);
                                 playSound(ModSounds.BLOCK_GLASS_BOWL_WHISKING.get(), 1.5F);

@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.power.alternator;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -80,7 +79,7 @@ public class ACDCConverterBlock extends BaseEntityBlock {
     @Override
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!world.isClientSide){
-            if (MiscUtil.isPlayerHoldingCrowbar(player)) {
+            if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)) {
                 Direction dir = state.getValue(FACING);
                 switch (dir){
                     case EAST -> world.setBlock(pos, state.setValue(FACING, Direction.SOUTH), 3);

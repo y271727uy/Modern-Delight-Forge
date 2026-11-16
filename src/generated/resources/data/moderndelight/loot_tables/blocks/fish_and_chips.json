@@ -2,6 +2,7 @@
   "type": "minecraft:block",
   "pools": [
     {
+      "bonus_rolls": 0.0,
       "conditions": [
         {
           "condition": "minecraft:survives_explosion"
@@ -10,10 +11,10 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "moderndelight:fish_and_chips"
+          "name": "moderndelight:wooden_plate"
         }
       ],
-      "rolls": 1
+      "rolls": 1.0
     }
   ]
 }

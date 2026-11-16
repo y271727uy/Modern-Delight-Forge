@@ -230,10 +230,10 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
         if (items == null) {
             return null;
         }
-        if (containsAnyTagged(items, TagKeys.RAW_BEEF) && containsAnyItem(items, Items.CARROT) && containsAnyTagged(items, TagKeys.CABBAGE)) {
+        if (containsAnyTagged(items, TagKeys.RAW_BEEF) && containsAnyItem(items, Items.CARROT) && containsAnyTagged(items, TagKeys.CROP_CABBAGE)) {
             return translationKey("braised_beef_noodle_soup");
         }
-        if (containsAnyItem(items, Items.BROWN_MUSHROOM) && containsAnyItem(items, Items.CHICKEN) && containsAnyTagged(items, TagKeys.CABBAGE)) {
+        if (containsAnyItem(items, Items.BROWN_MUSHROOM) && containsAnyItem(items, Items.CHICKEN) && containsAnyTagged(items, TagKeys.CROP_CABBAGE)) {
             return translationKey("stewed_chicken_noodle_with_mushroom");
         }
         if (containsAnyTagged(items, TagKeys.RAW_PORK) && containsAnyItem(items, Items.DRIED_KELP) && containsAnyItem(items, Items.EGG)) {

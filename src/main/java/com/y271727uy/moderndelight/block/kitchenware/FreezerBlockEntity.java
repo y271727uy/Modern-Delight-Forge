@@ -55,6 +55,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     private int maxProgress = 400;
     private int coolTime = 0;
     private int maxCoolTime = 1;
+    private int cachedPower = 0;
     private int experiences = 0;
 
     private final LazyOptional<? extends IItemHandler>[] handlers = SidedInvWrapper.create(this, Direction.values());
@@ -127,6 +128,13 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     public static void tick(Level world, BlockPos pos, BlockState state, FreezerBlockEntity entity){
         if (world.isClientSide){
             return;
+        }
+        // AC power keeps the freezer cold for as long as it keeps arriving.
+        if (entity.isPowered()){
+            if (!entity.isCool()){
+                entity.coolTime = 60;
+            }
+            entity.cachedPower--;
         }
         if (entity.isCool()){
             --entity.coolTime;
@@ -377,9 +385,11 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
 
     @Override
     public void energize() {
-        if (!this.isCool()){
-            this.coolTime = 60;
-        }
+        cachedPower = 60;
+    }
+
+    public boolean isPowered() {
+        return cachedPower > 0;
     }
 }
 

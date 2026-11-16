@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.power;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -52,12 +51,12 @@ public class TeslaCoilBlock extends BaseEntityBlock {
     public static final BooleanProperty SHOW_PARTICLE = BooleanProperty.create("show_particle");
     public static final BooleanProperty IS_OVERLOADED = BooleanProperty.create("is_overloaded");
     
-    private static final VoxelShape UP = Block.box(5,2,5,11,16,11);
-    private static final VoxelShape DOWN = Block.box(5,0,5,11,14,11);
-    private static final VoxelShape EAST = Block.box(0,5,5,14,11,11);
-    private static final VoxelShape WEST = Block.box(2,5,5,16,11,11);
-    private static final VoxelShape SOUTH = Block.box(5,5,0,11,11,14);
-    private static final VoxelShape NORTH = Block.box(5,5,2,11,11,16);
+    private static final VoxelShape UP = Block.box(5,0,5,11,16,11);
+    private static final VoxelShape DOWN = Block.box(5,0,5,11,16,11);
+    private static final VoxelShape EAST = Block.box(0,5,5,16,11,11);
+    private static final VoxelShape WEST = Block.box(0,5,5,16,11,11);
+    private static final VoxelShape SOUTH = Block.box(5,5,0,11,11,16);
+    private static final VoxelShape NORTH = Block.box(5,5,0,11,11,16);
 
     public TeslaCoilBlock() {
         super(BlockBehaviour.Properties.copy(Blocks.STONE).sound(SoundType.NETHERITE_BLOCK).lightLevel(state -> state.getValue(IS_OVERLOADED) ? 0 : 7));
@@ -208,7 +207,7 @@ public class TeslaCoilBlock extends BaseEntityBlock {
     @Override
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!world.isClientSide){
-            if (MiscUtil.isPlayerHoldingCrowbar(player)){
+            if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
                 Direction dir = state.getValue(FACING);
                 switch (dir){
                     case DOWN -> {

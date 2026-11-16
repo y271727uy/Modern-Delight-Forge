@@ -1,6 +1,5 @@
 package com.y271727uy.moderndelight.block.kitchenware;
 
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -109,7 +108,7 @@ public class CuisineTableBlock extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
 
-        if (MiscUtil.isPlayerHoldingCrowbar(player)) {
+        if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)) {
                 level.setBlock(pos, state.setValue(FACING, state.getValue(FACING).getClockWise()), 3);
                 level.playSound(null, pos, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0F, level.random.nextFloat() + 0.8F);
         } else if (level.getBlockEntity(pos) instanceof CuisineTableBlockEntity blockEntity && player instanceof ServerPlayer serverPlayer) {

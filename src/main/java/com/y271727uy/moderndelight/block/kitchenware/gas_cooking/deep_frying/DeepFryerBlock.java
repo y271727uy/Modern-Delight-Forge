@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.kitchenware.gas_cooking.deep_frying;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.world.Containers;
 import net.minecraft.core.BlockPos;
@@ -138,7 +137,7 @@ public class DeepFryerBlock extends BaseEntityBlock {
     @Override
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (world.getBlockEntity(pos) instanceof DeepFryerBlockEntity entity){
-            if (MiscUtil.isPlayerHoldingCrowbar(player)){
+            if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
                 Direction dir = state.getValue(FACING);
                 switch (dir){
                     case EAST -> world.setBlock(pos,state.setValue(FACING,Direction.SOUTH), 3);

@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.kitchenware.steaming;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -127,7 +126,7 @@ public class ElectricSteamerBlock extends BaseEntityBlock {
         if (world.isClientSide){
             return InteractionResult.SUCCESS;
         }
-        if (MiscUtil.isPlayerHoldingCrowbar(player)){
+        if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
             Direction dir = state.getValue(FACING);
             switch (dir){
                 case EAST -> world.setBlock(pos,state.setValue(FACING,Direction.SOUTH), 3);

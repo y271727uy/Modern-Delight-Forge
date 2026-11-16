@@ -1,10 +1,7 @@
 package com.y271727uy.moderndelight.fluid;
 
 import com.y271727uy.moderndelight.ModernDelightMain;
-import com.y271727uy.moderndelight.fluid.custom.CreamFluid;
-import com.y271727uy.moderndelight.fluid.custom.LiquefiedBiogasFluid;
-import com.y271727uy.moderndelight.fluid.custom.SweetenedWaterFluid;
-import com.y271727uy.moderndelight.fluid.custom.VegetableOilFluid;
+import com.y271727uy.moderndelight.fluid.custom.*;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -25,6 +22,14 @@ public class ModFluid {
     public static final RegistryObject<FlowingFluid> STILL_LIQUEFIED_BIOGAS = registerFluid("still_liquefied_biogas", LiquefiedBiogasFluid.Still::new);
     public static final RegistryObject<FlowingFluid> FLOWING_SWEETENED_WATER = registerFluid("flowing_sweetened_water", SweetenedWaterFluid.Flowing::new);
     public static final RegistryObject<FlowingFluid> STILL_SWEETENED_WATER = registerFluid("still_sweetened_water", SweetenedWaterFluid.Still::new);
+    public static final RegistryObject<FlowingFluid> FLOWING_VINEGAR = registerFluid("flowing_vinegar", VinegarFluid.Flowing::new);
+    public static final RegistryObject<FlowingFluid> STILL_VINEGAR = registerFluid("still_vinegar", VinegarFluid.Still::new);
+    public static final RegistryObject<FlowingFluid> FLOWING_ALCOHOL = registerFluid("flowing_alcohol", AlcoholFluid.Flowing::new);
+    public static final RegistryObject<FlowingFluid> STILL_ALCOHOL = registerFluid("still_alcohol", AlcoholFluid.Still::new);
+    public static final RegistryObject<FlowingFluid> FLOWING_MILK = registerFluid("flowing_milk", MilkFluid.Flowing::new);
+    public static final RegistryObject<FlowingFluid> STILL_MILK = registerFluid("still_milk", MilkFluid.Still::new);
+    public static final RegistryObject<FlowingFluid> FLOWING_SOY_MILK = registerFluid("flowing_soy_milk", SoyMilkFluid.Flowing::new);
+    public static final RegistryObject<FlowingFluid> STILL_SOY_MILK = registerFluid("still_soy_milk", SoyMilkFluid.Still::new);
 
     private static RegistryObject<FlowingFluid> registerFluid(String name, Supplier<? extends FlowingFluid> fluidSupplier) {
         return FLUIDS.register(name, fluidSupplier);

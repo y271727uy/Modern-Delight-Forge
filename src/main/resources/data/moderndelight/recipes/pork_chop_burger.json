@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "forge:bread"
+    },
+    {
+      "tag": "forge:cooked_pork"
+    },
+    {
+      "tag": "forge:crops/cabbage"
+    },
+    {
+      "tag": "forge:vegetables/onion"
+    },
+    {
+      "item": "moderndelight:cheese"
+    }
+  ],
+  "result": {
+    "item": "moderndelight:pork_chop_burger",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:foods/pastas/raw_pastas",
+    {
+      "id": "#forge:pasta",
+      "required": false
+    }
+  ]
+}

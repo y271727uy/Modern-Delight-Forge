@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "cookingtime": 260,
+  "experience": 1.5,
+  "container": {
+    "item": "moderndelight:clay_pot"
+  },
+  "ingredients": [
+    {
+      "tag": "forge:crops/cabbage"
+    },
+    {
+      "tag": "forge:raw_beef"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "tag": "forge:crops/rice"
+    },
+    {
+      "item": "moderndelight:black_pepper_dust"
+    },
+    {
+      "item": "moderndelight:black_pepper_dust"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "item": "moderndelight:pepper_beef_rice"
+  }
+}

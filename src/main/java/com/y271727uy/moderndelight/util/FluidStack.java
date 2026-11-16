@@ -27,6 +27,19 @@ public class FluidStack {
         return FluidVariant.of(stack.getFluid());
     }
 
+    public FluidVariant getFluidVariant() {
+        return getVariant();
+    }
+
+    public static net.minecraft.world.level.material.Fluid getFluidFromString(String fluidString) {
+        net.minecraft.resources.ResourceLocation id = net.minecraft.resources.ResourceLocation.tryParse(fluidString);
+        if (id == null) {
+            return net.minecraft.world.level.material.Fluids.EMPTY;
+        }
+        return net.minecraft.core.registries.BuiltInRegistries.FLUID.getOptional(id)
+                .orElse(net.minecraft.world.level.material.Fluids.EMPTY);
+    }
+
     public void setFluidVariant(net.minecraftforge.fluids.FluidStack stack) {
         this.stack = stack;
     }

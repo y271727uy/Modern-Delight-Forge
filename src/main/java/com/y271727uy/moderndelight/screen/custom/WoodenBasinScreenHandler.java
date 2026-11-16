@@ -29,7 +29,7 @@ public class WoodenBasinScreenHandler extends AbstractContainerMenu {
         this.addSlot(new Slot(inventory,0,20,21) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return stack.getItem() == Items.BUCKET || stack.getItem() == Items.GLASS_BOTTLE;
+                return stack.getItem() == Items.BUCKET || stack.getItem() == com.y271727uy.moderndelight.item.ModItems.JAR.get();
             }
         });
         this.addSlot(new OnlyExtractSlot( inventory,1,20,52));
@@ -43,7 +43,7 @@ public class WoodenBasinScreenHandler extends AbstractContainerMenu {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() != Items.BUCKET
-                        && stack.getItem() != Items.GLASS_BOTTLE
+                        && stack.getItem() != com.y271727uy.moderndelight.item.ModItems.JAR.get()
                         && !WoodenBasinBlockEntity.isFilter(stack.getItem());
             }
         });
@@ -65,7 +65,7 @@ public class WoodenBasinScreenHandler extends AbstractContainerMenu {
                     return ItemStack.EMPTY;
                 }
             } else if (originalStack.getItem() == Items.BUCKET ||
-            originalStack.getItem() == Items.GLASS_BOTTLE) {
+            originalStack.getItem() == com.y271727uy.moderndelight.item.ModItems.JAR.get()) {
                 if (!this.moveItemStackTo(originalStack, 0, 1, false)) {
                     return ItemStack.EMPTY;
                 }

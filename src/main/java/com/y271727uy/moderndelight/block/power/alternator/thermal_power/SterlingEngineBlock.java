@@ -3,7 +3,6 @@ package com.y271727uy.moderndelight.block.power.alternator.thermal_power;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.kitchenware.AdvanceFurnaceBlock;
 import com.y271727uy.moderndelight.block.kitchenware.OvenBlock;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -145,7 +144,7 @@ public class SterlingEngineBlock extends BaseEntityBlock {
 
     @Override
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (MiscUtil.isPlayerHoldingCrowbar(player)){
+        if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
             if (!world.isClientSide){
                 if (state.getValue(SMALL_SOUND)){
                     world.setBlock(pos, state.setValue(SMALL_SOUND, false), 3);

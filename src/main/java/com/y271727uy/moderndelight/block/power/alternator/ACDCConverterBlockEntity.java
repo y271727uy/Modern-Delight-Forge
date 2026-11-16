@@ -94,9 +94,9 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
             if (maxSpeed >= 1) {
                 return maxSpeed;
             }
-            return 20;
+            return 50;
         } catch (Throwable ignored) {
-            return 20;
+            return 50;
         }
     }
 
@@ -335,7 +335,7 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
 
     @Override
     public void energize() {
-        long generated = (long) ((double) getWorkSpeed() * 10 * (1.0 - (double) getWorkSpeed() / ((double) getMaxWorkSpeed() * 3.0))) * 3L;
+        long generated = (long) ((double) getWorkSpeed() * 10 * (1.0 - (double) getWorkSpeed() / ((double) getMaxWorkSpeed() * 3.0))) * 9L;
         this.energyStorage.receiveEnergy((int) Math.min(Integer.MAX_VALUE, Math.max(0L, generated)), false);
     }
 }

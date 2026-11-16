@@ -43,11 +43,29 @@ public final class ModBlockLootGenerator implements DataProvider {
 			if (blockId == null || itemId == null) {
 				continue;
 			}
-			JsonObject lootTable = createSelfDropLootTable(itemId);
 			Path path = output.json(new ResourceLocation(blockId.getNamespace(), "blocks/" + blockId.getPath()));
+			// The output folder also holds the loot tables synced from upstream: keep any existing table as-is
+			// (re-saving it so the datagen cache doesn't purge it) and only fill in self-drops for blocks without one.
+			JsonObject lootTable = readExisting(path);
+			if (lootTable == null) {
+				lootTable = createSelfDropLootTable(itemId);
+			}
 			futures.add(DataProvider.saveStable(cachedOutput, lootTable, path));
 		}
 		return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
+	}
+
+	@javax.annotation.Nullable
+	private static JsonObject readExisting(Path path) {
+		if (!java.nio.file.Files.isRegularFile(path)) {
+			return null;
+		}
+		try {
+			return com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(path)).getAsJsonObject();
+		} catch (Exception exception) {
+			ModernDelightMain.LOGGER.warn("Ignoring unreadable loot table {}", path, exception);
+			return null;
+		}
 	}
 
 	@Override

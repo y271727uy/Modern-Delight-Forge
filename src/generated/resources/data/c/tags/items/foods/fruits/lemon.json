@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "moderndelight:lemon",
+    {
+      "id": "#forge:fruits/lemon",
+      "required": false
+    }
+  ]
+}

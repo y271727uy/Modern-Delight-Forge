@@ -3,7 +3,21 @@ package com.y271727uy.moderndelight.block;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.biogas.*;
 import com.y271727uy.moderndelight.block.crops.BlackPepperCropBlock;
+import com.y271727uy.moderndelight.block.crops.ChiliCropBlock;
 import com.y271727uy.moderndelight.block.crops.GarlicCropBlock;
+import com.y271727uy.moderndelight.block.crops.SoybeanCropBlock;
+import com.y271727uy.moderndelight.block.fermenter.IndustrialFermenterBlock;
+import com.y271727uy.moderndelight.block.food.clay_pot.ClayPotFoodBlock;
+import com.y271727uy.moderndelight.block.geo.SimpleGeoBlockItem;
+import com.y271727uy.moderndelight.block.kitchenware.decor.clay_pot.ClayPotBlock;
+import com.y271727uy.moderndelight.block.trawler.TrawlerBlock;
+import com.y271727uy.moderndelight.block.trawler.TrawlerBlockItem;
+import com.y271727uy.moderndelight.util.TextUtil;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.TooltipFlag;
+import javax.annotation.Nullable;
+import java.util.List;
 import com.y271727uy.moderndelight.block.food.*;
 import com.y271727uy.moderndelight.block.food.fish_and_chips.FishAndChipsBlock;
 import com.y271727uy.moderndelight.block.food.pizza.*;
@@ -60,6 +74,8 @@ public class ModBlocks {
                     .mapColor(MapColor.SNOW).noOcclusion()));
     public static final RegistryObject<Block> BLACK_PEPPER_CROP = registerBlockWithoutItem("black_pepper_crop",
             () -> new BlackPepperCropBlock(BlockBehaviour.Properties.copy(Blocks.POTATOES)));
+    public static final RegistryObject<Block> CHILI_CROP = registerBlockWithoutItem("chili_crop",
+            () -> new ChiliCropBlock(BlockBehaviour.Properties.copy(Blocks.POTATOES)));
     public static final RegistryObject<Block> OVEN = registerBlock("oven",
             () -> new OvenBlock(BlockBehaviour.Properties.copy(Blocks.BRICKS)
                     .lightLevel(state -> state.getValue(OvenBlock.OVEN_BURNING) ? 15 : 0)));
@@ -128,14 +144,21 @@ public class ModBlocks {
     public static final RegistryObject<Block> BAMBOO_COVER = registerBlock("bamboo_cover", BambooCoverBlock::new);
     public static final RegistryObject<Block> ELECTRIC_STEAMER = registerBlock("electric_steamer", ElectricSteamerBlock::new);
     public static final RegistryObject<Block> ICE_CREAM_MAKER = registerBlockWithoutItem("ice_cream_maker", IceCreamMakerBlock::new);
-    public static final RegistryObject<Block> CARAMEL_PUDDING = registerBlockWithoutItem("caramel_pudding", CaramelPuddingBlock::new);
     public static final RegistryObject<Block> FISH_AND_CHIPS = registerBlockWithoutItem("fish_and_chips", FishAndChipsBlock::new);
     public static final RegistryObject<Block> WILD_PEPPER_CROP = registerBlock("wild_pepper_crop", () -> new PlantBlock(
             BlockBehaviour.Properties.copy(Blocks.DANDELION).noOcclusion().noCollission()
     ));
+    public static final RegistryObject<Block> WILD_CHILI_CROP = registerBlock("wild_chili_crop", () -> new PlantBlock(
+            BlockBehaviour.Properties.copy(Blocks.DANDELION).noOcclusion().noCollission()
+    ));
+    public static final RegistryObject<Block> SOYBEAN_CROP = registerBlockWithoutItem("soybean_crop",
+            () -> new SoybeanCropBlock(BlockBehaviour.Properties.copy(Blocks.POTATOES)));
     public static final RegistryObject<Block> GARLIC_CROP = registerBlockWithoutItem("garlic_crop",
             () -> new GarlicCropBlock(BlockBehaviour.Properties.copy(Blocks.POTATOES)));
     public static final RegistryObject<Block> WILD_GARLIC = registerBlock("wild_garlic", () -> new PlantBlock(
+            BlockBehaviour.Properties.copy(Blocks.DANDELION).noOcclusion().noCollission()
+    ));
+    public static final RegistryObject<Block> WILD_SOYBEAN = registerBlock("wild_soybean", () -> new PlantBlock(
             BlockBehaviour.Properties.copy(Blocks.DANDELION).noOcclusion().noCollission()
     ));
     public static final RegistryObject<Block> CHARGING_POST = registerBlock("charging_post", ChargingPostBlock::new);
@@ -158,25 +181,53 @@ public class ModBlocks {
             SteamedPumpkinBlock::new);
     public static final RegistryObject<Block> SWEENTENED_WATER_FLUID_BLOCK = registerBlockWithoutItem("sweetened_water_fluid",
             () -> new LiquidBlock(ModFluid.STILL_SWEETENED_WATER::get, BlockBehaviour.Properties.copy(Blocks.WATER)));
+    public static final RegistryObject<Block> VINEGAR_FLUID_BLOCK = registerBlockWithoutItem("vinegar_fluid",
+            () -> new LiquidBlock(ModFluid.STILL_VINEGAR::get, BlockBehaviour.Properties.copy(Blocks.WATER)));
+    public static final RegistryObject<Block> ALCOHOL_FLUID_BLOCK = registerBlockWithoutItem("alcohol_fluid",
+            () -> new LiquidBlock(ModFluid.STILL_ALCOHOL::get, BlockBehaviour.Properties.copy(Blocks.WATER)));
+    public static final RegistryObject<Block> SOY_MILK_FLUID_BLOCK = registerBlockWithoutItem("soy_milk_fluid",
+            () -> new LiquidBlock(ModFluid.STILL_SOY_MILK::get, BlockBehaviour.Properties.copy(Blocks.WATER)));
+    public static final RegistryObject<Block> MILK_FLUID_BLOCK = registerBlockWithoutItem("milk_fluid",
+            () -> new LiquidBlock(ModFluid.STILL_MILK::get, BlockBehaviour.Properties.copy(Blocks.WATER)));
+    public static final RegistryObject<Block> INDUSTRIAL_FERMENTER = registerBlockWithoutItem("industrial_fermenter",
+            IndustrialFermenterBlock::new);
+    public static final RegistryObject<Block> CLAY_POT = registerBlockWithoutItem("clay_pot", ClayPotBlock::new);
+
+    public static final RegistryObject<Block> BRITISH_BREAKFAST = registerBlockWithoutItem("british_breakfast", () -> new WoodenPlateFoodBlock(12, 0.8F));
+    public static final RegistryObject<Block> MARSHALA_CHEESE_BALL = registerBlockWithoutItem("marshala_cheese_ball", () -> new ClayPotFoodBlock(10, 1.0F));
+    public static final RegistryObject<Block> CHICKEN_RICE = registerBlockWithoutItem("chicken_rice", () -> new ClayPotFoodBlock(14, 0.6F));
+    public static final RegistryObject<Block> CHILI_FISH = registerBlockWithoutItem("chili_fish", () -> new ClayPotFoodBlock(14, 0.3F));
+    public static final RegistryObject<Block> CRAB_SAUSAGE_VEGETABLE = registerBlockWithoutItem("crab_sausage_vegetable", () -> new ClayPotFoodBlock(13, 0.5F));
+    public static final RegistryObject<Block> CREAM_OF_MUSHROOM_SOUP = registerBlockWithoutItem("cream_mushroom_soup", () -> new ClayPotFoodBlock(12, 0.5F));
+    public static final RegistryObject<Block> FRENCH_ONION_SOUP = registerBlockWithoutItem("french_onion_soup", () -> new ClayPotFoodBlock(12, 0.9F));
+    public static final RegistryObject<Block> PORK_NOODLE = registerBlockWithoutItem("pork_noodle", () -> new ClayPotFoodBlock(14, 0.8F));
+    public static final RegistryObject<Block> PEPPER_BEEF_RICE = registerBlockWithoutItem("pepper_beef_rice", () -> new ClayPotFoodBlock(14, 0.9F));
+    public static final RegistryObject<Block> VEGETABLE_NOODLE = registerBlockWithoutItem("vegetable_noodle", () -> new ClayPotFoodBlock(9, 0.8F));
+
+    public static final RegistryObject<Block> TRAWLER = registerBlockWithoutItem("trawler", TrawlerBlock::new);
 
     // Block Items
     public static final RegistryObject<Item> FISH_AND_CHIPS_ITEM = ITEMS.register("fish_and_chips",
-            () -> new BlockItem(FISH_AND_CHIPS.get(), new Item.Properties().stacksTo(16).food(
-                    new FoodProperties.Builder().nutrition(20).saturationMod(0.6f).build()
-            )){
+            () -> new PackagedFoodBlockItem(FISH_AND_CHIPS.get(), 20, 0.6F, WOODEN_PLATE.get().asItem()));
+    public static final RegistryObject<Item> CLAY_POT_ITEM = ITEMS.register("clay_pot",
+            () -> new BlockItem(CLAY_POT.get(), new Item.Properties().stacksTo(16)) {
                 @Override
-                public ItemStack finishUsingItem(ItemStack stack, Level world, LivingEntity user) {
-                    if (user instanceof Player player){
-                        if (stack.getCount() == 1){
-                            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(WOODEN_PLATE.get()));
-                        } else {
-                            player.getInventory().add(new ItemStack(WOODEN_PLATE.get()));
-                            stack.shrink(1);
-                        }
-                    }
-                    return super.finishUsingItem(stack, world, user);
+                public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag context) {
+                    tooltip.add(Component.translatable(TextUtil.CAN_PLACE).withStyle(ChatFormatting.GRAY));
+                    super.appendHoverText(stack, level, tooltip, context);
                 }
             });
+    public static final RegistryObject<Item> BRITISH_BREAKFAST_ITEM = ITEMS.register("british_breakfast",
+            () -> new BritishBreakfastBlockItem(BRITISH_BREAKFAST.get(), 12, 0.8F, WOODEN_PLATE.get().asItem()));
+    public static final RegistryObject<Item> MARSHALA_CHEESE_BALL_ITEM = clayPotFood("marshala_cheese_ball", MARSHALA_CHEESE_BALL, 10, 1.0F);
+    public static final RegistryObject<Item> CHICKEN_RICE_ITEM = clayPotFood("chicken_rice", CHICKEN_RICE, 14, 0.6F);
+    public static final RegistryObject<Item> CHILI_FISH_ITEM = clayPotFood("chili_fish", CHILI_FISH, 14, 0.3F);
+    public static final RegistryObject<Item> CRAB_SAUSAGE_VEGETABLE_ITEM = clayPotFood("crab_sausage_vegetable", CRAB_SAUSAGE_VEGETABLE, 13, 0.8F);
+    public static final RegistryObject<Item> CREAM_OF_MUSHROOM_SOUP_ITEM = clayPotFood("cream_mushroom_soup", CREAM_OF_MUSHROOM_SOUP, 12, 0.5F);
+    public static final RegistryObject<Item> FRENCH_ONION_SOUP_ITEM = clayPotFood("french_onion_soup", FRENCH_ONION_SOUP, 12, 0.9F);
+    public static final RegistryObject<Item> PORK_NOODLE_ITEM = clayPotFood("pork_noodle", PORK_NOODLE, 14, 0.8F);
+    public static final RegistryObject<Item> PEPPER_BEEF_RICE_ITEM = clayPotFood("pepper_beef_rice", PEPPER_BEEF_RICE, 14, 0.9F);
+    public static final RegistryObject<Item> VEGETABLE_NOODLE_ITEM = clayPotFood("vegetable_noodle", VEGETABLE_NOODLE, 9, 0.8F);
     public static final RegistryObject<Item> ICE_CREAM_MAKER_ITEM = ITEMS.register("ice_cream_maker",
             () -> new IceCreamMakerBlockItem(ICE_CREAM_MAKER.get()));
     public static final RegistryObject<Item> STERLING_ENGINE_ITEM = ITEMS.register("sterling_engine",
@@ -208,7 +259,13 @@ public class ModBlocks {
     public static final RegistryObject<Item> WHEAT_DOUGH_ITEM = ITEMS.register("wheat_dough",
             () -> new BlockItem(WHEAT_DOUGH.get(), new Item.Properties()
                     .food(new FoodProperties.Builder().nutrition(2).saturationMod(0.1f)
-                            .effect(() -> new MobEffectInstance(MobEffects.HUNGER, 200, 0), 0.5f).build())));
+                            .effect(() -> new MobEffectInstance(MobEffects.HUNGER, 200, 0), 0.5f).build())) {
+                @Override
+                public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag context) {
+                    tooltip.add(Component.translatable(TextUtil.CAN_PLACE).withStyle(ChatFormatting.GRAY));
+                    super.appendHoverText(stack, level, tooltip, context);
+                }
+            });
     public static final RegistryObject<Item> JUICE_EXTRACTOR_ITEM = ITEMS.register("juice_extractor",
             () -> new JuiceExtractorBlockItem(JUICE_EXTRACTOR.get()));
     public static final RegistryObject<Item> CHERRY_MILK_TEA_ITEM = ITEMS.register("cherry_milk_tea",
@@ -221,6 +278,14 @@ public class ModBlocks {
             () -> new BlockItem(GLASS_BOWL.get(), new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> GLASS_CUP_ITEM = ITEMS.register("glass_cup",
             () -> new BlockItem(GLASS_CUP.get(), new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> INDUSTRIAL_FERMENTER_ITEM = ITEMS.register("industrial_fermenter",
+            () -> new SimpleGeoBlockItem(INDUSTRIAL_FERMENTER.get(), new Item.Properties(), "industrial_fermenter", "idle"));
+    public static final RegistryObject<Item> TRAWLER_ITEM = ITEMS.register("trawler",
+            () -> new TrawlerBlockItem(TRAWLER.get()));
+
+    private static RegistryObject<Item> clayPotFood(String name, RegistryObject<Block> block, int hunger, float saturation) {
+        return ITEMS.register(name, () -> new PackagedFoodBlockItem(block.get(), hunger, saturation, CLAY_POT_ITEM.get()));
+    }
 
     private static <T extends Block> RegistryObject<T> registerBlockWithoutItem(String name, Supplier<T> block) {
         return BLOCKS.register(name, block);

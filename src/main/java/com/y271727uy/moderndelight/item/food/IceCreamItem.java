@@ -62,6 +62,12 @@ public class IceCreamItem extends Item {
                 int hunger = CreamFlavor.getHungerFromFlavorNBT(nbt);
                 if (nbt != null && nbt.contains("flavor")){
                     int[] array = nbt.getIntArray("flavor");
+                    // Each scoop strengthens Frost Coat. Seasonings/tag effects come from the use-item Finish event.
+                    int scoops = array.length;
+                    if (scoops > 0) {
+                        player.addEffect(new MobEffectInstance(com.y271727uy.moderndelight.effects.ModEffectsAndPotions.FROST_COAT.get(),
+                                40 * 20 + (scoops * 20) * 20, scoops - 1));
+                    }
                     for(int i : array){
                         CreamFlavor creamFlavor = CreamFlavor.getFlavorByID(i);
                         if (creamFlavor == CreamFlavor.GOLDEN_APPLE){

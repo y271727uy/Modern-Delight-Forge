@@ -28,14 +28,27 @@ public class SqueezeRecipe implements Recipe<Container> {
     private final FluidStack outputFluid;
     private final boolean isDanger;
     private final boolean doCreateFire;
+    private final float chance;
 
-    public SqueezeRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack outputItem, FluidStack outputFluid, boolean isDanger, boolean doCreateFire){
+    public SqueezeRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack outputItem, FluidStack outputFluid,
+                         boolean isDanger, boolean doCreateFire, float chance){
         this.id = id;
         this.outputItem = outputItem;
         this.ingredients = ingredients;
         this.outputFluid = outputFluid;
         this.isDanger = isDanger;
         this.doCreateFire = doCreateFire;
+        this.chance = chance;
+    }
+
+    /** Probability that the byproduct item is produced. */
+    public float getChance() {
+        return chance;
+    }
+
+    @Override
+    public boolean isSpecial() {
+        return true;
     }
 
     @Override
@@ -130,7 +143,8 @@ public class SqueezeRecipe implements Recipe<Container> {
             }
             boolean isDanger = GsonHelper.getAsBoolean(json,"is_danger",false);
             boolean doCreateFire = GsonHelper.getAsBoolean(json,"do_create_fire",false);
-            return new SqueezeRecipe(id, inputs, output,fluid,isDanger,doCreateFire);
+            float chance = GsonHelper.getAsFloat(json,"chance",1.0f);
+            return new SqueezeRecipe(id, inputs, output,fluid,isDanger,doCreateFire,chance);
         }
 
         @Override
@@ -145,7 +159,8 @@ public class SqueezeRecipe implements Recipe<Container> {
             int amount = buf.readInt();
             boolean isDanger = buf.readBoolean();
             boolean doCreateFire = buf.readBoolean();
-            return new SqueezeRecipe(id, inputs, output, new FluidStack(new net.minecraftforge.fluids.FluidStack(fluid, amount), amount), isDanger, doCreateFire);
+            float chance = buf.readFloat();
+            return new SqueezeRecipe(id, inputs, output, new FluidStack(new net.minecraftforge.fluids.FluidStack(fluid, amount), amount), isDanger, doCreateFire, chance);
         }
 
         @Override
@@ -162,6 +177,7 @@ public class SqueezeRecipe implements Recipe<Container> {
             buf.writeInt(amount);
             buf.writeBoolean(recipe.isDanger);
             buf.writeBoolean(recipe.doCreateFire);
+            buf.writeFloat(recipe.chance);
         }
     }
 }

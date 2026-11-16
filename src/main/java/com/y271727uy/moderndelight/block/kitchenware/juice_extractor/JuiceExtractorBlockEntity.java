@@ -162,6 +162,9 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
             if (world.getBlockState(bPos).getValue(JuiceExtractorBlock.IS_FULL)){
                 if (player.getItemInHand(hand).is(tempContainer)){
                     ItemStack out = getItem(OUTPUT).copyWithCount(1);
+                    if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                        com.y271727uy.moderndelight.advancement.ModCriteria.JUICE_EXTRACT.trigger(serverPlayer, out);
+                    }
                     if (player.getItemInHand(hand).getCount() == 1){
                         player.setItemInHand(hand, out);
                     } else {

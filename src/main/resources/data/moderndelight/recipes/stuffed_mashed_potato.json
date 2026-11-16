@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "forge:cooked_chicken"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "tag": "forge:vegetables/tomato"
+    },
+    {
+      "tag": "c:foods/cooked_fishes"
+    },
+    {
+      "tag": "forge:vegetables/onion"
+    },
+    {
+      "item": "moderndelight:mashed_potato"
+    },
+    {
+      "item": "moderndelight:wooden_plate"
+    }
+  ],
+  "result": {
+    "item": "moderndelight:stuffed_mashed_potato",
+    "count": 1
+  }
+}

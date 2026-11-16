@@ -2,7 +2,6 @@ package com.y271727uy.moderndelight.block.kitchenware;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.ModBlocks;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -124,7 +123,7 @@ public class AdvanceFurnaceBlock extends BaseEntityBlock {
                 if (isBakingTrayBlock(player)){
                     furnaceBE.useFurnace(world, state);
                     return InteractionResult.SUCCESS;
-                } else if (MiscUtil.isPlayerHoldingCrowbar(player)){
+                } else if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
                     Direction dir = state.getValue(FACING);
                     world.setBlock(pos, state.setValue(FACING, dir.getClockWise()), 3);
                     world.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0f, world.random.nextFloat() + 0.8f, false);

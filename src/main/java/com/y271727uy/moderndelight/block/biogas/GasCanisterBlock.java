@@ -1,6 +1,5 @@
 package com.y271727uy.moderndelight.block.biogas;
 
-import com.y271727uy.moderndelight.util.MiscUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.entity.player.Player;
@@ -72,7 +71,7 @@ public class GasCanisterBlock extends BaseEntityBlock {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
-        if (MiscUtil.isPlayerHoldingCrowbar(player)) {
+        if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)) {
             Direction dir = state.getValue(FACING);
             level.setBlock(pos, state.setValue(FACING, switch (dir) {
                 case EAST -> Direction.SOUTH;

@@ -16,6 +16,12 @@ public class ModRecipes {
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = 
             DeferredRegister.create(ForgeRegistries.Keys.RECIPE_TYPES, ModernDelightMain.MOD_ID);
 
+    // Fermenting Recipe
+    public static final RegistryObject<RecipeSerializer<?>> FERMENTING_SERIALIZER = RECIPE_SERIALIZERS.register("fermenting",
+            () -> FermentingRecipe.Serializer.INSTANCE);
+    public static final RegistryObject<RecipeType<?>> FERMENTING_TYPE = RECIPE_TYPES.register("fermenting",
+            () -> FermentingRecipe.Type.INSTANCE);
+
     // Baking Recipe
     public static final RegistryObject<RecipeSerializer<?>> BAKING_SERIALIZER = RECIPE_SERIALIZERS.register("oven_baking", 
             () -> BakingRecipe.Serializer.INSTANCE);

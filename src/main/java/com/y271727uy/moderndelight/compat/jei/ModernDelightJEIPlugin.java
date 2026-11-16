@@ -49,6 +49,7 @@ public class ModernDelightJEIPlugin implements IModPlugin {
         registration.addRecipeCategories(new JuiceExtractingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
         registration.addRecipeCategories(new InstantNoodlesMakingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
         registration.addRecipeCategories(new GrindingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
+        registration.addRecipeCategories(new FermentingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
     }
 
     @Override
@@ -74,6 +75,13 @@ public class ModernDelightJEIPlugin implements IModPlugin {
         registration.addRecipes(JuiceExtractingRecipeCategory.TYPE, manager.getAllRecipesFor(JuiceExtractingRecipe.Type.INSTANCE));
         registration.addRecipes(InstantNoodlesMakingRecipeCategory.TYPE, InstantNoodlesMakingRecipeCategory.getRecipes());
         registration.addRecipes(GrindingRecipeCategory.TYPE, manager.getAllRecipesFor(GrindingRecipe.Type.INSTANCE));
+        registration.addRecipes(FermentingRecipeCategory.TYPE, manager.getAllRecipesFor(com.y271727uy.moderndelight.recipe.custom.FermentingRecipe.Type.INSTANCE));
+    }
+
+    @Override
+    public void registerRecipeCatalysts(mezz.jei.api.registration.IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalyst(new net.minecraft.world.item.ItemStack(com.y271727uy.moderndelight.block.ModBlocks.INDUSTRIAL_FERMENTER_ITEM.get()),
+                FermentingRecipeCategory.TYPE);
     }
 
     @Override
@@ -89,6 +97,7 @@ public class ModernDelightJEIPlugin implements IModPlugin {
         registration.addRecipeClickArea(WoodenBasinScreen.class, 46, 20, 20, 49, WoodenBasinRecipeCategory.TYPE);
         registration.addRecipeClickArea(DeepFryerScreen.class, 54, 40, 72, 8, DeepFryingRecipeCategory.TYPE);
         registration.addRecipeClickArea(BiogasDigesterIOScreen.class, 64, 36, 18, 18, BiogasFermentationRecipeCategory.TYPE);
+        registration.addRecipeClickArea(IndustrialFermenterScreen.class, 61, 61, 34, 7, FermentingRecipeCategory.TYPE);
     }
 
     @Override
@@ -99,6 +108,7 @@ public class ModernDelightJEIPlugin implements IModPlugin {
         registration.addRecipeTransferHandler(FreezerScreenHandler.class, ModScreenHandlers.FREEZER_SCREEN_HANDLER.get(), FreezingRecipeCategory.TYPE, 0, 3, 5, 36);
         registration.addRecipeTransferHandler(OvenScreenHandler.class, ModScreenHandlers.OVEN_SCREEN_HANDLER.get(), BakingRecipeCategory.TYPE, 0, 4, 6, 36);
         registration.addRecipeTransferHandler(ElectricSteamerScreenHandler.class, ModScreenHandlers.ELECTRIC_STEAMER_SCREEN_HANDLER.get(), SteamingElectricRecipeCategory.TYPE, 0, 12, 13, 36);
+        registration.addRecipeTransferHandler(IndustrialFermenterScreenHandler.class, ModScreenHandlers.INDUSTRIAL_FERMENTER_SCREEN_HANDLER.get(), FermentingRecipeCategory.TYPE, 0, 4, 7, 36);
         registration.addRecipeTransferHandler(BambooSteamerScreenHandler.class, ModScreenHandlers.BAMBOO_STEAMER_SCREEN_HANDLER.get(), SteamingRecipeCategory.TYPE, 0, 16, 16, 36);
     }
 }

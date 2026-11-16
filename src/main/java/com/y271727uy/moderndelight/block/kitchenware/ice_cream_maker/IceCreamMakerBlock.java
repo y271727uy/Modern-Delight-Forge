@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.kitchenware.ice_cream_maker;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -96,7 +95,7 @@ public class IceCreamMakerBlock extends BaseEntityBlock {
                 }
             } else if (hit.getDirection().equals(state.getValue(FACING))) {
                 entity.tryStart(state, world, player);
-            } else if (MiscUtil.isPlayerHoldingCrowbar(player)){
+            } else if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
                 Direction dir = state.getValue(FACING);
                 switch (dir){
                     case EAST -> world.setBlock(pos,state.setValue(FACING,Direction.SOUTH), 3);

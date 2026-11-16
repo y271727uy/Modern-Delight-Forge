@@ -1,0 +1,12 @@
+{
+  "type": "moderndelight:steaming",
+  "maxProgress": 6,
+  "ingredients": [
+    {
+      "tag": "forge:dough"
+    }
+  ],
+  "output": {
+    "item": "moderndelight:steamed_bun"
+  }
+}

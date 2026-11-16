@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": {
+    "type": "forge:or",
+    "values": [
+      "#minecraft:is_savanna",
+      "minecraft:wooded_badlands"
+    ]
+  },
+  "features": "moderndelight:wild_chili_p",
+  "step": "vegetal_decoration"
+}

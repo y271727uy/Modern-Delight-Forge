@@ -171,8 +171,13 @@ public final class ModBlockTagGenerator implements DataProvider {
 		Path file = OUTPUT_ROOT.resolve(namespace).resolve("tags").resolve("blocks").resolve(path + ".json");
 		try {
 			Files.createDirectories(file.getParent());
+			// The output folder also holds the tags synced from upstream: keep an existing file as-is
+			// (re-saving it so the datagen cache doesn't purge it) instead of replacing it with this list.
+			if (Files.isRegularFile(file)) {
+				return DataProvider.saveStable(cachedOutput, com.google.gson.JsonParser.parseString(Files.readString(file)), file);
+			}
 		} catch (IOException exception) {
-			throw new UncheckedIOException("Failed to create tag output directory", exception);
+			throw new UncheckedIOException("Failed to prepare tag output " + file, exception);
 		}
 		return DataProvider.saveStable(cachedOutput, tag, file);
 	}

@@ -14,6 +14,8 @@ public class ModDamageTypes {
             Registries.DAMAGE_TYPE, new ResourceLocation(ModernDelightMain.MOD_ID, "turned_to_ashes"));
     public static final net.minecraft.resources.ResourceKey<DamageType> SCALDED = net.minecraft.resources.ResourceKey.create(
             Registries.DAMAGE_TYPE, new ResourceLocation(ModernDelightMain.MOD_ID, "scalded"));
+    public static final net.minecraft.resources.ResourceKey<DamageType> MOUTH_AFIRE = net.minecraft.resources.ResourceKey.create(
+            Registries.DAMAGE_TYPE, new ResourceLocation(ModernDelightMain.MOD_ID, "mouth_afire"));
     public static DamageSource of(Level world, net.minecraft.resources.ResourceKey<DamageType> key) {
         return new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(key));
     }

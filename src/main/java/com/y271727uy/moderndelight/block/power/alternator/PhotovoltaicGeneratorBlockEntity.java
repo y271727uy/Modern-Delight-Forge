@@ -59,7 +59,7 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
         };
     }
     
-    public final ModEnergyStorage energyStorage = new ModEnergyStorage(30000, 1000, 1000, this::setChanged);
+    public final ModEnergyStorage energyStorage = new ModEnergyStorage(30000, 30000, 30000, this::setChanged);
     private final LazyOptional<IEnergyStorage> energyHandler = LazyOptional.of(() -> energyStorage);
     
     private final List<ItemStack> inventory = new ArrayList<>(List.of(ItemStack.EMPTY));
@@ -69,7 +69,7 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
     
     public static final String PHOTOVOLTAIC_GENERATOR_NAME = "display_name.moderndelight.photovoltaic_generator_name";
     
-    public void tick(Level world, PhotovoltaicGeneratorBlockEntity blockEntity) {
+    public void tick(Level world, BlockState state, PhotovoltaicGeneratorBlockEntity blockEntity) {
         if (world.isClientSide){
             return;
         }
@@ -102,13 +102,36 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
             } else {
                 blockEntity.isWorking = 0;
             }
+            pushEnergy(world, state);
             setChanged();
         }
     }
 
+    /** Feeds stored energy into the energy storage behind the panel (opposite of its facing). */
+    private void pushEnergy(Level world, BlockState state) {
+        if (energyStorage.getEnergyStored() <= 0 || !state.hasProperty(PhotovoltaicGeneratorBlock.FACING)) {
+            return;
+        }
+        Direction facing = state.getValue(PhotovoltaicGeneratorBlock.FACING);
+        net.minecraft.world.level.block.entity.BlockEntity target = world.getBlockEntity(getBlockPos().relative(facing.getOpposite()));
+        if (target == null) {
+            return;
+        }
+        target.getCapability(ForgeCapabilities.ENERGY, facing).ifPresent(targetStorage -> {
+            if (!targetStorage.canReceive()) {
+                return;
+            }
+            int offered = energyStorage.extractEnergy(10000, true);
+            int accepted = targetStorage.receiveEnergy(offered, false);
+            if (accepted > 0) {
+                energyStorage.extractEnergy(accepted, false);
+            }
+        });
+    }
+
     private void addPowerAndCheck(int multiplier, Level world){
         int y = getBlockPos().getY() / 2;
-        double var = multiplier * getMultiplier();
+        double var = multiplier * getMultiplier() * 5;
         if (var <= 0){
             return;
         }

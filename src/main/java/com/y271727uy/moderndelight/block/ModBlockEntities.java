@@ -184,6 +184,26 @@ public class ModBlockEntities {
             BLOCK_ENTITIES.register("wooden_plate_be", () ->
                     BlockEntityType.Builder.of(WoodenPlateBlockEntity::new, ModBlocks.WOODEN_PLATE.get()).build(null));
 
+    public static final RegistryObject<BlockEntityType<com.y271727uy.moderndelight.block.fermenter.IndustrialFermenterBlockEntity>> INDUSTRIAL_FERMENTER_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("industrial_fermenter_be", () ->
+                    BlockEntityType.Builder.of(com.y271727uy.moderndelight.block.fermenter.IndustrialFermenterBlockEntity::new,
+                            ModBlocks.INDUSTRIAL_FERMENTER.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<com.y271727uy.moderndelight.block.trawler.TrawlerBlockEntity>> TRAWLER_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("trawler_be", () ->
+                    BlockEntityType.Builder.of(com.y271727uy.moderndelight.block.trawler.TrawlerBlockEntity::new,
+                            ModBlocks.TRAWLER.get()).build(null));
+
+    /** One unanimated GeckoLib block entity type shared by the clay pot and every display-only dish. */
+    public static final RegistryObject<BlockEntityType<com.y271727uy.moderndelight.block.geo.StaticGeoBlockEntity>> FOOD_DISPLAY_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("food_display_be", () ->
+                    BlockEntityType.Builder.of(com.y271727uy.moderndelight.block.geo.StaticGeoBlockEntity::new,
+                            ModBlocks.CLAY_POT.get(), ModBlocks.BRITISH_BREAKFAST.get(),
+                            ModBlocks.MARSHALA_CHEESE_BALL.get(), ModBlocks.CHICKEN_RICE.get(), ModBlocks.CHILI_FISH.get(),
+                            ModBlocks.CRAB_SAUSAGE_VEGETABLE.get(), ModBlocks.CREAM_OF_MUSHROOM_SOUP.get(),
+                            ModBlocks.FRENCH_ONION_SOUP.get(), ModBlocks.PORK_NOODLE.get(), ModBlocks.PEPPER_BEEF_RICE.get(),
+                            ModBlocks.VEGETABLE_NOODLE.get()).build(null));
+
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);
     }

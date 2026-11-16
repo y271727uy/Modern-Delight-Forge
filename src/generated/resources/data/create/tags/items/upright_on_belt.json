@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "moderndelight:egg_tart",
+    "moderndelight:truffle_egg_tart",
+    "moderndelight:cuttlebone",
+    "moderndelight:glow_cuttlebone",
+    "moderndelight:crystal_dumpling",
+    "#c:foods/creams",
+    "minecraft:bowl",
+    "moderndelight:mashed_potato",
+    "moderndelight:sauce_mashed_potato",
+    "moderndelight:liquefied_biogas_bucket",
+    "moderndelight:vegetable_oil_bucket",
+    "moderndelight:cream_bucket",
+    "#c:foods/juices"
+  ]
+}

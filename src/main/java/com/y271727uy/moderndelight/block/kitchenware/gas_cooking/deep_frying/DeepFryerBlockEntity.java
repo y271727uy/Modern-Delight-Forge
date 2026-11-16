@@ -155,13 +155,13 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
         ItemStack offHandStack = player.getItemInHand(net.minecraft.world.InteractionHand.OFF_HAND);
         if (!state.getValue(DeepFryerBlock.HAS_OIL)){
             if (isBottleVegetableOil(offHandStack.getItem())){
-                splitOilItem(world, player,false, Items.GLASS_BOTTLE);
+                splitOilItem(world, player,false, com.y271727uy.moderndelight.util.fluid.FluidConstants.BOTTLE, ModItems.JAR.get());
             } else if (isBottleVegetableOil(mainHandStack.getItem())){
-                splitOilItem(world, player,true,Items.GLASS_BOTTLE);
+                splitOilItem(world, player,true, com.y271727uy.moderndelight.util.fluid.FluidConstants.BOTTLE, ModItems.JAR.get());
             } else if (isBucketVegetableOil(offHandStack.getItem())){
-                splitOilItem(world, player,false,Items.BUCKET);
+                splitOilItem(world, player,false, com.y271727uy.moderndelight.util.fluid.FluidConstants.BUCKET, Items.BUCKET);
             } else if (isBucketVegetableOil(mainHandStack.getItem())){
-                splitOilItem(world, player,true,Items.BUCKET);
+                splitOilItem(world, player,true, com.y271727uy.moderndelight.util.fluid.FluidConstants.BUCKET, Items.BUCKET);
             } else {
                 if (getItem(0).isEmpty() && getItem(1).isEmpty() && getItem(2).isEmpty() && getItem(3).isEmpty()){
                     player.sendSystemMessage(Component.translatable(ADD_OIL));
@@ -175,6 +175,12 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
                     }
                 }
             }
+        } else if (fluidStorage.variant.getFluid() == ModFluid.STILL_VEGETABLE_OIL.get()
+                && fluidStorage.amount + com.y271727uy.moderndelight.util.fluid.FluidConstants.BOTTLE <= fluidStorage.getCapacity()
+                && (isBottleVegetableOil(mainHandStack.getItem()) || isBottleVegetableOil(offHandStack.getItem()))) {
+            // Top up an oiled fryer with another bottle.
+            splitOilItem(world, player, isBottleVegetableOil(mainHandStack.getItem()),
+                    com.y271727uy.moderndelight.util.fluid.FluidConstants.BOTTLE, ModItems.JAR.get());
         } else if (mainHandStack.getItem() == ModItems.HOLDER.get()){
             setItemOnHolder(mainHandStack);
         } else if (offHandStack.getItem() == ModItems.HOLDER.get()){
@@ -313,19 +319,14 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
         setChanged();
     }
     
-    private void splitOilItem(Level world, Player player, boolean isMainHand, Item item) {
+    /** Pours {@code amount} droplets of oil from the held container and gives back the empty {@code item}. */
+    private void splitOilItem(Level world, Player player, boolean isMainHand, long amount, Item item) {
         checkHandAndDecrement(isMainHand,player);
         playSound(SoundEvents.BUCKET_EMPTY,1.0f, world.random.nextFloat()+0.3f);
         player.addItem(item.getDefaultInstance());
-        if (item.equals(Items.GLASS_BOTTLE)){
-            try(Transaction transaction = Transaction.openOuter()){
-                fluidStorage.insert(FluidVariant.of(ModFluid.STILL_VEGETABLE_OIL.get()),
-                        fluidStorage.getCapacity() / 3,transaction);
-                transaction.commit();
-            }
-        } else if (item.equals(Items.BUCKET)){
-            fluidStorage.variant = FluidVariant.of(ModFluid.STILL_VEGETABLE_OIL.get());
-            fluidStorage.amount = fluidStorage.getCapacity();
+        try(Transaction transaction = Transaction.openOuter()){
+            fluidStorage.insert(FluidVariant.of(ModFluid.STILL_VEGETABLE_OIL.get()), amount, transaction);
+            transaction.commit();
         }
     }
     

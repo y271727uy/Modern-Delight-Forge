@@ -24,10 +24,11 @@ public class ModLootTableModifies {
     public static final ResourceLocation VILLAGE_DESERT_HOUSE_ID = new ResourceLocation("minecraft", "chests/village/village_desert_house");
     public static final ResourceLocation VILLAGE_SAVANNA_HOUSE_ID = new ResourceLocation("minecraft", "chests/village/village_savanna_house");
     public static final ResourceLocation ABANDONED_MINESHAFT_ID = new ResourceLocation("minecraft", "chests/abandoned_mineshaft");
-    public static final ResourceLocation FISH_ID = new ResourceLocation("minecraft", "gameplay/fishing/fish");
-    public static final ResourceLocation BLUE_ICE_ID = new ResourceLocation("minecraft", "blocks/blue_ice");
-    public static final ResourceLocation ICE_ID = new ResourceLocation("minecraft", "blocks/ice");
-    public static final ResourceLocation PACKED_ICE_ID = new ResourceLocation("minecraft", "blocks/packed_ice");
+    public static final ResourceLocation SPRUCE_LEAVES_ID = new ResourceLocation("minecraft", "blocks/spruce_leaves");
+    public static final ResourceLocation ACACIA_LEAVES_ID = new ResourceLocation("minecraft", "blocks/acacia_leaves");
+    public static final ResourceLocation JUNGLE_LEAVES_ID = new ResourceLocation("minecraft", "blocks/jungle_leaves");
+    public static final ResourceLocation BIRCH_LEAVES_ID = new ResourceLocation("minecraft", "blocks/birch_leaves");
+    public static final ResourceLocation DARK_OAK_LEAVES_ID = new ResourceLocation("minecraft", "blocks/dark_oak_leaves");
     public static final ResourceLocation VILLAGE_BUTCHER_ID = new ResourceLocation("minecraft", "chests/village/village_butcher");
     public static final ResourceLocation VILLAGE_PLAINS_HOUSE_ID = new ResourceLocation("minecraft", "chests/village/village_plains_house");
     public static final ResourceLocation PILLAGER_OUTPOST_ID = new ResourceLocation("minecraft", "chests/pillager_outpost");
@@ -60,23 +61,30 @@ public class ModLootTableModifies {
         if (PODZOL_ID.equals(id)) {
             addPool(table, 0.03F, ModItems.WHITE_TRUFFLE.get(), UniformGenerator.between(1.0F, 1.0F));
         }
-        if (ICE_ID.equals(id)) {
-            addPool(table, 0.30F, ModItems.ICE_BRICK.get(), UniformGenerator.between(1.0F, 2.0F));
-        }
-        if (PACKED_ICE_ID.equals(id)) {
-            addPool(table, 0.50F, ModItems.ICE_BRICK.get(), UniformGenerator.between(2.0F, 3.0F));
-        }
-        if (BLUE_ICE_ID.equals(id)) {
-            addPool(table, 0.70F, ModItems.ICE_BRICK.get(), UniformGenerator.between(6.0F, 10.0F));
-        }
         if (CHERRY_LEAVES_ID.equals(id)) {
             addPool(table, 0.10F, ModItems.CHERRY.get(), UniformGenerator.between(1.0F, 1.0F));
         }
+        if (SPRUCE_LEAVES_ID.equals(id)) {
+            addPool(table, 0.15F, ModItems.PINECONE.get(), UniformGenerator.between(1.0F, 2.0F));
+        }
+        if (DARK_OAK_LEAVES_ID.equals(id)) {
+            addPool(table, 0.10F, ModItems.ORANGE.get(), UniformGenerator.between(1.0F, 1.0F));
+        }
+        if (BIRCH_LEAVES_ID.equals(id)) {
+            addPool(table, 0.08F, ModItems.PEAR.get(), UniformGenerator.between(1.0F, 1.0F));
+        }
+        if (ACACIA_LEAVES_ID.equals(id)) {
+            addPool(table, 0.12F, ModItems.LEMON.get(), UniformGenerator.between(1.0F, 1.0F));
+        }
+        if (JUNGLE_LEAVES_ID.equals(id)) {
+            addPool(table, 0.05F, ModItems.MANGO.get(), UniformGenerator.between(1.0F, 1.0F));
+        }
         if (SHIPWRECK_SUPPLY_ID.equals(id)) {
-            addChoicePool(table, 1.0F, 2, ModItems.BLACK_PEPPER_CORN.get(), ModItems.BUTTER.get());
+            addChoicePool(table, 1.0F, 2, ModItems.BLACK_PEPPER_CORN.get(), ModItems.BUTTER.get(), ModItems.SOYBEAN.get());
         }
         if (VILLAGE_SAVANNA_HOUSE_ID.equals(id)) {
-            addChoicePool(table, 0.80F, 1, ModItems.BLACK_PEPPER_CORN.get(), ModItems.GARLIC.get(), ModItems.BUTTER.get());
+            addChoicePool(table, 0.80F, 1, ModItems.BLACK_PEPPER_CORN.get(), ModItems.GARLIC.get(), ModItems.BUTTER.get(),
+                    ModItems.CHILI_SEEDS.get());
         }
         if (VILLAGE_DESERT_HOUSE_ID.equals(id)) {
             addChoicePool(table, 0.80F, 1, ModItems.BLACK_PEPPER_CORN.get(), ModItems.BUTTER.get());
@@ -84,17 +92,16 @@ public class ModLootTableModifies {
         if (ABANDONED_MINESHAFT_ID.equals(id)) {
             addPool(table, 0.40F, ModItems.IRON_WHISK.get(), UniformGenerator.between(1.0F, 1.0F));
         }
-        if (FISH_ID.equals(id)) {
-            addPool(table, 0.40F, ModItems.PRAWN.get(), UniformGenerator.between(1.0F, 1.0F));
-        }
         if (VILLAGE_BUTCHER_ID.equals(id)) {
             addChoicePool(table, 0.80F, 1, ModItems.GARLIC.get(), ModItems.BUTTER.get());
         }
         if (VILLAGE_PLAINS_HOUSE_ID.equals(id)) {
-            addChoicePool(table, 0.70F, 1, ModItems.GARLIC.get(), ModItems.GARLIC_PETAL.get(), ModItems.BUTTER.get());
+            addChoicePool(table, 0.70F, 1, ModItems.GARLIC.get(), ModItems.GARLIC_PETAL.get(), ModItems.BUTTER.get(),
+                    ModItems.SOYBEAN.get());
         }
         if (PILLAGER_OUTPOST_ID.equals(id)) {
-            addChoicePool(table, 0.50F, 2, ModItems.REDSTONE_COMPONENT.get(), ModItems.GARLIC_PETAL.get(), ModItems.SILICON_INGOT.get());
+            addChoicePool(table, 0.50F, 2, ModItems.REDSTONE_COMPONENT.get(), ModItems.GARLIC_PETAL.get(), ModItems.SILICON_INGOT.get(),
+                    ModItems.CHILI_PEPPER.get());
         }
     }
 

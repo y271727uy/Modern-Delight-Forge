@@ -42,7 +42,7 @@ public class BatteryBlockItem extends BlockItem {
     public int getBarWidth(ItemStack stack) {
         int maxEnergy = AbstractBatteryBlock.getBatteryMaxEnergy(stack);
         if (maxEnergy > 0) {
-            return (int) Math.min(13L * AbstractBatteryBlock.getBatteryEnergy(stack) / maxEnergy, 13);
+            return (int) Math.min(1 + 12L * AbstractBatteryBlock.getBatteryEnergy(stack) / maxEnergy, 13);
         }
         return 0;
     }

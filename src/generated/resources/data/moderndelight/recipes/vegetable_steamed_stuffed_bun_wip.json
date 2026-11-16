@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:foods/raw_meats"
+    },
+    "B": {
+      "item": "moderndelight:wooden_plate"
+    },
+    "C": {
+      "tag": "c:crops/cabbage"
+    },
+    "D": {
+      "item": "minecraft:carrot"
+    },
+    "M": {
+      "tag": "c:mushrooms"
+    }
+  },
+  "pattern": [
+    "MDM",
+    "CAC",
+    "BBB"
+  ],
+  "result": {
+    "count": 3,
+    "item": "moderndelight:vegetable_steamed_stuffed_bun_wip"
+  },
+  "show_notification": true
+}

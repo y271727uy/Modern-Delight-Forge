@@ -180,14 +180,16 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
                 }
                 playSound(SoundEvents.HONEY_BLOCK_BREAK,1.8f,true);
                 removeItem(INGREDIENT_SLOT,1);
-                if (getItem(IMPURITIES_SLOT).isEmpty()){
-                    setItem(IMPURITIES_SLOT,outputStack);
-                } else if (getItem(IMPURITIES_SLOT).getItem().equals(outputStack.getItem()) &&
-                        getItem(IMPURITIES_SLOT).getCount()+outputStack.getCount()<=getItem(IMPURITIES_SLOT).getMaxStackSize()) {
-                    int count = getItem(IMPURITIES_SLOT).getCount() + outputStack.getCount();
-                    setItem(IMPURITIES_SLOT, new ItemStack(outputStack.getItem(),count));
-                } else {
-                    Containers.dropItemStack(world,worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),outputStack.copy());
+                if (world.random.nextFloat() < match.get().getChance()) {
+                    if (getItem(IMPURITIES_SLOT).isEmpty()){
+                        setItem(IMPURITIES_SLOT,outputStack);
+                    } else if (getItem(IMPURITIES_SLOT).getItem().equals(outputStack.getItem()) &&
+                            getItem(IMPURITIES_SLOT).getCount()+outputStack.getCount()<=getItem(IMPURITIES_SLOT).getMaxStackSize()) {
+                        int count = getItem(IMPURITIES_SLOT).getCount() + outputStack.getCount();
+                        setItem(IMPURITIES_SLOT, new ItemStack(outputStack.getItem(),count));
+                    } else {
+                        Containers.dropItemStack(world,worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),outputStack.copy());
+                    }
                 }
                 if (match.get().isDanger()){
                     entity.hurt(world.damageSources().cactus(),1.5f);
@@ -293,7 +295,7 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     }
 
     private boolean isVegetableOil() {
-        return getItem(INPUT_SLOT).getItem().equals(Items.GLASS_BOTTLE)
+        return getItem(INPUT_SLOT).getItem().equals(com.y271727uy.moderndelight.item.ModItems.JAR.get())
                 && fluidStorage.amount >= 27000
                 && fluidStorage.variant.isOf(ModFluid.STILL_VEGETABLE_OIL.get())
                 && (getItem(OUTPUT_SLOT).isEmpty()
@@ -304,7 +306,7 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     }
     
     private boolean isWater() {
-        return getItem(INPUT_SLOT).getItem().equals(Items.GLASS_BOTTLE)
+        return getItem(INPUT_SLOT).getItem().equals(com.y271727uy.moderndelight.item.ModItems.JAR.get())
                 && fluidStorage.amount >= 27000
                 && fluidStorage.variant.isOf(Fluids.WATER)
                 && getItem(OUTPUT_SLOT).isEmpty();

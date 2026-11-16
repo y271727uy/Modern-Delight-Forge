@@ -6,7 +6,6 @@ import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.networking.packet.ChangeBlockEntityDataC2SPacket;
 import com.y271727uy.moderndelight.networking.packet.UpdateInventoryC2SPacket;
 import com.y271727uy.moderndelight.recipe.custom.AssemblyRecipe;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -104,7 +103,7 @@ public class ElectriciansDeskScreen extends AbstractContainerScreen<Electricians
     }
     private boolean hasPaperAndInk(){
         return menu.blockEntity.getItem(6).is(Items.PAPER) &&
-                MiscUtil.isInk(menu.blockEntity.getItem(7).getItem());
+                menu.blockEntity.getItem(7).is(com.y271727uy.moderndelight.tag.TagKeys.INKS);
     }
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {

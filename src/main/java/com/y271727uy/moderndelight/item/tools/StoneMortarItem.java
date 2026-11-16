@@ -159,4 +159,18 @@ public class StoneMortarItem extends Item {
         }
         return ItemStack.EMPTY;
     }
+
+    @Override
+    public void appendHoverText(ItemStack stack, @javax.annotation.Nullable Level level,
+                                List<net.minecraft.network.chat.Component> tooltip, net.minecraft.world.item.TooltipFlag context) {
+        if (net.minecraft.client.gui.screens.Screen.hasShiftDown()) {
+            tooltip.add(com.y271727uy.moderndelight.util.TextUtil.getShiftText(true));
+            tooltip.add(net.minecraft.network.chat.Component.literal(" "));
+            tooltip.addAll(com.y271727uy.moderndelight.util.TextUtil.generateToolTip(
+                    net.minecraft.network.chat.Component.translatable(com.y271727uy.moderndelight.util.TextUtil.STONE_MORTAR)));
+        } else {
+            tooltip.add(com.y271727uy.moderndelight.util.TextUtil.getShiftText(false));
+        }
+        super.appendHoverText(stack, level, tooltip, context);
+    }
 }

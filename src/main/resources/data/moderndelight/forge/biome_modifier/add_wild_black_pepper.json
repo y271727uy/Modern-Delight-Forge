@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_jungle",
+  "features": "moderndelight:wild_black_pepper_p",
+  "step": "vegetal_decoration"
+}

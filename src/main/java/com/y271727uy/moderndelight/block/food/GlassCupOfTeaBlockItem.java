@@ -25,7 +25,7 @@ import java.util.List;
 
 public class GlassCupOfTeaBlockItem extends BlockItem implements Drinkable {
     public GlassCupOfTeaBlockItem(Block block) {
-        super(block, new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationMod(0.3f).build()));
+        super(block, new Item.Properties().stacksTo(16).food(new FoodProperties.Builder().nutrition(4).saturationMod(0.3f).build()));
     }
 
     @Override

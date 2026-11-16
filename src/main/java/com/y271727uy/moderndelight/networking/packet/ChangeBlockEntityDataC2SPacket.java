@@ -43,6 +43,17 @@ public class ChangeBlockEntityDataC2SPacket {
             }
             if (blockEntity instanceof ElectriciansDeskBlockEntity electriciansDesk) {
                 handleElectriciansDesk(player, msg.pos, msg.array, electriciansDesk);
+            } else if (blockEntity instanceof com.y271727uy.moderndelight.block.fermenter.IndustrialFermenterBlockEntity fermenter) {
+                if (msg.array.length > 0) {
+                    switch (msg.array[0]) {
+                        case 1 -> fermenter.setClosing();
+                        case 2 -> fermenter.reduceFix();
+                        case 3 -> fermenter.addFix();
+                        case 4 -> fermenter.clear();
+                        default -> {
+                        }
+                    }
+                }
             } else {
                 String simpleName = blockEntity.getClass().getSimpleName();
                 if ("TeslaCoilBlockEntity".equals(simpleName)) {
