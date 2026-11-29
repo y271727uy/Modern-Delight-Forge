@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 import java.util.Objects;
+import net.minecraft.core.Direction;
 
 public class DeepFryBasketBlockEntityRenderer implements BlockEntityRenderer<DeepFryBasketBlockEntity>{
     public DeepFryBasketBlockEntityRenderer(BlockEntityRendererProvider.Context context){
@@ -79,7 +80,7 @@ public class DeepFryBasketBlockEntityRenderer implements BlockEntityRenderer<Dee
         return LightTexture.pack(blockLight,skyLight);
     }
 
-    private void rotateToFacing(PoseStack matrices, net.minecraft.core.Direction direction) {
+    private void rotateToFacing(PoseStack matrices, Direction direction) {
         matrices.translate(0.5f, 0.0f, 0.5f);
         matrices.mulPose(Axis.YP.rotationDegrees(switch (direction) {
             case EAST -> 90;

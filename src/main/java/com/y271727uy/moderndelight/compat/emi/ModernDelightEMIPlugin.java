@@ -126,8 +126,8 @@ public class ModernDelightEMIPlugin implements EmiPlugin {
         for (GrindingRecipe recipe : manager.getAllRecipesFor(GrindingRecipe.Type.INSTANCE)) {
             registry.addRecipe(new EMIGrindingRecipe(recipe));
         }
-        for (com.y271727uy.moderndelight.recipe.custom.FermentingRecipe recipe
-                : manager.getAllRecipesFor(com.y271727uy.moderndelight.recipe.custom.FermentingRecipe.Type.INSTANCE)) {
+        for (FermentingRecipe recipe
+                : manager.getAllRecipesFor(FermentingRecipe.Type.INSTANCE)) {
             registry.addRecipe(new EMIFermentingRecipe(recipe));
         }
     }

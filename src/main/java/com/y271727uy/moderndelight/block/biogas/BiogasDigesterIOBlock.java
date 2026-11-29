@@ -38,6 +38,7 @@ import net.minecraftforge.network.NetworkHooks;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 public class BiogasDigesterIOBlock extends BaseEntityBlock {
     public BiogasDigesterIOBlock() {
@@ -93,11 +94,11 @@ public class BiogasDigesterIOBlock extends BaseEntityBlock {
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
     @Override
-    public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
     @Override

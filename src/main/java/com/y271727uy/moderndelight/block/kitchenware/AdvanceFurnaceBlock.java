@@ -30,6 +30,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nullable;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
 
 public class AdvanceFurnaceBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -123,7 +124,7 @@ public class AdvanceFurnaceBlock extends BaseEntityBlock {
                 if (isBakingTrayBlock(player)){
                     furnaceBE.useFurnace(world, state);
                     return InteractionResult.SUCCESS;
-                } else if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
+                } else if (CrowbarItem.isPlayerHoldingCrowbar(player)){
                     Direction dir = state.getValue(FACING);
                     world.setBlock(pos, state.setValue(FACING, dir.getClockWise()), 3);
                     world.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0f, world.random.nextFloat() + 0.8f, false);

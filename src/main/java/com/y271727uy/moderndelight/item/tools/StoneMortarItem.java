@@ -26,6 +26,11 @@ import net.minecraft.world.SimpleContainer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import com.y271727uy.moderndelight.util.TextUtil;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.TooltipFlag;
 
 public class StoneMortarItem extends Item {
     public StoneMortarItem(Tier material, Properties properties) {
@@ -65,7 +70,7 @@ public class StoneMortarItem extends Item {
                 }
             }
             stack.removeTagKey("crafting_stack");
-            stack.hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(net.minecraft.world.entity.EquipmentSlot.MAINHAND));
+            stack.hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
             player.awardStat(Stats.ITEM_USED.get(this));
         }
         return stack;
@@ -152,24 +157,19 @@ public class StoneMortarItem extends Item {
     }
     public static ItemStack getInsideStack(ItemStack stack){
         CompoundTag nbt = stack.getTagElement("crafting_stack");
-        if (nbt != null){
-            try {
-                return ItemStack.of(nbt);
-            } catch (Exception ignored){}
-        }
-        return ItemStack.EMPTY;
+        return nbt == null ? ItemStack.EMPTY : ItemStack.of(nbt);
     }
 
     @Override
     public void appendHoverText(ItemStack stack, @javax.annotation.Nullable Level level,
-                                List<net.minecraft.network.chat.Component> tooltip, net.minecraft.world.item.TooltipFlag context) {
-        if (net.minecraft.client.gui.screens.Screen.hasShiftDown()) {
-            tooltip.add(com.y271727uy.moderndelight.util.TextUtil.getShiftText(true));
-            tooltip.add(net.minecraft.network.chat.Component.literal(" "));
-            tooltip.addAll(com.y271727uy.moderndelight.util.TextUtil.generateToolTip(
-                    net.minecraft.network.chat.Component.translatable(com.y271727uy.moderndelight.util.TextUtil.STONE_MORTAR)));
+                                List<Component> tooltip, TooltipFlag context) {
+        if (Screen.hasShiftDown()) {
+            tooltip.add(TextUtil.getShiftText(true));
+            tooltip.add(Component.literal(" "));
+            tooltip.addAll(TextUtil.generateToolTip(
+                    Component.translatable(TextUtil.STONE_MORTAR)));
         } else {
-            tooltip.add(com.y271727uy.moderndelight.util.TextUtil.getShiftText(false));
+            tooltip.add(TextUtil.getShiftText(false));
         }
         super.appendHoverText(stack, level, tooltip, context);
     }

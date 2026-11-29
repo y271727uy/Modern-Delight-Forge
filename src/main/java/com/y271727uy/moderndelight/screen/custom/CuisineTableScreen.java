@@ -119,7 +119,7 @@ public class CuisineTableScreen extends AbstractContainerScreen<CuisineTableScre
         this.prePageBtn = false;
         this.index = 0;
         this.totalPage = 0;
-        menu.populateResult(ItemStack.EMPTY);
+        menu.populateResult(null);
     }
     private void renderRecipeItem(GuiGraphics guiGraphics,int x,int y){
         int count = this.getAvailableRecipeCounts() - 8 * index;
@@ -152,12 +152,12 @@ public class CuisineTableScreen extends AbstractContainerScreen<CuisineTableScre
     private void popRes(){
         if (this.getSelectedRecipe() >= 0){
             if (isInBounds(this.getSelectedRecipe() + 8 * index)){
-                menu.populateResult(this.getAvailableRecipes().get(this.getSelectedRecipe() + 8 * index).getResultItem(menu.blockEntity.getLevel().registryAccess()).copy());
+                menu.populateResult(this.getAvailableRecipes().get(this.getSelectedRecipe() + 8 * index));
             } else {
                 resetAll();
             }
         } else {
-            menu.populateResult(ItemStack.EMPTY);
+            menu.populateResult(null);
         }
     }
     private void renderMouseHoverFlipButton(GuiGraphics guiGraphics, int x,int y, int mouseX, int mouseY){
@@ -208,7 +208,7 @@ public class CuisineTableScreen extends AbstractContainerScreen<CuisineTableScre
                             .play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.0F));
                     this.selectedRecipe = i;
                     if (isInBounds(i + 8 * index)){
-                        menu.populateResult(this.getAvailableRecipes().get(i + 8 * index).getResultItem(menu.blockEntity.getLevel().registryAccess()).copy());
+                        menu.populateResult(this.getAvailableRecipes().get(i + 8 * index));
                     } else resetAll();
                     return true;
                 }

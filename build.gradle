@@ -125,6 +125,8 @@ dependencies {
     modImplementation "maven.modrinth:geckolib:HVdLnQMI"
     modImplementation "maven.modrinth:jei:RTFeXsvE"
     modCompileOnly "maven.modrinth:emi:Axuu9I9R"
+    // Jade 11.13.3+forge (optional at runtime; JadePlugin is only loaded by Jade itself)
+    modImplementation "maven.modrinth:jade:xJQHCmWJ"
 
 
     // If you wish to declare dependencies against mods, make sure to use the 'mod*' configurations so that they're remapped.

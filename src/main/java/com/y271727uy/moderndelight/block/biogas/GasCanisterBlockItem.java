@@ -15,6 +15,10 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import com.y271727uy.moderndelight.util.TextUtil;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 
 public class GasCanisterBlockItem extends BlockItem {
     public GasCanisterBlockItem(Block block) {
@@ -48,10 +52,10 @@ public class GasCanisterBlockItem extends BlockItem {
     @Override
     public int getBarColor(@Nonnull ItemStack stack) {
         FluidVariant variant = getFluidVariant(stack);
-        if (variant.isBlank() || net.minecraftforge.fml.loading.FMLEnvironment.dist != net.minecraftforge.api.distmarker.Dist.CLIENT) {
+        if (variant.isBlank() || FMLEnvironment.dist != Dist.CLIENT) {
             return 0xFFFFFF;
         }
-        return net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions.of(variant.getFluid()).getTintColor() & 0xFFFFFF;
+        return IClientFluidTypeExtensions.of(variant.getFluid()).getTintColor() & 0xFFFFFF;
     }
 
     @Override
@@ -60,7 +64,7 @@ public class GasCanisterBlockItem extends BlockItem {
         long amount = getFluidAmount(stack);
         FluidVariant variant = getFluidVariant(stack);
         if (amount > 0 && !variant.isBlank()) {
-            tooltip.add(com.y271727uy.moderndelight.util.TextUtil.getFluidInfoText(new FluidStack(variant, amount),
+            tooltip.add(TextUtil.getFluidInfoText(new FluidStack(variant, amount),
                     GasCanisterBlockEntity.getMaxCapacity()));
         }
     }

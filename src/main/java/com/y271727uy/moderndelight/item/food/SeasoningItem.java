@@ -162,15 +162,7 @@ public class SeasoningItem extends Item {
     }
 
     public static int getMaxSeasoning() {
-        try {
-            int m = ModConfig.getMaxSeasonings();
-            if (m <= 0) {
-                return 5;
-            }
-            return Math.min(m, MAX_STORED_SEASONINGS);
-        } catch (Throwable e) {
-            return 5;
-        }
+        return Math.min(ModConfig.getMaxSeasonings(), MAX_STORED_SEASONINGS);
     }
 
     public List<MobEffectInstance> getEffects() {

@@ -20,6 +20,9 @@ import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import com.y271727uy.moderndelight.effects.ModEffectsAndPotions;
+import net.minecraft.ChatFormatting;
+import net.minecraft.world.item.TooltipFlag;
 
 public class IceCreamItem extends Item {
     public IceCreamItem() {
@@ -27,16 +30,16 @@ public class IceCreamItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, net.minecraft.world.item.TooltipFlag context) {
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag context) {
         var nbt = stack.getTag();
         if(nbt != null && nbt.contains("flavor")){
             MutableComponent text = Component.translatable(CreamFlavor.TRANSLATION_KEY);
             text.append(Component.literal(":"));
-            text.withStyle(net.minecraft.ChatFormatting.DARK_GRAY);
+            text.withStyle(ChatFormatting.DARK_GRAY);
             tooltip.add(text);
             int[] array = nbt.getIntArray("flavor");
             for (int i : array){
-                tooltip.add(Component.translatable(CreamFlavor.getFlavorByID(i).getTranslationKey()).withStyle(net.minecraft.ChatFormatting.GRAY));
+                tooltip.add(Component.translatable(CreamFlavor.getFlavorByID(i).getTranslationKey()).withStyle(ChatFormatting.GRAY));
             }
         }
         super.appendHoverText(stack, level, tooltip, context);
@@ -65,7 +68,7 @@ public class IceCreamItem extends Item {
                     // Each scoop strengthens Frost Coat. Seasonings/tag effects come from the use-item Finish event.
                     int scoops = array.length;
                     if (scoops > 0) {
-                        player.addEffect(new MobEffectInstance(com.y271727uy.moderndelight.effects.ModEffectsAndPotions.FROST_COAT.get(),
+                        player.addEffect(new MobEffectInstance(ModEffectsAndPotions.FROST_COAT.get(),
                                 40 * 20 + (scoops * 20) * 20, scoops - 1));
                     }
                     for(int i : array){

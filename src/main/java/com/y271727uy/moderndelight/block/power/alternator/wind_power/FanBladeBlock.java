@@ -27,6 +27,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class FanBladeBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -127,7 +128,7 @@ public class FanBladeBlock extends BaseEntityBlock {
     
     @Nullable
     @Override
-    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new FanBladeBlockEntity(pos, state);
     }
 }

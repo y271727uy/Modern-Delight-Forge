@@ -22,6 +22,7 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
+import net.minecraft.world.item.crafting.Ingredient;
 
 public class CookedPortablePotItem extends Item {
     public CookedPortablePotItem() {
@@ -109,18 +110,13 @@ public class CookedPortablePotItem extends Item {
         return false;
     }
 
-    public static ItemStack createCookedPot(List<net.minecraft.world.item.crafting.Ingredient> ingredients) {
+    public static ItemStack createCookedPot(List<Ingredient> ingredients) {
         ItemStack noodles = new ItemStack(ModItems.PACKAGED_INSTANT_NOODLES.get());
         CompoundTag noodleIngredients = new CompoundTag();
         for (int i = 1; i <= ingredients.size(); i++) {
-            try {
-                ItemStack[] stacks = ingredients.get(i - 1).getItems();
-                if (stacks.length == 0) {
-                    continue;
-                }
-                ResourceLocation name = BuiltInRegistries.ITEM.getKey(stacks[0].getItem());
-                noodleIngredients.putString("ingredients_" + i, name.toString());
-            } catch (Exception ignored) {
+            ItemStack[] stacks = ingredients.get(i - 1).getItems();
+            if (stacks.length > 0) {
+                noodleIngredients.putString("ingredients_" + i, BuiltInRegistries.ITEM.getKey(stacks[0].getItem()).toString());
             }
         }
         noodles.getOrCreateTag().put("instant_noodles_ingredients", noodleIngredients);

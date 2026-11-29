@@ -17,6 +17,9 @@ import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
+import com.y271727uy.moderndelight.block.ModBlocks;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
+import net.minecraft.world.item.ItemStack;
 
 @JeiPlugin
 public class ModernDelightJEIPlugin implements IModPlugin {
@@ -75,12 +78,12 @@ public class ModernDelightJEIPlugin implements IModPlugin {
         registration.addRecipes(JuiceExtractingRecipeCategory.TYPE, manager.getAllRecipesFor(JuiceExtractingRecipe.Type.INSTANCE));
         registration.addRecipes(InstantNoodlesMakingRecipeCategory.TYPE, InstantNoodlesMakingRecipeCategory.getRecipes());
         registration.addRecipes(GrindingRecipeCategory.TYPE, manager.getAllRecipesFor(GrindingRecipe.Type.INSTANCE));
-        registration.addRecipes(FermentingRecipeCategory.TYPE, manager.getAllRecipesFor(com.y271727uy.moderndelight.recipe.custom.FermentingRecipe.Type.INSTANCE));
+        registration.addRecipes(FermentingRecipeCategory.TYPE, manager.getAllRecipesFor(FermentingRecipe.Type.INSTANCE));
     }
 
     @Override
-    public void registerRecipeCatalysts(mezz.jei.api.registration.IRecipeCatalystRegistration registration) {
-        registration.addRecipeCatalyst(new net.minecraft.world.item.ItemStack(com.y271727uy.moderndelight.block.ModBlocks.INDUSTRIAL_FERMENTER_ITEM.get()),
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.INDUSTRIAL_FERMENTER_ITEM.get()),
                 FermentingRecipeCategory.TYPE);
     }
 

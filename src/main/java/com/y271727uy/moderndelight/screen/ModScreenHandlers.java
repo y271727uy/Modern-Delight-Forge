@@ -10,6 +10,7 @@ import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.world.item.ItemStack;
 
 public class ModScreenHandlers {
     public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(ForgeRegistries.MENU_TYPES, ModernDelightMain.MOD_ID);
@@ -25,8 +26,8 @@ public class ModScreenHandlers {
         }
 
         @Override
-        public net.minecraft.world.item.ItemStack quickMoveStack(Player player, int index) {
-            return net.minecraft.world.item.ItemStack.EMPTY;
+        public ItemStack quickMoveStack(Player player, int index) {
+            return ItemStack.EMPTY;
         }
     }
 

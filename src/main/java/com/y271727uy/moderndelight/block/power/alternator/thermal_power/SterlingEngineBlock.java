@@ -36,6 +36,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
+import net.minecraft.world.Containers;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class SterlingEngineBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -98,10 +103,10 @@ public class SterlingEngineBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void playerDestroy(Level world, Player player, BlockPos pos, BlockState state, @Nullable net.minecraft.world.level.block.entity.BlockEntity blockEntity, ItemStack tool) {
+    public void playerDestroy(Level world, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack tool) {
         if (!world.isClientSide){
             if (state.getValue(SMALL_SOUND)){
-                net.minecraft.world.Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(Items.SPONGE));
+                Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(Items.SPONGE));
             }
         }
         super.playerDestroy(world, player, pos, state, blockEntity, tool);
@@ -144,12 +149,12 @@ public class SterlingEngineBlock extends BaseEntityBlock {
 
     @Override
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
+        if (CrowbarItem.isPlayerHoldingCrowbar(player)){
             if (!world.isClientSide){
                 if (state.getValue(SMALL_SOUND)){
                     world.setBlock(pos, state.setValue(SMALL_SOUND, false), 3);
                     world.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundType.GRASS.getBreakSound(), SoundSource.BLOCKS, 1.0f, world.random.nextFloat()+0.8f);
-                    net.minecraft.world.Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), Items.SPONGE.getDefaultInstance());
+                    Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), Items.SPONGE.getDefaultInstance());
                 } else {
                     Direction dir = state.getValue(FACING);
                     switch (dir){
@@ -192,13 +197,13 @@ public class SterlingEngineBlock extends BaseEntityBlock {
     
     @Nullable
     @Override
-    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new SterlingEngineBlockEntity(pos, state);
     }
     
     @Nullable
     @Override
-    public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level world, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.STERLING_ENGINE_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, pos, state1));
     }

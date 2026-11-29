@@ -29,7 +29,7 @@ public class BatteryBlockEntity extends BlockEntity {
     }
     
     public final ModEnergyStorage energyStorage;
-    private final LazyOptional<IEnergyStorage> energyHandler;
+    private LazyOptional<IEnergyStorage> energyHandler;
 
     @Override
     protected void saveAdditional(CompoundTag nbt) {
@@ -90,5 +90,17 @@ public class BatteryBlockEntity extends BlockEntity {
 
     private static int toEnergy(long power) {
         return (int) Math.min(Integer.MAX_VALUE, Math.max(0L, power * 10L));
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        energyHandler.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        energyHandler = LazyOptional.of(() -> energyStorage);
     }
 }

@@ -26,6 +26,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import com.y271727uy.moderndelight.util.block_util.ExperienceHolder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
@@ -41,8 +42,12 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import net.minecraft.core.Holder;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.level.ItemLike;
 
-public class FreezerBlockEntity extends BlockEntity implements MenuProvider, WorldlyContainer, ACConsumer {
+public class FreezerBlockEntity extends BlockEntity implements ExperienceHolder, MenuProvider, WorldlyContainer, ACConsumer {
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(20, ItemStack.EMPTY);
     private static final int INPUT_SLOT_1 = 0;
     private static final int INPUT_SLOT_2 = 1;
@@ -97,7 +102,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     public void load(CompoundTag nbt) {
         super.load(nbt);
         this.inventory.clear();
-        net.minecraft.world.ContainerHelper.loadAllItems(nbt, this.inventory);
+        ContainerHelper.loadAllItems(nbt, this.inventory);
         progress = nbt.getInt("freezer.progress");
         coolTime = nbt.getInt("freezer.coolTime");
         maxCoolTime = nbt.getInt("freezer.maxCoolTime");
@@ -107,7 +112,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     @Override
     protected void saveAdditional(CompoundTag nbt) {
         super.saveAdditional(nbt);
-        net.minecraft.world.ContainerHelper.saveAllItems(nbt, this.inventory);
+        ContainerHelper.saveAllItems(nbt, this.inventory);
         nbt.putInt("freezer.progress", progress);
         nbt.putInt("freezer.coolTime", coolTime);
         nbt.putInt("freezer.maxCoolTime", maxCoolTime);
@@ -186,7 +191,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         }
     }
 
-    public void playSound(net.minecraft.sounds.SoundEvent sound, float volume, float pitch) {
+    public void playSound(SoundEvent sound, float volume, float pitch) {
         Objects.requireNonNull(level).playSound(null, worldPosition, sound, SoundSource.BLOCKS, volume, pitch);
     }
 
@@ -203,12 +208,12 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     }
 
     private static void addIce(Map<Item, Integer> coolTimes, TagKey<Item> tag, int coolTime) {
-        for (net.minecraft.core.Holder<Item> holder : BuiltInRegistries.ITEM.getTagOrEmpty(tag)) {
+        for (Holder<Item> holder : BuiltInRegistries.ITEM.getTagOrEmpty(tag)) {
             coolTimes.put(holder.value(), coolTime);
         }
     }
 
-    private static void addIce(Map<Item, Integer> coolTimes, net.minecraft.world.level.ItemLike item, int coolTime) {
+    private static void addIce(Map<Item, Integer> coolTimes, ItemLike item, int coolTime) {
         coolTimes.put(item.asItem(), coolTime);
     }
 
@@ -307,6 +312,14 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     }
 
     @Override
+    public int takeExperience() {
+        int result = experiences;
+        experiences = 0;
+        setChanged();
+        return result;
+    }
+
+    @Override
     public int getContainerSize() {
         return inventory.size();
     }
@@ -326,12 +339,12 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
 
     @Override
     public ItemStack removeItem(int slot, int amount) {
-        return net.minecraft.world.ContainerHelper.removeItem(inventory, slot, amount);
+        return ContainerHelper.removeItem(inventory, slot, amount);
     }
 
     @Override
     public ItemStack removeItemNoUpdate(int slot) {
-        return net.minecraft.world.ContainerHelper.takeItem(inventory, slot);
+        return ContainerHelper.takeItem(inventory, slot);
     }
 
     @Override
@@ -391,6 +404,16 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     public boolean isPowered() {
         return cachedPower > 0;
     }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public int getMaxProgress() {
+        return maxProgress;
+    }
+
+    public int getCoolTime() {
+        return Math.max(coolTime, 0);
+    }
 }
-
-

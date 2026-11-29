@@ -16,6 +16,14 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import javax.annotation.Nullable;
+import com.y271727uy.moderndelight.advancement.ModCriteria;
+import com.y271727uy.moderndelight.advancement.util.StoveClickTracker;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class BurningGasCookingStoveBlock extends AbstractGasCookingStoveBlock {
     public BurningGasCookingStoveBlock() {
@@ -23,7 +31,7 @@ public class BurningGasCookingStoveBlock extends AbstractGasCookingStoveBlock {
     }
     
     @Override
-    public void animateTick(BlockState state, Level world, BlockPos pos, net.minecraft.util.RandomSource random) {
+    public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         for(int i = 0; i < 3; ++i) {
             double d = (double)pos.getX() + world.random.nextDouble();
             double e = (double)pos.getY() +  world.random.nextDouble() * 0.5 + 1;
@@ -56,12 +64,12 @@ public class BurningGasCookingStoveBlock extends AbstractGasCookingStoveBlock {
     @Override
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!world.isClientSide){
-            if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer){
-                com.y271727uy.moderndelight.advancement.ModCriteria.FAST_STOVE_CLICK.trigger(serverPlayer,
-                        com.y271727uy.moderndelight.advancement.util.StoveClickTracker.recordClick(serverPlayer.getUUID()));
+            if (player instanceof ServerPlayer serverPlayer){
+                ModCriteria.FAST_STOVE_CLICK.trigger(serverPlayer,
+                        StoveClickTracker.recordClick(serverPlayer.getUUID()));
             }
             world.playSound(null, pos.getX() + .5f, pos.getY() + .5f, pos.getZ() + .5f,
-                    net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH, net.minecraft.sounds.SoundSource.BLOCKS,
+                    SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS,
                     1.2f, world.random.nextFloat()+0.5f);
             if (state.getValue(HAS_BRACKET)){
                 world.setBlock(pos, ModBlocks.GAS_COOKING_STOVE.get().defaultBlockState().setValue(GasCookingStoveBlock.HAS_BRACKET,true), 3);
@@ -81,7 +89,7 @@ public class BurningGasCookingStoveBlock extends AbstractGasCookingStoveBlock {
 
     @Nullable
     @Override
-    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level world, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.BURNING_GAS_COOKING_STOVE_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> ((BurningGasCookingStoveBlockEntity)blockEntity).tick(world1, pos, state1));
     }

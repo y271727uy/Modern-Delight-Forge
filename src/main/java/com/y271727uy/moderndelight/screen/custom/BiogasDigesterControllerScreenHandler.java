@@ -12,6 +12,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class BiogasDigesterControllerScreenHandler extends AbstractContainerMenu {
     private final ContainerData propertyDelegate;
@@ -22,7 +23,7 @@ public class BiogasDigesterControllerScreenHandler extends AbstractContainerMenu
     }
 
     public BiogasDigesterControllerScreenHandler(int syncId, Inventory playerInventory,
-                                                 net.minecraft.world.level.block.entity.BlockEntity blockEntity, ContainerData arrayPropertyDelegate){
+                                                 BlockEntity blockEntity, ContainerData arrayPropertyDelegate){
         super(ModScreenHandlers.BIOGAS_DIGESTER_CONTROLLER_SCREEN_HANDLER.get(),syncId);
         this.propertyDelegate = arrayPropertyDelegate;
         this.blockEntity = ((BiogasDigesterControllerBlockEntity) blockEntity);

@@ -12,6 +12,7 @@ import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.registries.ForgeRegistries;
+import com.google.gson.JsonObject;
 
 public class InstantNoodlesRecipe extends CustomRecipe {
     public InstantNoodlesRecipe(ResourceLocation id, CraftingBookCategory category) {
@@ -78,7 +79,7 @@ public class InstantNoodlesRecipe extends CustomRecipe {
         public static final String ID = "crafting_special_packaged_instant_noodles";
 
         @Override
-        public InstantNoodlesRecipe fromJson(ResourceLocation id, com.google.gson.JsonObject json) {
+        public InstantNoodlesRecipe fromJson(ResourceLocation id, JsonObject json) {
             return new InstantNoodlesRecipe(id, CraftingBookCategory.MISC);
         }
 

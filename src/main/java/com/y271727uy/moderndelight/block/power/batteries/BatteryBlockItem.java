@@ -13,6 +13,7 @@ import net.minecraftforge.common.capabilities.ICapabilityProvider;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import net.minecraft.ChatFormatting;
 
 public class BatteryBlockItem extends BlockItem {
     final AbstractBatteryBlock batteryBlock;
@@ -31,8 +32,8 @@ public class BatteryBlockItem extends BlockItem {
             if (nbtCompound.contains(AbstractBatteryBlock.BATTERY_POWER_TAG)) {
                 int energy = AbstractBatteryBlock.getBatteryEnergy(stack);
                 int maxEnergy = AbstractBatteryBlock.getBatteryMaxEnergy(stack);
-                tooltip.add(Component.translatable(TOOLTIP_TEXT).withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
-                tooltip.add(Component.literal(energy + "/" + maxEnergy + " FE").withStyle(net.minecraft.ChatFormatting.GRAY));
+                tooltip.add(Component.translatable(TOOLTIP_TEXT).withStyle(ChatFormatting.DARK_GRAY));
+                tooltip.add(Component.literal(energy + "/" + maxEnergy + " FE").withStyle(ChatFormatting.GRAY));
             }
         }
         super.appendHoverText(stack, world, tooltip, options);

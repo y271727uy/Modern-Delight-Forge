@@ -30,16 +30,18 @@ import net.minecraft.world.phys.HitResult;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
 
-public class PortablePotItem extends net.minecraft.world.item.Item {
+public class PortablePotItem extends Item {
     public PortablePotItem() {
-        super(new net.minecraft.world.item.Item.Properties().stacksTo(1));
+        super(new Item.Properties().stacksTo(1));
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        BlockHitResult hit = net.minecraft.world.item.Item.getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
+        BlockHitResult hit = Item.getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
         if (hit.getType() != HitResult.Type.BLOCK) {
             return InteractionResultHolder.pass(stack);
         }
@@ -60,7 +62,7 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
         CompoundTag tag = stack.getOrCreateTag();
         tag.putBoolean("has_water", true);
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
-        level.playSound(null, pos, net.minecraft.sounds.SoundEvents.BOTTLE_FILL, net.minecraft.sounds.SoundSource.PLAYERS, 0.8F, 0.8F + level.getRandom().nextFloat() * 0.4F);
+        level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.8F, 0.8F + level.getRandom().nextFloat() * 0.4F);
 
         if (hasNoodle(stack) && hasQuicklime(stack)) {
             ItemStack cooked = new ItemStack(ModItems.COOKED_PORTABLE_POT.get());
@@ -305,7 +307,7 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
         return false;
     }
 
-    private static boolean containsAnyTagged(List<Item> items, net.minecraft.tags.TagKey<Item> tag) {
+    private static boolean containsAnyTagged(List<Item> items, TagKey<Item> tag) {
         for (Item item : items) {
             if (new ItemStack(item).is(tag)) {
                 return true;

@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.Block;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import net.minecraft.stats.Stats;
 
 public class GlassCupOfTeaBlockItem extends BlockItem implements Drinkable {
     public GlassCupOfTeaBlockItem(Block block) {
@@ -49,7 +50,7 @@ public class GlassCupOfTeaBlockItem extends BlockItem implements Drinkable {
         if (user instanceof Player player && !level.isClientSide) {
             drink(level, player);
             player.getInventory().add(new ItemStack(ModBlocks.GLASS_CUP.get().asItem()));
-            player.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
+            player.awardStat(Stats.ITEM_USED.get(this));
             if (!player.getAbilities().instabuild) {
                 stack.shrink(1);
             }

@@ -25,12 +25,14 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
 import javax.annotation.Nullable;
+import net.minecraft.world.Containers;
+import net.minecraft.world.level.material.MapColor;
 
 public class CabinetBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     
     public CabinetBlock() {
-        super(Properties.of().mapColor(net.minecraft.world.level.material.MapColor.DEEPSLATE).sound(SoundType.STONE).noOcclusion());
+        super(Properties.of().mapColor(MapColor.DEEPSLATE).sound(SoundType.STONE).noOcclusion());
     }
     
     public CabinetBlock(Properties settings) {
@@ -53,7 +55,7 @@ public class CabinetBlock extends BaseEntityBlock {
         if (state.getBlock() != newState.getBlock()){
             BlockEntity blockEntity = world.getBlockEntity(pos);
             if (blockEntity instanceof CabinetBlockEntity entity){
-                net.minecraft.world.Containers.dropContents(world, pos, entity);
+                Containers.dropContents(world, pos, entity);
                 world.updateNeighbourForOutputSignal(pos, this);
             }
         }

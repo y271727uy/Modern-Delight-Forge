@@ -23,7 +23,6 @@ import com.y271727uy.moderndelight.util.registry_util.ModBrewingRecipe;
 import com.y271727uy.moderndelight.util.registry_util.ModCompostingChances;
 import com.y271727uy.moderndelight.util.registry_util.ModFuels;
 import com.y271727uy.moderndelight.util.registry_util.ModLootTableModifies;
-import com.y271727uy.moderndelight.world.gen.ModWorldGeneration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
@@ -44,6 +43,9 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import net.minecraft.core.BlockSource;
+import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior;
+import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 
 @Mod(ModernDelightMain.MOD_ID)
 public class ModernDelightMain {
@@ -69,7 +71,6 @@ public class ModernDelightMain {
 		ModRecipes.register(EVENT_BUS);
 		ModEnchantments.registerModEnchantments();
 		ModEffectsAndPotions.register(EVENT_BUS);
-		ModWorldGeneration.generateModWorldGen();
 		NetworkHandler.registerC2SPacket();
 		
 		// Register config
@@ -100,25 +101,25 @@ public class ModernDelightMain {
 		}
 		
 		try {
-			DispenserBlock.registerBehavior(ModItems.BUTTER.get(), new net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior() {
+			DispenserBlock.registerBehavior(ModItems.BUTTER.get(), new AbstractProjectileDispenseBehavior() {
 				@Override
 				protected Projectile getProjectile(Level level, Position position, ItemStack stack) {
 					return new ButterEntity(level, position.x(), position.y(), position.z());
 				}
 			});
 			
-			DispenserBlock.registerBehavior(ModItems.CHERRY_BOMB.get(), new net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior() {
+			DispenserBlock.registerBehavior(ModItems.CHERRY_BOMB.get(), new AbstractProjectileDispenseBehavior() {
 				@Override
 				protected Projectile getProjectile(Level level, Position position, ItemStack stack) {
 					return new CherryBombEntity(level, position.x(), position.y(), position.z());
 				}
 			});
 			
-			DispenserBlock.registerBehavior(ModBlocks.GAS_CANISTER_ITEM.get(), new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() {
-				private final net.minecraft.core.dispenser.DefaultDispenseItemBehavior defaultDispenseItemBehavior = new net.minecraft.core.dispenser.DefaultDispenseItemBehavior();
+			DispenserBlock.registerBehavior(ModBlocks.GAS_CANISTER_ITEM.get(), new DefaultDispenseItemBehavior() {
+				private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
 				
 				@Override
-				public ItemStack execute(net.minecraft.core.BlockSource source, ItemStack stack) {
+				public ItemStack execute(BlockSource source, ItemStack stack) {
 					Level world = source.getLevel();
 					Direction dispenserFacing = source.getBlockState().getValue(DispenserBlock.FACING);
 					BlockPos pos = source.getPos().relative(dispenserFacing);

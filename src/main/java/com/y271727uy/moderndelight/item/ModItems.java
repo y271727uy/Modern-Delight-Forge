@@ -32,6 +32,8 @@ import javax.annotation.Nullable;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Supplier;
+import net.minecraft.world.item.context.UseOnContext;
 
 public class ModItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ModernDelightMain.MOD_ID);
@@ -506,12 +508,12 @@ public class ModItems {
                     super.appendHoverText(stack, level, tooltip, context);
                 }
                 @Override
-                public InteractionResult useOn(net.minecraft.world.item.context.UseOnContext context) {
+                public InteractionResult useOn(UseOnContext context) {
                     Level level = context.getLevel();
                     BlockPos pos = context.getClickedPos();
                     if (level.getBlockState(pos).getBlock() instanceof ComposterBlock){
                         Objects.requireNonNull(context.getPlayer()).getMainHandItem().shrink(1);
-                        level.explode(context.getPlayer(), pos.getX(), pos.getY(), pos.getZ(),1.2f,true, net.minecraft.world.level.Level.ExplosionInteraction.BLOCK);
+                        level.explode(context.getPlayer(), pos.getX(), pos.getY(), pos.getZ(),1.2f,true, Level.ExplosionInteraction.BLOCK);
                     }
                     return super.useOn(context);
                 }
@@ -704,7 +706,7 @@ public class ModItems {
             new MobEffectInstance(MobEffects.DAMAGE_BOOST,40 * 20,1),
             new MobEffectInstance(ModEffectsAndPotions.MOUTH_AFIRE.get(), 12 * 20,0)));
 
-    public static RegistryObject<Item> registerItem(String name, java.util.function.Supplier<Item> itemSupplier){
+    public static RegistryObject<Item> registerItem(String name, Supplier<Item> itemSupplier){
         return ITEMS.register(name, itemSupplier);
     }
 

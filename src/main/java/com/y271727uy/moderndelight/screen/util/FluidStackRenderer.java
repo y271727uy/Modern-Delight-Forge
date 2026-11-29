@@ -13,6 +13,7 @@ import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraftforge.fluids.FluidType;
 
 /**
  * Originally by Flandre923
@@ -41,7 +42,7 @@ public class FluidStackRenderer {
             return;
         }
         y+=height;
-        net.minecraftforge.fluids.FluidType fluidType = fluidStack.stack.getFluid().getFluidType();
+        FluidType fluidType = fluidStack.stack.getFluid().getFluidType();
         IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(fluidType);
         ResourceLocation texture = extensions.getStillTexture();
         int color = extensions.getTintColor();

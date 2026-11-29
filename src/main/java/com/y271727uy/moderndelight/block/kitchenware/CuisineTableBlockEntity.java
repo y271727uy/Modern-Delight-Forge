@@ -15,8 +15,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
+import com.y271727uy.moderndelight.screen.custom.CuisineTableScreenHandler;
+import net.minecraft.world.Container;
 
-public class CuisineTableBlockEntity extends BlockEntity implements net.minecraft.world.Container, MenuProvider {
+public class CuisineTableBlockEntity extends BlockEntity implements Container, MenuProvider {
     public static final String CUISINE_TABLE_NAME = "display_name.moderndelight.cuisine_table_name";
     private boolean canOpen = true;
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(3, ItemStack.EMPTY);
@@ -64,7 +66,7 @@ public class CuisineTableBlockEntity extends BlockEntity implements net.minecraf
 
     @Override
     public boolean stillValid(Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     @Override
@@ -95,7 +97,7 @@ public class CuisineTableBlockEntity extends BlockEntity implements net.minecraf
     @Nullable
     @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
-        return new com.y271727uy.moderndelight.screen.custom.CuisineTableScreenHandler(syncId, playerInventory, this);
+        return new CuisineTableScreenHandler(syncId, playerInventory, this);
     }
 
     @Override

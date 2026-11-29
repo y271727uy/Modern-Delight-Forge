@@ -38,6 +38,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.Containers;
 
 public class BakingTrayBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -80,7 +81,7 @@ public class BakingTrayBlock extends BaseEntityBlock implements SimpleWaterlogge
         if (state.getBlock() != newState.getBlock()){
             BlockEntity blockEntity = world.getBlockEntity(pos);
             if (blockEntity instanceof BakingTrayBlockEntity){
-                net.minecraft.world.Containers.dropContents(world, pos, (BakingTrayBlockEntity)blockEntity);
+                Containers.dropContents(world, pos, (BakingTrayBlockEntity)blockEntity);
                 world.updateNeighbourForOutputSignal(pos, this);
             }
         }

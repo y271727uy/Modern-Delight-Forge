@@ -11,6 +11,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraftforge.fluids.FluidType;
 
 public abstract class MilkFluid extends ModAbstractFluid {
     public Fluid getFlowing() {
@@ -22,12 +25,12 @@ public abstract class MilkFluid extends ModAbstractFluid {
     }
 
     @Override
-    public net.minecraftforge.fluids.FluidType getFluidType() {
+    public FluidType getFluidType() {
         return ModFluidTypes.MILK_FLUID_TYPE.get();
     }
 
     public Item getBucketItem() {
-        return net.minecraft.world.item.Items.MILK_BUCKET;
+        return Items.MILK_BUCKET;
     }
 
     @Override
@@ -37,7 +40,7 @@ public abstract class MilkFluid extends ModAbstractFluid {
 
     @Override
     protected BlockState createLegacyBlock(FluidState state) {
-        return ModBlocks.MILK_FLUID_BLOCK.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LEVEL, getLegacyLevel(state));
+        return ModBlocks.MILK_FLUID_BLOCK.get().defaultBlockState().setValue(BlockStateProperties.LEVEL, getLegacyLevel(state));
     }
 
     @Override
@@ -74,7 +77,7 @@ public abstract class MilkFluid extends ModAbstractFluid {
 
         @Override
         public Item getBucket() {
-            return net.minecraft.world.item.Items.MILK_BUCKET;
+            return Items.MILK_BUCKET;
         }
     }
 
@@ -91,7 +94,7 @@ public abstract class MilkFluid extends ModAbstractFluid {
 
         @Override
         public Item getBucket() {
-            return net.minecraft.world.item.Items.MILK_BUCKET;
+            return Items.MILK_BUCKET;
         }
     }
 }

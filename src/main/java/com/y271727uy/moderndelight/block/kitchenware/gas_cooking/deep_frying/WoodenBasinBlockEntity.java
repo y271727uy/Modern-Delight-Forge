@@ -1,5 +1,9 @@
 package com.y271727uy.moderndelight.block.kitchenware.gas_cooking.deep_frying;
 
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.fluid.ModFluid;
 import com.y271727uy.moderndelight.item.ModItems;
@@ -46,6 +50,7 @@ import javax.annotation.Nullable;
 
 import java.util.Objects;
 import java.util.Optional;
+import net.minecraft.nbt.StringTag;
 
 public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedInventory, MenuProvider, FluidStorageAble {
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(5, ItemStack.EMPTY);
@@ -127,7 +132,7 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     @Nullable
     @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
-        return new WoodenBasinScreenHandler(syncId, (net.minecraft.world.entity.player.Inventory)playerInventory,this);
+        return new WoodenBasinScreenHandler(syncId, (Inventory)playerInventory,this);
     }
     
     public static boolean isFilter(Item item){
@@ -288,14 +293,14 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
             }
             removeItem(INPUT_SLOT,1);
             ItemStack waterBottle = new ItemStack(Items.POTION);
-            waterBottle.addTagElement("Potion", net.minecraft.nbt.StringTag.valueOf("minecraft:water"));
+            waterBottle.addTagElement("Potion", StringTag.valueOf("minecraft:water"));
             setItem(OUTPUT_SLOT,waterBottle);
             setChanged();
         }
     }
 
     private boolean isVegetableOil() {
-        return getItem(INPUT_SLOT).getItem().equals(com.y271727uy.moderndelight.item.ModItems.JAR.get())
+        return getItem(INPUT_SLOT).getItem().equals(ModItems.JAR.get())
                 && fluidStorage.amount >= 27000
                 && fluidStorage.variant.isOf(ModFluid.STILL_VEGETABLE_OIL.get())
                 && (getItem(OUTPUT_SLOT).isEmpty()
@@ -306,7 +311,7 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     }
     
     private boolean isWater() {
-        return getItem(INPUT_SLOT).getItem().equals(com.y271727uy.moderndelight.item.ModItems.JAR.get())
+        return getItem(INPUT_SLOT).getItem().equals(ModItems.JAR.get())
                 && fluidStorage.amount >= 27000
                 && fluidStorage.variant.isOf(Fluids.WATER)
                 && getItem(OUTPUT_SLOT).isEmpty();
@@ -322,5 +327,27 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     
     public FluidStack getFluidStackCopy(){
         return new FluidStack(fluidStorage.variant,fluidStorage.amount);
+    }
+
+    private LazyOptional<IFluidHandler> fluidHandler = LazyOptional.of(() -> fluidStorage);
+
+    @Override
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
+        if (capability == ForgeCapabilities.FLUID_HANDLER) {
+            return fluidHandler.cast();
+        }
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        fluidHandler.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        fluidHandler = LazyOptional.of(() -> fluidStorage);
     }
 }

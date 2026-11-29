@@ -1,5 +1,9 @@
 package com.y271727uy.moderndelight.block.biogas;
 
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.fluid.ModFluid;
@@ -10,7 +14,6 @@ import com.y271727uy.moderndelight.util.FluidStack;
 import com.y271727uy.moderndelight.util.ModConfig;
 import com.y271727uy.moderndelight.util.fluid.FluidVariant;
 import com.y271727uy.moderndelight.util.fluid.SingleVariantStorage;
-import com.y271727uy.moderndelight.util.fluid.Transaction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
@@ -157,20 +160,12 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
                 if (entity.getGasValue() >= 5) {
                     playSound(ModSounds.BLOCK_GAS_CANISTER_FILLING.get(), 0.5f, 0.8f);
                     entity.reduceGas(5);
-                    try (Transaction transaction = Transaction.openOuter()) {
-                        fluidStorage.insert(FluidVariant.of(ModFluid.STILL_LIQUEFIED_BIOGAS.get()),
-                                FluidStack.convertMbToDroplets(5), transaction);
-                        transaction.commit();
-                    }
+                    fluidStorage.insert(FluidVariant.of(ModFluid.STILL_LIQUEFIED_BIOGAS.get()), FluidStack.convertMbToDroplets(5));
                     setChanged();
                 } else if (entity.getGasValue() > 0) {
                     playSound(ModSounds.BLOCK_GAS_CANISTER_FILLING.get(), 0.5f, 0.8f);
                     entity.reduceGas(1);
-                    try (Transaction transaction = Transaction.openOuter()) {
-                        fluidStorage.insert(FluidVariant.of(ModFluid.STILL_LIQUEFIED_BIOGAS.get()),
-                                FluidStack.convertMbToDroplets(1), transaction);
-                        transaction.commit();
-                    }
+                    fluidStorage.insert(FluidVariant.of(ModFluid.STILL_LIQUEFIED_BIOGAS.get()), FluidStack.convertMbToDroplets(1));
                     setChanged();
                 }
             }
@@ -304,34 +299,36 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
     }
 
     public static int getMaxCapacity() {
-        try {
-            int value = ModConfig.getGasCanisterVolume();
-            if (value > 0) {
-                return value;
-            } else return 6000;
-        } catch (Throwable e) {
-            return 6000;
-        }
+        return ModConfig.getGasCanisterVolume();
     }
 
     public static boolean allowExplode() {
-        try {
-            return ModConfig.isAllowGasCanisterExplode();
-        } catch (Throwable e) {
-            return true;
-        }
+        return ModConfig.isAllowGasCanisterExplode();
     }
 
     public static boolean allowNether() {
-        try {
-            return ModConfig.isAllowGasCanisterInNether();
-        } catch (Throwable e) {
-            return false;
-        }
+        return ModConfig.isAllowGasCanisterInNether();
     }
 
+    private LazyOptional<IFluidHandler> fluidHandler = LazyOptional.of(() -> fluidStorage);
 
+    @Override
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
+        if (capability == ForgeCapabilities.FLUID_HANDLER) {
+            return fluidHandler.cast();
+        }
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        fluidHandler.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        fluidHandler = LazyOptional.of(() -> fluidStorage);
+    }
 }
-
-
-

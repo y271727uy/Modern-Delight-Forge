@@ -19,6 +19,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 import java.util.Objects;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 @OnlyIn(Dist.CLIENT)
 public class PhotovoltaicGeneratorScreen extends AbstractContainerScreen<PhotovoltaicGeneratorScreenHandler> {
@@ -133,8 +134,8 @@ public class PhotovoltaicGeneratorScreen extends AbstractContainerScreen<Photovo
     }
     public static class TipScreen extends Screen{
         private final Screen parent;
-        private final net.minecraft.world.level.block.entity.BlockEntity blockEntity;
-        protected TipScreen(Component title, Screen parent, net.minecraft.world.level.block.entity.BlockEntity blockEntity) {
+        private final BlockEntity blockEntity;
+        protected TipScreen(Component title, Screen parent, BlockEntity blockEntity) {
             super(title);
             this.parent = parent;
             this.blockEntity = blockEntity;

@@ -20,6 +20,7 @@ import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
 import java.util.List;
 import java.util.function.Consumer;
+import net.minecraft.world.item.TooltipFlag;
 
 public class IceCreamMakerBlockItem extends BlockItem implements GeoItem {
     public IceCreamMakerBlockItem(Block block) {
@@ -30,7 +31,7 @@ public class IceCreamMakerBlockItem extends BlockItem implements GeoItem {
     private static final RawAnimation START = RawAnimation.begin().thenLoop("idle");
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level world, List<Component> tooltip, net.minecraft.world.item.TooltipFlag context) {
+    public void appendHoverText(ItemStack stack, @Nullable Level world, List<Component> tooltip, TooltipFlag context) {
         if(Screen.hasShiftDown()){
             tooltip.add(TextUtil.getShiftText(true));
             tooltip.add(TextUtil.getAltText(false));

@@ -36,12 +36,7 @@ public final class TrawlerFishingLoot {
     }
 
     public static int getDefaultIntervalTicks() {
-        try {
-            int value = ModConfig.getBaseFishingIntervals();
-            return value > 0 ? value : 1200;
-        } catch (Throwable e) {
-            return 1200;
-        }
+        return ModConfig.getBaseFishingIntervals();
     }
 
     /** Generates one catch and stores it, only if all of it fits. */

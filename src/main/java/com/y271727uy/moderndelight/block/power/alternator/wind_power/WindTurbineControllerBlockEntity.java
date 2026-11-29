@@ -111,13 +111,6 @@ public class WindTurbineControllerBlockEntity extends BlockEntity implements Men
     }
     
     public static float getMultiplier(){
-        try {
-            float value = (float) ModConfig.getWindTurbineMultiplier();
-            if (value > 0){
-                return value;
-            } else return 3.0f;
-        } catch (Throwable e){
-            return 3.0f;
-        }
+        return (float) ModConfig.getWindTurbineMultiplier();
     }
 }

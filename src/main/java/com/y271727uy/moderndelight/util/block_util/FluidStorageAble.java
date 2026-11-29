@@ -3,29 +3,23 @@ package com.y271727uy.moderndelight.util.block_util;
 import com.y271727uy.moderndelight.networking.packet.FluidSyncS2CPacket;
 import com.y271727uy.moderndelight.util.FluidStack;
 import com.y271727uy.moderndelight.util.fluid.FluidVariant;
+import com.y271727uy.moderndelight.util.fluid.SingleVariantStorage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
+/** Block entity with a single fluid tank whose content is synced to clients through {@link FluidSyncS2CPacket}. */
 public interface FluidStorageAble {
-    Object getFluidStorage();
-    default void sendFluidPacket(Level level, BlockPos pos){
-        try {
-            Object storage = getFluidStorage();
-            Object fluid = storage.getClass().getMethod("getFluid").invoke(storage);
-            Object amount = storage.getClass().getMethod("getFluidAmount").invoke(storage);
-            if (fluid instanceof FluidVariant variant && amount instanceof Number number && !variant.isBlank()) {
-                FluidSyncS2CPacket.send(pos, new FluidStack(variant, number.longValue()), level);
-            }
-        } catch (ReflectiveOperationException ignored) {
-        }
+    SingleVariantStorage<FluidVariant> getFluidStorage();
+
+    default void sendFluidPacket(Level level, BlockPos pos) {
+        SingleVariantStorage<FluidVariant> storage = getFluidStorage();
+        FluidSyncS2CPacket.send(pos, new FluidStack(storage.variant, storage.amount), level);
     }
 
-    default void setFluid(FluidStack fluidStack){
-        try {
-            Object storage = getFluidStorage();
-            storage.getClass().getMethod("setFluid", FluidVariant.class).invoke(storage, FluidVariant.of(fluidStack.stack.getFluid()));
-            storage.getClass().getMethod("setAmount", long.class).invoke(storage, fluidStack.getAmount());
-        } catch (ReflectiveOperationException ignored) {
-        }
+    /** Client side: applies the synced tank content. */
+    default void setFluid(FluidStack fluidStack) {
+        SingleVariantStorage<FluidVariant> storage = getFluidStorage();
+        storage.variant = fluidStack.getAmount() > 0 ? FluidVariant.of(fluidStack.getFluid()) : FluidVariant.blank();
+        storage.amount = fluidStack.getAmount();
     }
 }

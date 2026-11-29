@@ -30,6 +30,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nullable;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
 
 public class ChargingPostBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -63,7 +64,7 @@ public class ChargingPostBlock extends BaseEntityBlock {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
-        if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)) {
+        if (CrowbarItem.isPlayerHoldingCrowbar(player)) {
             Direction dir = state.getValue(FACING);
             level.setBlock(pos, state.setValue(FACING, switch (dir) {
                 case EAST -> Direction.SOUTH;
@@ -101,7 +102,7 @@ public class ChargingPostBlock extends BaseEntityBlock {
 
     @Nullable
     @Override
-    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ChargingPostBlockEntity(pos, state);
     }
 

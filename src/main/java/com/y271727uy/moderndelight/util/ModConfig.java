@@ -85,57 +85,64 @@ public final class ModConfig {
         SPEC = builder.build();
     }
     
-    // Helper methods for backward compatibility
+    /**
+     * Reads a value, falling back to its default while the config file isn't loaded yet
+     * (e.g. during registration or data generation). Ranges are enforced by the spec itself.
+     */
+    private static <T> T get(ForgeConfigSpec.ConfigValue<T> value) {
+        return SPEC.isLoaded() ? value.get() : value.getDefault();
+    }
+
     public static String getDigestate() {
-        return DIGESTATE.get();
+        return get(DIGESTATE);
     }
     
     public static int getAcDcConverterMaxWorkSpeed() {
-        return ACDC_CONVERTER_MAX_WORK_SPEED.get();
+        return get(ACDC_CONVERTER_MAX_WORK_SPEED);
     }
     
     public static int getEnergyGeneratedByFaradayGenerator() {
-        return ENERGY_GENERATED_BY_FARADAY_GENERATOR.get();
+        return get(ENERGY_GENERATED_BY_FARADAY_GENERATOR);
     }
     
     public static double getPhotovoltaicGeneratorMultiplier() {
-        return PHOTOVOLTAIC_GENERATOR_MULTIPLIER.get();
+        return get(PHOTOVOLTAIC_GENERATOR_MULTIPLIER);
     }
     
     public static double getWindTurbineMultiplier() {
-        return WIND_TURBINE_MULTIPLIER.get();
+        return get(WIND_TURBINE_MULTIPLIER);
     }
     
     public static double getTeslaCoilConversionEfficiency() {
-        return TESLA_COIL_CONVERSION_EFFICIENCY.get();
+        return get(TESLA_COIL_CONVERSION_EFFICIENCY);
     }
     
     public static double getChargingPostEfficiency() {
-        return CHARGING_POST_EFFICIENCY.get();
+        return get(CHARGING_POST_EFFICIENCY);
     }
     
     public static boolean isAllowGasCanisterExplode() {
-        return ALLOW_GAS_CANISTER_EXPLODE.get();
+        return get(ALLOW_GAS_CANISTER_EXPLODE);
     }
     
     public static boolean isAllowGasCanisterInNether() {
-        return ALLOW_GAS_CANISTER_IN_NETHER.get();
+        return get(ALLOW_GAS_CANISTER_IN_NETHER);
     }
     
     public static int getGasCanisterVolume() {
-        return GAS_CANISTER_VOLUME.get();
+        return get(GAS_CANISTER_VOLUME);
     }
     
     public static int getMaxSeasonings() {
-        return MAX_SEASONINGS.get();
+        return get(MAX_SEASONINGS);
     }
 
     public static int getHeartyMealThreshold() {
-        return HEARTY_MEAL_THRESHOLD.get();
+        return get(HEARTY_MEAL_THRESHOLD);
     }
 
     public static int getBaseFishingIntervals() {
-        return BASE_FISHING_INTERVALS.get();
+        return get(BASE_FISHING_INTERVALS);
     }
     
     public static void register() {

@@ -29,6 +29,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import net.minecraft.world.Containers;
+import net.minecraft.world.SimpleContainer;
 
 public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInventory {
     public BakingTrayBlockEntity(BlockPos pos, BlockState state) {
@@ -125,7 +127,7 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
         if (world.isClientSide){
             return;
         }
-        net.minecraft.world.Containers.dropItemStack(world, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), this.getItem(slot));
+        Containers.dropItemStack(world, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), this.getItem(slot));
         this.setItem(slot, ItemStack.EMPTY);
         playSound(SoundEvents.ITEM_PICKUP, 1.0f, true);
         setChanged();
@@ -225,12 +227,12 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
     }
 
     private void craftCampfireItem(ItemStack stack, int slot, Level world) {
-        net.minecraft.world.SimpleContainer inventory = new net.minecraft.world.SimpleContainer(1);
+        SimpleContainer inventory = new SimpleContainer(1);
         inventory.setItem(0, stack);
         Optional<CampfireCookingRecipe> match = Objects.requireNonNull(this.level).getRecipeManager()
                 .getRecipeFor(RecipeType.CAMPFIRE_COOKING, inventory, world);
         if (match.isPresent()) {
-            net.minecraft.world.Containers.dropItemStack(world, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
+            Containers.dropItemStack(world, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
                     new ItemStack(match.get().getResultItem(world.registryAccess()).getItem()));
             this.getItem(slot).shrink(1);
             int exp = (int) match.get().getExperience();
@@ -242,10 +244,18 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
     }
     
     private boolean hasCampfireRecipe(ItemStack stack) {
-        net.minecraft.world.SimpleContainer inventory = new net.minecraft.world.SimpleContainer(1);
+        SimpleContainer inventory = new SimpleContainer(1);
         inventory.setItem(0, stack);
         Optional<CampfireCookingRecipe> match = Objects.requireNonNull(this.level).getRecipeManager()
                 .getRecipeFor(RecipeType.CAMPFIRE_COOKING, inventory, level);
         return match.isPresent();
+    }
+
+    public int getStirFryTimes() {
+        return stir_fry_times;
+    }
+
+    public boolean isHeated() {
+        return level != null && isHeated(level, worldPosition);
     }
 }

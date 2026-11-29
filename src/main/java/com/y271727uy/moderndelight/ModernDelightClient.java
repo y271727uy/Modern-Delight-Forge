@@ -43,6 +43,14 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import com.y271727uy.moderndelight.item.tools.FermentationTankItem;
+import com.y271727uy.moderndelight.tag.TagKeys;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 
 @Mod.EventBusSubscriber(modid = ModernDelightMain.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 @SuppressWarnings("unused")
@@ -59,34 +67,34 @@ public class ModernDelightClient {
 
     @SuppressWarnings("unchecked")
     private static void registerMenuScreens() {
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.OVEN_SCREEN_HANDLER.get(), OvenScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.FREEZER_SCREEN_HANDLER.get(), FreezerScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.ADVANCE_FURNACE_SCREEN_HANDLER.get(), AdvanceFurnaceScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.WOODEN_BASIN_SCREEN_HANDLER.get(), WoodenBasinScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.GAS_CANISTER_SCREEN_HANDLER.get(), GasCanisterScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.BIOGAS_DIGESTER_CONTROLLER_SCREEN_HANDLER.get(), BiogasDigesterControllerScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.BIOGAS_DIGESTER_IO_SCREEN_HANDLER.get(), BiogasDigesterIOScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.DEEP_FRYER_SCREEN_HANDLER.get(), DeepFryerScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.CUISINE_TABLE_SCREEN_HANDLER.get(), CuisineTableScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.CABINET_SCREEN_HANDLER.get(), CabinetScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.PHOTOVOLTAIC_GENERATOR_SCREEN_HANDLER.get(), PhotovoltaicGeneratorScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.ACDC_CONVERTER_SCREEN_HANDLER.get(), ACDCConverterScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.WIND_TURBINE_CONTROLLER_SCREEN_HANDLER.get(), WindTurbineControllerScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.FARADAY_GENERATOR_SCREEN_HANDLER.get(), FaradayGeneratorScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.TESLA_COIL_SCREEN_HANDLER.get(), TeslaCoilScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.ELECTRICIANS_DESK_SCREEN_HANDLER.get(), ElectriciansDeskScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.BAMBOO_STEAMER_SCREEN_HANDLER.get(), BambooSteamerScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.ELECTRIC_STEAMER_SCREEN_HANDLER.get(), ElectricSteamerScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.ICE_CREAM_MAKER_SCREEN_HANDLER.get(), IceCreamMakerScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.CHARGING_POST_SCREEN_HANDLER.get(), ChargingPostScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.INDUSTRIAL_FERMENTER_SCREEN_HANDLER.get(), IndustrialFermenterScreen::new);
-        net.minecraft.client.gui.screens.MenuScreens.register(ModScreenHandlers.TRAWLER_SCREEN_HANDLER.get(), TrawlerScreen::new);
+        MenuScreens.register(ModScreenHandlers.OVEN_SCREEN_HANDLER.get(), OvenScreen::new);
+        MenuScreens.register(ModScreenHandlers.FREEZER_SCREEN_HANDLER.get(), FreezerScreen::new);
+        MenuScreens.register(ModScreenHandlers.ADVANCE_FURNACE_SCREEN_HANDLER.get(), AdvanceFurnaceScreen::new);
+        MenuScreens.register(ModScreenHandlers.WOODEN_BASIN_SCREEN_HANDLER.get(), WoodenBasinScreen::new);
+        MenuScreens.register(ModScreenHandlers.GAS_CANISTER_SCREEN_HANDLER.get(), GasCanisterScreen::new);
+        MenuScreens.register(ModScreenHandlers.BIOGAS_DIGESTER_CONTROLLER_SCREEN_HANDLER.get(), BiogasDigesterControllerScreen::new);
+        MenuScreens.register(ModScreenHandlers.BIOGAS_DIGESTER_IO_SCREEN_HANDLER.get(), BiogasDigesterIOScreen::new);
+        MenuScreens.register(ModScreenHandlers.DEEP_FRYER_SCREEN_HANDLER.get(), DeepFryerScreen::new);
+        MenuScreens.register(ModScreenHandlers.CUISINE_TABLE_SCREEN_HANDLER.get(), CuisineTableScreen::new);
+        MenuScreens.register(ModScreenHandlers.CABINET_SCREEN_HANDLER.get(), CabinetScreen::new);
+        MenuScreens.register(ModScreenHandlers.PHOTOVOLTAIC_GENERATOR_SCREEN_HANDLER.get(), PhotovoltaicGeneratorScreen::new);
+        MenuScreens.register(ModScreenHandlers.ACDC_CONVERTER_SCREEN_HANDLER.get(), ACDCConverterScreen::new);
+        MenuScreens.register(ModScreenHandlers.WIND_TURBINE_CONTROLLER_SCREEN_HANDLER.get(), WindTurbineControllerScreen::new);
+        MenuScreens.register(ModScreenHandlers.FARADAY_GENERATOR_SCREEN_HANDLER.get(), FaradayGeneratorScreen::new);
+        MenuScreens.register(ModScreenHandlers.TESLA_COIL_SCREEN_HANDLER.get(), TeslaCoilScreen::new);
+        MenuScreens.register(ModScreenHandlers.ELECTRICIANS_DESK_SCREEN_HANDLER.get(), ElectriciansDeskScreen::new);
+        MenuScreens.register(ModScreenHandlers.BAMBOO_STEAMER_SCREEN_HANDLER.get(), BambooSteamerScreen::new);
+        MenuScreens.register(ModScreenHandlers.ELECTRIC_STEAMER_SCREEN_HANDLER.get(), ElectricSteamerScreen::new);
+        MenuScreens.register(ModScreenHandlers.ICE_CREAM_MAKER_SCREEN_HANDLER.get(), IceCreamMakerScreen::new);
+        MenuScreens.register(ModScreenHandlers.CHARGING_POST_SCREEN_HANDLER.get(), ChargingPostScreen::new);
+        MenuScreens.register(ModScreenHandlers.INDUSTRIAL_FERMENTER_SCREEN_HANDLER.get(), IndustrialFermenterScreen::new);
+        MenuScreens.register(ModScreenHandlers.TRAWLER_SCREEN_HANDLER.get(), TrawlerScreen::new);
     }
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.BUTTER.get(), context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context));
-        event.registerEntityRenderer(ModEntities.CHERRY_BOMB.get(), context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context));
+        event.registerEntityRenderer(ModEntities.BUTTER.get(), context -> new ThrownItemRenderer<>(context));
+        event.registerEntityRenderer(ModEntities.CHERRY_BOMB.get(), context -> new ThrownItemRenderer<>(context));
         event.registerBlockEntityRenderer(ModBlockEntities.GLASS_BOWL_ENTITY.get(), GlassBowlBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.FREEZER_ENTITY.get(), FreezerBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BAKING_TRAY_BLOCK_ENTITY.get(), BakingTrayBlockEntityRenderer::new);
@@ -129,7 +137,7 @@ public class ModernDelightClient {
     public static void registerModelPredicateProviders() {
         ItemProperties.register(ModItems.FERMENTATION_TANK.get(), new ResourceLocation(ModernDelightMain.MOD_ID, "tank_state"),
                 (itemStack, clientWorld, livingEntity, seed) ->
-                        com.y271727uy.moderndelight.item.tools.FermentationTankItem.getFluidAmount(itemStack) != 0 ? 0.0F : 0.1F);
+                        FermentationTankItem.getFluidAmount(itemStack) != 0 ? 0.0F : 0.1F);
         ItemProperties.register(ModItems.PORTABLE_POT.get(), new ResourceLocation(ModernDelightMain.MOD_ID, "pot_state"), (itemStack, clientWorld, livingEntity, seed) -> {
             if (hasNoodle(itemStack) || hasWater(itemStack) || hasQuicklime(itemStack)){
                 return 0.1F;
@@ -165,17 +173,17 @@ public class ModernDelightClient {
     }
 
     private static SpecialIngredient getNoodleType(ItemStack stack) {
-        java.util.List<Item> ingredients = getWorldNoodleItems(stack);
+        List<Item> ingredients = getWorldNoodleItems(stack);
         if (ingredients == null) {
             return null;
         }
-        if (containsAnyTagged(ingredients, com.y271727uy.moderndelight.tag.TagKeys.RAW_BEEF) && containsAnyItem(ingredients, Items.CARROT) && containsAnyTagged(ingredients, com.y271727uy.moderndelight.tag.TagKeys.CROP_CABBAGE)) {
+        if (containsAnyTagged(ingredients, TagKeys.RAW_BEEF) && containsAnyItem(ingredients, Items.CARROT) && containsAnyTagged(ingredients, TagKeys.CROP_CABBAGE)) {
             return SpecialIngredient.BRAISED_BEEF_NOODLE_SOUP;
         }
-        if (containsAnyItem(ingredients, Items.BROWN_MUSHROOM) && containsAnyItem(ingredients, Items.CHICKEN) && containsAnyTagged(ingredients, com.y271727uy.moderndelight.tag.TagKeys.CROP_CABBAGE)) {
+        if (containsAnyItem(ingredients, Items.BROWN_MUSHROOM) && containsAnyItem(ingredients, Items.CHICKEN) && containsAnyTagged(ingredients, TagKeys.CROP_CABBAGE)) {
             return SpecialIngredient.STEW_CHICKEN_NOODLE_WITH_MUSHROOM;
         }
-        if (containsAnyTagged(ingredients, com.y271727uy.moderndelight.tag.TagKeys.RAW_PORK) && containsAnyItem(ingredients, Items.DRIED_KELP) && containsAnyItem(ingredients, Items.EGG)) {
+        if (containsAnyTagged(ingredients, TagKeys.RAW_PORK) && containsAnyItem(ingredients, Items.DRIED_KELP) && containsAnyItem(ingredients, Items.EGG)) {
             return SpecialIngredient.TONKOTSU_RAMEN;
         }
         return null;
@@ -185,7 +193,7 @@ public class ModernDelightClient {
         if (getNoodleType(stack) != null) {
             return false;
         }
-        java.util.List<Item> ingredients = getWorldNoodleItems(stack);
+        List<Item> ingredients = getWorldNoodleItems(stack);
         if (ingredients != null) {
             for (Item item : ingredients) {
                 if (!item.isEdible()) {
@@ -196,24 +204,24 @@ public class ModernDelightClient {
         return false;
     }
 
-    private static java.util.List<Item> getWorldNoodleItems(ItemStack stack) {
+    private static List<Item> getWorldNoodleItems(ItemStack stack) {
         if (!stack.hasTag() || !stack.getTag().contains("noodles_data")) {
             return null;
         }
-        net.minecraft.nbt.CompoundTag noodleTag = stack.getTag().getCompound("noodles_data");
+        CompoundTag noodleTag = stack.getTag().getCompound("noodles_data");
         ItemStack noodles = ItemStack.of(noodleTag);
         if (noodles.getTag() == null || !noodles.getTag().contains("instant_noodles_ingredients")) {
             return null;
         }
-        net.minecraft.nbt.CompoundTag ingredientTag = noodles.getTag().getCompound("instant_noodles_ingredients");
-        java.util.List<Item> items = new java.util.ArrayList<>();
+        CompoundTag ingredientTag = noodles.getTag().getCompound("instant_noodles_ingredients");
+        List<Item> items = new ArrayList<>();
         for (int i = 1; i <= 7; i++) {
             if (ingredientTag.contains("ingredients_" + i)) {
                 String registerKey = ingredientTag.getString("ingredients_" + i);
                 if (!registerKey.isEmpty()) {
                     ResourceLocation id = ResourceLocation.tryParse(registerKey);
                     if (id != null) {
-                        Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+                        Item item = BuiltInRegistries.ITEM.get(id);
                         if (item != Items.AIR) {
                             items.add(item);
                         }
@@ -224,7 +232,7 @@ public class ModernDelightClient {
         return items.isEmpty() ? null : items;
     }
 
-    private static boolean containsAnyItem(java.util.List<Item> items, Item required) {
+    private static boolean containsAnyItem(List<Item> items, Item required) {
         for (Item item : items) {
             if (item == required) {
                 return true;
@@ -233,7 +241,7 @@ public class ModernDelightClient {
         return false;
     }
 
-    private static boolean containsAnyTagged(java.util.List<Item> items, TagKey<Item> tag) {
+    private static boolean containsAnyTagged(List<Item> items, TagKey<Item> tag) {
         for (Item item : items) {
             if (new ItemStack(item).is(tag)) {
                 return true;

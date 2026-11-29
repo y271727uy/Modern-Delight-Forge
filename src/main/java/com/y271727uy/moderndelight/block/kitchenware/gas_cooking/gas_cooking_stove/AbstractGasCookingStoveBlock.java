@@ -19,6 +19,10 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import javax.annotation.Nullable;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public abstract class AbstractGasCookingStoveBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     public AbstractGasCookingStoveBlock(Properties settings) {
@@ -26,7 +30,7 @@ public abstract class AbstractGasCookingStoveBlock extends BaseEntityBlock imple
         registerDefaultState(this.getStateDefinition().any()
                 .setValue(WATERLOGGED,false).setValue(HAS_BRACKET, false));
     }
-    private static final net.minecraft.world.phys.shapes.VoxelShape SHAPED = Block.box(2,0,2,14,16,14);
+    private static final VoxelShape SHAPED = Block.box(2,0,2,14,16,14);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty HAS_BRACKET = BooleanProperty.create("has_bracket");
 
@@ -77,18 +81,18 @@ public abstract class AbstractGasCookingStoveBlock extends BaseEntityBlock imple
     }
 
     @Override
-    public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter world, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
     
     @Override
-    public net.minecraft.world.phys.shapes.VoxelShape getCollisionShape(BlockState state, net.minecraft.world.level.BlockGetter world, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
     
     @Override
-    public net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
-        return net.minecraft.world.level.block.RenderShape.MODEL;
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
     }
 
 }

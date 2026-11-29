@@ -386,7 +386,31 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
         private final int MAX_AMOUNT = 1000;
         private boolean isSelected = false;
     }
+
+    public boolean isPowered() {
+        return isPowered > 0;
+    }
+
+    public int getProgress() {
+        return 10 - progress;
+    }
+
+    public CreamFlavor getSelectedFlavor(int index) {
+        IceCream cream = getIceCream(index);
+        return cream != null && cream.isSelected() ? cream.getFlavor() : CreamFlavor.NULL;
+    }
+
+    public int getSelectedFlavorAmount(int index) {
+        IceCream cream = getIceCream(index);
+        return cream != null && cream.isSelected() ? cream.getAmount() : 0;
+    }
+
+    private IceCream getIceCream(int index) {
+        return switch (index) {
+            case 0 -> iceCream1;
+            case 1 -> iceCream2;
+            case 2 -> iceCream3;
+            default -> null;
+        };
+    }
 }
-
-
-

@@ -1,15 +1,18 @@
 package com.y271727uy.moderndelight.networking.packet;
 
 import com.y271727uy.moderndelight.networking.NetworkHandler;
-import net.minecraft.client.Minecraft;
-import net.minecraft.network.FriendlyByteBuf;
+import com.y271727uy.moderndelight.networking.client.ClientPacketHandler;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.PacketDistributor;
 
 import java.util.function.Supplier;
 
+/** Syncs the rotation of a wooden plate to the players tracking its chunk. */
 public class IntegerSyncS2CPacket {
     private final int value;
     private final BlockPos pos;
@@ -28,24 +31,15 @@ public class IntegerSyncS2CPacket {
         return new IntegerSyncS2CPacket(buf.readInt(), buf.readBlockPos());
     }
 
-    public static void handle(IntegerSyncS2CPacket msg, Supplier<NetworkEvent.Context> ctxSupplier) {
-        NetworkEvent.Context ctx = ctxSupplier.get();
-        ctx.enqueueWork(() -> {
-            if (Minecraft.getInstance().level != null) {
-                Object blockEntity = Minecraft.getInstance().level.getBlockEntity(msg.pos);
-                if (blockEntity != null && "WoodenPlateBlockEntity".equals(blockEntity.getClass().getSimpleName())){
-                    try {
-                        blockEntity.getClass().getMethod("setRotate", int.class).invoke(blockEntity, msg.value);
-                    } catch (ReflectiveOperationException ignored) {
-                    }
-                }
-            }
-        });
-        ctx.setPacketHandled(true);
+    public static void handle(IntegerSyncS2CPacket msg, Supplier<NetworkEvent.Context> ctx) {
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.syncPlateRotation(msg.pos, msg.value));
+        ctx.get().setPacketHandled(true);
     }
-    public static void send(BlockPos pos, int i, Level world) {
-        if (!world.isClientSide) {
-            NetworkHandler.CHANNEL.send(PacketDistributor.ALL.noArg(), new IntegerSyncS2CPacket(i, pos));
+
+    public static void send(BlockPos pos, int value, Level level) {
+        if (!level.isClientSide) {
+            NetworkHandler.CHANNEL.send(PacketDistributor.TRACKING_CHUNK.with(() -> level.getChunkAt(pos)),
+                    new IntegerSyncS2CPacket(value, pos));
         }
     }
 }

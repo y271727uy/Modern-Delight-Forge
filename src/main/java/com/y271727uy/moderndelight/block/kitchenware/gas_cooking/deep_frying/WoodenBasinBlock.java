@@ -37,6 +37,10 @@ import net.minecraftforge.network.NetworkHooks;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterloggedBlock{
     private static final String LAST_PRESS_TICK_KEY = "moderndelight.last_wooden_basin_press_tick";
@@ -105,7 +109,7 @@ public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterlogg
     
     @Nullable
     @Override
-    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new WoodenBasinBlockEntity(pos, state);
     }
     
@@ -150,8 +154,8 @@ public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterlogg
     }
     
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable BlockGetter world, List<Component> tooltip, net.minecraft.world.item.TooltipFlag options) {
-        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+    public void appendHoverText(ItemStack stack, @Nullable BlockGetter world, List<Component> tooltip, TooltipFlag options) {
+        if(Screen.hasShiftDown()){
             tooltip.add(TextUtil.getShiftText(true));
             tooltip.add(Component.literal(" "));
             tooltip.addAll(TextUtil.generateToolTip(Component.translatable(TextUtil.WOODEN_BASIN)));
@@ -163,7 +167,7 @@ public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterlogg
     
     @Nullable
     @Override
-    public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level world, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.WOODEN_BASIN_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> ((WoodenBasinBlockEntity)blockEntity).tick(world1, pos, state1));
     }

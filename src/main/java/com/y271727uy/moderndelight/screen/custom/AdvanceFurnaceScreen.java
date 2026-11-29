@@ -13,12 +13,13 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import com.y271727uy.moderndelight.util.TextUtil;
 
 @OnlyIn(Dist.CLIENT)
 public class AdvanceFurnaceScreen extends AbstractContainerScreen<AdvanceFurnaceScreenHandler> {
     private static final ResourceLocation TEXTURE = new ResourceLocation(ModernDelightMain.MOD_ID,
             "textures/gui/advance_furnace_gui.png");
-    public static final String TOOLTIP = com.y271727uy.moderndelight.util.TextUtil.GET_EXP;
+    public static final String TOOLTIP = TextUtil.GET_EXP;
     public AdvanceFurnaceScreen(AdvanceFurnaceScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, title);
     }

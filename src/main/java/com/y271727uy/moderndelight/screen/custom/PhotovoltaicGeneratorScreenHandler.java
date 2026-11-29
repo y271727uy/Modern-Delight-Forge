@@ -13,6 +13,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class PhotovoltaicGeneratorScreenHandler extends AbstractContainerMenu {
     private final Container inventory;
@@ -24,7 +25,7 @@ public class PhotovoltaicGeneratorScreenHandler extends AbstractContainerMenu {
     }
 
     public PhotovoltaicGeneratorScreenHandler(int syncId, Inventory playerInventory,
-                                              net.minecraft.world.level.block.entity.BlockEntity blockEntity, ContainerData arrayPropertyDelegate){
+                                              BlockEntity blockEntity, ContainerData arrayPropertyDelegate){
         super(ModScreenHandlers.PHOTOVOLTAIC_GENERATOR_SCREEN_HANDLER.get(),syncId);
         checkContainerSize((Container) blockEntity,1);
         this.inventory = (Container) blockEntity;

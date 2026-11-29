@@ -39,6 +39,7 @@ import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
 
 public class BambooGrateBlock extends BaseEntityBlock {
     public BambooGrateBlock() {
@@ -160,7 +161,7 @@ public class BambooGrateBlock extends BaseEntityBlock {
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if(!world.isClientSide){
             if(world.getBlockEntity(pos) instanceof BambooGrateBlockEntity blockEntity){
-                if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
+                if (CrowbarItem.isPlayerHoldingCrowbar(player)){
                     if (player.isShiftKeyDown()){
                         world.destroyBlock(pos,true);
                     } else {

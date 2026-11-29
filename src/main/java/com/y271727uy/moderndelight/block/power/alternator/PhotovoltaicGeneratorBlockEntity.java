@@ -28,8 +28,9 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.world.Container;
 
-public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements MenuProvider, net.minecraft.world.Container {
+public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements MenuProvider, Container {
     public PhotovoltaicGeneratorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.PHOTOVOLTAIC_GENERATOR_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
@@ -60,12 +61,14 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
     }
     
     public final ModEnergyStorage energyStorage = new ModEnergyStorage(30000, 30000, 30000, this::setChanged);
-    private final LazyOptional<IEnergyStorage> energyHandler = LazyOptional.of(() -> energyStorage);
+    private LazyOptional<IEnergyStorage> energyHandler = LazyOptional.of(() -> energyStorage);
     
     private final List<ItemStack> inventory = new ArrayList<>(List.of(ItemStack.EMPTY));
     private final ContainerData propertyDelegate;
     private int isWorking = 0;
     private int slowMode = 0;
+    /** FE generated during the last second, shown by Jade. */
+    private int efficiency = 0;
     
     public static final String PHOTOVOLTAIC_GENERATOR_NAME = "display_name.moderndelight.photovoltaic_generator_name";
     
@@ -78,23 +81,24 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
             blockEntity.setItem(0,
                     AbstractBatteryBlock.transferEnergyBetween(itemStack, energyStorage, 800, true));
             int light = world.getBrightness(LightLayer.BLOCK, blockEntity.getBlockPos()) / 3 - 1;
+            int efficiency = 0;
             if (light > 0){
-                blockEntity.energyStorage.receiveEnergy((int) (light * 10L), false);
+                efficiency += blockEntity.energyStorage.receiveEnergy((int) (light * 10L), false);
                 blockEntity.slowMode = 1;
             } else {
                 blockEntity.slowMode = 0;
             }
             if (isInOpenAir(world)){
                 if (isEarlyMorningOrTwilight(world)){
-                    blockEntity.addPowerAndCheck(1, world);
+                    efficiency += blockEntity.addPowerAndCheck(1, world);
                     if (world.isThundering() || world.isRaining()) blockEntity.isWorking = 0;
                     else blockEntity.isWorking = 1;
                 } else if (isMorningOrAfternoon(world)) {
-                    blockEntity.addPowerAndCheck(2, world);
+                    efficiency += blockEntity.addPowerAndCheck(2, world);
                     if (world.isThundering()) blockEntity.isWorking = 0;
                     else blockEntity.isWorking = 1;
                 } else if (isNoon(world)) {
-                    blockEntity.addPowerAndCheck(3, world);
+                    efficiency += blockEntity.addPowerAndCheck(3, world);
                     blockEntity.isWorking = 1;
                 } else {
                     blockEntity.isWorking = 0;
@@ -102,6 +106,7 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
             } else {
                 blockEntity.isWorking = 0;
             }
+            blockEntity.efficiency = efficiency;
             pushEnergy(world, state);
             setChanged();
         }
@@ -113,7 +118,7 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
             return;
         }
         Direction facing = state.getValue(PhotovoltaicGeneratorBlock.FACING);
-        net.minecraft.world.level.block.entity.BlockEntity target = world.getBlockEntity(getBlockPos().relative(facing.getOpposite()));
+        BlockEntity target = world.getBlockEntity(getBlockPos().relative(facing.getOpposite()));
         if (target == null) {
             return;
         }
@@ -129,31 +134,36 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
         });
     }
 
-    private void addPowerAndCheck(int multiplier, Level world){
+    /** @return the FE actually stored this second */
+    private int addPowerAndCheck(int multiplier, Level world){
         int y = getBlockPos().getY() / 2;
         double var = multiplier * getMultiplier() * 5;
         if (var <= 0){
-            return;
+            return 0;
         }
         if (world.isThundering()){
             if (var - 3 >= 0){
                 var -= 3;
             } else {
-                return;
+                return 0;
             }
         } else if (world.isRaining()) {
             var--;
         }
         if (y / 10 > 0){
-            this.energyStorage.receiveEnergy((int) Math.min(Integer.MAX_VALUE, Math.max(0L, (long) (var * y))), false);
+            return this.energyStorage.receiveEnergy((int) Math.min(Integer.MAX_VALUE, Math.max(0L, (long) (var * y))), false);
         } else {
-            this.energyStorage.receiveEnergy((int) Math.min(Integer.MAX_VALUE, Math.max(0L, (long) (var * 10))), false);
+            return this.energyStorage.receiveEnergy((int) Math.min(Integer.MAX_VALUE, Math.max(0L, (long) (var * 10))), false);
         }
     }
     
     private boolean isInOpenAir(Level world){
         return world.getBrightness(LightLayer.SKY, getBlockPos()) >= 13 && !world.dimensionType().fixedTime().isPresent() &&
                 !world.getBlockState(getBlockPos().above()).isFaceSturdy(world, getBlockPos().above(), Direction.DOWN);
+    }
+    
+    public int getEfficiency() {
+        return efficiency;
     }
     
     public static boolean isEarlyMorningOrTwilight(Level world){
@@ -297,13 +307,18 @@ public class PhotovoltaicGeneratorBlockEntity extends BlockEntity implements Men
     }
     
     public static float getMultiplier(){
-        try {
-            float value = (float) ModConfig.getPhotovoltaicGeneratorMultiplier();
-            if (value > 0){
-                return value;
-            } else return 2.0f;
-        } catch (Throwable e){
-            return 2.0f;
-        }
+        return (float) ModConfig.getPhotovoltaicGeneratorMultiplier();
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        energyHandler.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        energyHandler = LazyOptional.of(() -> energyStorage);
     }
 }

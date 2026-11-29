@@ -11,6 +11,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraftforge.fluids.FluidType;
 
 public abstract class VinegarFluid extends ModAbstractFluid {
     public Fluid getFlowing() {
@@ -22,7 +24,7 @@ public abstract class VinegarFluid extends ModAbstractFluid {
     }
 
     @Override
-    public net.minecraftforge.fluids.FluidType getFluidType() {
+    public FluidType getFluidType() {
         return ModFluidTypes.VINEGAR_FLUID_TYPE.get();
     }
 
@@ -37,7 +39,7 @@ public abstract class VinegarFluid extends ModAbstractFluid {
 
     @Override
     protected BlockState createLegacyBlock(FluidState state) {
-        return ModBlocks.VINEGAR_FLUID_BLOCK.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LEVEL, getLegacyLevel(state));
+        return ModBlocks.VINEGAR_FLUID_BLOCK.get().defaultBlockState().setValue(BlockStateProperties.LEVEL, getLegacyLevel(state));
     }
 
     @Override

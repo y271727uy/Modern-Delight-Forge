@@ -1,5 +1,9 @@
 package com.y271727uy.moderndelight.block.fermenter;
 
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import com.y271727uy.moderndelight.advancement.ModCriteria;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.ModBlocks;
@@ -59,6 +63,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 
 import java.util.List;
 import java.util.Map;
+import net.minecraft.world.Container;
 
 public class IndustrialFermenterBlockEntity extends BlockEntity implements GeoBlockEntity, MenuProvider,
         ImplementedInventory, WorldlyContainer, ACConsumer, FluidStorageAble {
@@ -704,7 +709,7 @@ public class IndustrialFermenterBlockEntity extends BlockEntity implements GeoBl
 
     @Override
     public boolean stillValid(Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     @Override
@@ -775,5 +780,27 @@ public class IndustrialFermenterBlockEntity extends BlockEntity implements GeoBl
         fluidStorage.amount = 0;
         fluidStorage.variant = FluidVariant.blank();
         setChanged();
+    }
+
+    private LazyOptional<IFluidHandler> fluidHandler = LazyOptional.of(() -> fluidStorage);
+
+    @Override
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
+        if (capability == ForgeCapabilities.FLUID_HANDLER) {
+            return fluidHandler.cast();
+        }
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        fluidHandler.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        fluidHandler = LazyOptional.of(() -> fluidStorage);
     }
 }

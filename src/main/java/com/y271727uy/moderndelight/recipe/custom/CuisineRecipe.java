@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.GsonHelper;
+import net.minecraft.world.level.Level;
 
 public class CuisineRecipe implements Recipe<Container> {
     private final ResourceLocation id;
@@ -24,7 +25,7 @@ public class CuisineRecipe implements Recipe<Container> {
     }
 
     @Override
-    public boolean matches(Container inventory, net.minecraft.world.level.Level level) {
+    public boolean matches(Container inventory, Level level) {
         return recipeItems.length >= 2 &&
                 recipeItems[0].test(inventory.getItem(0)) &&
                 recipeItems[1].test(inventory.getItem(1));

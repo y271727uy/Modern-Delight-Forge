@@ -13,7 +13,7 @@
   },
   "ingredients": [
     {
-      "tag": "forge:crops/chili"
+      "tag": "c:crops/chili_pepper"
     },
     {
       "tag": "forge:raw_fishes"

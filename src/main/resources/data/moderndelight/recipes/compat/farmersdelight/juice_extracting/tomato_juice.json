@@ -1,4 +1,13 @@
 {
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:vegetables/tomato"
+      }
+    }
+  ],
   "type": "moderndelight:juice_extracting",
   "progress": 150,
   "container": "minecraft:glass_bottle",

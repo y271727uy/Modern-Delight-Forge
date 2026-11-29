@@ -31,6 +31,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import com.y271727uy.moderndelight.util.block_util.ExperienceHolder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ForgeHooks;
@@ -46,8 +47,9 @@ import java.util.Optional;
 
 import static com.y271727uy.moderndelight.block.kitchenware.OvenBlock.FACING;
 import static com.y271727uy.moderndelight.block.kitchenware.OvenBlock.OVEN_BURNING;
+import net.minecraft.world.item.Item;
 
-public class OvenBlockEntity extends BlockEntity implements MenuProvider, WorldlyContainer {
+public class OvenBlockEntity extends BlockEntity implements ExperienceHolder, MenuProvider, WorldlyContainer {
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(6, ItemStack.EMPTY);
     private static final int INPUT_SLOT_1 = 0;
     private static final int INPUT_SLOT_2 = 1;
@@ -110,7 +112,7 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
     @Override
     protected void saveAdditional(CompoundTag nbt) {
         super.saveAdditional(nbt);
-        net.minecraft.world.ContainerHelper.saveAllItems(nbt, inventory);
+        ContainerHelper.saveAllItems(nbt, inventory);
         nbt.putInt("oven.progress",progress);
         nbt.putInt("oven.fuelTime", burnTime);
         nbt.putInt("oven.maxFuelTime", maxBurnTime);
@@ -122,7 +124,7 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
     @Override
     public void load(CompoundTag nbt) {
         super.load(nbt);
-        net.minecraft.world.ContainerHelper.loadAllItems(nbt, inventory);
+        ContainerHelper.loadAllItems(nbt, inventory);
         progress = nbt.getInt("oven.progress");
         burnTime = nbt.getInt("oven.fuelTime");
         maxBurnTime = nbt.getInt("oven.maxFuelTime");
@@ -152,6 +154,14 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
 
     public int getExperience(){
         return experiences;
+    }
+
+    @Override
+    public int takeExperience() {
+        int result = experiences;
+        experiences = 0;
+        setChanged();
+        return result;
     }
 
     public void tick(Level world, BlockPos pos, BlockState state, OvenBlockEntity entity) {
@@ -309,7 +319,7 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
         return false;
     }
 
-    private boolean canInsertItemIntoOutputSlot(net.minecraft.world.item.Item item) {
+    private boolean canInsertItemIntoOutputSlot(Item item) {
         return this.getItem(OUTPUT_SLOT).is(item) || this.getItem(OUTPUT_SLOT).isEmpty();
     }
 
@@ -360,8 +370,8 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
     @Override public int getContainerSize() { return inventory.size(); }
     @Override public boolean isEmpty() { return inventory.stream().allMatch(ItemStack::isEmpty); }
     @Override public ItemStack getItem(int i) { return inventory.get(i); }
-    @Override public ItemStack removeItem(int i, int i1) { ItemStack stack = net.minecraft.world.ContainerHelper.removeItem(inventory, i, i1); if (!stack.isEmpty()) setChanged(); return stack; }
-    @Override public ItemStack removeItemNoUpdate(int i) { return net.minecraft.world.ContainerHelper.takeItem(inventory, i); }
+    @Override public ItemStack removeItem(int i, int i1) { ItemStack stack = ContainerHelper.removeItem(inventory, i, i1); if (!stack.isEmpty()) setChanged(); return stack; }
+    @Override public ItemStack removeItemNoUpdate(int i) { return ContainerHelper.takeItem(inventory, i); }
     @Override public void setItem(int i, ItemStack itemStack) { inventory.set(i, itemStack); if (itemStack.getCount() > getMaxStackSize()) itemStack.setCount(getMaxStackSize()); setChanged(); }
     @Override public boolean stillValid(Player player) { return true; }
     @Override public void clearContent() { inventory.clear(); setChanged(); }
@@ -383,6 +393,16 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider, Worldl
             handler.invalidate();
         }
     }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public int getMaxProgress() {
+        return maxProgress;
+    }
+
+    public int getBurnTime() {
+        return burnTime;
+    }
 }
-
-

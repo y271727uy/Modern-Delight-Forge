@@ -27,13 +27,13 @@ public class BurningGasCookingStoveBlockEntity extends BlockEntity {
                 int level = world.getBlockState(pos.above()).getValue(LayeredCauldronBlock.LEVEL);
                 if (level > 1){
                     world.setBlock(pos.above(),world.getBlockState(pos.above()).setValue(LayeredCauldronBlock.LEVEL,level-1), 3);
-                    world.playSound(null,pos.getX(),pos.getY(),pos.getZ(),net.minecraft.sounds.SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS,1.0f,1.0f);
+                    world.playSound(null,pos.getX(),pos.getY(),pos.getZ(),SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS,1.0f,1.0f);
                 } else world.setBlock(pos.above(), Blocks.CAULDRON.defaultBlockState(), 3);
             }
         }
         if (world.getGameTime() % 20L == 0L){
             world.playSound(null, pos.getX() + .5f, pos.getY() + .5f, pos.getZ() + .5f,
-                    net.minecraft.sounds.SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS,
+                    SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS,
                     1.0f, world.random.nextFloat()+0.5f);
         }
         boolean hasGas = false;
@@ -56,7 +56,7 @@ public class BurningGasCookingStoveBlockEntity extends BlockEntity {
         if (!hasGas){
             world.playSound(null,
                     pos.getX() + .5f, pos.getY() + .5f, pos.getZ() + .5f,
-                    net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS,
+                    SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS,
                     1.0f, world.random.nextFloat()+0.5f);
             if (state.getValue(BurningGasCookingStoveBlock.HAS_BRACKET)){
                 world.setBlock(pos, ModBlocks.GAS_COOKING_STOVE.get().defaultBlockState().setValue(GasCookingStoveBlock.HAS_BRACKET,true), 3);

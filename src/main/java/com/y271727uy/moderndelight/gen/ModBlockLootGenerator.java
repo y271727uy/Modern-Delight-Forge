@@ -1,11 +1,13 @@
 package com.y271727uy.moderndelight.gen;
 
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+import javax.annotation.Nullable;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import net.minecraft.MethodsReturnNonnullByDefault;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -14,13 +16,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
 import javax.annotation.ParametersAreNonnullByDefault;
-import java.io.UncheckedIOException;
-import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import com.google.gson.JsonParser;
+import java.nio.file.Files;
 
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
@@ -38,8 +39,8 @@ public final class ModBlockLootGenerator implements DataProvider {
 	public CompletableFuture<?> run(CachedOutput cachedOutput) {
 		List<CompletableFuture<?>> futures = new ArrayList<>();
 		for (Block block : blocks) {
-			ResourceLocation blockId = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(block);
-			ResourceLocation itemId = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(block.asItem());
+			ResourceLocation blockId = ForgeRegistries.BLOCKS.getKey(block);
+			ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(block.asItem());
 			if (blockId == null || itemId == null) {
 				continue;
 			}
@@ -55,13 +56,13 @@ public final class ModBlockLootGenerator implements DataProvider {
 		return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
 	}
 
-	@javax.annotation.Nullable
+	@Nullable
 	private static JsonObject readExisting(Path path) {
-		if (!java.nio.file.Files.isRegularFile(path)) {
+		if (!Files.isRegularFile(path)) {
 			return null;
 		}
 		try {
-			return com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(path)).getAsJsonObject();
+			return JsonParser.parseString(Files.readString(path)).getAsJsonObject();
 		} catch (Exception exception) {
 			ModernDelightMain.LOGGER.warn("Ignoring unreadable loot table {}", path, exception);
 			return null;
@@ -73,27 +74,11 @@ public final class ModBlockLootGenerator implements DataProvider {
 		return ModernDelightMain.MOD_ID + " block loot tables";
 	}
 
-	private List<Block> collectLootableBlocks() {
-		List<Block> lootable = new ArrayList<>();
-		for (Field field : ModBlocks.class.getDeclaredFields()) {
-			if (!Modifier.isStatic(field.getModifiers()) || !Modifier.isFinal(field.getModifiers())) {
-				continue;
-			}
-			try {
-				Object value = field.get(null);
-				if (value instanceof net.minecraftforge.registries.RegistryObject<?> registryObject) {
-					Object blockObj = registryObject.get();
-					if (blockObj instanceof Block block && block.asItem() != Items.AIR) {
-						lootable.add(block);
-					}
-				} else if (value instanceof Block block && block.asItem() != Items.AIR) {
-					lootable.add(block);
-				}
-			} catch (IllegalAccessException exception) {
-				throw new UncheckedIOException(new java.io.IOException("Failed to inspect block field: " + field.getName(), exception));
-			}
-		}
-		return lootable;
+	private static List<Block> collectLootableBlocks() {
+		return ModBlocks.BLOCKS.getEntries().stream()
+				.map(RegistryObject::get)
+				.filter(block -> block.asItem() != Items.AIR)
+				.toList();
 	}
 
 	private JsonObject createSelfDropLootTable(ResourceLocation itemId) {

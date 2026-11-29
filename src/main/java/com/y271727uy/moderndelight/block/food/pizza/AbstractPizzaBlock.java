@@ -26,13 +26,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import net.minecraft.world.level.material.MapColor;
 
 @SuppressWarnings("deprecation")
 public abstract class AbstractPizzaBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 1, 15);
 
     public AbstractPizzaBlock() {
-        super(BlockBehaviour.Properties.copy(Blocks.REPEATER).sound(SoundType.HONEY_BLOCK).jumpFactor(0.5f).mapColor(net.minecraft.world.level.material.MapColor.COLOR_YELLOW).noOcclusion());
+        super(BlockBehaviour.Properties.copy(Blocks.REPEATER).sound(SoundType.HONEY_BLOCK).jumpFactor(0.5f).mapColor(MapColor.COLOR_YELLOW).noOcclusion());
     }
 
     @Override

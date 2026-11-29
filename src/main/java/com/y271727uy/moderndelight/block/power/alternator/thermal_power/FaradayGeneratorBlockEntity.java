@@ -99,14 +99,7 @@ public class FaradayGeneratorBlockEntity extends BlockEntity implements MenuProv
     }
     
     public static long getEnergyEfficiency(){
-        try {
-            int val = ModConfig.getEnergyGeneratedByFaradayGenerator();
-            if (val >= 1){
-                return val;
-            } else return 200;
-        } catch (Throwable e){
-            return 200;
-        }
+        return ModConfig.getEnergyGeneratedByFaradayGenerator();
     }
     
     @Override

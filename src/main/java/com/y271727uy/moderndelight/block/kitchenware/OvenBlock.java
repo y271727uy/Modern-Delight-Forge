@@ -33,6 +33,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nullable;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
 
 public class OvenBlock extends Block implements EntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -97,7 +98,7 @@ public class OvenBlock extends Block implements EntityBlock {
         if (!world.isClientSide){
             BlockEntity be = world.getBlockEntity(pos);
             if (be instanceof OvenBlockEntity ovenBE) {
-                if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
+                if (CrowbarItem.isPlayerHoldingCrowbar(player)){
                     ovenBE.use(state, world);
                     return InteractionResult.SUCCESS;
                 } else if (player instanceof ServerPlayer serverPlayer) {

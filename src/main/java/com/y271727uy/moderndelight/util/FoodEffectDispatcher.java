@@ -153,11 +153,7 @@ public final class FoodEffectDispatcher {
     }
 
     public static int getHeartyMealThreshold() {
-        try {
-            return ModConfig.getHeartyMealThreshold();
-        } catch (Throwable ignored) {
-            return 10;
-        }
+        return ModConfig.getHeartyMealThreshold();
     }
 
     /** @return amplifier + 1, or 0 when the effect isn't active */

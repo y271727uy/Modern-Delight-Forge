@@ -14,6 +14,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class ChargingPostScreenHandler extends AbstractContainerMenu {
     private final Container inventory;
@@ -26,7 +27,7 @@ public class ChargingPostScreenHandler extends AbstractContainerMenu {
     }
     
     public ChargingPostScreenHandler(int syncId, Inventory playerInventory,
-                                     net.minecraft.world.level.block.entity.BlockEntity blockEntity, ContainerData arrayPropertyDelegate){
+                                     BlockEntity blockEntity, ContainerData arrayPropertyDelegate){
         super(ModScreenHandlers.CHARGING_POST_SCREEN_HANDLER.get(), syncId);
         checkContainerSize(((Container) blockEntity), 3);
         this.inventory = ((Container) blockEntity);

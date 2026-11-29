@@ -29,6 +29,9 @@ import net.minecraft.world.level.GameRules;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.TooltipFlag;
 
 public class GlassCupBlock extends Block {
     public static final IntegerProperty CUPS = IntegerProperty.create("cups", 1, 4);
@@ -58,7 +61,7 @@ public class GlassCupBlock extends Block {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> tooltip, net.minecraft.world.item.TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable(TextUtil.CAN_PLACE).withStyle(ChatFormatting.GRAY));
         super.appendHoverText(stack, level, tooltip, flag);
     }
@@ -81,7 +84,7 @@ public class GlassCupBlock extends Block {
     @Override
     public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
         if (!level.isClientSide && level.random.nextFloat() < fallDistance - 0.5f && entity instanceof LivingEntity && (entity instanceof Player || level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) && entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight() > 0.512f) {
-            level.playSound(null, pos, net.minecraft.sounds.SoundEvents.GLASS_BREAK, net.minecraft.sounds.SoundSource.BLOCKS, 1.4f, 1.6f + level.random.nextFloat() * 0.2f);
+            level.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.4f, 1.6f + level.random.nextFloat() * 0.2f);
             level.destroyBlock(pos, true);
         }
         super.fallOn(level, state, pos, entity, fallDistance);

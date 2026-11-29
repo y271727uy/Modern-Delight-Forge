@@ -1,16 +1,17 @@
 package com.y271727uy.moderndelight.networking.packet;
 
 import com.y271727uy.moderndelight.networking.NetworkHandler;
-import net.minecraft.network.FriendlyByteBuf;
+import com.y271727uy.moderndelight.util.block_util.ExperienceHolder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ExperienceOrb;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
+/** Collects the experience stored in an oven, freezer or advance furnace. */
 public class SpawnXPC2SPacket {
     private final BlockPos pos;
 
@@ -26,55 +27,16 @@ public class SpawnXPC2SPacket {
         return new SpawnXPC2SPacket(buf.readBlockPos());
     }
 
-    public static void handle(SpawnXPC2SPacket msg, Supplier<NetworkEvent.Context> ctxSupplier) {
-        NetworkEvent.Context ctx = ctxSupplier.get();
-        ctx.enqueueWork(() -> {
-            ServerPlayer player = ctx.getSender();
-            if (player == null) {
-                return;
+    public static void handle(SpawnXPC2SPacket msg, Supplier<NetworkEvent.Context> ctx) {
+        ServerPlayer player = ctx.get().getSender();
+        if (player != null && player.level() instanceof ServerLevel level && C2SPacketUtil.canInteract(player, msg.pos)
+                && level.getBlockEntity(msg.pos) instanceof ExperienceHolder holder) {
+            int experience = holder.takeExperience();
+            if (experience > 0) {
+                level.addFreshEntity(new ExperienceOrb(level, msg.pos.getX(), msg.pos.getY() + 1, msg.pos.getZ(), experience));
             }
-            if (!(player.level() instanceof ServerLevel world)) {
-                return;
-            }
-            BlockEntity blockEntity = world.getBlockEntity(msg.pos);
-            if (blockEntity == null) {
-                return;
-            }
-            String simpleName = blockEntity.getClass().getSimpleName();
-            if (simpleName.equals("AdvanceFurnaceBlockEntity") || simpleName.equals("OvenBlockEntity") || simpleName.equals("FreezerBlockEntity")) {
-                int experience = takeExperience(blockEntity);
-                if (experience != 0) {
-                    ExperienceOrb xp = new ExperienceOrb(world, msg.pos.getX(), msg.pos.getY() + 1, msg.pos.getZ(), experience);
-                    world.addFreshEntity(xp);
-                }
-            }
-        });
-        ctx.setPacketHandled(true);
-    }
-
-    private static int takeExperience(Object blockEntity) {
-        try {
-            Object value = blockEntity.getClass().getMethod("takeExperience").invoke(blockEntity);
-            return value instanceof Integer integer ? integer : 0;
-        } catch (ReflectiveOperationException ignored) {
         }
-        try {
-            Object value = blockEntity.getClass().getMethod("getExperience").invoke(blockEntity);
-            int experience = value instanceof Integer integer ? integer : 0;
-            if (experience != 0) {
-                setExperience(blockEntity, 0);
-            }
-            return experience;
-        } catch (ReflectiveOperationException ignored) {
-            return 0;
-        }
-    }
-
-    private static void setExperience(Object blockEntity, int experience) {
-        try {
-            blockEntity.getClass().getMethod("setExperience", int.class).invoke(blockEntity, experience);
-        } catch (ReflectiveOperationException ignored) {
-        }
+        ctx.get().setPacketHandled(true);
     }
 
     public static void send(BlockPos pos) {

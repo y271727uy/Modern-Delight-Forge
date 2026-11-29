@@ -30,8 +30,10 @@ import net.minecraftforge.energy.IEnergyStorage;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import com.y271727uy.moderndelight.util.block_util.ItemSyncable;
+import net.minecraft.world.Container;
 
-public class ChargingPostBlockEntity extends BlockEntity implements net.minecraft.world.Container, MenuProvider {
+public class ChargingPostBlockEntity extends BlockEntity implements Container, MenuProvider, ItemSyncable {
     public ChargingPostBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CHARGING_POST_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
@@ -59,22 +61,14 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
 
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(3, ItemStack.EMPTY);
     public final ModEnergyStorage energyStorage = new ModEnergyStorage(10000, 1000, 1000, this::setChanged);
-    private final LazyOptional<IEnergyStorage> energyHandler = LazyOptional.of(() -> energyStorage);
+    private LazyOptional<IEnergyStorage> energyHandler = LazyOptional.of(() -> energyStorage);
     private final ContainerData propertyDelegate;
     private int isWorking = 0;
     private int ticker = 0;
     private boolean dir = false;
 
     public float getEfficiency() {
-        try {
-            float efficiency = (float) ModConfig.getChargingPostEfficiency();
-            if (efficiency > 0 && efficiency < 1) {
-                return efficiency;
-            }
-            return 0.9f;
-        } catch (Throwable ignored) {
-            return 0.9f;
-        }
+        return (float) ModConfig.getChargingPostEfficiency();
     }
 
     @Override
@@ -115,7 +109,7 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
 
     @Override
     public boolean stillValid(Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     @Override
@@ -197,6 +191,7 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
         return this.getItem(2);
     }
 
+    @Override
     public NonNullList<ItemStack> getItems() {
         return inventory;
     }
@@ -319,5 +314,17 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
             return true;
         }
         return false;
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        energyHandler.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        energyHandler = LazyOptional.of(() -> energyStorage);
     }
 }

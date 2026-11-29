@@ -17,6 +17,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class ACDCConverterScreenHandler extends AbstractContainerMenu {
     private final Container inventory;
@@ -29,7 +30,7 @@ public class ACDCConverterScreenHandler extends AbstractContainerMenu {
     }
     
     public ACDCConverterScreenHandler(int syncId, Inventory playerInventory,
-                                      net.minecraft.world.level.block.entity.BlockEntity blockEntity, ContainerData arrayPropertyDelegate){
+                                      BlockEntity blockEntity, ContainerData arrayPropertyDelegate){
         super(ModScreenHandlers.ACDC_CONVERTER_SCREEN_HANDLER.get(), syncId);
         checkContainerSize(((Container) blockEntity), 1);
         this.inventory = ((Container) blockEntity);

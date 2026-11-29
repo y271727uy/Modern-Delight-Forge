@@ -2,6 +2,9 @@ package com.y271727uy.moderndelight.util;
 
 import com.y271727uy.moderndelight.util.fluid.FluidVariant;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.material.Fluids;
 
 /**
  * Originally by Flandre923
@@ -31,13 +34,13 @@ public class FluidStack {
         return getVariant();
     }
 
-    public static net.minecraft.world.level.material.Fluid getFluidFromString(String fluidString) {
-        net.minecraft.resources.ResourceLocation id = net.minecraft.resources.ResourceLocation.tryParse(fluidString);
+    public static Fluid getFluidFromString(String fluidString) {
+        ResourceLocation id = ResourceLocation.tryParse(fluidString);
         if (id == null) {
-            return net.minecraft.world.level.material.Fluids.EMPTY;
+            return Fluids.EMPTY;
         }
-        return net.minecraft.core.registries.BuiltInRegistries.FLUID.getOptional(id)
-                .orElse(net.minecraft.world.level.material.Fluids.EMPTY);
+        return BuiltInRegistries.FLUID.getOptional(id)
+                .orElse(Fluids.EMPTY);
     }
 
     public void setFluidVariant(net.minecraftforge.fluids.FluidStack stack) {

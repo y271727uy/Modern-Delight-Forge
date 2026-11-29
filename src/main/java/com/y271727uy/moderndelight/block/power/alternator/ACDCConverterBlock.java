@@ -35,6 +35,11 @@ import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
+import net.minecraft.world.Containers;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class ACDCConverterBlock extends BaseEntityBlock {
     public ACDCConverterBlock() {
@@ -79,7 +84,7 @@ public class ACDCConverterBlock extends BaseEntityBlock {
     @Override
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!world.isClientSide){
-            if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)) {
+            if (CrowbarItem.isPlayerHoldingCrowbar(player)) {
                 Direction dir = state.getValue(FACING);
                 switch (dir){
                     case EAST -> world.setBlock(pos, state.setValue(FACING, Direction.SOUTH), 3);
@@ -126,16 +131,16 @@ public class ACDCConverterBlock extends BaseEntityBlock {
     
     @Nullable
     @Override
-    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ACDCConverterBlockEntity(pos, state);
     }
     
     @Override
     public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
         if (state.getBlock() != newState.getBlock()){
-            net.minecraft.world.level.block.entity.BlockEntity blockEntity = world.getBlockEntity(pos);
+            BlockEntity blockEntity = world.getBlockEntity(pos);
             if (blockEntity instanceof ACDCConverterBlockEntity){
-                net.minecraft.world.Containers.dropContents(world, pos, (ACDCConverterBlockEntity)blockEntity);
+                Containers.dropContents(world, pos, (ACDCConverterBlockEntity)blockEntity);
                 world.updateNeighbourForOutputSignal(pos, this);
             }
         }
@@ -144,7 +149,7 @@ public class ACDCConverterBlock extends BaseEntityBlock {
     
     @Nullable
     @Override
-    public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level world, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.AC_DC_CONVERTER_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, blockEntity, state1));
     }

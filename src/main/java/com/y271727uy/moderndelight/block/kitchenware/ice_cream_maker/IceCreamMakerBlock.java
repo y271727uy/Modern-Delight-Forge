@@ -31,6 +31,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.network.NetworkHooks;
 import javax.annotation.Nullable;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
 
 public class IceCreamMakerBlock extends BaseEntityBlock {
     public IceCreamMakerBlock() {
@@ -95,7 +96,7 @@ public class IceCreamMakerBlock extends BaseEntityBlock {
                 }
             } else if (hit.getDirection().equals(state.getValue(FACING))) {
                 entity.tryStart(state, world, player);
-            } else if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
+            } else if (CrowbarItem.isPlayerHoldingCrowbar(player)){
                 Direction dir = state.getValue(FACING);
                 switch (dir){
                     case EAST -> world.setBlock(pos,state.setValue(FACING,Direction.SOUTH), 3);

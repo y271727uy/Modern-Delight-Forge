@@ -43,6 +43,11 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
 
 import java.util.Optional;
+import com.y271727uy.moderndelight.advancement.ModCriteria;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.ContainerHelper;
 
 public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEntity, WorldlyContainer, ACConsumer {
     public JuiceExtractorBlockEntity(BlockPos pos, BlockState state) {
@@ -108,7 +113,7 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
     @Override
     protected void saveAdditional(@Nonnull CompoundTag nbt) {
         super.saveAdditional(nbt);
-        net.minecraft.world.ContainerHelper.saveAllItems(nbt, inventory);
+        ContainerHelper.saveAllItems(nbt, inventory);
         nbt.putInt("juice_extractor.progress", progress);
         nbt.put("juice_extractor.tempOutput", tempOutput.save(new CompoundTag()));
         nbt.putString("juice_extractor.tempContainer", BuiltInRegistries.ITEM.getKey(tempContainer).toString());
@@ -119,13 +124,13 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
     public void load(@Nonnull CompoundTag nbt) {
         super.load(nbt);
         this.inventory.clear();
-        net.minecraft.world.ContainerHelper.loadAllItems(nbt, inventory);
+        ContainerHelper.loadAllItems(nbt, inventory);
         progress = nbt.getInt("juice_extractor.progress");
         if (nbt.contains("juice_extractor.tempOutput")) {
             tempOutput = ItemStack.of(nbt.getCompound("juice_extractor.tempOutput"));
         }
         if (nbt.contains("juice_extractor.tempContainer")) {
-            tempContainer = BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(nbt.getString("juice_extractor.tempContainer")));
+            tempContainer = BuiltInRegistries.ITEM.get(new ResourceLocation(nbt.getString("juice_extractor.tempContainer")));
         }
         hasRecipe = nbt.getBoolean("juice_extractor.hasRecipe");
     }
@@ -162,8 +167,8 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
             if (world.getBlockState(bPos).getValue(JuiceExtractorBlock.IS_FULL)){
                 if (player.getItemInHand(hand).is(tempContainer)){
                     ItemStack out = getItem(OUTPUT).copyWithCount(1);
-                    if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
-                        com.y271727uy.moderndelight.advancement.ModCriteria.JUICE_EXTRACT.trigger(serverPlayer, out);
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        ModCriteria.JUICE_EXTRACT.trigger(serverPlayer, out);
                     }
                     if (player.getItemInHand(hand).getCount() == 1){
                         player.setItemInHand(hand, out);
@@ -349,13 +354,13 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
     @Override
     @Nonnull
     public ItemStack removeItem(int slot, int amount) {
-        return net.minecraft.world.ContainerHelper.removeItem(inventory, slot, amount);
+        return ContainerHelper.removeItem(inventory, slot, amount);
     }
 
     @Override
     @Nonnull
     public ItemStack removeItemNoUpdate(int slot) {
-        return net.minecraft.world.ContainerHelper.takeItem(inventory, slot);
+        return ContainerHelper.takeItem(inventory, slot);
     }
 
     @Override
@@ -366,7 +371,7 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
 
     @Override
     public boolean stillValid(@Nonnull Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     @Override
@@ -399,6 +404,12 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
         super.invalidateCaps();
         for (LazyOptional<? extends IItemHandler> handler : handlers) handler.invalidate();
     }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public int getCachedPower() {
+        return cachedPower;
+    }
 }
-
-

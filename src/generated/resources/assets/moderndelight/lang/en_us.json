@@ -223,6 +223,7 @@
   "block.moderndelight.wooden_basin": "Wooden Basin",
   "block.moderndelight.wooden_plate": "Wooden Plate",
   "config.jade.moderndelight.machine_details": "Machine Details",
+  "config.jade.plugin_moderndelight.machine_details": "Machine Details",
   "config.moderndelight.biogasSystem.title": "Biogas System Config",
   "config.moderndelight.option.acdcConverterMaxWorkSpeed": "AC/DC Converter Max Work Speed",
   "config.moderndelight.option.acdcConverterMaxWorkSpeed.desc": "Modification of the max work speed of AC/DC converter.",

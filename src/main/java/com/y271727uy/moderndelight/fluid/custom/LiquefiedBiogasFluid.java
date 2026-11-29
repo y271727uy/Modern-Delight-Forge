@@ -25,6 +25,9 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraftforge.fluids.FluidType;
 
 public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
     public Fluid getFlowing() {
@@ -36,7 +39,7 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
     }
 
     @Override
-    public net.minecraftforge.fluids.FluidType getFluidType() {
+    public FluidType getFluidType() {
         return ModFluidTypes.LIQUEFIED_BIOGAS_FLUID_TYPE.get();
     }
 
@@ -51,7 +54,7 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
 
     @Override
     protected BlockState createLegacyBlock(FluidState state) {
-        return ModBlocks.LIQUEFIED_BIOGAS_FLUID_BLOCK.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LEVEL, getLegacyLevel(state));
+        return ModBlocks.LIQUEFIED_BIOGAS_FLUID_BLOCK.get().defaultBlockState().setValue(BlockStateProperties.LEVEL, getLegacyLevel(state));
     }
 
     @Override
@@ -88,7 +91,7 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
     @Override
     public void randomTick(Level level, BlockPos pos, FluidState state, RandomSource random) {
         if (!level.isClientSide) {
-            for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
+            for (Direction dir : Direction.values()) {
                 BlockPos offsetPos = pos.relative(dir);
                 if (GasCanisterBlockEntity.isDangerBlock(level.getBlockState(offsetPos).getBlock())) {
                     createExplode(level, offsetPos);

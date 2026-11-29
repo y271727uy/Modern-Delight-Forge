@@ -1,5 +1,9 @@
 package com.y271727uy.moderndelight.block.kitchenware.gas_cooking.deep_frying;
 
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.biogas.GasCanisterBlock;
 import com.y271727uy.moderndelight.block.biogas.GasCanisterBlockEntity;
@@ -17,7 +21,6 @@ import com.y271727uy.moderndelight.util.registry_util.ModDamageTypes;
 import com.y271727uy.moderndelight.util.fluid.FluidConstants;
 import com.y271727uy.moderndelight.util.fluid.FluidVariant;
 import com.y271727uy.moderndelight.util.fluid.SingleVariantStorage;
-import com.y271727uy.moderndelight.util.fluid.Transaction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
@@ -43,11 +46,17 @@ import javax.annotation.Nullable;
 
 import java.util.Objects;
 import java.util.Optional;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInventory, MenuProvider {
     public DeepFryerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.DEEP_FRYER_BLOCK_ENTITY.get(), pos, state);
-        this.propertyDelegate = new net.minecraft.world.inventory.ContainerData() {
+        this.propertyDelegate = new ContainerData() {
             @Override
             public int get(int index) {
                 return switch (index) {
@@ -114,7 +123,7 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
     };
     private int isHeated = 0;
 
-    protected final net.minecraft.world.inventory.ContainerData propertyDelegate;
+    protected final ContainerData propertyDelegate;
     public static final String DEEP_FRYER_NAME = "display_name.moderndelight.deep_fryer_name";
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(4,ItemStack.EMPTY);
     public static final String ADD_OIL = "moderndelight.deep_fryer_message.need_oil";
@@ -135,7 +144,7 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
     }
     
     public boolean isBottleVegetableOil(Item item){
-        for (var registryEntry : net.minecraftforge.registries.ForgeRegistries.ITEMS.tags().getTag(TagKeys.BOTTLE_VEGETABLE_OIL)){
+        for (var registryEntry : ForgeRegistries.ITEMS.tags().getTag(TagKeys.BOTTLE_VEGETABLE_OIL)){
             if (item == registryEntry){
                 return true;
             }
@@ -151,17 +160,17 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
         if (world.isClientSide){
             return;
         }
-        ItemStack mainHandStack = player.getItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND);
-        ItemStack offHandStack = player.getItemInHand(net.minecraft.world.InteractionHand.OFF_HAND);
+        ItemStack mainHandStack = player.getItemInHand(InteractionHand.MAIN_HAND);
+        ItemStack offHandStack = player.getItemInHand(InteractionHand.OFF_HAND);
         if (!state.getValue(DeepFryerBlock.HAS_OIL)){
             if (isBottleVegetableOil(offHandStack.getItem())){
-                splitOilItem(world, player,false, com.y271727uy.moderndelight.util.fluid.FluidConstants.BOTTLE, ModItems.JAR.get());
+                splitOilItem(world, player,false, FluidConstants.BOTTLE, ModItems.JAR.get());
             } else if (isBottleVegetableOil(mainHandStack.getItem())){
-                splitOilItem(world, player,true, com.y271727uy.moderndelight.util.fluid.FluidConstants.BOTTLE, ModItems.JAR.get());
+                splitOilItem(world, player,true, FluidConstants.BOTTLE, ModItems.JAR.get());
             } else if (isBucketVegetableOil(offHandStack.getItem())){
-                splitOilItem(world, player,false, com.y271727uy.moderndelight.util.fluid.FluidConstants.BUCKET, Items.BUCKET);
+                splitOilItem(world, player,false, FluidConstants.BUCKET, Items.BUCKET);
             } else if (isBucketVegetableOil(mainHandStack.getItem())){
-                splitOilItem(world, player,true, com.y271727uy.moderndelight.util.fluid.FluidConstants.BUCKET, Items.BUCKET);
+                splitOilItem(world, player,true, FluidConstants.BUCKET, Items.BUCKET);
             } else {
                 if (getItem(0).isEmpty() && getItem(1).isEmpty() && getItem(2).isEmpty() && getItem(3).isEmpty()){
                     player.sendSystemMessage(Component.translatable(ADD_OIL));
@@ -176,11 +185,11 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
                 }
             }
         } else if (fluidStorage.variant.getFluid() == ModFluid.STILL_VEGETABLE_OIL.get()
-                && fluidStorage.amount + com.y271727uy.moderndelight.util.fluid.FluidConstants.BOTTLE <= fluidStorage.getCapacity()
+                && fluidStorage.amount + FluidConstants.BOTTLE <= fluidStorage.getCapacity()
                 && (isBottleVegetableOil(mainHandStack.getItem()) || isBottleVegetableOil(offHandStack.getItem()))) {
             // Top up an oiled fryer with another bottle.
             splitOilItem(world, player, isBottleVegetableOil(mainHandStack.getItem()),
-                    com.y271727uy.moderndelight.util.fluid.FluidConstants.BOTTLE, ModItems.JAR.get());
+                    FluidConstants.BOTTLE, ModItems.JAR.get());
         } else if (mainHandStack.getItem() == ModItems.HOLDER.get()){
             setItemOnHolder(mainHandStack);
         } else if (offHandStack.getItem() == ModItems.HOLDER.get()){
@@ -245,8 +254,8 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
 
     @Nullable
     @Override
-    public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
-        return new DeepFryerScreenHandler(syncId,(net.minecraft.world.entity.player.Inventory)playerInventory,this,this.propertyDelegate);
+    public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
+        return new DeepFryerScreenHandler(syncId,(Inventory)playerInventory,this,this.propertyDelegate);
     }
     
     private void spawnItemAndTryDamage(Level world, Player player, BlockState state){
@@ -324,10 +333,7 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
         checkHandAndDecrement(isMainHand,player);
         playSound(SoundEvents.BUCKET_EMPTY,1.0f, world.random.nextFloat()+0.3f);
         player.addItem(item.getDefaultInstance());
-        try(Transaction transaction = Transaction.openOuter()){
-            fluidStorage.insert(FluidVariant.of(ModFluid.STILL_VEGETABLE_OIL.get()), amount, transaction);
-            transaction.commit();
-        }
+        fluidStorage.insert(FluidVariant.of(ModFluid.STILL_VEGETABLE_OIL.get()), amount);
     }
     
     int maxProgress = 300;
@@ -428,7 +434,7 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
 
     private boolean hasOil() {
         Fluid fluid = fluidStorage.variant.getFluid();
-        for(var f:net.minecraftforge.registries.ForgeRegistries.FLUIDS.tags().getTag(TagKeys.OIL)){
+        for(var f:ForgeRegistries.FLUIDS.tags().getTag(TagKeys.OIL)){
             if (fluid == f){
                 return true;
             }
@@ -437,7 +443,7 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
     }
 
     private void craft(int slot, Level world) {
-        net.minecraft.world.Container inventory = new net.minecraft.world.SimpleContainer(1);
+        Container inventory = new SimpleContainer(1);
         inventory.setItem(0,this.getItem(slot));
         var match = Objects.requireNonNull(this.level).getRecipeManager()
                 .getRecipeFor(DeepFryingRecipe.Type.INSTANCE, inventory, this.level);
@@ -491,7 +497,7 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
     }
     
     private boolean hasRecipe(int slot) {
-        net.minecraft.world.Container inventory = new net.minecraft.world.SimpleContainer(1);
+        Container inventory = new SimpleContainer(1);
         inventory.setItem(0,this.getItem(slot));
         var match = Objects.requireNonNull(this.level).getRecipeManager()
                 .getRecipeFor(DeepFryingRecipe.Type.INSTANCE, inventory, this.level);
@@ -507,4 +513,38 @@ public class DeepFryerBlockEntity extends BlockEntity implements ImplementedInve
         super.setChanged();
     }
 
+    public boolean isHeated() {
+        return getBlockState().getValue(DeepFryerBlock.RUNNING);
+    }
+
+    public int getActiveCookingSlots() {
+        int activeSlots = 0;
+        if (progress1 > 0) activeSlots++;
+        if (progress2 > 0) activeSlots++;
+        if (progress3 > 0) activeSlots++;
+        if (progress4 > 0) activeSlots++;
+        return activeSlots;
+    }
+
+    private LazyOptional<IFluidHandler> fluidHandler = LazyOptional.of(() -> fluidStorage);
+
+    @Override
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
+        if (capability == ForgeCapabilities.FLUID_HANDLER) {
+            return fluidHandler.cast();
+        }
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        fluidHandler.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        fluidHandler = LazyOptional.of(() -> fluidStorage);
+    }
 }

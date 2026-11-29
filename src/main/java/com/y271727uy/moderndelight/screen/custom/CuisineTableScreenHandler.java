@@ -16,6 +16,9 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import com.y271727uy.moderndelight.networking.packet.UpdateInventoryC2SPacket;
+import com.y271727uy.moderndelight.recipe.custom.CuisineRecipe;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class CuisineTableScreenHandler extends AbstractContainerMenu {
     private final Container inventory;
@@ -26,7 +29,7 @@ public class CuisineTableScreenHandler extends AbstractContainerMenu {
     }
     
     public CuisineTableScreenHandler(int syncId, Inventory playerInventory,
-                                     net.minecraft.world.level.block.entity.BlockEntity blockEntity){
+                                     BlockEntity blockEntity){
         super(ModScreenHandlers.CUISINE_TABLE_SCREEN_HANDLER.get(), syncId);
         checkContainerSize(((Container) blockEntity), 3);
         this.inventory = ((Container) blockEntity);
@@ -52,8 +55,9 @@ public class CuisineTableScreenHandler extends AbstractContainerMenu {
         addPlayerInventory(playerInventory);
     }
     
-    public void populateResult(ItemStack stack){
-        com.y271727uy.moderndelight.networking.packet.UpdateInventoryC2SPacket.send(this.blockEntity.getBlockPos(), stack);
+    /** Lets the server fill the output slot with the selected recipe; {@code null} clears it. */
+    public void populateResult(@javax.annotation.Nullable CuisineRecipe recipe){
+        UpdateInventoryC2SPacket.send(this.blockEntity.getBlockPos(), recipe == null ? null : recipe.getId());
     }
     
     @Override

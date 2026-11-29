@@ -35,14 +35,17 @@ import java.util.List;
 import java.util.Objects;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.Containers;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.MapColor;
 
 public class WoodenPlateBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     public static final VoxelShape SHAPED = Block.box(1, 0, 1, 15, 1, 15);
-    public static final BooleanProperty WATERLOGGED = net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final EnumProperty<ShowAbleItems> SHOWING_ITEM = EnumProperty.create("showing_item", ShowAbleItems.class);
     
     public WoodenPlateBlock() {
-        super(Properties.of().mapColor(net.minecraft.world.level.material.MapColor.WOOD).sound(SoundType.WOOD).noOcclusion());
+        super(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).noOcclusion());
         this.registerDefaultState(this.getStateDefinition().any().setValue(WATERLOGGED, false).setValue(SHOWING_ITEM, ShowAbleItems.EMPTY));
     }
     
@@ -114,7 +117,7 @@ public class WoodenPlateBlock extends BaseEntityBlock implements SimpleWaterlogg
         if (state.getBlock() != newState.getBlock()){
             BlockEntity blockEntity = world.getBlockEntity(pos);
             if (blockEntity instanceof WoodenPlateBlockEntity){
-                net.minecraft.world.Containers.dropContents(world, pos, (WoodenPlateBlockEntity)blockEntity);
+                Containers.dropContents(world, pos, (WoodenPlateBlockEntity)blockEntity);
                 world.updateNeighbourForOutputSignal(pos, this);
             }
         }

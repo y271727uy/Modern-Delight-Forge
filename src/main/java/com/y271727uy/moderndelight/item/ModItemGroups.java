@@ -9,10 +9,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.core.registries.Registries;
 
 public class ModItemGroups {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = 
-            DeferredRegister.create(net.minecraft.core.registries.Registries.CREATIVE_MODE_TAB, ModernDelightMain.MOD_ID);
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ModernDelightMain.MOD_ID);
     
     public static final RegistryObject<CreativeModeTab> ITEM_GROUP = CREATIVE_MODE_TABS.register("bakingdelight_itemgroup",
             () -> CreativeModeTab.builder()

@@ -19,6 +19,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import com.y271727uy.moderndelight.advancement.ModCriteria;
+import com.y271727uy.moderndelight.advancement.util.StoveClickTracker;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.TooltipFlag;
 
 public class GasCookingStoveBlock extends AbstractGasCookingStoveBlock {
     public GasCookingStoveBlock() {
@@ -26,8 +33,8 @@ public class GasCookingStoveBlock extends AbstractGasCookingStoveBlock {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable BlockGetter world, List<Component> tooltip, net.minecraft.world.item.TooltipFlag options) {
-        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+    public void appendHoverText(ItemStack stack, @Nullable BlockGetter world, List<Component> tooltip, TooltipFlag options) {
+        if(Screen.hasShiftDown()){
             tooltip.add(TextUtil.getShiftText(true));
             tooltip.add(Component.literal(" "));
             tooltip.addAll(TextUtil.generateToolTip(Component.translatable(TextUtil.GAS_COOKING_STOVE)));
@@ -40,17 +47,17 @@ public class GasCookingStoveBlock extends AbstractGasCookingStoveBlock {
     @Override
     public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!world.isClientSide){
-            if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer){
-                com.y271727uy.moderndelight.advancement.ModCriteria.FAST_STOVE_CLICK.trigger(serverPlayer,
-                        com.y271727uy.moderndelight.advancement.util.StoveClickTracker.recordClick(serverPlayer.getUUID()));
+            if (player instanceof ServerPlayer serverPlayer){
+                ModCriteria.FAST_STOVE_CLICK.trigger(serverPlayer,
+                        StoveClickTracker.recordClick(serverPlayer.getUUID()));
             }
             if (world.random.nextFloat()>0.5){
                 world.playSound(null, pos.getX() + .5f, pos.getY() + .5f, pos.getZ() + .5f,
-                        ModSounds.BLOCK_GAS_COOKING_STOVE_IGNITE.get(), net.minecraft.sounds.SoundSource.BLOCKS,
+                        ModSounds.BLOCK_GAS_COOKING_STOVE_IGNITE.get(), SoundSource.BLOCKS,
                         2.0f, world.random.nextFloat()+0.5f);
             } else {
                 world.playSound(null, pos.getX() + .5f, pos.getY() + .5f, pos.getZ() + .5f,
-                        net.minecraft.sounds.SoundEvents.FLINTANDSTEEL_USE, net.minecraft.sounds.SoundSource.BLOCKS,
+                        SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS,
                         1.0f, world.random.nextFloat()+0.5f);
                 if (state.getValue(HAS_BRACKET)){
                     world.setBlock(pos, ModBlocks.BURNING_GAS_COOKING_STOVE.get().defaultBlockState().setValue(BurningGasCookingStoveBlock.HAS_BRACKET,true), 3);

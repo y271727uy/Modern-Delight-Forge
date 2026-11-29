@@ -15,6 +15,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class ElectricSteamerScreenHandler extends AbstractContainerMenu {
     private final Container inventory;
@@ -26,7 +27,7 @@ public class ElectricSteamerScreenHandler extends AbstractContainerMenu {
     }
 
     public ElectricSteamerScreenHandler(int syncId, Inventory playerInventory,
-                                        net.minecraft.world.level.block.entity.BlockEntity blockEntity, ContainerData propertyDelegate){
+                                        BlockEntity blockEntity, ContainerData propertyDelegate){
         super(ModScreenHandlers.ELECTRIC_STEAMER_SCREEN_HANDLER.get(),syncId);
         checkContainerSize((Container) blockEntity, 13);
         this.inventory = (Container) blockEntity;

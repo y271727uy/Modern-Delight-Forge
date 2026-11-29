@@ -12,6 +12,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class TeslaCoilScreenHandler extends AbstractContainerMenu {
     private final ContainerData propertyDelegate;
@@ -22,7 +23,7 @@ public class TeslaCoilScreenHandler extends AbstractContainerMenu {
     }
 
     public TeslaCoilScreenHandler(int syncId, Inventory playerInventory,
-                                  net.minecraft.world.level.block.entity.BlockEntity blockEntity, ContainerData arrayPropertyDelegate){
+                                  BlockEntity blockEntity, ContainerData arrayPropertyDelegate){
         super(ModScreenHandlers.TESLA_COIL_SCREEN_HANDLER.get(),syncId);
         this.propertyDelegate = arrayPropertyDelegate;
         this.blockEntity = ((TeslaCoilBlockEntity) blockEntity);

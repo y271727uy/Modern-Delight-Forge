@@ -13,6 +13,7 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraft.world.level.ItemLike;
 
 @Mod.EventBusSubscriber(modid = ModernDelightMain.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ModLootTableModifies {
@@ -105,7 +106,7 @@ public class ModLootTableModifies {
         }
     }
 
-    private static void addPool(LootTable table, float chance, net.minecraft.world.level.ItemLike item, UniformGenerator count) {
+    private static void addPool(LootTable table, float chance, ItemLike item, UniformGenerator count) {
         table.addPool(LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1.0F))
                 .when(LootItemRandomChanceCondition.randomChance(chance))
@@ -114,11 +115,11 @@ public class ModLootTableModifies {
                 .build());
     }
 
-    private static void addChoicePool(LootTable table, float chance, float rolls, net.minecraft.world.level.ItemLike... items) {
+    private static void addChoicePool(LootTable table, float chance, float rolls, ItemLike... items) {
         LootPool.Builder builder = LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(rolls))
                 .when(LootItemRandomChanceCondition.randomChance(chance));
-        for (net.minecraft.world.level.ItemLike item : items) {
+        for (ItemLike item : items) {
             builder.add(LootItem.lootTableItem(item));
         }
         table.addPool(builder.build());

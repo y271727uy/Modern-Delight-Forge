@@ -33,10 +33,12 @@ import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInst
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
+import java.util.stream.IntStream;
+import net.minecraft.world.Container;
 
 public class TrawlerBlockEntity extends BlockEntity implements GeoBlockEntity, MenuProvider, ImplementedInventory, WorldlyContainer {
     public static final int BAIT_SLOT = 0;
-    private static final int[] ALL_SLOTS = java.util.stream.IntStream.range(0, 19).toArray();
+    private static final int[] ALL_SLOTS = IntStream.range(0, 19).toArray();
     private static final RawAnimation STATIC = RawAnimation.begin().thenLoop("static");
     private static final RawAnimation IDLE_UP = RawAnimation.begin().thenLoop("idle_up");
     private static final RawAnimation IDLE_DOWN = RawAnimation.begin().thenLoop("idle_down");
@@ -124,7 +126,7 @@ public class TrawlerBlockEntity extends BlockEntity implements GeoBlockEntity, M
 
     @Override
     public boolean stillValid(Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     @Override

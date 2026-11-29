@@ -1,16 +1,20 @@
 package com.y271727uy.moderndelight.networking.packet;
 
 import com.y271727uy.moderndelight.networking.NetworkHandler;
-import net.minecraft.client.Minecraft;
-import net.minecraft.network.FriendlyByteBuf;
+import com.y271727uy.moderndelight.networking.client.ClientPacketHandler;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.PacketDistributor;
 
+import java.util.List;
 import java.util.function.Supplier;
 
+/** Mirrors a block entity's item list to the players tracking its chunk. */
 public class ItemStackSyncS2CPacket {
     private final ItemStack[] list;
     private final BlockPos pos;
@@ -21,7 +25,7 @@ public class ItemStackSyncS2CPacket {
     }
 
     public static void encode(ItemStackSyncS2CPacket msg, FriendlyByteBuf buf) {
-        buf.writeInt(msg.list.length);
+        buf.writeVarInt(msg.list.length);
         for (ItemStack itemStack : msg.list) {
             buf.writeItem(itemStack);
         }
@@ -29,37 +33,22 @@ public class ItemStackSyncS2CPacket {
     }
 
     public static ItemStackSyncS2CPacket decode(FriendlyByteBuf buf) {
-        int size = buf.readInt();
-        ItemStack[] list = new ItemStack[size];
-        for (int i = 0; i < size; i++) {
+        ItemStack[] list = new ItemStack[buf.readVarInt()];
+        for (int i = 0; i < list.length; i++) {
             list[i] = buf.readItem();
         }
         return new ItemStackSyncS2CPacket(list, buf.readBlockPos());
     }
 
-    public static void handle(ItemStackSyncS2CPacket msg, Supplier<NetworkEvent.Context> ctxSupplier) {
-        NetworkEvent.Context ctx = ctxSupplier.get();
-        ctx.enqueueWork(() -> {
-            if (Minecraft.getInstance().level != null) {
-                Object blockEntity = Minecraft.getInstance().level.getBlockEntity(msg.pos);
-                if (blockEntity != null) {
-                    try {
-                        Object items = blockEntity.getClass().getMethod("getItems").invoke(blockEntity);
-                        if (items instanceof java.util.List list) {
-                            for (int i = 0; i < msg.list.length && i < list.size(); i++) {
-                                list.set(i, msg.list[i]);
-                            }
-                        }
-                    } catch (ReflectiveOperationException ignored) {
-                    }
-                }
-            }
-        });
-        ctx.setPacketHandled(true);
+    public static void handle(ItemStackSyncS2CPacket msg, Supplier<NetworkEvent.Context> ctx) {
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.syncItems(msg.pos, msg.list));
+        ctx.get().setPacketHandled(true);
     }
-    public static void send(BlockPos pos, java.util.List<ItemStack> list, Level world) {
-        if (!world.isClientSide) {
-            NetworkHandler.CHANNEL.send(PacketDistributor.ALL.noArg(), new ItemStackSyncS2CPacket(list.toArray(ItemStack[]::new), pos));
+
+    public static void send(BlockPos pos, List<ItemStack> list, Level level) {
+        if (!level.isClientSide) {
+            NetworkHandler.CHANNEL.send(PacketDistributor.TRACKING_CHUNK.with(() -> level.getChunkAt(pos)),
+                    new ItemStackSyncS2CPacket(list.toArray(ItemStack[]::new), pos));
         }
     }
 }

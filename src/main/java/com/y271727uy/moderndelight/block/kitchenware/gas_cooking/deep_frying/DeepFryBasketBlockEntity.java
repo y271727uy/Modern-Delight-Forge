@@ -17,6 +17,8 @@ import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.item.ItemEntity;
 
 public class DeepFryBasketBlockEntity extends BlockEntity implements ImplementedInventory {
     public DeepFryBasketBlockEntity(BlockPos pos, BlockState state) {
@@ -29,10 +31,10 @@ public class DeepFryBasketBlockEntity extends BlockEntity implements Implemented
         if (itemStack.isEmpty()){
             for(int i = 0; i < getItems().size(); i ++){
                 if (!getItem(i).isEmpty()){
-                    net.minecraft.world.entity.item.ItemEntity itemEntity = new net.minecraft.world.entity.item.ItemEntity(world, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, getItem(i).copy());
+                    ItemEntity itemEntity = new ItemEntity(world, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, getItem(i).copy());
                     world.addFreshEntity(itemEntity);
                     setItem(i,ItemStack.EMPTY);
-                    world.playSound(null,worldPosition, SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.BLOCKS,1.0f,world.random.nextFloat()+0.8f);
+                    world.playSound(null,worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS,1.0f,world.random.nextFloat()+0.8f);
                     setChanged();
                     break;
                 }
@@ -49,7 +51,7 @@ public class DeepFryBasketBlockEntity extends BlockEntity implements Implemented
                 if (getItem(i).isEmpty()){
                     setItem(i,itemStack.copy());
                     player.setItemInHand(hand,ItemStack.EMPTY);
-                    world.playSound(null,worldPosition, SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.BLOCKS,1.0f,world.random.nextFloat()+1.2f);
+                    world.playSound(null,worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS,1.0f,world.random.nextFloat()+1.2f);
                     setChanged();
                     break;
                 }

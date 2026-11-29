@@ -39,6 +39,7 @@ import net.minecraft.client.gui.screens.Screen;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
 
 public class JuiceExtractorBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -156,7 +157,7 @@ public class JuiceExtractorBlock extends BaseEntityBlock {
         if (world.isClientSide){
             return InteractionResult.SUCCESS;
         }
-        if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
+        if (CrowbarItem.isPlayerHoldingCrowbar(player)){
             Direction dir = state.getValue(FACING);
             switch (dir){
                 case EAST -> world.setBlock(pos, state.setValue(FACING, Direction.SOUTH), 3);

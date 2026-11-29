@@ -40,6 +40,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
 
 public class ElectricWhiskItem extends Item implements GeoItem {
     private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
@@ -101,7 +105,7 @@ public class ElectricWhiskItem extends Item implements GeoItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, net.minecraft.world.item.TooltipFlag context) {
+    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag context) {
         tooltip.add(Component.translatable(BatteryBlockItem.TOOLTIP_TEXT).withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.literal(getStoredEnergy(stack) + "/" + MAX_ENERGY + " FE").withStyle(ChatFormatting.GRAY));
         if (Screen.hasShiftDown()) {
@@ -131,7 +135,7 @@ public class ElectricWhiskItem extends Item implements GeoItem {
         Vec3 eyePosition = player.getEyePosition();
         Vec3 lookDirection = player.getLookAngle().normalize();
         Vec3 endVec = eyePosition.add(lookDirection.scale(5.0));
-        if (level.clip(new net.minecraft.world.level.ClipContext(eyePosition, endVec, net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, player)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+        if (level.clip(new ClipContext(eyePosition, endVec, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS) {
             return;
         }
 
@@ -156,7 +160,7 @@ public class ElectricWhiskItem extends Item implements GeoItem {
             return;
         }
         BlockPos blockPos = itemEntity.blockPosition();
-        net.minecraft.world.SimpleContainer inventory = new net.minecraft.world.SimpleContainer(1);
+        SimpleContainer inventory = new SimpleContainer(1);
         inventory.setItem(0, oldStack);
         Optional<WhiskingRecipe> match = level.getRecipeManager().getRecipeFor(WhiskingRecipe.Type.INSTANCE, inventory, level);
         if (match.isPresent()){

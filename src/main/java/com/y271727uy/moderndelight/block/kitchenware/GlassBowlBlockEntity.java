@@ -46,6 +46,9 @@ import java.util.Objects;
 import java.util.Optional;
 
 import static com.y271727uy.moderndelight.block.kitchenware.GlassBowlBlock.*;
+import com.y271727uy.moderndelight.advancement.ModCriteria;
+import net.minecraft.core.Holder;
+import net.minecraft.server.level.ServerPlayer;
 
 public class GlassBowlBlockEntity extends BlockEntity implements ImplementedInventory {
     public static final String WHISK_FAIL = "moderndelight.glass_bowl_message.whisk_fail";
@@ -159,8 +162,8 @@ public class GlassBowlBlockEntity extends BlockEntity implements ImplementedInve
                                             packagedItem.getPackageItem().getDefaultInstance());
                                 }
                                 craft(world);
-                                if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
-                                    com.y271727uy.moderndelight.advancement.ModCriteria.WHISK.trigger(serverPlayer, outputStack);
+                                if (player instanceof ServerPlayer serverPlayer) {
+                                    ModCriteria.WHISK.trigger(serverPlayer, outputStack);
                                 }
                                 player.getItemInHand(InteractionHand.MAIN_HAND).hurtAndBreak(1, (LivingEntity) player, p -> p.broadcastBreakEvent(InteractionHand.MAIN_HAND));
                                 setItem(0, ItemStack.EMPTY);
@@ -210,7 +213,7 @@ public class GlassBowlBlockEntity extends BlockEntity implements ImplementedInve
             }
         }
         ArrayList<Item> list = Lists.newArrayList();
-        for (net.minecraft.core.Holder<Item> registryEntry : BuiltInRegistries.ITEM.getTagOrEmpty(TagKeys.WHISKS)) {
+        for (Holder<Item> registryEntry : BuiltInRegistries.ITEM.getTagOrEmpty(TagKeys.WHISKS)) {
             list.add(registryEntry.value());
         }
         return list.contains(stack.getItem());
@@ -248,10 +251,8 @@ public class GlassBowlBlockEntity extends BlockEntity implements ImplementedInve
         ContainerHelper.loadAllItems(nbt, GLASS_BOWL_INV);
         String s = nbt.getString("glass_bowl_output_item");
         int c = nbt.getInt("glass_bowl_output_count");
-        try {
-            Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(s));
-            outputStack = new ItemStack(item,c);
-        } catch (Exception ignored){}
+        ResourceLocation id = ResourceLocation.tryParse(s);
+        outputStack = id == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(id), c);
     }
     public void playSound(SoundEvent sound, float volume, float pitch) {
         Objects.requireNonNull(level).playSound(null, worldPosition.getX() + .5f, worldPosition.getY() + .5f, worldPosition.getZ() + .5f, sound, SoundSource.BLOCKS, volume, pitch);

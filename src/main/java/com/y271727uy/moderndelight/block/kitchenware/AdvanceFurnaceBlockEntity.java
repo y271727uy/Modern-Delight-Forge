@@ -1,5 +1,6 @@
 package com.y271727uy.moderndelight.block.kitchenware;
 
+import com.y271727uy.moderndelight.block.kitchenware.gas_cooking.gas_cooking_stove.BurningGasCookingStoveBlockEntity;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.block.kitchenware.gas_cooking.gas_cooking_stove.BurningGasCookingStoveBlockEntity;
@@ -24,6 +25,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
+import com.y271727uy.moderndelight.util.block_util.ExperienceHolder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ForgeHooks;
@@ -37,8 +39,9 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.Objects;
 import java.util.Optional;
+import net.minecraft.world.SimpleContainer;
 
-public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvider, WorldlyContainer {
+public class AdvanceFurnaceBlockEntity extends BlockEntity implements ExperienceHolder, MenuProvider, WorldlyContainer {
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(9, ItemStack.EMPTY);
     private static final int INPUT_SLOT_1 = 0;
     private static final int INPUT_SLOT_2 = 1;
@@ -213,7 +216,7 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
 
     private void updateAlwaysBurning(Level world, BlockPos pos) {
         BlockEntity downBe = world.getBlockEntity(pos.below());
-        this.alwaysBurning = downBe != null && downBe.getClass().getSimpleName().equals("BurningGasCookingStoveBlockEntity");
+        this.alwaysBurning = downBe instanceof BurningGasCookingStoveBlockEntity;
     }
 
     private void checkStack(AdvanceFurnaceBlockEntity entity, BlockState state, int inputSlot, int outputSlot) {
@@ -258,12 +261,12 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
     private void craftItem(AdvanceFurnaceBlockEntity entity, int inputSlot, int outputSlot) {
         ItemStack input = entity.getItem(inputSlot);
         Optional<SmeltingRecipe> match = Objects.requireNonNull(entity.level).getRecipeManager()
-                .getRecipeFor(RecipeType.SMELTING, new net.minecraft.world.SimpleContainer(input), entity.level);
+                .getRecipeFor(RecipeType.SMELTING, new SimpleContainer(input), entity.level);
         
         if (match.isPresent()) {
             SmeltingRecipe recipe = match.get();
             experience += (int) (recipe.getExperience() * 10);
-            ItemStack result = recipe.assemble(new net.minecraft.world.SimpleContainer(input), entity.level.registryAccess());
+            ItemStack result = recipe.assemble(new SimpleContainer(input), entity.level.registryAccess());
             ItemStack currentOutput = getItem(outputSlot);
             if (currentOutput.isEmpty()) {
                 setItem(outputSlot, result.copy());
@@ -282,6 +285,7 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
         setChanged();
     }
 
+    @Override
     public int takeExperience() {
         int result = getExperience();
         this.experience = 0;
@@ -319,10 +323,10 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
         ItemStack input = entity.getItem(inputSlot);
         if (input.isEmpty()) return false;
         Optional<SmeltingRecipe> match = Objects.requireNonNull(entity.level).getRecipeManager()
-                .getRecipeFor(RecipeType.SMELTING, new net.minecraft.world.SimpleContainer(input), entity.level);
+                .getRecipeFor(RecipeType.SMELTING, new SimpleContainer(input), entity.level);
         
         if (match.isPresent()) {
-            ItemStack output = match.get().assemble(new net.minecraft.world.SimpleContainer(input), entity.level.registryAccess());
+            ItemStack output = match.get().assemble(new SimpleContainer(input), entity.level.registryAccess());
             return canInsertAmountIntoOutputSlot(output, outputSlot) && canInsertItemIntoOutputSlot(output.getItem(), outputSlot);
         }
         return false;
@@ -433,6 +437,17 @@ public class AdvanceFurnaceBlockEntity extends BlockEntity implements MenuProvid
             handler.invalidate();
         }
     }
+
+    public int getActiveCookingSlots() {
+        int activeSlots = 0;
+        if (progress_1 > 0) activeSlots++;
+        if (progress_2 > 0) activeSlots++;
+        if (progress_3 > 0) activeSlots++;
+        if (progress_4 > 0) activeSlots++;
+        return activeSlots;
+    }
+
+    public int getBurnTime() {
+        return burnTime;
+    }
 }
-
-

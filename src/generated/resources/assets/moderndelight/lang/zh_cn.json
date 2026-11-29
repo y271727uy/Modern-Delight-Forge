@@ -223,6 +223,7 @@
   "block.moderndelight.wooden_basin": "木盆",
   "block.moderndelight.wooden_plate": "木盘",
   "config.jade.moderndelight.machine_details": "机器信息",
+  "config.jade.plugin_moderndelight.machine_details": "机器信息",
   "config.moderndelight.biogasSystem.title": "沼气系统配置",
   "config.moderndelight.option.acdcConverterMaxWorkSpeed": "交流/直流转换器的最大工作速率",
   "config.moderndelight.option.acdcConverterMaxWorkSpeed.desc": "修改交流/直流转换器的最大工作速率。",

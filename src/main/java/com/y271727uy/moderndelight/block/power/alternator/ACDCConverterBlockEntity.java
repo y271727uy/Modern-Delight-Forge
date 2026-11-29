@@ -34,8 +34,9 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.world.Container;
 
-public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvider, net.minecraft.world.Container, ACGenerateAble, ACConsumer {
+public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvider, Container, ACGenerateAble, ACConsumer {
     public ACDCConverterBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.AC_DC_CONVERTER_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
@@ -71,7 +72,7 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
     private int efficiency = 0;
     private final List<ItemStack> inventory = new ArrayList<>(List.of(ItemStack.EMPTY));
     public final ModEnergyStorage energyStorage = new ModEnergyStorage(30000, 10000, 10000, this::setChanged);
-    private final LazyOptional<IEnergyStorage> energyHandler = LazyOptional.of(() -> energyStorage);
+    private LazyOptional<IEnergyStorage> energyHandler = LazyOptional.of(() -> energyStorage);
     private int isACMode = 0;
     private int workSpeed = 0;
     private final ContainerData propertyDelegate;
@@ -89,15 +90,7 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
     }
 
     public int getMaxWorkSpeed() {
-        try {
-            int maxSpeed = ModConfig.getAcDcConverterMaxWorkSpeed();
-            if (maxSpeed >= 1) {
-                return maxSpeed;
-            }
-            return 50;
-        } catch (Throwable ignored) {
-            return 50;
-        }
+        return ModConfig.getAcDcConverterMaxWorkSpeed();
     }
 
     public void addWorkSpeed(int value) {
@@ -337,5 +330,17 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
     public void energize() {
         long generated = (long) ((double) getWorkSpeed() * 10 * (1.0 - (double) getWorkSpeed() / ((double) getMaxWorkSpeed() * 3.0))) * 9L;
         this.energyStorage.receiveEnergy((int) Math.min(Integer.MAX_VALUE, Math.max(0L, generated)), false);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        energyHandler.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        energyHandler = LazyOptional.of(() -> energyStorage);
     }
 }

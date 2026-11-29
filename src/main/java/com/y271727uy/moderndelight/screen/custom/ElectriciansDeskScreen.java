@@ -24,6 +24,7 @@ import java.util.Objects;
 import java.util.Optional;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import com.y271727uy.moderndelight.tag.TagKeys;
 
 @OnlyIn(Dist.CLIENT)
 public class ElectriciansDeskScreen extends AbstractContainerScreen<ElectriciansDeskScreenHandler> {
@@ -103,7 +104,7 @@ public class ElectriciansDeskScreen extends AbstractContainerScreen<Electricians
     }
     private boolean hasPaperAndInk(){
         return menu.blockEntity.getItem(6).is(Items.PAPER) &&
-                menu.blockEntity.getItem(7).is(com.y271727uy.moderndelight.tag.TagKeys.INKS);
+                menu.blockEntity.getItem(7).is(TagKeys.INKS);
     }
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
@@ -115,7 +116,7 @@ public class ElectriciansDeskScreen extends AbstractContainerScreen<Electricians
 
                 int[] array = new int[1];
                 array[0] = 2;
-                UpdateInventoryC2SPacket.send(menu.blockEntity.getBlockPos(),this.outputItem);
+                UpdateInventoryC2SPacket.send(menu.blockEntity.getBlockPos(), null);
                 ChangeBlockEntityDataC2SPacket.send(menu.blockEntity.getBlockPos(),array);
                 Minecraft.getInstance().getSoundManager()
                         .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
