@@ -2,16 +2,16 @@
   "type": "moderndelight:oven_baking",
   "ingredients": [
     {
-      "tag": "forge:dough"
+      "tag": "c:dough"
     },
     {
-      "tag": "forge:dough"
+      "tag": "c:dough"
     },
     {
-      "tag": "forge:dough"
+      "tag": "c:dough"
     },
     {
-      "tag": "forge:dough"
+      "tag": "c:dough"
     }
   ],
   "output": {

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:bamboo_planks",
+    "P": "minecraft:bamboo_slab"
+  },
+  "pattern": [
+    "P P",
+    "BPB"
+  ],
+  "result": {
+    "id": "moderndelight:bamboo_grate"
+  },
+  "show_notification": true
+}

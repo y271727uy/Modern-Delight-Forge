@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:dough",
+    "#c:dough",
+    "#c:dough",
+    "minecraft:milk_bucket"
+  ],
+  "result": {
+    "id": "moderndelight:empty_cake",
+    "count": 4
+  }
+}

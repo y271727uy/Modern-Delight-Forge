@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:iron_hoe",
+    "I": "minecraft:stick",
+    "N": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " NB",
+    " IN",
+    "I  "
+  ],
+  "result": {
+    "id": "moderndelight:crowbar"
+  },
+  "show_notification": true
+}

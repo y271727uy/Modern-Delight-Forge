@@ -32,7 +32,7 @@ import java.util.List;
 import java.util.Optional;
 
 @SuppressWarnings("deprecation")
-public abstract class AbstractPizzaBlock extends BaseEntityBlock {
+public abstract class AbstractPizzaBlock extends BaseEntityBlock implements com.y271727uy.moderndelight.util.block_util.BlockTooltipProvider {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
         return com.mojang.serialization.MapCodec.unit(this);
     }

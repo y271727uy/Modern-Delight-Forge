@@ -2,8 +2,8 @@
   "type": "minecraft:blasting",
   "cookingtime": 400,
   "experience": 0.5,
-  "ingredient": {
-    "tag": "forge:carbonate_rocks"
-  },
-  "result": "moderndelight:quicklime"
+  "ingredient": "#c:carbonate_rocks",
+  "result": {
+    "id": "moderndelight:quicklime"
+  }
 }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:polished_granite_slab",
+    "C": "minecraft:barrel",
+    "D": "minecraft:polished_deepslate_slab",
+    "Q": "minecraft:quartz_block"
+  },
+  "pattern": [
+    "AAA",
+    "QCQ",
+    "DDD"
+  ],
+  "result": {
+    "id": "moderndelight:granite_cabinet"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:bread",
+    "farmersdelight:beef_patty",
+    "#c:crops/cabbage",
+    "#c:vegetables/tomato",
+    "#c:vegetables/onion",
+    "moderndelight:cheese"
+  ],
+  "result": {
+    "id": "moderndelight:cheese_burger"
+  }
+}

@@ -1,7 +1,7 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "farmersdelight"
     }
   ],
@@ -9,21 +9,13 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "moderndelight:black_pepper_corn"
-    },
-    {
-      "tag": "forge:crops/cabbage"
-    },
-    {
-      "item": "moderndelight:prawn"
-    },
-    {
-      "item": "moderndelight:mixed_dough"
-    }
+    "moderndelight:black_pepper_corn",
+    "#c:crops/cabbage",
+    "moderndelight:prawn",
+    "moderndelight:mixed_dough"
   ],
   "recipe_book_tab": "misc",
   "result": {
-    "item": "moderndelight:braised_shrimp_ball"
+    "id": "moderndelight:braised_shrimp_ball"
   }
 }

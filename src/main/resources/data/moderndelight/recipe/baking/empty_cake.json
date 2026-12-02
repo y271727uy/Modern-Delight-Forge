@@ -1,0 +1,21 @@
+{
+  "type": "moderndelight:oven_baking",
+  "ingredients": [
+    {
+      "tag": "c:dough"
+    },
+    {
+      "tag": "c:dough"
+    },
+    {
+      "tag": "c:dough"
+    },
+    {
+      "tag": "c:milk"
+    }
+  ],
+  "output": {
+    "item": "moderndelight:empty_cake",
+    "count": 4
+  }
+}

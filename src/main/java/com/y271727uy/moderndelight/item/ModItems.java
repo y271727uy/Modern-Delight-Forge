@@ -4,6 +4,7 @@ package com.y271727uy.moderndelight.item;
 import net.minecraft.core.registries.Registries;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
+import com.y271727uy.moderndelight.effects.ModEffectsAndPotions;
 import com.y271727uy.moderndelight.fluid.ModFluid;
 import com.y271727uy.moderndelight.item.food.*;
 import com.y271727uy.moderndelight.item.food.instant_noodles.CookedPortablePotItem;
@@ -85,12 +86,6 @@ public class ModItems {
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.2F)
                     
                     .build())));
-    public static final DeferredHolder<Item, Item> GRILLED_STARCH_SAUSAGE = registerItem("grilled_starch_sausage", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8F).build())));
-    public static final DeferredHolder<Item, Item> GRILLED_SAUSAGE = registerItem("grilled_sausage", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .food(new FoodProperties.Builder().nutrition(6).saturationModifier(1.0F).build())));
-    public static final DeferredHolder<Item, Item> LITTLE_OCTOPUS_SAUSAGE = registerItem("little_octopus_sausage", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.5F).build())));
     public static final DeferredHolder<Item, Item> GOLDEN_APPLE_CREAM = registerItem("golden_apple_cream", () -> new CreamItem(CreamFlavor.GOLDEN_APPLE,com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F)
                     
@@ -125,23 +120,20 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> PUMPKIN_MOUSSE = registerItem("pumpkin_mousse", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.7F).build())));
     public static final DeferredHolder<Item, Item> ROASTED_GLOW_SQUID = registerItem("roasted_glow_squid", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F)
+            .food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.6F)
                     
                     .build())));
     public static final DeferredHolder<Item, Item> ROASTED_SQUID = registerItem("roasted_squid", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F).build())));
+            .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).build())));
     public static final DeferredHolder<Item, Item> SAUCE_MASHED_POTATO = registerItem("sauce_mashed_potato", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F).build())
             .craftRemainder(Items.BOWL)
             .stacksTo(16)));
     public static final DeferredHolder<Item, Item> SQUID = registerItem("squid", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.2F).build())));
-    public static final DeferredHolder<Item, Item> STARCH_SAUSAGE = registerItem("starch_sausage", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).build())));
     public static final DeferredHolder<Item, Item> SAUSAGE = registerItem("sausage", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).build())));
-    public static final DeferredHolder<Item, Item> BLACK_TRUFFLE = registerItem("black_truffle", () -> new SeasoningItem(com.y271727uy.moderndelight.util.RegistryIds.itemProps(),
-            new MobEffectInstance(MobEffects.ABSORPTION,15 * 20,0)){
+    public static final DeferredHolder<Item, Item> BLACK_TRUFFLE = registerItem("black_truffle", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()){
         public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context){
             if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
                 tooltip.accept(TextUtil.getShiftText(true));
@@ -152,8 +144,7 @@ public class ModItems {
             }
         }
     });
-    public static final DeferredHolder<Item, Item> WHITE_TRUFFLE = registerItem("white_truffle", () -> new SeasoningItem(com.y271727uy.moderndelight.util.RegistryIds.itemProps(),
-            new MobEffectInstance(MobEffects.ABSORPTION,8 * 20,1)){
+    public static final DeferredHolder<Item, Item> WHITE_TRUFFLE = registerItem("white_truffle", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()){
         public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context){
             if(net.minecraft.client.Minecraft.getInstance().hasShiftDown()){
                 tooltip.accept(TextUtil.getShiftText(true));
@@ -199,23 +190,23 @@ public class ModItems {
             () -> new KnifeItem(ModToolMaterials.AMETHYST,0.5f, -2.0f, com.y271727uy.moderndelight.util.RegistryIds.itemProps()));
     public static final DeferredHolder<Item, Item> BLACK_PEPPER_CORN = registerItem("black_pepper_corn", () -> new BlockItem(ModBlocks.BLACK_PEPPER_CROP.get(),
             com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(1).saturationModifier(1).build())));
-    public static final DeferredHolder<Item, Item> BLACK_PEPPER_DUST = registerItem("black_pepper_dust", () -> new SeasoningItem(
-            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(1).saturationModifier(1).build()),
-            new MobEffectInstance(MobEffects.FIRE_RESISTANCE,10 * 20,0)));
+    public static final DeferredHolder<Item, Item> BLACK_PEPPER_DUST = registerItem("black_pepper_dust", () -> new Item(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(1).saturationModifier(1F).build())));
     public static final DeferredHolder<Item, Item> CREAM_BUCKET = registerItem("cream_bucket",
             () -> new BucketItem(ModFluid.STILL_CREAM.get(),com.y271727uy.moderndelight.util.RegistryIds.itemProps().craftRemainder(Items.BUCKET).stacksTo(1)));
     public static final DeferredHolder<Item, Item> CHERRY_BOMB = registerItem("cherry_bomb",() -> new CherryBombItem(com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16)));
-    public static final DeferredHolder<Item, Item> APPLE_PUDDING = registerItem("apple_pudding", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4F).build())));
-    public static final DeferredHolder<Item, Item> BRAISED_SHRIMP_BALL = registerItem("braised_shrimp_ball", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8F).build())));
-    public static final DeferredHolder<Item, Item> MATCHA_PUDDING = registerItem("matcha_pudding", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+    public static final DeferredHolder<Item, Item> APPLE_PUDDING = registerItem("apple_pudding", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.5F).build())));
+    public static final DeferredHolder<Item, Item> BRAISED_SHRIMP_BALL = registerItem("braised_shrimp_ball", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),com.y271727uy.moderndelight.util.RegistryIds.itemProps().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
+            .food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8F).build()).stacksTo(16)));
+    public static final DeferredHolder<Item, Item> BRAISED_SHRIMP_BALL_WIP = registerItem("braised_shrimp_ball_wip", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),com.y271727uy.moderndelight.util.RegistryIds.itemProps().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
+            .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).build())));
+    public static final DeferredHolder<Item, Item> MATCHA_PUDDING = registerItem("matcha_pudding", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F)
                     .build())));
     public static final DeferredHolder<Item, Item> SUNFLOWER_SEED = registerItem("sunflower_seed", () -> new SunFlowerSeedItem());
     public static final DeferredHolder<Item, Item> TRUFFLE_EGG_TART = registerItem("truffle_egg_tart", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F).build())));
-    public static final DeferredHolder<Item, Item> ICE_BRICK = registerItem("ice_brick", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()));
     public static final DeferredHolder<Item, Item> PUDDING_WIP_1 = registerItem("pudding_wip_1", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build())));
     public static final DeferredHolder<Item, Item> PUDDING_WIP_2 = registerItem("pudding_wip_2", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
@@ -250,9 +241,11 @@ public class ModItems {
             super.appendHoverText(stack, world, display, tooltip, context);
         }
     });
-    public static final DeferredHolder<Item, Item> OIL_IMPURITY = registerItem("oil_impurity",() -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()));
+    public static final DeferredHolder<Item, Item> BIOMASS = registerItem("biomass", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()));
+    public static final DeferredHolder<Item, Item> JAR = registerItem("jar", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16)));
+    public static final DeferredHolder<Item, Item> SEASONING_BOTTLE = registerItem("seasoning_bottle", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16)));
     public static final DeferredHolder<Item, Item> VEGETABLE_OIL_BOTTLE = registerItem("vegetable_oil_bottle",() -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)));
+            .stacksTo(16).craftRemainder(ModItems.JAR.get())));
     public static final DeferredHolder<Item, Item> VEGETABLE_OIL_BUCKET = registerItem("vegetable_oil_bucket",() -> new BucketItem(ModFluid.STILL_VEGETABLE_OIL.get(),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .stacksTo(1).craftRemainder(Items.BUCKET)));
     public static final DeferredHolder<Item, Item> EMPTY_CAKE = registerItem("empty_cake", () -> new Item(
@@ -303,12 +296,6 @@ public class ModItems {
                     
                     .build())
     ));
-    public static final DeferredHolder<Item, Item> RAW_ONION_RING = registerItem("raw_onion_ring", () -> new Item(
-            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.1f).build())
-    ));
-    public static final DeferredHolder<Item, Item> ONION_RING = registerItem("onion_ring", () -> new Item(
-            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.2f).build())
-    ));
     public static final DeferredHolder<Item, Item> FRIED_COD = registerItem("fried_cod", () -> new Item(
             com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.3f).build())
     ));
@@ -329,9 +316,6 @@ public class ModItems {
     ));
     public static final DeferredHolder<Item, Item> POTATO_CHIP = registerItem("potato_chip", () -> new Item(
             com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).build())
-    ));
-    public static final DeferredHolder<Item, Item> CHEESE_BALL = registerItem("cheese_ball", () -> new Item(
-            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.2f).build())
     ));
     public static final DeferredHolder<Item, Item> FRIED_DOUGH_STICK = registerItem("fried_dough_stick", () -> new Item(
             com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.4f).build())
@@ -367,8 +351,8 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> STEAMED_BUN = registerItem("steamed_bun",() -> new Item(
             com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.1f).build())
     ));
-    public static final DeferredHolder<Item, Item> DEEP_FRIED_BUN = registerItem("deep_fried_bun",() -> new Item(
-            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.2f).build())
+    public static final DeferredHolder<Item, Item> DEEP_FRIED_BUN = registerItem("deep_fried_bun",() -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(12).saturationModifier(0.5F).build())
     ));
     public static final DeferredHolder<Item, Item> EGG_BOWL = registerItem("egg_bowl",() -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),
             com.y271727uy.moderndelight.util.RegistryIds.itemProps().craftRemainder(Items.BOWL).stacksTo(16).food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build())
@@ -395,31 +379,25 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> BUTTERFLY_CRISP = registerItem("butterfly_crisp",() -> new Item(
             com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.1f).build())
     ));
-    public static final DeferredHolder<Item, Item> JAR = registerItem("jar",() -> new Item(
-            com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16))
-    );
-    public static final DeferredHolder<Item, Item> CARAMEL = registerItem("caramel", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "jar"),
-            com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).craftRemainder(ModItems.JAR.get()).food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.2f).build()))
-    );
-    public static final DeferredHolder<Item, Item> CARAMEL_PUDDING = registerItem("caramel_pudding", () -> new BlockItem(ModBlocks.CARAMEL_PUDDING.get(),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+    public static final DeferredHolder<Item, Item> CARAMEL = registerItem("caramel",() -> new SeasoningItem(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).craftRemainder(ModItems.JAR.get()),
+            new MobEffectInstance(MobEffects.SPEED,8 * 20,1)));
+    public static final DeferredHolder<Item, Item> CARAMEL_PUDDING = registerItem("caramel_pudding", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.4F).build())));
     public static final DeferredHolder<Item, Item> CHEESE_BAKED_POTATO = registerItem("cheese_baked_potato", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.4F).build())));
     public static final DeferredHolder<Item, Item> CHEESE_RICE_BALL = registerItem("cheese_rice_ball", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.5F).build())));
-    public static final DeferredHolder<Item, Item> CHOCOLATE_SAUCE = registerItem("chocolate_sauce", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "jar"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .stacksTo(16).craftRemainder(ModItems.JAR.get()).food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.3F).build())));
-    public static final DeferredHolder<Item, Item> SHRIMP_PASTE = registerItem("shrimp_paste", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .stacksTo(16).food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build())));
-    public static final DeferredHolder<Item, Item> MIXED_SHRIMP_PASTE = registerItem("mixed_shrimp_paste", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .craftRemainder(Items.BOWL).stacksTo(16).food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.1F).build())));
+    public static final DeferredHolder<Item, Item> CHOCOLATE_SAUCE = registerItem("chocolate_sauce",() -> new SeasoningItem(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).craftRemainder(ModItems.JAR.get()),
+            new MobEffectInstance(MobEffects.SPEED,30 * 20,0)));
     public static final DeferredHolder<Item, Item> DEEP_FRIED_SHRIMP_CAKE = registerItem("deep_fried_shrimp_cake", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.3F).build())));
     public static final DeferredHolder<Item, Item> SEAWEED_FRIED_SHRIMP_CAKE = registerItem("seaweed_fried_shrimp_cake", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(11).saturationModifier(0.4F).build())));
     public static final DeferredHolder<Item, Item> DONUT = registerItem("donut", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.2F).build())));
-    public static final DeferredHolder<Item, Item> CHERRY_PUDDING = registerItem("cherry_pudding", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+    public static final DeferredHolder<Item, Item> CHERRY_PUDDING = registerItem("cherry_pudding", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),com.y271727uy.moderndelight.util.RegistryIds.itemProps().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
             .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.3F).build())));
     public static final DeferredHolder<Item, Item> ICE_LOLLY = registerItem("ice_lolly", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "stick"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.2F).build())));
@@ -437,10 +415,6 @@ public class ModItems {
             .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.2F).build())));
     public static final DeferredHolder<Item, Item> FRIED_RED_MUSHROOM = registerItem("fried_red_mushroom", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build())));
-    public static final DeferredHolder<Item, Item> CREAM_OF_MUSHROOM_SOUP = registerItem("cream_of_mushroom_soup", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .stacksTo(16).food(new FoodProperties.Builder().nutrition(12).saturationModifier(0.5F).build())));
-    public static final DeferredHolder<Item, Item> FRENCH_ONION_SOUP = registerItem("french_onion_soup", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "bowl"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .stacksTo(16).food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.6F).build())));
     public static final DeferredHolder<Item, Item> CHERRY_ICE_LOLLY = registerItem("cherry_ice_lolly", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "stick"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3F).build())));
     public static final DeferredHolder<Item, Item> MATCHA_ICE_LOLLY = registerItem("matcha_ice_lolly", () -> new PackagedItem(Identifier.fromNamespaceAndPath("minecraft", "stick"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
@@ -484,10 +458,6 @@ public class ModItems {
                     
                     
                     .build())));
-    public static final DeferredHolder<Item, Item> STREAKY_PORK = registerItem("streaky_pork", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F)
-                    .build())));
-
     public static final DeferredHolder<Item, Item> TURNIP = registerItem("turnip",
             () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
                     .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F)
@@ -554,12 +524,6 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> FRIED_COD_NUGGET = registerItem("fried_cod_nugget", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3F)
                     .build())));
-    public static final DeferredHolder<Item, Item> PORK_RIBS = registerItem("pork_ribs", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F)
-                    .build())));
-    public static final DeferredHolder<Item, Item> PORK_HOOF = registerItem("pork_hoof", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.1F)
-                    .build())));
     public static final DeferredHolder<Item, Item> GARLIC = registerItem("garlic", () -> new BlockItem(ModBlocks.GARLIC_CROP.get(),
             com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).build())));
     public static final DeferredHolder<Item, Item> GARLIC_PETAL = registerItem("garlic_petal", () -> new Item(
@@ -581,17 +545,18 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> PORTABLE_POT = registerItem("portable_pot",() -> new PortablePotItem());
     public static final DeferredHolder<Item, Item> COOKED_PORTABLE_POT = registerItem("cooked_portable_pot",() -> new CookedPortablePotItem());
     public static final DeferredHolder<Item, Item> DIRTY_WRAPPING_PAPER = registerItem("dirty_wrapping_paper",() -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()));
-    public static final DeferredHolder<Item, Item> HONEY_CRYSTALLIZATION =  registerItem("honey_crystallization",() -> new SeasoningItem(com.y271727uy.moderndelight.util.RegistryIds.itemProps(),
-            new MobEffectInstance(MobEffects.REGENERATION,10 * 20,0)));
-    public static final DeferredHolder<Item, Item> SEA_SALT =  registerItem("sea_salt", () -> new SeasoningItem(com.y271727uy.moderndelight.util.RegistryIds.itemProps().craftRemainder(JAR.get()),
+    public static final DeferredHolder<Item, Item> HONEY_CRYSTALLIZATION = registerItem("honey_crystallization",() -> new SeasoningItem(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).craftRemainder(ModItems.SEASONING_BOTTLE.get()),
+            new MobEffectInstance(MobEffects.REGENERATION,15 * 20,0)));
+    public static final DeferredHolder<Item, Item> SEA_SALT = registerItem("sea_salt",() -> new SeasoningItem(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().craftRemainder(ModItems.SEASONING_BOTTLE.get()).stacksTo(16),
             new MobEffectInstance(MobEffects.DOLPHINS_GRACE,30 * 20,0)));
-    public static final DeferredHolder<Item, Item> GARLIC_PUREE =  registerItem("garlic_puree",() -> new SeasoningItem(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build()),
+    public static final DeferredHolder<Item, Item> GARLIC_PUREE = registerItem("garlic_puree",() -> new SeasoningItem(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).craftRemainder(ModItems.JAR.get()),
             new MobEffectInstance(MobEffects.RESISTANCE,30 * 20,0)));
     public static final DeferredHolder<Item, Item> STONE_MORTAR =  registerItem("stone_mortar",() -> new StoneMortarItem(ModToolMaterials.STONE,com.y271727uy.moderndelight.util.RegistryIds.itemProps()));
-    public static final DeferredHolder<Item, Item> MATCHA =  registerItem("matcha",() -> new SeasoningItem(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
-            .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F)
-                    .build()),
+    public static final DeferredHolder<Item, Item> MATCHA = registerItem("matcha",() -> new SeasoningItem(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).craftRemainder(ModItems.SEASONING_BOTTLE.get()),
             new MobEffectInstance(MobEffects.LUCK,30 * 20,0)));
     public static final DeferredHolder<Item, Item> SEA_SALT_LEMON = registerItem("sea_salt_lemon", () ->
             new JuiceItem(5,0.3f,ModBlocks.GLASS_CUP.get().asItem(),
@@ -616,13 +581,13 @@ public class ModItems {
                     .stacksTo(16).food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.2f).build())));
     public static final DeferredHolder<Item, Item> STEAMED_STUFFED_BUN = registerItem("steamed_stuffed_bun", () ->
             new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),com.y271727uy.moderndelight.util.RegistryIds.itemProps().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
-                    .stacksTo(16).food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.3f).build())));
+                    .stacksTo(16).food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.5f).build())));
     public static final DeferredHolder<Item, Item> VEGETABLE_STEAMED_STUFFED_BUN_WIP = registerItem("vegetable_steamed_stuffed_bun_wip", () ->
             new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),com.y271727uy.moderndelight.util.RegistryIds.itemProps().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
                     .stacksTo(16).food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build())));
     public static final DeferredHolder<Item, Item> VEGETABLE_STEAMED_STUFFED_BUN = registerItem("vegetable_steamed_stuffed_bun", () ->
             new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),com.y271727uy.moderndelight.util.RegistryIds.itemProps().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
-                    .stacksTo(16).food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3f).build())));
+                    .stacksTo(16).food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.5f).build())));
     public static final DeferredHolder<Item, Item> SHAOMAI_WIP = registerItem("shaomai_wip", () ->
             new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),com.y271727uy.moderndelight.util.RegistryIds.itemProps().craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem())
                     .stacksTo(16).food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).build())));
@@ -638,8 +603,98 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> GUIDE_BOOK = registerItem("guide_book", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(1)));
     public static final DeferredHolder<Item, Item> RAW_NOODLES = registerItem("raw_noodles", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build())));
-    public static final DeferredHolder<Item, Item> SWEETENED_WATER_BUCKET = registerItem("sweetened_water_bucket",() -> new BucketItem(ModFluid.STILL_SWEETENED_WATER.get(),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+    public static final DeferredHolder<Item, Item> SWEETENED_WATER_BUCKET = registerItem("sweetened_water_bucket",() -> new ModBucketItem(ModFluid.STILL_SWEETENED_WATER,com.y271727uy.moderndelight.util.RegistryIds.itemProps()
             .stacksTo(1).craftRemainder(Items.BUCKET)));
+    public static final DeferredHolder<Item, Item> VINEGAR_BUCKET = registerItem("vinegar_bucket",() -> new ModBucketItem(ModFluid.STILL_VINEGAR,com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .stacksTo(1).craftRemainder(Items.BUCKET)));
+    public static final DeferredHolder<Item, Item> ALCOHOL_BUCKET = registerItem("alcohol_bucket",() -> new ModBucketItem(ModFluid.STILL_ALCOHOL,com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .stacksTo(1).craftRemainder(Items.BUCKET)));
+    public static final DeferredHolder<Item, Item> DEEP_FRIED_BUN_WIP = registerItem("deep_fried_bun_wip", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.2F).build())));
+    public static final DeferredHolder<Item, Item> WHIPPING_CREAM = registerItem("whipping_cream",() -> new SeasoningItem(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).craftRemainder(ModItems.JAR.get()),
+            new MobEffectInstance(ModEffectsAndPotions.CREAM_COAT,45 * 20,2)));
+    public static final DeferredHolder<Item, Item> GRINDED_LEAVES = registerItem("grinded_leaves", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()));
+    public static final DeferredHolder<Item, Item> BLACK_PEPPER_SEASONING = registerItem("black_pepper_seasoning",() -> new SeasoningItem(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).craftRemainder(ModItems.SEASONING_BOTTLE.get()),
+            new MobEffectInstance(MobEffects.FIRE_RESISTANCE,10 * 20,0)));
+    public static final DeferredHolder<Item, Item> BLACK_TRUFFLE_SEASONING = registerItem("black_truffle_seasoning",() -> new SeasoningItem(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).craftRemainder(ModItems.SEASONING_BOTTLE.get()),
+            new MobEffectInstance(ModEffectsAndPotions.UMAMI,240 * 20,0),
+            new MobEffectInstance(MobEffects.ABSORPTION,15 * 20,0)));
+    public static final DeferredHolder<Item, Item> WHITE_TRUFFLE_SEASONING = registerItem("white_truffle_seasoning",() -> new SeasoningItem(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).craftRemainder(ModItems.SEASONING_BOTTLE.get()),
+            new MobEffectInstance(ModEffectsAndPotions.UMAMI,180 * 20,1),
+            new MobEffectInstance(MobEffects.ABSORPTION,8 * 20,1)));
+    public static final DeferredHolder<Item, Item> FERMENTATION_TANK = registerItem("fermentation_tank", FermentationTankItem::new);
+    public static final DeferredHolder<Item, Item> CARAMEL_TOAST = registerItem("caramel_toast", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.8F).build())));
+    public static final DeferredHolder<Item, Item> PINECONE = registerItem("pinecone", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()));
+    public static final DeferredHolder<Item, Item> ORANGE = registerItem("orange", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).build())));
+    public static final DeferredHolder<Item, Item> PEAR = registerItem("pear", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4F).build())));
+    public static final DeferredHolder<Item, Item> LEMON = registerItem("lemon", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6F).build())));
+    public static final DeferredHolder<Item, Item> MANGO = registerItem("mango", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5F).build())));
+    public static final DeferredHolder<Item, Item> COOKED_PRAWN = registerItem("cooked_prawn", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).build())));
+    public static final DeferredHolder<Item, Item> BUTTER_COOKIE = registerItem("butter_cookie", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(5).saturationModifier(1.0F).build()).craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem()).stacksTo(16)));
+    public static final DeferredHolder<Item, Item> CHEESE_POTATO_BOAT = registerItem("cheese_potato_boat", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.9F).build()).craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem()).stacksTo(16)));
+    public static final DeferredHolder<Item, Item> OPERA_CAKE = registerItem("opera_cake", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.6F).build())));
+    public static final DeferredHolder<Item, Item> CRYSTAL_DUMPLING_WIP = registerItem("crystal_dumpling_wip", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.2F).build())));
+    public static final DeferredHolder<Item, Item> DOUBLE_MEAT_BURGER = registerItem("double_meat_burger", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .food(new FoodProperties.Builder().nutrition(13).saturationModifier(0.7F).build())));
+    public static final DeferredHolder<Item, Item> CRISPY_BARBECUE = registerItem("crispy_barbecue", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(14).saturationModifier(0.7F).build()).craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem()).stacksTo(16)));
+    public static final DeferredHolder<Item, Item> MIXED_JAM = registerItem("mixed_jam",() -> new SeasoningItem(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().craftRemainder(ModItems.JAR.get()).stacksTo(16),
+            new MobEffectInstance(MobEffects.HASTE,10 * 20,1)));
+    public static final DeferredHolder<Item, Item> CRAB = registerItem("crab", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.4F).build())));
+    public static final DeferredHolder<Item, Item> CRAB_ROE = registerItem("crab_roe",() -> new SeasoningItem(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().craftRemainder(ModItems.JAR.get()).stacksTo(16),
+            new MobEffectInstance(MobEffects.SATURATION,1,0),
+            new MobEffectInstance(ModEffectsAndPotions.UMAMI,200 * 20,0)));
+    public static final DeferredHolder<Item, Item> COOKED_CRAB = registerItem("cooked_crab", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3F).build())));
+    public static final DeferredHolder<Item, Item> GOLDEN_DOUBLE_CRISP_WIP = registerItem("golden_double_crisp_wip", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.1F).build()).craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem()).stacksTo(16)));
+    public static final DeferredHolder<Item, Item> GOLDEN_DOUBLE_CRISP = registerItem("golden_double_crisp", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(11).saturationModifier(0.6F).build()).craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem()).stacksTo(16)));
+    public static final DeferredHolder<Item, Item> SAKURA_YOGURT_SAUCE = registerItem("sakura_yogurt_sauce", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "glass_cup"),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.4F).build()).craftRemainder(ModBlocks.GLASS_CUP_ITEM.get()).stacksTo(16)));
+    public static final DeferredHolder<Item, Item> SCOTCH_EGG_WIP = registerItem("scotch_egg_wip", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.1F).build()).craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem()).stacksTo(16)));
+    public static final DeferredHolder<Item, Item> SCOTCH_EGG = registerItem("scotch_egg", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.9F).build()).craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem()).stacksTo(16)));
+    public static final DeferredHolder<Item, Item> CHOW_MEIN = registerItem("chow_mein", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.5F).build()).craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem()).stacksTo(16)));
+    public static final DeferredHolder<Item, Item> STUFFED_MASHED_POTATO = registerItem("stuffed_mashed_potato", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "wooden_plate"),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(14).saturationModifier(0.5F).build()).craftRemainder(ModBlocks.WOODEN_PLATE.get().asItem()).stacksTo(16)));
+    public static final DeferredHolder<Item, Item> STEAMED_EGG_CUSTARD = registerItem("steamed_egg_custard", () -> new PackagedItem(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "clay_pot"),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.5F).build()).craftRemainder(ModBlocks.CLAY_POT_ITEM.get()).stacksTo(16)));
+    public static final DeferredHolder<Item, Item> CHILI_SEEDS = registerItem("chili_seeds", () -> new BlockItem(ModBlocks.CHILI_CROP.get(),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().useItemDescriptionPrefix()));
+    public static final DeferredHolder<Item, Item> CHILI_PEPPER = registerItem("chili_pepper", () -> new Item(com.y271727uy.moderndelight.util.RegistryIds.itemProps()
+            .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build())));
+    public static final DeferredHolder<Item, Item> SOYBEAN = registerItem("soybean", () -> new BlockItem(ModBlocks.SOYBEAN_CROP.get(),
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().useItemDescriptionPrefix().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.5F).build())));
+    public static final DeferredHolder<Item, Item> CHILI_POWDER_SEASONING = registerItem("chili_powder_seasoning",() -> new SeasoningItem(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16).craftRemainder(ModItems.SEASONING_BOTTLE.get()),
+            new MobEffectInstance(MobEffects.STRENGTH,60 * 20,0),
+            new MobEffectInstance(ModEffectsAndPotions.MOUTH_AFIRE, 12 * 20,0)));
+    public static final DeferredHolder<Item, Item> SOY_MILK_BUCKET = registerItem("soy_milk_bucket",() -> new ModBucketItem(ModFluid.STILL_SOY_MILK,
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(1).craftRemainder(Items.BUCKET)));
+    public static final DeferredHolder<Item, Item> CHILI_SAUCE = registerItem("chili_sauce",() -> new SeasoningItem(
+            com.y271727uy.moderndelight.util.RegistryIds.itemProps().craftRemainder(ModItems.JAR.get()).stacksTo(16),
+            new MobEffectInstance(MobEffects.STRENGTH,40 * 20,1),
+            new MobEffectInstance(ModEffectsAndPotions.MOUTH_AFIRE, 12 * 20,0)));
     public static DeferredHolder<Item, Item> registerItem(String name, java.util.function.Supplier<Item> itemSupplier){
         return ITEMS.register(name, () -> {
             com.y271727uy.moderndelight.util.RegistryIds.pushItem(name);

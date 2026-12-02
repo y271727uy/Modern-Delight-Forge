@@ -1,15 +1,15 @@
 package com.y271727uy.moderndelight.networking.packet;
 
 import com.y271727uy.moderndelight.ModernDelightMain;
-import net.minecraft.client.Minecraft;
+import com.y271727uy.moderndelight.networking.client.ClientPacketHandler;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -26,36 +26,19 @@ public record ItemStackSyncS2CPacket(BlockPos pos, List<ItemStack> items) implem
             ItemStackSyncS2CPacket::new
     );
 
+    @Override
     public Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 
     public static void handle(ItemStackSyncS2CPacket msg, IPayloadContext ctx) {
-        ctx.enqueueWork(() -> {
-            if (Minecraft.getInstance().level == null) {
-                return;
-            }
-            Object blockEntity = Minecraft.getInstance().level.getBlockEntity(msg.pos);
-            if (blockEntity == null) {
-                return;
-            }
-            try {
-                Object items = blockEntity.getClass().getMethod("getItems").invoke(blockEntity);
-                if (items instanceof List<?> list) {
-                    @SuppressWarnings("unchecked")
-                    List<ItemStack> stacks = (List<ItemStack>) list;
-                    for (int i = 0; i < msg.items.size() && i < stacks.size(); i++) {
-                        stacks.set(i, msg.items.get(i));
-                    }
-                }
-            } catch (ReflectiveOperationException ignored) {
-            }
-        });
+        ctx.enqueueWork(() -> ClientPacketHandler.syncItems(msg.pos, msg.items.toArray(ItemStack[]::new)));
     }
 
-    public static void send(BlockPos pos, List<ItemStack> list, Level world) {
-        if (!world.isClientSide()) {
-            PacketDistributor.sendToAllPlayers(new ItemStackSyncS2CPacket(pos, new ArrayList<>(list)));
+    public static void send(BlockPos pos, List<ItemStack> list, Level level) {
+        if (level instanceof ServerLevel serverLevel) {
+            PacketDistributor.sendToPlayersTrackingChunk(serverLevel, ChunkPos.containing(pos),
+                    new ItemStackSyncS2CPacket(pos, new ArrayList<>(list)));
         }
     }
 }

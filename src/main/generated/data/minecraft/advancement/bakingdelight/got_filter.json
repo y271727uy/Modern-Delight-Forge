@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:moderndelight/got_wooden_basin",
+  "criteria": {
+    "filter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "moderndelight:filter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.moderndelight.filter.desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "moderndelight:filter"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.moderndelight.filter.title"
+    }
+  },
+  "requirements": [
+    [
+      "filter"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

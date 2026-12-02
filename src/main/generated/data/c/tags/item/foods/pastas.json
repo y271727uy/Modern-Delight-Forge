@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "moderndelight:raw_noodles",
+    {
+      "id": "#c:pasta",
+      "required": false
+    }
+  ]
+}

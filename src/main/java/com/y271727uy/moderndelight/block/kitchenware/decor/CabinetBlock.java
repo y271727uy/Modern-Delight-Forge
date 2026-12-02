@@ -25,6 +25,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import javax.annotation.Nullable;
+import net.minecraft.world.Containers;
+import net.minecraft.world.level.material.MapColor;
 
 public class CabinetBlock extends BaseEntityBlock {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {

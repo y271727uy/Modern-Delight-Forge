@@ -2,13 +2,13 @@
   "type": "moderndelight:oven_baking",
   "ingredients": [
     {
-      "tag": "forge:vegetables/tomato"
+      "tag": "c:vegetables/tomato"
     },
     {
       "item": "moderndelight:cheese"
     },
     {
-      "tag": "forge:raw_beef"
+      "tag": "c:raw_beef"
     },
     {
       "item": "moderndelight:wooden_plate"

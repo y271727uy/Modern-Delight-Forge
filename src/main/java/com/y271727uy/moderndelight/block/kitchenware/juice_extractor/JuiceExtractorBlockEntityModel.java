@@ -1,11 +1,9 @@
 package com.y271727uy.moderndelight.block.kitchenware.juice_extractor;
 
-import com.y271727uy.moderndelight.ModernDelightMain;
-import net.minecraft.resources.Identifier;
-import com.geckolib.model.DefaultedBlockGeoModel;
+import com.y271727uy.moderndelight.block.geo.ModGeoModel;
 
-public class JuiceExtractorBlockEntityModel extends DefaultedBlockGeoModel<JuiceExtractorBlockEntity> {
+public class JuiceExtractorBlockEntityModel extends ModGeoModel<JuiceExtractorBlockEntity> {
     public JuiceExtractorBlockEntityModel() {
-        super(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "juice_extractor"));
+        super("juice_extractor");
     }
 }

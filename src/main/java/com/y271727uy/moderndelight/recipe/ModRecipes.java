@@ -18,6 +18,12 @@ public class ModRecipes {
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = 
             DeferredRegister.create(Registries.RECIPE_TYPE, ModernDelightMain.MOD_ID);
 
+    // Fermenting Recipe
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> FERMENTING_SERIALIZER = RECIPE_SERIALIZERS.register("fermenting",
+            () -> FermentingRecipe.Serializer.INSTANCE);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<?>> FERMENTING_TYPE = RECIPE_TYPES.register("fermenting",
+            () -> FermentingRecipe.Type.INSTANCE);
+
     // Baking Recipe
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> BAKING_SERIALIZER = RECIPE_SERIALIZERS.register("oven_baking", 
             () -> BakingRecipe.Serializer.INSTANCE);

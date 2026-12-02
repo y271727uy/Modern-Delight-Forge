@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:pinecone",
+    "minecraft:dirt"
+  ],
+  "result": {
+    "id": "minecraft:spruce_sapling"
+  }
+}

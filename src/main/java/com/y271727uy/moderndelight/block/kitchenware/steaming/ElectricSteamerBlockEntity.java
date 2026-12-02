@@ -32,8 +32,11 @@ import com.y271727uy.moderndelight.util.block_util.power_util.ACConsumer;
 import javax.annotation.Nullable;
 import java.util.Objects;
 import java.util.Optional;
+import com.y271727uy.moderndelight.util.block_util.ItemSyncable;
+import net.minecraft.world.Container;
+import net.minecraft.world.level.material.Fluids;
 
-public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvider, net.minecraft.world.Container, ACConsumer {
+public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvider, Container, ACConsumer, ItemSyncable {
     public ElectricSteamerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ELECTRIC_STEAMER_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
@@ -68,7 +71,7 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
     private int steamProgress = 0;
     public final SingleVariantStorage<FluidVariant> fluidStorage = new SingleVariantStorage<>() {
         protected FluidVariant getBlankVariant() {
-            return FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER);
+            return FluidVariant.of(Fluids.WATER);
         }
 
         protected long getCapacity(FluidVariant variant) {
@@ -110,7 +113,7 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
     }
 
     public boolean stillValid(Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     public void clearContent() {
@@ -128,7 +131,7 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
         if (world.isClientSide()){
             return;
         }
-        if (fluidStorage.variant.getFluid() == net.minecraft.world.level.material.Fluids.WATER){
+        if (fluidStorage.variant.getFluid() == Fluids.WATER){
             water = (int) FluidStack.convertDropletsToMb(fluidStorage.amount);
         } else water = 0;
         if (cachedPower > 0){
@@ -136,7 +139,7 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
             world.setBlock(pos,state.setValue(ElectricSteamerBlock.IS_WORKING,true), 3);
             if (fluidStorage.amount > FluidStack.convertMbToDroplets(50) &&
                     steam < MAX_WATER_OR_STEAM &&
-                    fluidStorage.variant.getFluid() == net.minecraft.world.level.material.Fluids.WATER){
+                    fluidStorage.variant.getFluid() == Fluids.WATER){
                 steamProgress++;
                 if (steamProgress >= MAX_STEAM_PROGRESS){
                     steamProgress = 0;
@@ -196,9 +199,9 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
     public boolean fillWater(Level world, BlockPos pos) {
         if (fluidStorage.variant.isBlank() ||
                 (fluidStorage.amount < fluidStorage.getCapacity() &&
-                        fluidStorage.variant.getFluid() == net.minecraft.world.level.material.Fluids.WATER)){
+                        fluidStorage.variant.getFluid() == Fluids.WATER)){
             world.playSound(null,pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS,1.0f,1.0f);
-            fluidStorage.variant = FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER);
+            fluidStorage.variant = FluidVariant.of(Fluids.WATER);
             fluidStorage.amount = fluidStorage.getCapacity();
             return true;
         } else return false;
@@ -228,4 +231,20 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new ElectricSteamerScreenHandler(syncId,playerInventory,this,propertyDelegate);
     }
+
+    public int getSteam() {
+        return steam;
+    }
+
+    public int getActiveCookingSlots() {
+        int activeSlots = 0;
+        for (int maxProgress : maxProgresses) {
+            if (maxProgress > 0) activeSlots++;
+        }
+        return activeSlots;
+    }
+
+
+
+
 }

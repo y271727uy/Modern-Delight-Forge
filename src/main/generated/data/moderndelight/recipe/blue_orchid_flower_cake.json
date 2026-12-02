@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:blue_orchid",
+    "minecraft:sugar",
+    "moderndelight:empty_cake"
+  ],
+  "result": {
+    "id": "moderndelight:blue_orchid_flower_cake"
+  }
+}

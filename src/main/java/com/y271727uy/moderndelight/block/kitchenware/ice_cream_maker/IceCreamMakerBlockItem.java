@@ -16,10 +16,10 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 import java.util.List;
 import java.util.function.Consumer;
+import net.minecraft.world.item.TooltipFlag;
 
 public class IceCreamMakerBlockItem extends BlockItem implements GeoItem {
     public IceCreamMakerBlockItem(Block block) {
@@ -48,20 +48,23 @@ public class IceCreamMakerBlockItem extends BlockItem implements GeoItem {
         super.appendHoverText(stack, world, display, tooltip, context);
     }
 
-    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        consumer.accept(new IClientItemExtensions() {
+    @Override
+    public void createGeoRenderer(Consumer<com.geckolib.animatable.client.GeoRenderProvider> consumer) {
+        consumer.accept(new com.geckolib.animatable.client.GeoRenderProvider() {
             private IceCreamMakerBlockItemRenderer renderer;
 
-            public IceCreamMakerBlockItemRenderer getCustomRenderer() {
-                if (this.renderer == null)
+            @Override
+            public com.geckolib.renderer.GeoItemRenderer<?> getGeoItemRenderer() {
+                if (this.renderer == null) {
                     this.renderer = new IceCreamMakerBlockItemRenderer();
+                }
                 return this.renderer;
             }
         });
     }
 
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> state.setAndContinue(START)));
+        controllers.add(new AnimationController<IceCreamMakerBlockItem>("main", state -> state.setAndContinue(START)));
     }
 
     public AnimatableInstanceCache getAnimatableInstanceCache() {

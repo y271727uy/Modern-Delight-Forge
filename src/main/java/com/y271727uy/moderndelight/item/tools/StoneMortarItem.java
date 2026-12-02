@@ -26,6 +26,11 @@ import net.minecraft.world.SimpleContainer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import com.y271727uy.moderndelight.util.TextUtil;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.TooltipFlag;
 
 public class StoneMortarItem extends Item {
     public StoneMortarItem(ToolMaterial material, Properties properties) {
@@ -52,7 +57,7 @@ public class StoneMortarItem extends Item {
         if (user instanceof Player player && !level.isClientSide()){
             CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.getElement(stack, "crafting_stack");
             if (nbt != null){
-                ItemStack input = net.minecraft.world.item.ItemStack.EMPTY;
+                ItemStack input = com.y271727uy.moderndelight.util.ItemNbt.loadStack(nbt);
                 int grindingLevel = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
                         .get(ModEnchantments.FINE_GRINDING)
                         .map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, stack))
@@ -73,7 +78,7 @@ public class StoneMortarItem extends Item {
         if (!level.isClientSide() && user instanceof Player player){
             CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.getElement(stack, "crafting_stack");
             if (nbt != null){
-                ItemStack input = net.minecraft.world.item.ItemStack.EMPTY;
+                ItemStack input = com.y271727uy.moderndelight.util.ItemNbt.loadStack(nbt);
                 player.getInventory().add(input);
                 BlockPos pos = user.blockPosition();
                 level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS,1.0f,level.getRandom().nextFloat() + 0.8f);
@@ -127,10 +132,9 @@ public class StoneMortarItem extends Item {
             }
             if (hasRecipe(input,level)){
                 if (!level.isClientSide()){
-                    CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.getOrCreateElement(thisStack, "crafting_stack");
                     ItemStack newInput = input.copy();
                     newInput.setCount(1);
-                    /* save nbt skipped */;
+                    com.y271727uy.moderndelight.util.ItemNbt.update(thisStack, tag -> tag.put("crafting_stack", com.y271727uy.moderndelight.util.ItemNbt.saveStack(newInput)));
                     input.shrink(1);
                     user.startUsingItem(hand);
                 }
@@ -149,11 +153,19 @@ public class StoneMortarItem extends Item {
     }
     public static ItemStack getInsideStack(ItemStack stack){
         CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.getElement(stack, "crafting_stack");
-        if (nbt != null){
-            try {
-                return net.minecraft.world.item.ItemStack.EMPTY;
-            } catch (Exception ignored){}
+        return com.y271727uy.moderndelight.util.ItemNbt.loadStack(nbt);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display,
+                                java.util.function.Consumer<Component> tooltip, TooltipFlag context) {
+        if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
+            tooltip.accept(TextUtil.getShiftText(true));
+            tooltip.accept(Component.literal(" "));
+            TextUtil.generateToolTip(Component.translatable(TextUtil.STONE_MORTAR)).forEach(tooltip);
+        } else {
+            tooltip.accept(TextUtil.getShiftText(false));
         }
-        return ItemStack.EMPTY;
+        super.appendHoverText(stack, level, display, tooltip, context);
     }
 }

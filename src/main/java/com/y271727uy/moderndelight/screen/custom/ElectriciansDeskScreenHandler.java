@@ -3,7 +3,6 @@ package com.y271727uy.moderndelight.screen.custom;
 import com.y271727uy.moderndelight.block.power.ElectriciansDeskBlockEntity;
 import com.y271727uy.moderndelight.screen.ModScreenHandlers;
 import com.y271727uy.moderndelight.screen.util.OnlyExtractSlotWrapper;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.Container;
@@ -16,6 +15,8 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
+import com.y271727uy.moderndelight.tag.TagKeys;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class ElectriciansDeskScreenHandler extends AbstractContainerMenu {
     private final Container inventory;
@@ -28,7 +29,7 @@ public class ElectriciansDeskScreenHandler extends AbstractContainerMenu {
     }
 
     public ElectriciansDeskScreenHandler(int syncId, Inventory playerInventory,
-                                         net.minecraft.world.level.block.entity.BlockEntity blockEntity, ContainerData arrayPropertyDelegate) {
+                                         BlockEntity blockEntity, ContainerData arrayPropertyDelegate) {
         super(ModScreenHandlers.ELECTRICIANS_DESK_SCREEN_HANDLER.get(), syncId);
         checkContainerSize(((Container) blockEntity), 9);
         this.inventory = ((Container) blockEntity);
@@ -72,7 +73,7 @@ public class ElectriciansDeskScreenHandler extends AbstractContainerMenu {
                 if (!this.moveItemStackTo(originalStack, this.inventory.getContainerSize() - 1, this.slots.size(), true)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (MiscUtil.isInk(originalStack.getItem())) {
+            } else if (originalStack.is(TagKeys.INKS)) {
                 if (!this.moveItemStackTo(originalStack, 7, 8, false)) {
                     return ItemStack.EMPTY;
                 }

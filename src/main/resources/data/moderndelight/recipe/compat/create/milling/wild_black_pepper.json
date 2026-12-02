@@ -1,21 +1,19 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "item": "moderndelight:wild_pepper_crop"
-    }
+    "moderndelight:wild_pepper_crop"
   ],
   "processingTime": 35,
   "results": [
     {
-      "count": 2,
-      "item": "moderndelight:black_pepper_corn"
+      "id": "moderndelight:black_pepper_corn",
+      "count": 2
     }
   ]
 }

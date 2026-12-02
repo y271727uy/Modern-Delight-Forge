@@ -24,7 +24,7 @@ public class FanBladeBlockEntity extends BlockEntity implements GeoBlockEntity {
     private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> {
+        controllers.add(new AnimationController<FanBladeBlockEntity>("main", state -> {
             if (this.getBlockPos().getY() >= 200) {
                 state.setControllerSpeed((float) this.getBlockPos().getY() / 100);
                 Level world = this.getLevel();

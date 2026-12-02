@@ -190,15 +190,28 @@ public class BiogasDigesterIOBlockEntity extends BlockEntity implements Implemen
 
 
     public static Item getDigestate() {
-        try {
-            String value = ModConfig.getDigestate();
-            Identifier id = Identifier.tryParse(value);
-            return id != null ? BuiltInRegistries.ITEM.getValue(id) : Items.BONE_MEAL;
-        } catch (Throwable ignored) {
-            return Items.BONE_MEAL;
-        }
+        Identifier id = Identifier.tryParse(ModConfig.getDigestate());
+        Item item = id != null ? BuiltInRegistries.ITEM.getValue(id) : null;
+        return item == null || item == Items.AIR ? Items.BONE_MEAL : item;
+    }
+
+    public boolean isChecked() {
+        return checked != 0;
+    }
+
+    public int getGasValue() {
+        return gasValue;
+    }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public int getMaxProgress() {
+        return maxProgress;
+    }
+
+    public boolean isCrafting() {
+        return isCrafting;
     }
 }
-
-
-

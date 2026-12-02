@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "moderndelight:wooden_plate",
+    "D": "moderndelight:mixed_dough",
+    "H": "#c:crops/black_peppers",
+    "K": "#c:crops/cabbage",
+    "M": "#c:foods/raw_meats"
+  },
+  "pattern": [
+    "KMH",
+    "DMD",
+    "BBB"
+  ],
+  "result": {
+    "id": "moderndelight:shaomai_wip",
+    "count": 3
+  },
+  "show_notification": true
+}

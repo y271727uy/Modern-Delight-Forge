@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:cocoa_beans",
+    "#c:milks",
+    "minecraft:sugar",
+    "moderndelight:jar"
+  ],
+  "result": {
+    "id": "moderndelight:chocolate_sauce"
+  }
+}

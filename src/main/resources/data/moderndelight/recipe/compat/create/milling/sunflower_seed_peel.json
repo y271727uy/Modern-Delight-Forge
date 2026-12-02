@@ -1,29 +1,26 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "item": "moderndelight:sunflower_seed"
-    }
+    "moderndelight:sunflower_seed"
   ],
   "processingTime": 10,
   "results": [
     {
-      "count": 1,
-      "item": "moderndelight:sunflower_seed_pulp"
+      "id": "moderndelight:sunflower_seed_pulp"
     },
     {
-      "chance": 0.9,
-      "item": "moderndelight:sunflower_seed_peel"
+      "id": "moderndelight:sunflower_seed_peel",
+      "chance": 0.9
     },
     {
-      "chance": 0.6,
-      "item": "moderndelight:sunflower_seed_peel"
+      "id": "moderndelight:sunflower_seed_peel",
+      "chance": 0.6
     }
   ]
 }

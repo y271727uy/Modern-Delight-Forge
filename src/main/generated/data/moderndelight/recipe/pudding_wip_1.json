@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:egg",
+    "minecraft:milk_bucket",
+    "minecraft:sugar",
+    "moderndelight:butter"
+  ],
+  "result": {
+    "id": "moderndelight:pudding_wip_1",
+    "count": 8
+  }
+}

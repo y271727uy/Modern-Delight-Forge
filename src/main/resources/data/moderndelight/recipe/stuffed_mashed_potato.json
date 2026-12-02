@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:cooked_chicken"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:vegetables/tomato"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:vegetables/onion"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:cooked_chicken",
+    "minecraft:egg",
+    "#c:vegetables/tomato",
+    "#c:foods/cooked_fishes",
+    "#c:vegetables/onion",
+    "moderndelight:mashed_potato",
+    "moderndelight:wooden_plate"
+  ],
+  "result": {
+    "id": "moderndelight:stuffed_mashed_potato"
+  }
+}

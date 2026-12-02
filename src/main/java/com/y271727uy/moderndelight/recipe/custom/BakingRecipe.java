@@ -1,37 +1,32 @@
 package com.y271727uy.moderndelight.recipe.custom;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-import com.y271727uy.moderndelight.block.ModBlocks;
+import com.mojang.serialization.MapCodec;
+import com.y271727uy.moderndelight.recipe.RecipeCodecs;
+import com.y271727uy.moderndelight.recipe.RecipeStack;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.Identifier;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.GsonHelper;
-import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
-import javax.annotation.Nullable;
 
-public class BakingRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
-    private final Identifier id;
-    private final ItemStack output;
+public class BakingRecipe implements Recipe<RecipeInput> {
+    private final RecipeStack output;
     private final NonNullList<Ingredient> recipeItems;
-        public ItemStack getOutput() { return output; }
 
-    public BakingRecipe(NonNullList<Ingredient> ingredients, ItemStack itemStack){
-        this(net.minecraft.resources.Identifier.parse("moderndelight:generated"), ingredients, itemStack);
-    }
-
-    public BakingRecipe(Identifier id, NonNullList<Ingredient> ingredients, ItemStack itemStack){
-        this.id = id;
+    public BakingRecipe(NonNullList<Ingredient> ingredients, RecipeStack itemStack) {
         this.output = itemStack;
         this.recipeItems = ingredients;
     }
 
-    public boolean matches(net.minecraft.world.item.crafting.RecipeInput inventory, Level world) {
-        if (world.isClientSide()){
+    public ItemStack getOutput() {
+        return output.get();
+    }
+
+    public boolean matches(RecipeInput inventory, Level world) {
+        if (world.isClientSide()) {
             return false;
         }
         if (inventory.size() < 4) return false;
@@ -41,57 +36,70 @@ public class BakingRecipe implements Recipe<net.minecraft.world.item.crafting.Re
                 recipeItems.get(3).test(inventory.getItem(3));
     }
 
-    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory) {
-        return output.copy();
+    public ItemStack assemble(RecipeInput inventory) {
+        return output.get().copy();
     }
 
     public boolean canCraftInDimensions(int width, int height) {
         return true;
     }
 
-    public ItemStack getResultItem(net.minecraft.core.HolderLookup.Provider registryManager) {
-        return output;
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
+        return output.get();
     }
 
     public NonNullList<Ingredient> getIngredients() {
         return recipeItems;
     }
 
-
-    public RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getSerializer() {
-        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) Serializer.HOLDER;
+    public boolean isSpecial() {
+        return true;
     }
 
-    public RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getType() {
+    public RecipeSerializer<? extends Recipe<RecipeInput>> getSerializer() {
+        return Serializer.HOLDER;
+    }
+
+    public RecipeType<? extends Recipe<RecipeInput>> getType() {
         return Type.INSTANCE;
     }
 
     public boolean showNotification() {
         return true;
     }
+
     public String group() {
         return "";
     }
-    public net.minecraft.world.item.crafting.PlacementInfo placementInfo() {
-        return net.minecraft.world.item.crafting.PlacementInfo.NOT_PLACEABLE;
+
+    public PlacementInfo placementInfo() {
+        return PlacementInfo.NOT_PLACEABLE;
     }
-    public net.minecraft.world.item.crafting.RecipeBookCategory recipeBookCategory() {
-        return net.minecraft.world.item.crafting.RecipeBookCategories.CRAFTING_MISC;
+
+    public RecipeBookCategory recipeBookCategory() {
+        return RecipeBookCategories.CRAFTING_MISC;
     }
-    public static class Type implements RecipeType<BakingRecipe>{
+
+    public static class Type implements RecipeType<BakingRecipe> {
         private Type() {}
         public static final Type INSTANCE = new Type();
-        public static final String ID  = "oven_baking";
+        public static final String ID = "oven_baking";
     }
+
     public static class Serializer {
-        public static final com.mojang.serialization.MapCodec<BakingRecipe> CODEC = com.y271727uy.moderndelight.recipe.RecipeCodecs.ingredientsAndOutput(
-                BakingRecipe::getIngredients, BakingRecipe::getOutput, BakingRecipe::new);
-        public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, BakingRecipe> STREAM_CODEC =
-                com.y271727uy.moderndelight.recipe.RecipeCodecs.stream(
-                        BakingRecipe::getIngredients, BakingRecipe::getOutput, BakingRecipe::new);
+        public static final String ID = "oven_baking";
+
+        private static final MapCodec<BakingRecipe> CODEC = RecipeCodecs.json(json -> new BakingRecipe(
+                RecipeCodecs.ingredients(json, "ingredients", 4),
+                RecipeCodecs.itemStack(GsonHelper.getAsJsonObject(json, "output"))));
+        private static final StreamCodec<RegistryFriendlyByteBuf, BakingRecipe> STREAM_CODEC = RecipeCodecs.stream(
+                (buf, recipe) -> {
+                    RecipeCodecs.writeIngredients(buf, recipe.recipeItems);
+                    RecipeCodecs.writeItem(buf, recipe.output);
+                },
+                buf -> new BakingRecipe(RecipeCodecs.readIngredients(buf), RecipeCodecs.readStack(buf)));
+
         public static final RecipeSerializer<BakingRecipe> HOLDER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
-        public static final RecipeSerializer<?> INSTANCE = HOLDER;
-        public static final String ID = "BakingRecipe";
+        public static final RecipeSerializer<BakingRecipe> INSTANCE = HOLDER;
     }
 }
-

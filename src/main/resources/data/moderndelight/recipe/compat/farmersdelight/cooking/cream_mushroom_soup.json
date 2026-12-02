@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "cookingtime": 260,
+  "experience": 1.5,
+  "container": {
+    "item": "moderndelight:clay_pot"
+  },
+  "ingredients": [
+    "minecraft:brown_mushroom",
+    "minecraft:brown_mushroom",
+    "#c:vegetables/onion",
+    "#c:flour",
+    "moderndelight:whipping_cream",
+    "moderndelight:whipping_cream"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "moderndelight:cream_mushroom_soup"
+  }
+}

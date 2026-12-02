@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "F": "minecraft:feather",
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:paper",
+    "R": "minecraft:redstone",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    "PCF",
+    "WWW",
+    "IRI"
+  ],
+  "result": {
+    "id": "moderndelight:electricians_desk"
+  },
+  "show_notification": true
+}

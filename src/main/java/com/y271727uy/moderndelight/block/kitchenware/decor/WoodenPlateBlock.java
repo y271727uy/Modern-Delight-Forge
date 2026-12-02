@@ -38,14 +38,17 @@ import java.util.List;
 import java.util.Objects;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.Containers;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.MapColor;
 
-public class WoodenPlateBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
+public class WoodenPlateBlock extends BaseEntityBlock implements SimpleWaterloggedBlock, com.y271727uy.moderndelight.util.block_util.BlockTooltipProvider {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
         return com.mojang.serialization.MapCodec.unit(this);
     }
 
     public static final VoxelShape SHAPED = Block.box(1, 0, 1, 15, 1, 15);
-    public static final BooleanProperty WATERLOGGED = net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final EnumProperty<ShowAbleItems> SHOWING_ITEM = EnumProperty.create("showing_item", ShowAbleItems.class);
     
     public WoodenPlateBlock() {

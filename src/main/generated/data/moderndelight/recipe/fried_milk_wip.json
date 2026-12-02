@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:milk_bucket",
+    "minecraft:sugar",
+    "#c:flour",
+    "minecraft:egg"
+  ],
+  "result": {
+    "id": "moderndelight:fried_milk_wip",
+    "count": 3
+  }
+}

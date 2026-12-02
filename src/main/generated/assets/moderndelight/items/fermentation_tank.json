@@ -1,0 +1,19 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "moderndelight:tank_state",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "moderndelight:item/fermentation_tank"
+    },
+    "entries": [
+      {
+        "threshold": 0.1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "moderndelight:item/fermentation_tank_empty"
+        }
+      }
+    ]
+  }
+}

@@ -21,8 +21,15 @@ import net.minecraft.world.phys.BlockHitResult;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import com.y271727uy.moderndelight.advancement.ModCriteria;
+import com.y271727uy.moderndelight.advancement.util.StoveClickTracker;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.TooltipFlag;
 
-public class GasCookingStoveBlock extends AbstractGasCookingStoveBlock {
+public class GasCookingStoveBlock extends AbstractGasCookingStoveBlock implements com.y271727uy.moderndelight.util.block_util.BlockTooltipProvider {
     public GasCookingStoveBlock() {
         super(com.y271727uy.moderndelight.util.RegistryIds.applyBlock(Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion()));
     }
@@ -39,6 +46,10 @@ public class GasCookingStoveBlock extends AbstractGasCookingStoveBlock {
 
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (!world.isClientSide()){
+            if (player instanceof ServerPlayer serverPlayer){
+                ModCriteria.FAST_STOVE_CLICK.trigger(serverPlayer,
+                        StoveClickTracker.recordClick(serverPlayer.getUUID()));
+            }
             if (world.getRandom().nextFloat()>0.5){
                 world.playSound(null, pos.getX() + .5f, pos.getY() + .5f, pos.getZ() + .5f,
                         ModSounds.BLOCK_GAS_COOKING_STOVE_IGNITE.get(), net.minecraft.sounds.SoundSource.BLOCKS,

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "cookingtime": 260,
+  "experience": 1.5,
+  "container": {
+    "item": "moderndelight:clay_pot"
+  },
+  "ingredients": [
+    "minecraft:carrot",
+    "#c:crops/cabbage",
+    "#c:foods/sausage",
+    "moderndelight:crab_roe",
+    "moderndelight:whipping_cream"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "moderndelight:crab_sausage_vegetable"
+  }
+}

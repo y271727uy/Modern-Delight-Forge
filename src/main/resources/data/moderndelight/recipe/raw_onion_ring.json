@@ -2,21 +2,13 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "forge:flour"
-    },
-    {
-      "tag": "forge:raw_chicken"
-    },
-    {
-      "tag": "forge:raw_chicken"
-    },
-    {
-      "tag": "forge:vegetables/onion"
-    }
+    "#c:flour",
+    "#c:raw_chicken",
+    "#c:raw_chicken",
+    "#c:vegetables/onion"
   ],
   "result": {
-    "item": "moderndelight:raw_onion_ring",
+    "id": "moderndelight:raw_onion_ring",
     "count": 6
   }
 }

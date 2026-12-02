@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:vegetables/onion"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:egg",
+    "#c:vegetables/onion",
+    "#c:raw_chicken",
+    "#c:flour",
+    "moderndelight:wooden_plate"
+  ],
+  "result": {
+    "id": "moderndelight:golden_double_crisp_wip"
+  }
+}

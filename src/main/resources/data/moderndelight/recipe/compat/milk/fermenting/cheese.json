@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "milk"
+    }
+  ],
+  "type": "moderndelight:fermenting",
+  "ingredients": [
+    {
+      "item": "minecraft:barrier"
+    },
+    {
+      "item": "minecraft:barrier"
+    },
+    {
+      "item": "minecraft:barrier"
+    },
+    {
+      "item": "minecraft:barrier"
+    }
+  ],
+  "output": {
+    "item": "moderndelight:cheese"
+  },
+  "fluid_input": "milk:still_milk",
+  "min_fluid_amount": 16200,
+  "fluid_output": "empty",
+  "temperature": 35,
+  "luminosity": 2,
+  "time": 142,
+  "bacteria_input": "lactobacillus",
+  "bacteria_output": "null"
+}

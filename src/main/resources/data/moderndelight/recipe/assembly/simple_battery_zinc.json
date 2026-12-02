@@ -1,10 +1,19 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/zinc"
+      }
+    }
+  ],
   "type": "moderndelight:assembly",
   "mini_game_type": 3,
   "goal": 3,
   "ingredients": [
     {
-      "tag": "forge:ingots/zinc"
+      "tag": "c:ingots/zinc"
     },
     {
       "item": "minecraft:coal"
@@ -13,7 +22,7 @@
       "item": "minecraft:copper_ingot"
     },
     {
-      "tag": "forge:ingots/zinc"
+      "tag": "c:ingots/zinc"
     },
     {
       "item": "minecraft:redstone_block"

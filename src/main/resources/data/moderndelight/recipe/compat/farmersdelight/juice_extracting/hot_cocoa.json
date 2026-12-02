@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "moderndelight:juice_extracting",
+  "progress": 240,
+  "container": "minecraft:glass_bottle",
+  "ingredients": [
+    {
+      "item": "minecraft:cocoa_beans"
+    },
+    {
+      "item": "minecraft:cocoa_beans"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "tag": "c:milk"
+    }
+  ],
+  "output": {
+    "item": "farmersdelight:hot_cocoa",
+    "count": 3
+  }
+}

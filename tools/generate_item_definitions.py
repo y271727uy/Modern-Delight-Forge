@@ -26,6 +26,7 @@ def collect_item_ids() -> list[str]:
     ids.update(re.findall(r'registerItem\("([^"]+)"', items_java))
     ids.update(re.findall(r'registerBlock\("([^"]+)"', blocks_java))
     ids.update(re.findall(r'registerExtraItem\("([^"]+)"', blocks_java))
+    ids.update(re.findall(r'clayPotFood\("([^"]+)"', blocks_java))
     return sorted(ids)
 
 
@@ -52,11 +53,17 @@ def model_ref(model_id: str) -> dict:
 
 
 GEO_ITEMS = {
+    "british_breakfast",
     "electric_whisk",
     "ice_cream_maker",
+    "industrial_fermenter",
     "juice_extractor",
     "sterling_engine",
+    "trawler",
 }
+
+# Item model predicates (1.20 overrides) registered as range_dispatch properties in ModernDelightClient.
+CUSTOM_PROPERTIES = {"moderndelight:tank_state", "moderndelight:pot_state", "moderndelight:noodle_type"}
 
 
 def definition_for(name: str) -> dict:
@@ -72,6 +79,20 @@ def definition_for(name: str) -> dict:
         }
 
     overrides = list((model_json or {}).get("overrides") or [])
+    keys = {k for o in overrides for k in (o.get("predicate") or {})}
+    if len(keys) == 1 and next(iter(keys)) in CUSTOM_PROPERTIES:
+        prop = next(iter(keys))
+        return {
+            "model": {
+                "type": "minecraft:range_dispatch",
+                "property": prop,
+                "fallback": model_ref(model_id),
+                "entries": [
+                    {"threshold": float(o["predicate"][prop]), "model": model_ref(o["model"])}
+                    for o in sorted(overrides, key=lambda o: o["predicate"][prop])
+                ],
+            }
+        }
     damage_entries: list[tuple[float, str]] = []
     damage_only = bool(overrides)
     for override in overrides:

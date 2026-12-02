@@ -31,6 +31,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import net.minecraft.world.Containers;
+import net.minecraft.world.SimpleContainer;
 
 public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInventory {
     public BakingTrayBlockEntity(BlockPos pos, BlockState state) {
@@ -121,7 +123,7 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
         if (world.isClientSide()){
             return;
         }
-        net.minecraft.world.Containers.dropItemStack(world, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), this.getItem(slot));
+        Containers.dropItemStack(world, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), this.getItem(slot));
         this.setItem(slot, ItemStack.EMPTY);
         playSound(SoundEvents.ITEM_PICKUP, 1.0f, true);
         setChanged();
@@ -203,13 +205,13 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
     }
 
     private void craftCampfireItem(ItemStack stack, int slot, Level world) {
-        net.minecraft.world.SimpleContainer inventory = new net.minecraft.world.SimpleContainer(1);
+        SimpleContainer inventory = new SimpleContainer(1);
         inventory.setItem(0, stack);
         Optional<CampfireCookingRecipe> match = Objects.requireNonNull(this.level).getServer().getRecipeManager()
                 .getRecipeFor(RecipeType.CAMPFIRE_COOKING, new net.minecraft.world.item.crafting.SingleRecipeInput(stack), world).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         if (match.isPresent()) {
             net.minecraft.world.Containers.dropItemStack(world, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
-                    ItemStack.EMPTY);
+                    match.get().assemble(new net.minecraft.world.item.crafting.SingleRecipeInput(stack)));
             this.getItem(slot).shrink(1);
             int exp = 1;
             if (exp == 0) exp = 1;
@@ -220,10 +222,18 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
     }
     
     private boolean hasCampfireRecipe(ItemStack stack) {
-        net.minecraft.world.SimpleContainer inventory = new net.minecraft.world.SimpleContainer(1);
+        SimpleContainer inventory = new SimpleContainer(1);
         inventory.setItem(0, stack);
         Optional<CampfireCookingRecipe> match = Objects.requireNonNull(this.level).getServer().getRecipeManager()
                 .getRecipeFor(RecipeType.CAMPFIRE_COOKING, new net.minecraft.world.item.crafting.SingleRecipeInput(stack), level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         return match.isPresent();
+    }
+
+    public int getStirFryTimes() {
+        return stir_fry_times;
+    }
+
+    public boolean isHeated() {
+        return level != null && isHeated(level, worldPosition);
     }
 }

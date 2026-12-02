@@ -32,14 +32,17 @@ import net.minecraft.world.phys.HitResult;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
 
-public class PortablePotItem extends net.minecraft.world.item.Item {
+public class PortablePotItem extends Item {
     public PortablePotItem() {
         super(com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(1));
     }
 
+    @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getMainHandItem();
+        ItemStack stack = player.getItemInHand(hand);
         BlockHitResult hit = net.minecraft.world.item.Item.getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
         if (hit.getType() != HitResult.Type.BLOCK) {
             return InteractionResult.PASS;
@@ -60,13 +63,13 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
 
         CompoundTag tag = com.y271727uy.moderndelight.util.ItemNbt.getOrCreate(stack);
         tag.putBoolean("has_water", true);
+        com.y271727uy.moderndelight.util.ItemNbt.set(stack, tag);
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
-        level.playSound(null, pos, net.minecraft.sounds.SoundEvents.BOTTLE_FILL, net.minecraft.sounds.SoundSource.PLAYERS, 0.8F, 0.8F + level.getRandom().nextFloat() * 0.4F);
+        level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.8F, 0.8F + level.getRandom().nextFloat() * 0.4F);
 
         if (hasNoodle(stack) && hasQuicklime(stack)) {
             ItemStack cooked = new ItemStack(ModItems.COOKED_PORTABLE_POT.get());
-            CompoundTag cookedTag = com.y271727uy.moderndelight.util.ItemNbt.getOrCreate(cooked);
-            cookedTag.put("noodles_data", getOrCreateNoodlesData(tag));
+            com.y271727uy.moderndelight.util.ItemNbt.update(cooked, cookedTag -> cookedTag.put("noodles_data", getOrCreateNoodlesData(tag)));
             player.getInventory().placeItemBackInInventory(new ItemStack(ModItems.DIRTY_WRAPPING_PAPER.get()));
             player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, cooked);
             return InteractionResult.SUCCESS;
@@ -86,6 +89,7 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
                 return false;
             }
             tag.put("noodles_data", saveSingleItem(other));
+            com.y271727uy.moderndelight.util.ItemNbt.set(pot, tag);
             other.shrink(1);
             playInsertSound(player);
             cookInSlotIfReady(pot, slot, player);
@@ -95,6 +99,7 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
                 return false;
             }
             tag.putBoolean("has_quicklime", true);
+            com.y271727uy.moderndelight.util.ItemNbt.set(pot, tag);
             other.shrink(1);
             playInsertSound(player);
             cookInSlotIfReady(pot, slot, player);
@@ -104,6 +109,7 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
                 return false;
             }
             tag.putBoolean("has_water", true);
+            com.y271727uy.moderndelight.util.ItemNbt.set(pot, tag);
             other.shrink(1);
             access.set(new ItemStack(Items.BUCKET));
             playWaterFillSound(player);
@@ -113,11 +119,13 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
             if (hasNoodle(pot)) {
                 access.set(net.minecraft.world.item.ItemStack.EMPTY);
                 tag.remove("noodles_data");
+                com.y271727uy.moderndelight.util.ItemNbt.set(pot, tag);
                 playRemoveSound(player);
                 return true;
             } else if (hasQuicklime(pot)) {
                 access.set(new ItemStack(ModItems.QUICKLIME.get()));
                 tag.putBoolean("has_quicklime", false);
+                com.y271727uy.moderndelight.util.ItemNbt.set(pot, tag);
                 playRemoveSound(player);
                 return true;
             }
@@ -137,6 +145,7 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
                 return false;
             }
             tag.put("noodles_data", saveSingleItem(other));
+            com.y271727uy.moderndelight.util.ItemNbt.set(pot, tag);
             other.shrink(1);
             slot.set(other);
             playInsertSound(player);
@@ -147,6 +156,7 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
                 return false;
             }
             tag.putBoolean("has_quicklime", true);
+            com.y271727uy.moderndelight.util.ItemNbt.set(pot, tag);
             other.shrink(1);
             slot.set(other);
             playInsertSound(player);
@@ -157,6 +167,7 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
                 return false;
             }
             tag.putBoolean("has_water", true);
+            com.y271727uy.moderndelight.util.ItemNbt.set(pot, tag);
             slot.set(new ItemStack(Items.BUCKET));
             playWaterFillSound(player);
             cookOnCursorIfReady(pot, player);
@@ -165,11 +176,13 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
             if (hasNoodle(pot)) {
                 slot.set(net.minecraft.world.item.ItemStack.EMPTY);
                 tag.remove("noodles_data");
+                com.y271727uy.moderndelight.util.ItemNbt.set(pot, tag);
                 playRemoveSound(player);
                 return true;
             } else if (hasQuicklime(pot)) {
                 slot.set(new ItemStack(ModItems.QUICKLIME.get()));
                 tag.putBoolean("has_quicklime", false);
+                com.y271727uy.moderndelight.util.ItemNbt.set(pot, tag);
                 playRemoveSound(player);
                 return true;
             }
@@ -227,10 +240,10 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
         if (items == null) {
             return null;
         }
-        if (containsAnyTagged(items, TagKeys.RAW_BEEF) && containsAnyItem(items, Items.CARROT) && containsAnyTagged(items, TagKeys.CABBAGE)) {
+        if (containsAnyTagged(items, TagKeys.RAW_BEEF) && containsAnyItem(items, Items.CARROT) && containsAnyTagged(items, TagKeys.CROP_CABBAGE)) {
             return translationKey("braised_beef_noodle_soup");
         }
-        if (containsAnyItem(items, Items.BROWN_MUSHROOM) && containsAnyItem(items, Items.CHICKEN) && containsAnyTagged(items, TagKeys.CABBAGE)) {
+        if (containsAnyItem(items, Items.BROWN_MUSHROOM) && containsAnyItem(items, Items.CHICKEN) && containsAnyTagged(items, TagKeys.CROP_CABBAGE)) {
             return translationKey("stewed_chicken_noodle_with_mushroom");
         }
         if (containsAnyTagged(items, TagKeys.RAW_PORK) && containsAnyItem(items, Items.DRIED_KELP) && containsAnyItem(items, Items.EGG)) {
@@ -245,7 +258,7 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
             return null;
         }
 
-        ItemStack noodles = tag.contains("noodles_data") ? net.minecraft.world.item.ItemStack.EMPTY : stack;
+        ItemStack noodles = tag.contains("noodles_data") ? com.y271727uy.moderndelight.util.ItemNbt.loadStack(tag.getCompoundOrEmpty("noodles_data")) : stack;
         CompoundTag ingredientTag = com.y271727uy.moderndelight.util.ItemNbt.get(noodles) == null ? null : com.y271727uy.moderndelight.util.ItemNbt.get(noodles).getCompoundOrEmpty("instant_noodles_ingredients");
         if (ingredientTag == null) {
             return null;
@@ -302,7 +315,7 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
         return false;
     }
 
-    private static boolean containsAnyTagged(List<Item> items, net.minecraft.tags.TagKey<Item> tag) {
+    private static boolean containsAnyTagged(List<Item> items, TagKey<Item> tag) {
         for (Item item : items) {
             if (new ItemStack(item).is(tag)) {
                 return true;
@@ -321,7 +334,7 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
     private static CompoundTag saveSingleItem(ItemStack stack) {
         ItemStack copy = stack.copy();
         copy.setCount(1);
-        return new CompoundTag();
+        return com.y271727uy.moderndelight.util.ItemNbt.saveStack(copy);
     }
 
     private static void cookInSlotIfReady(ItemStack pot, Slot slot, Player player) {
@@ -345,7 +358,7 @@ public class PortablePotItem extends net.minecraft.world.item.Item {
     private static ItemStack createCookedPot(ItemStack pot) {
         CompoundTag tag = com.y271727uy.moderndelight.util.ItemNbt.getOrCreate(pot);
         ItemStack cooked = new ItemStack(ModItems.COOKED_PORTABLE_POT.get());
-        com.y271727uy.moderndelight.util.ItemNbt.getOrCreate(cooked).put("noodles_data", getOrCreateNoodlesData(tag));
+        com.y271727uy.moderndelight.util.ItemNbt.update(cooked, cookedTag -> cookedTag.put("noodles_data", getOrCreateNoodlesData(tag)));
         return cooked;
     }
 

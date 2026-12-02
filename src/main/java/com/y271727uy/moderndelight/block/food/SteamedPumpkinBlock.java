@@ -39,7 +39,7 @@ import javax.annotation.Nullable;
 
 import java.util.List;
 
-public class SteamedPumpkinBlock extends Block {
+public class SteamedPumpkinBlock extends Block implements com.y271727uy.moderndelight.util.block_util.BlockTooltipProvider {
     public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 3);
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 8, 15);
 

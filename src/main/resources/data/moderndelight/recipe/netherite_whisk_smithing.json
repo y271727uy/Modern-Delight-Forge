@@ -1,15 +1,9 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "item": "minecraft:netherite_ingot"
-  },
-  "base": {
-    "item": "moderndelight:diamond_whisk"
-  },
+  "addition": "minecraft:netherite_ingot",
+  "base": "moderndelight:diamond_whisk",
   "result": {
-    "item": "moderndelight:netherite_whisk"
+    "id": "moderndelight:netherite_whisk"
   },
-  "template": {
-    "item": "minecraft:netherite_upgrade_smithing_template"
-  }
+  "template": "minecraft:netherite_upgrade_smithing_template"
 }

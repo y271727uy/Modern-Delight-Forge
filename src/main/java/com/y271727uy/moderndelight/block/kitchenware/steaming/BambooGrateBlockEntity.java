@@ -25,8 +25,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import javax.annotation.Nullable;
 import java.util.Objects;
 import java.util.Optional;
+import com.y271727uy.moderndelight.util.block_util.ItemSyncable;
+import net.minecraft.world.Container;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.SimpleContainer;
 
-public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft.world.Container, net.minecraft.world.MenuProvider {
+public class BambooGrateBlockEntity extends BlockEntity implements Container, MenuProvider, ItemSyncable {
     public BambooGrateBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.BAMBOO_GRATE_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
@@ -89,7 +93,7 @@ public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft
     }
 
     public boolean stillValid(Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     public void clearContent() {
@@ -194,5 +198,25 @@ public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft
     
     public NonNullList<ItemStack> getItems() {
         return inventory;
+    }
+
+    public boolean isCovered() {
+        return isCovered != 0;
+    }
+
+    public boolean isHeated() {
+        return isHeated != 0;
+    }
+
+    public int getCurrentLayer() {
+        return currentLayer;
+    }
+
+    public int getActiveCookingSlots() {
+        int activeSlots = 0;
+        for (int i = 0; i < Math.min(availableSlots, progresses.length); i++) {
+            if (progresses[i] > 0) activeSlots++;
+        }
+        return activeSlots;
     }
 }

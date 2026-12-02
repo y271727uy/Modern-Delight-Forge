@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot",
+    "R": "moderndelight:redstone_component"
+  },
+  "pattern": [
+    "IGI",
+    "IGI",
+    "IRI"
+  ],
+  "result": {
+    "id": "moderndelight:electric_steamer"
+  },
+  "show_notification": true
+}

@@ -1,56 +1,58 @@
 package com.y271727uy.moderndelight.fluid;
 
-
-
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
-import net.minecraft.core.registries.Registries;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-import java.util.function.Consumer;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class ModFluidTypes {
     public static final DeferredRegister<FluidType> FLUID_TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, ModernDelightMain.MOD_ID);
 
-    public static final DeferredHolder<FluidType, FluidType> CREAM_FLUID_TYPE = FLUID_TYPES.register("still_cream",
-            () -> new FluidType(FluidType.Properties.create()
-                    .descriptionId("block.moderndelight.still_cream")
-                    .canDrown(false)
-                    .canExtinguish(false)
-                    .canConvertToSource(false)
-                    .viscosity(3000)
-                    .density(1500)));
+    private static final Identifier WATER_STILL = Identifier.withDefaultNamespace("block/water_still");
+    private static final Identifier WATER_FLOW = Identifier.withDefaultNamespace("block/water_flow");
+    private static final List<ClientInfo> CLIENT_INFO = new ArrayList<>();
 
-    public static final DeferredHolder<FluidType, FluidType> VEGETABLE_OIL_FLUID_TYPE = FLUID_TYPES.register("still_vegetable_oil",
-            () -> new FluidType(FluidType.Properties.create()
-                    .descriptionId("block.moderndelight.still_vegetable_oil")
-                    .canDrown(false)
-                    .canExtinguish(false)
-                    .canConvertToSource(false)
-                    .viscosity(2000)
-                    .density(1000)));
+    public static final DeferredHolder<FluidType, FluidType> CREAM_FLUID_TYPE = register("still_cream", 3000, 1500,
+            Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "block/vegetable_oil_still"),
+            Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "block/vegetable_oil_flow"), 0xFFD4D4D4);
+    public static final DeferredHolder<FluidType, FluidType> VEGETABLE_OIL_FLUID_TYPE = waterLike("still_vegetable_oil", 2000, 1000, 0xFFECD67E);
+    public static final DeferredHolder<FluidType, FluidType> LIQUEFIED_BIOGAS_FLUID_TYPE = waterLike("still_liquefied_biogas", 1000, 800, 0xFF5C8A4A);
+    public static final DeferredHolder<FluidType, FluidType> SWEETENED_WATER_FLUID_TYPE = waterLike("still_sweetened_water", 1200, 1050, 0xFFA8D8EA);
+    public static final DeferredHolder<FluidType, FluidType> VINEGAR_FLUID_TYPE = waterLike("still_vinegar", 1100, 1010, 0xFF903B0A);
+    public static final DeferredHolder<FluidType, FluidType> ALCOHOL_FLUID_TYPE = waterLike("still_alcohol", 900, 790, 0xB0FFFCD7);
+    public static final DeferredHolder<FluidType, FluidType> MILK_FLUID_TYPE = waterLike("still_milk", 1300, 1030, 0xFFFFFAF0);
+    public static final DeferredHolder<FluidType, FluidType> SOY_MILK_FLUID_TYPE = waterLike("still_soy_milk", 1300, 1030, 0xFFFFF8DC);
 
-    public static final DeferredHolder<FluidType, FluidType> LIQUEFIED_BIOGAS_FLUID_TYPE = FLUID_TYPES.register("still_liquefied_biogas",
-            () -> new FluidType(FluidType.Properties.create()
-                    .descriptionId("block.moderndelight.still_liquefied_biogas")
-                    .canDrown(false)
-                    .canExtinguish(false)
-                    .canConvertToSource(false)
-                    .viscosity(1000)
-                    .density(800)));
+    /** A non-drowning, non-source-converting fluid rendered with the tinted vanilla water textures. */
+    private static DeferredHolder<FluidType, FluidType> waterLike(String name, int viscosity, int density, int tint) {
+        return register(name, viscosity, density, WATER_STILL, WATER_FLOW, tint);
+    }
 
-    public static final DeferredHolder<FluidType, FluidType> SWEETENED_WATER_FLUID_TYPE = FLUID_TYPES.register("still_sweetened_water",
-            () -> new FluidType(FluidType.Properties.create()
-                    .descriptionId("block.moderndelight.still_sweetened_water")
-                    .canDrown(false)
-                    .canExtinguish(false)
-                    .canConvertToSource(false)
-                    .viscosity(1200)
-                    .density(1050)));
+    private static DeferredHolder<FluidType, FluidType> register(String name, int viscosity, int density,
+                                                                 Identifier still, Identifier flow, int tint) {
+        DeferredHolder<FluidType, FluidType> holder = FLUID_TYPES.register(name, () -> new FluidType(FluidType.Properties.create()
+                .descriptionId("block.moderndelight." + name)
+                .canDrown(false)
+                .canExtinguish(false)
+                .canConvertToSource(false)
+                .viscosity(viscosity)
+                .density(density)));
+        CLIENT_INFO.add(new ClientInfo(holder, still, flow, tint));
+        return holder;
+    }
+
+    /** Textures and tint per fluid type; registered on the client in {@code ModernDelightClient}. */
+    public static List<ClientInfo> clientInfo() {
+        return Collections.unmodifiableList(CLIENT_INFO);
+    }
+
+    public record ClientInfo(DeferredHolder<FluidType, FluidType> type, Identifier still, Identifier flow, int tint) {
+    }
 }

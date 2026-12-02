@@ -1,25 +1,22 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "item": "minecraft:potato"
-    }
+    "minecraft:potato"
   ],
   "processingTime": 50,
   "results": [
     {
-      "count": 1,
-      "item": "moderndelight:potato_starch"
+      "id": "moderndelight:potato_starch"
     },
     {
-      "chance": 0.5,
-      "item": "moderndelight:potato_starch"
+      "id": "moderndelight:potato_starch",
+      "chance": 0.5
     }
   ]
 }

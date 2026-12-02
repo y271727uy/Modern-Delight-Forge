@@ -1,21 +1,18 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:mixing",
   "heatRequirement": "heated",
   "ingredients": [
-    {
-      "item": "moderndelight:pudding_wip_1"
-    }
+    "moderndelight:pudding_wip_1"
   ],
   "results": [
     {
-      "count": 1,
-      "item": "moderndelight:pudding_wip_2"
+      "id": "moderndelight:pudding_wip_2"
     }
   ]
 }

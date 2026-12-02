@@ -1,56 +1,57 @@
 package com.y271727uy.moderndelight.recipe.custom;
-
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-import com.y271727uy.moderndelight.block.ModBlocks;
-import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.GsonHelper;
-import net.minecraft.world.Container;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.ShapedRecipe;
+
+import com.mojang.serialization.MapCodec;
+import com.y271727uy.moderndelight.recipe.RecipeCodecs;
+import com.y271727uy.moderndelight.recipe.RecipeStack;
+import com.y271727uy.moderndelight.block.ModBlocks;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
-public class DeepFryingRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
-    private final Identifier id;
-    private final ItemStack output;
+public class DeepFryingRecipe implements Recipe<RecipeInput> {
+    private final RecipeStack output;
     private final NonNullList<Ingredient> recipeItems;
-        public ItemStack getOutput() { return output; }
 
-    public DeepFryingRecipe(NonNullList<Ingredient> ingredients, ItemStack itemStack){
-        this(net.minecraft.resources.Identifier.parse("moderndelight:generated"), ingredients, itemStack);
-    }
-
-    public DeepFryingRecipe(Identifier id, NonNullList<Ingredient> ingredients, ItemStack itemStack){
-        this.id = id;
+    public DeepFryingRecipe(NonNullList<Ingredient> ingredients, RecipeStack itemStack) {
         this.output = itemStack;
         this.recipeItems = ingredients;
     }
 
-
-    public boolean matches(net.minecraft.world.item.crafting.RecipeInput inventory, Level level) {
-        if (level.isClientSide()){
-            return false;
-        }
-        return !recipeItems.isEmpty() && recipeItems.get(0).test(inventory.getItem(0));
+    public ItemStack getOutput() {
+        return output.get();
     }
 
-    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory) {
-        return output.copy();
+    public boolean matches(RecipeInput inventory, Level level) {
+        if (level.isClientSide() || inventory.size() < 1) {
+            return false;
+        }
+        for (int i = 0; i < 1; i++) {
+            if (!recipeItems.get(i).test(inventory.getItem(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public ItemStack assemble(RecipeInput inventory) {
+        return output.get().copy();
     }
 
     public boolean canCraftInDimensions(int width, int height) {
         return true;
     }
 
-    public ItemStack getResultItem(net.minecraft.core.HolderLookup.Provider registryAccess) {
-        return output.copy();
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
+        return output.get().copy();
     }
 
     public NonNullList<Ingredient> getIngredients() {
@@ -61,41 +62,54 @@ public class DeepFryingRecipe implements Recipe<net.minecraft.world.item.craftin
         return ModBlocks.DEEP_FRYER.get().asItem().getDefaultInstance();
     }
 
-
-    public RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getSerializer() {
-        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) Serializer.HOLDER;
+    public boolean isSpecial() {
+        return true;
     }
 
-    public RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getType() {
+    public RecipeSerializer<? extends Recipe<RecipeInput>> getSerializer() {
+        return Serializer.HOLDER;
+    }
+
+    public RecipeType<? extends Recipe<RecipeInput>> getType() {
         return Type.INSTANCE;
     }
 
     public boolean showNotification() {
         return true;
     }
+
     public String group() {
         return "";
     }
-    public net.minecraft.world.item.crafting.PlacementInfo placementInfo() {
-        return net.minecraft.world.item.crafting.PlacementInfo.NOT_PLACEABLE;
+
+    public PlacementInfo placementInfo() {
+        return PlacementInfo.NOT_PLACEABLE;
     }
-    public net.minecraft.world.item.crafting.RecipeBookCategory recipeBookCategory() {
-        return net.minecraft.world.item.crafting.RecipeBookCategories.CRAFTING_MISC;
+
+    public RecipeBookCategory recipeBookCategory() {
+        return RecipeBookCategories.CRAFTING_MISC;
     }
-    public static class Type implements RecipeType<DeepFryingRecipe>{
+
+    public static class Type implements RecipeType<DeepFryingRecipe> {
         private Type() {}
-        public static final DeepFryingRecipe.Type INSTANCE = new DeepFryingRecipe.Type();
-        public static final String ID  = "deep_frying";
+        public static final Type INSTANCE = new Type();
+        public static final String ID = "deep_frying";
     }
+
     public static class Serializer {
-        public static final com.mojang.serialization.MapCodec<DeepFryingRecipe> CODEC = com.y271727uy.moderndelight.recipe.RecipeCodecs.ingredientsAndOutput(
-                DeepFryingRecipe::getIngredients, DeepFryingRecipe::getOutput, DeepFryingRecipe::new);
-        public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, DeepFryingRecipe> STREAM_CODEC =
-                com.y271727uy.moderndelight.recipe.RecipeCodecs.stream(
-                        DeepFryingRecipe::getIngredients, DeepFryingRecipe::getOutput, DeepFryingRecipe::new);
+        public static final String ID = "deep_frying";
+
+        private static final MapCodec<DeepFryingRecipe> CODEC = RecipeCodecs.json(json -> new DeepFryingRecipe(
+                RecipeCodecs.ingredients(json, "ingredients", 1),
+                RecipeCodecs.itemStack(GsonHelper.getAsJsonObject(json, "output"))));
+        private static final StreamCodec<RegistryFriendlyByteBuf, DeepFryingRecipe> STREAM_CODEC = RecipeCodecs.stream(
+                (buf, recipe) -> {
+                    RecipeCodecs.writeIngredients(buf, recipe.recipeItems);
+                    RecipeCodecs.writeItem(buf, recipe.output);
+                },
+                buf -> new DeepFryingRecipe(RecipeCodecs.readIngredients(buf), RecipeCodecs.readStack(buf)));
+
         public static final RecipeSerializer<DeepFryingRecipe> HOLDER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
-        public static final RecipeSerializer<?> INSTANCE = HOLDER;
-        public static final String ID = "DeepFryingRecipe";
+        public static final RecipeSerializer<DeepFryingRecipe> INSTANCE = HOLDER;
     }
 }
-

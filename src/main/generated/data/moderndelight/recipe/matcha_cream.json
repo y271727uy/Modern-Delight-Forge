@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:cream",
+    "moderndelight:matcha",
+    "moderndelight:matcha",
+    "moderndelight:matcha"
+  ],
+  "result": {
+    "id": "moderndelight:matcha_cream"
+  }
+}

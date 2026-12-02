@@ -1,6 +1,15 @@
 {
-  "type":"createaddition:liquid_burning",
-  "input": { "fluid": "moderndelight:still_liquefied_biogas", "amount": 81000 },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ],
+  "type": "createaddition:liquid_burning",
+  "input": {
+    "fluid": "moderndelight:still_liquefied_biogas",
+    "amount": 81000
+  },
   "burnTime": 48000,
   "superheated": false
 }

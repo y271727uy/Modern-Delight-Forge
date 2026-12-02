@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "I": "minecraft:flint_and_steel",
+    "P": "minecraft:iron_trapdoor",
+    "Q": "minecraft:quartz",
+    "R": "minecraft:redstone_block",
+    "S": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "IPI",
+    "SQS",
+    "CRC"
+  ],
+  "result": {
+    "id": "moderndelight:gas_cooking_stove"
+  },
+  "show_notification": true
+}

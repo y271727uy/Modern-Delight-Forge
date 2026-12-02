@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "moderndelight:wooden_plate",
+    "D": "moderndelight:mixed_dough",
+    "K": "minecraft:dried_kelp",
+    "M": "#c:crops/cabbage"
+  },
+  "pattern": [
+    "KDK",
+    "DMD",
+    "BBB"
+  ],
+  "result": {
+    "id": "moderndelight:vegetable_steamed_stuffed_bun_wip",
+    "count": 3
+  },
+  "show_notification": true
+}

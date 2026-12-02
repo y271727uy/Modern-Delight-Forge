@@ -38,6 +38,9 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import com.y271727uy.moderndelight.block.fermenter.IndustrialFermenterBlockEntity;
+import com.y271727uy.moderndelight.block.geo.StaticGeoBlockEntity;
+import com.y271727uy.moderndelight.block.trawler.TrawlerBlockEntity;
 
 public class ModBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
@@ -184,6 +187,26 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WoodenPlateBlockEntity>> WOODEN_PLATE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("wooden_plate_be", () ->
                     new BlockEntityType<>(WoodenPlateBlockEntity::new, ModBlocks.WOODEN_PLATE.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IndustrialFermenterBlockEntity>> INDUSTRIAL_FERMENTER_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("industrial_fermenter_be", () ->
+                    new BlockEntityType<>(IndustrialFermenterBlockEntity::new,
+                            ModBlocks.INDUSTRIAL_FERMENTER.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TrawlerBlockEntity>> TRAWLER_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("trawler_be", () ->
+                    new BlockEntityType<>(TrawlerBlockEntity::new,
+                            ModBlocks.TRAWLER.get()));
+
+    /** One unanimated GeckoLib block entity type shared by the clay pot and every display-only dish. */
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StaticGeoBlockEntity>> FOOD_DISPLAY_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("food_display_be", () ->
+                    new BlockEntityType<>(StaticGeoBlockEntity::new,
+                            ModBlocks.CLAY_POT.get(), ModBlocks.BRITISH_BREAKFAST.get(),
+                            ModBlocks.MARSHALA_CHEESE_BALL.get(), ModBlocks.CHICKEN_RICE.get(), ModBlocks.CHILI_FISH.get(),
+                            ModBlocks.CRAB_SAUSAGE_VEGETABLE.get(), ModBlocks.CREAM_OF_MUSHROOM_SOUP.get(),
+                            ModBlocks.FRENCH_ONION_SOUP.get(), ModBlocks.PORK_NOODLE.get(), ModBlocks.PEPPER_BEEF_RICE.get(),
+                            ModBlocks.VEGETABLE_NOODLE.get()));
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);

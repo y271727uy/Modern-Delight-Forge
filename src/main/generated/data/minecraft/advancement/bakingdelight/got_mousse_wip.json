@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:moderndelight/got_freezer",
+  "criteria": {
+    "mousse_wip": {
+      "conditions": {
+        "items": [
+          {
+            "items": "moderndelight:mousse_wip"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.moderndelight.get_mousse_wip_desc"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "moderndelight:mousse_wip"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.moderndelight.get_mousse_wip_title"
+    }
+  },
+  "requirements": [
+    [
+      "mousse_wip"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

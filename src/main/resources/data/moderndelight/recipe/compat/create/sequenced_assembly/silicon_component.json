@@ -1,35 +1,32 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:sequenced_assembly",
-  "ingredient": {
-    "item": "moderndelight:silicon_component"
-  },
+  "ingredient": "moderndelight:silicon_component",
   "loops": 3,
   "results": [
     {
-      "item": "moderndelight:silicon_component",
-      "chance": 80.0,
-      "count": 2
+      "id": "moderndelight:silicon_component",
+      "count": 2,
+      "chance": 80.0
     },
     {
-      "item": "moderndelight:ac_dc_converter",
-      "chance": 10.0,
-      "count": 1
+      "id": "moderndelight:ac_dc_converter",
+      "chance": 10.0
     },
     {
-      "item": "create:polished_rose_quartz",
-      "chance": 5.0,
-      "count": 4
+      "id": "create:polished_rose_quartz",
+      "count": 4,
+      "chance": 5.0
     },
     {
-      "item": "create:rose_quartz_block",
-      "chance": 5.0,
-      "count": 5
+      "id": "create:rose_quartz_block",
+      "count": 5,
+      "chance": 5.0
     }
   ],
   "sequence": [

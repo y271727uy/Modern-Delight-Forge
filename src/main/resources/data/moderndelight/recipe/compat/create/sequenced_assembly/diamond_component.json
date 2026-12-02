@@ -1,35 +1,32 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:sequenced_assembly",
-  "ingredient": {
-    "item": "moderndelight:diamond_component"
-  },
+  "ingredient": "moderndelight:diamond_component",
   "loops": 3,
   "results": [
     {
-      "item": "moderndelight:diamond_component",
-      "chance": 80.0,
-      "count": 2
+      "id": "moderndelight:diamond_component",
+      "count": 2,
+      "chance": 80.0
     },
     {
-      "item": "create:golden_sheet",
-      "chance": 10.0,
-      "count": 10
+      "id": "create:golden_sheet",
+      "count": 10,
+      "chance": 10.0
     },
     {
-      "item": "minecraft:diamond",
-      "chance": 2.0,
-      "count": 3
+      "id": "minecraft:diamond",
+      "count": 3,
+      "chance": 2.0
     },
     {
-      "item": "minecraft:diamond_sword",
-      "chance": 8.0,
-      "count": 1
+      "id": "minecraft:diamond_sword",
+      "chance": 8.0
     }
   ],
   "sequence": [

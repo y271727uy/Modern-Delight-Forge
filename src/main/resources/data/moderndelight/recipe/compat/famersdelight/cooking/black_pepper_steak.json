@@ -1,7 +1,7 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "farmersdelight"
     }
   ],
@@ -12,21 +12,13 @@
     "item": "moderndelight:wooden_plate"
   },
   "ingredients": [
-    {
-      "item": "minecraft:beef"
-    },
-    {
-      "tag": "forge:vegetables/onion"
-    },
-    {
-      "tag": "forge:crops/black_pepper"
-    },
-    {
-      "tag": "forge:crops/black_pepper"
-    }
+    "minecraft:beef",
+    "#c:vegetables/onion",
+    "#c:crops/black_pepper",
+    "#c:crops/black_pepper"
   ],
   "recipe_book_tab": "meals",
   "result": {
-    "item": "moderndelight:black_pepper_steak"
+    "id": "moderndelight:black_pepper_steak"
   }
 }

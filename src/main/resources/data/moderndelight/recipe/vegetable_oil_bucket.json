@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bucket",
+    "moderndelight:vegetable_oil_bottle",
+    "moderndelight:vegetable_oil_bottle",
+    "moderndelight:vegetable_oil_bottle"
+  ],
+  "result": {
+    "id": "moderndelight:vegetable_oil_bucket"
+  }
+}

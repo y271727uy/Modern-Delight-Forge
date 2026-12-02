@@ -12,13 +12,14 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
 import java.util.Objects;
+import net.minecraft.core.Direction;
 
 public class DeepFryBasketBlockEntityRenderer extends com.y271727uy.moderndelight.client.CompatBlockEntityRenderer<DeepFryBasketBlockEntity>{
     public DeepFryBasketBlockEntityRenderer(BlockEntityRendererProvider.Context context){
         super(context);
     }
 
-    private void rotateToFacing(PoseStack matrices, net.minecraft.core.Direction direction) {
+    private void rotateToFacing(PoseStack matrices, Direction direction) {
         matrices.translate(0.5f, 0.0f, 0.5f);
         matrices.mulPose(Axis.YP.rotationDegrees(switch (direction) {
             case EAST -> 90;

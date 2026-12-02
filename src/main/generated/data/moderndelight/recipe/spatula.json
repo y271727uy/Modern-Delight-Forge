@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:iron_ingot",
+    "I": "minecraft:stick",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    " NB",
+    " IN",
+    "I  "
+  ],
+  "result": {
+    "id": "moderndelight:spatula"
+  },
+  "show_notification": true
+}

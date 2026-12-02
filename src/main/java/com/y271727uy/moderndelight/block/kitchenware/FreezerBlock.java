@@ -4,7 +4,6 @@ package com.y271727uy.moderndelight.block.kitchenware;
 import net.minecraft.world.level.ScheduledTickAccess;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.sound.ModSounds;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,8 +45,9 @@ import javax.annotation.Nullable;
 
 import java.util.List;
 import java.util.Objects;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
 
-public class FreezerBlock extends BaseEntityBlock {
+public class FreezerBlock extends BaseEntityBlock implements com.y271727uy.moderndelight.util.block_util.BlockTooltipProvider {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
         return com.mojang.serialization.MapCodec.unit(this);
     }
@@ -149,7 +149,7 @@ public class FreezerBlock extends BaseEntityBlock {
 
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (!world.isClientSide()){
-            if (MiscUtil.isPlayerHoldingCrowbar(player)){
+            if (com.y271727uy.moderndelight.item.tools.CrowbarItem.isPlayerHoldingCrowbar(player)){
                 Direction dir = state.getValue(FACING);
                 switch (dir){
                     case EAST -> world.setBlock(pos, state.setValue(FACING, Direction.SOUTH), 3);

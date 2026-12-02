@@ -2,8 +2,8 @@
   "type": "minecraft:smelting",
   "cookingtime": 200,
   "experience": 0.35,
-  "ingredient": {
-    "item": "moderndelight:squid"
-  },
-  "result": "moderndelight:roasted_squid"
+  "ingredient": "moderndelight:squid",
+  "result": {
+    "id": "moderndelight:roasted_squid"
+  }
 }

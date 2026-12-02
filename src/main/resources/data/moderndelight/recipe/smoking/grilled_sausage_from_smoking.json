@@ -2,8 +2,8 @@
   "type": "minecraft:smoking",
   "cookingtime": 100,
   "experience": 0.35,
-  "ingredient": {
-    "item": "moderndelight:sausage"
-  },
-  "result": "moderndelight:grilled_sausage"
+  "ingredient": "moderndelight:sausage",
+  "result": {
+    "id": "moderndelight:grilled_sausage"
+  }
 }

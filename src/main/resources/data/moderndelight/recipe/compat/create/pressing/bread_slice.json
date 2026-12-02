@@ -1,19 +1,17 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:pressing",
   "ingredients": [
-    {
-      "item": "minecraft:bread"
-    }
+    "minecraft:bread"
   ],
   "results": [
     {
-      "item": "moderndelight:bread_slice"
+      "id": "moderndelight:bread_slice"
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:wooden_shovel",
+    "I": "minecraft:stone"
+  },
+  "pattern": [
+    "IBI",
+    "III"
+  ],
+  "result": {
+    "id": "moderndelight:stone_mortar"
+  },
+  "show_notification": true
+}

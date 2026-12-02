@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:iron_nugget",
+    "B": "minecraft:iron_trapdoor",
+    "C": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "ABA",
+    "C C",
+    "CCC"
+  ],
+  "result": {
+    "id": "moderndelight:seasoning_bottle",
+    "count": 5
+  },
+  "show_notification": true
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:butter",
+    "moderndelight:bread_slice"
+  ],
+  "result": {
+    "id": "moderndelight:butter_bread_slice"
+  }
+}

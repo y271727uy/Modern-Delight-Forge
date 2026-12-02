@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:cream",
+    "moderndelight:apple_petal",
+    "moderndelight:apple_petal"
+  ],
+  "result": {
+    "id": "moderndelight:apple_cream"
+  }
+}

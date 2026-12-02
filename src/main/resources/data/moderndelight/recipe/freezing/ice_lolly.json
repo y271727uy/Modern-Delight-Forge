@@ -8,7 +8,7 @@
       "item": "minecraft:stick"
     },
     {
-      "tag": "forge:milk"
+      "tag": "c:milk"
     }
   ],
   "output": {

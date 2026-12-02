@@ -2,8 +2,8 @@
   "type": "minecraft:smelting",
   "cookingtime": 200,
   "experience": 0.35,
-  "ingredient": {
-    "item": "moderndelight:raw_glow_squid_tentacle_kebabs"
-  },
-  "result": "moderndelight:glow_squid_tentacle_kebabs"
+  "ingredient": "moderndelight:raw_glow_squid_tentacle_kebabs",
+  "result": {
+    "id": "moderndelight:glow_squid_tentacle_kebabs"
+  }
 }

@@ -38,6 +38,7 @@ public class ModernDelightEMIPlugin implements EmiPlugin {
         registry.addCategory(EMIJuiceExtractingRecipe.CATEGORY);
         registry.addCategory(EMIInstantNoodlesMakingRecipe.CATEGORY);
         registry.addCategory(EMIGrindingRecipe.CATEGORY);
+        registry.addCategory(EMIFermentingRecipe.CATEGORY);
 
         registry.addWorkstation(EMIMixWithWaterRecipe.CATEGORY, EMIMixWithWaterRecipe.WORKSTATION);
         registry.addWorkstation(EMIWhiskingRecipe.CATEGORY, EMIWhiskingRecipe.WORKSTATION);
@@ -72,6 +73,7 @@ public class ModernDelightEMIPlugin implements EmiPlugin {
         registry.addWorkstation(EMIIceCreamRecipe.CATEGORY, EMIIceCreamRecipe.WORKSTATION);
         registry.addWorkstation(EMIJuiceExtractingRecipe.CATEGORY, EMIJuiceExtractingRecipe.WORKSTATION);
         registry.addWorkstation(EMIInstantNoodlesMakingRecipe.CATEGORY, EMIInstantNoodlesMakingRecipe.WORKSTATION);
+        registry.addWorkstation(EMIFermentingRecipe.CATEGORY, EMIFermentingRecipe.WORKSTATION);
 
         registry.addRecipeHandler(ModScreenHandlers.ELECTRICIANS_DESK_SCREEN_HANDLER.get(), new StandardMenuRecipeHandler<>(EMIAssemblyRecipe.CATEGORY, 8, 0, 1, 2, 3, 4, 5, 6, 7));
         registry.addRecipeHandler(ModScreenHandlers.CUISINE_TABLE_SCREEN_HANDLER.get(), new StandardMenuRecipeHandler<>(EMICuisineRecipe.CATEGORY, 2, 0, 1));
@@ -122,6 +124,10 @@ public class ModernDelightEMIPlugin implements EmiPlugin {
         registry.addRecipe(new EMIInstantNoodlesMakingRecipe());
         for (var holder : manager.getRecipes().stream().filter(h -> h.value().getType() == GrindingRecipe.Type.INSTANCE).toList()) {
             registry.addRecipe(new EMIGrindingRecipe(holder));
+        }
+        for (FermentingRecipe recipe
+                : manager.getAllRecipesFor(FermentingRecipe.Type.INSTANCE)) {
+            registry.addRecipe(new EMIFermentingRecipe(recipe));
         }
     }
 }

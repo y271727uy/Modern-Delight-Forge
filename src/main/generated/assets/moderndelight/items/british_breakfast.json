@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "moderndelight:item/british_breakfast",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

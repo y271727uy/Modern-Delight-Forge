@@ -1,6 +1,6 @@
 package com.y271727uy.moderndelight.block.power.batteries;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 
-import com.y271727uy.moderndelight.util.energy.ItemStackEnergyCapabilityProvider;
 import com.y271727uy.moderndelight.util.energy.StackEnergyStorage;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -13,6 +13,7 @@ import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Optional;
+import net.minecraft.ChatFormatting;
 
 public class BatteryBlockItem extends BlockItem {
     final AbstractBatteryBlock batteryBlock;
@@ -40,7 +41,7 @@ public class BatteryBlockItem extends BlockItem {
     public int getBarWidth(ItemStack stack) {
         int maxEnergy = AbstractBatteryBlock.getBatteryMaxEnergy(stack);
         if (maxEnergy > 0) {
-            return (int) Math.min(13L * AbstractBatteryBlock.getBatteryEnergy(stack) / maxEnergy, 13);
+            return (int) Math.min(1 + 12L * AbstractBatteryBlock.getBatteryEnergy(stack) / maxEnergy, 13);
         }
         return 0;
     }
@@ -54,4 +55,19 @@ public class BatteryBlockItem extends BlockItem {
     }
 
 
+    /** Registered as the item energy capability in {@code ModCapabilities}. */
+    public static IEnergyStorage createEnergyStorage(ItemStack stack) {
+        int capacity = AbstractBatteryBlock.getBatteryMaxEnergy(stack);
+        return new StackEnergyStorage(stack, capacity, capacity, capacity) {
+            @Override
+            protected int readEnergy() {
+                return AbstractBatteryBlock.getBatteryEnergy(stack);
+            }
+
+            @Override
+            protected void writeEnergy(int energy) {
+                AbstractBatteryBlock.setBatteryEnergy(stack, energy);
+            }
+        };
+    }
 }

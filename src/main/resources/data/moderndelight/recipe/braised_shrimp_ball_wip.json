@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:prawn",
+    "moderndelight:prawn",
+    "moderndelight:prawn",
+    "#c:wheat_flour",
+    "minecraft:potato",
+    "minecraft:potato",
+    "minecraft:potato",
+    "moderndelight:wooden_plate"
+  ],
+  "result": {
+    "id": "moderndelight:braised_shrimp_ball_wip"
+  }
+}

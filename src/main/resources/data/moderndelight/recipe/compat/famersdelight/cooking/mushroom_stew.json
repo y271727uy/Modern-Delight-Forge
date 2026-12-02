@@ -1,7 +1,7 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "farmersdelight"
     }
   ],
@@ -12,16 +12,12 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "moderndelight:white_truffle"
-    },
-    {
-      "item": "moderndelight:black_truffle"
-    }
+    "moderndelight:white_truffle",
+    "moderndelight:black_truffle"
   ],
   "recipe_book_tab": "meals",
   "result": {
-    "item": "minecraft:mushroom_stew",
+    "id": "minecraft:mushroom_stew",
     "count": 4
   }
 }

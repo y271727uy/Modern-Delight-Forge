@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:iron_trapdoor",
+    "G": "minecraft:iron_ingot",
+    "P": "minecraft:chest",
+    "R": "moderndelight:redstone_component"
+  },
+  "pattern": [
+    "GGG",
+    "GPG",
+    "GRB"
+  ],
+  "result": {
+    "id": "moderndelight:freezer"
+  },
+  "show_notification": true
+}

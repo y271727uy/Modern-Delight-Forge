@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:egg",
+    "moderndelight:cream_bucket",
+    "minecraft:sugar",
+    "moderndelight:butter",
+    "minecraft:wheat",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "moderndelight:mousse_wip",
+    "count": 12
+  }
+}

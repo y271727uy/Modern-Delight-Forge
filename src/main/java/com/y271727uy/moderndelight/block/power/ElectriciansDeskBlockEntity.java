@@ -18,8 +18,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
+import net.minecraft.world.Container;
 
-public class ElectriciansDeskBlockEntity extends BlockEntity implements net.minecraft.world.Container, MenuProvider {
+public class ElectriciansDeskBlockEntity extends BlockEntity implements Container, MenuProvider {
     public ElectriciansDeskBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ELECTRICIANS_DESK_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
@@ -72,7 +73,7 @@ public class ElectriciansDeskBlockEntity extends BlockEntity implements net.mine
     }
 
     public boolean stillValid(Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     public void clearContent() {

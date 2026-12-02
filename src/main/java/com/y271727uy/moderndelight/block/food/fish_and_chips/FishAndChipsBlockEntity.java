@@ -24,7 +24,7 @@ public class FishAndChipsBlockEntity extends BlockEntity implements GeoBlockEnti
     }
     private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> {
+        controllers.add(new AnimationController<FishAndChipsBlockEntity>("main", state -> {
             BlockState blockState = this.getBlockState();
             int i = blockState.getValue(FishAndChipsBlock.BITES);
             switch (i){

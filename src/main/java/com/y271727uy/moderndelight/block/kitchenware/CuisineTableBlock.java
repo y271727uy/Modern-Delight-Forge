@@ -1,6 +1,5 @@
 package com.y271727uy.moderndelight.block.kitchenware;
 
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -34,8 +33,12 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.List;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
-public class CuisineTableBlock extends BaseEntityBlock {
+public class CuisineTableBlock extends BaseEntityBlock implements com.y271727uy.moderndelight.util.block_util.BlockTooltipProvider {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
         return com.mojang.serialization.MapCodec.unit(this);
     }
@@ -67,7 +70,7 @@ public class CuisineTableBlock extends BaseEntityBlock {
         return SHAPE;
     }
 
-    public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext ctx) {
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
 
@@ -89,7 +92,7 @@ public class CuisineTableBlock extends BaseEntityBlock {
         return RenderShape.MODEL;
     }
 
-    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new CuisineTableBlockEntity(pos, state);
     }
 
@@ -98,7 +101,7 @@ public class CuisineTableBlock extends BaseEntityBlock {
             return InteractionResult.SUCCESS;
         }
 
-        if (MiscUtil.isPlayerHoldingCrowbar(player)) {
+        if (CrowbarItem.isPlayerHoldingCrowbar(player)) {
                 level.setBlock(pos, state.setValue(FACING, state.getValue(FACING).getClockWise()), 3);
                 level.playSound(null, pos, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() + 0.8F);
         } else if (level.getBlockEntity(pos) instanceof CuisineTableBlockEntity blockEntity && player instanceof ServerPlayer serverPlayer) {

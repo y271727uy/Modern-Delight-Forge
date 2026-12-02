@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "minecraft:dispenser",
+    "F": "moderndelight:freezer",
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:lever",
+    "P": "minecraft:heavy_weighted_pressure_plate",
+    "R": "moderndelight:redstone_component"
+  },
+  "pattern": [
+    "FDL",
+    "R  ",
+    "IPP"
+  ],
+  "result": {
+    "id": "moderndelight:ice_cream_maker"
+  },
+  "show_notification": true
+}

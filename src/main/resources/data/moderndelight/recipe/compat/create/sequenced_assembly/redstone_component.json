@@ -1,35 +1,32 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:sequenced_assembly",
-  "ingredient": {
-    "item": "moderndelight:redstone_component"
-  },
+  "ingredient": "moderndelight:redstone_component",
   "loops": 3,
   "results": [
     {
-      "item": "moderndelight:redstone_component",
-      "chance": 80.0,
-      "count": 2
+      "id": "moderndelight:redstone_component",
+      "count": 2,
+      "chance": 80.0
     },
     {
-      "item": "create:cogwheel",
-      "chance": 1.0,
-      "count": 4
+      "id": "create:cogwheel",
+      "count": 4,
+      "chance": 1.0
     },
     {
-      "item": "minecraft:comparator",
-      "chance": 2.0,
-      "count": 2
+      "id": "minecraft:comparator",
+      "count": 2,
+      "chance": 2.0
     },
     {
-      "item": "minecraft:repeater",
-      "chance": 17.0,
-      "count": 1
+      "id": "minecraft:repeater",
+      "chance": 17.0
     }
   ],
   "sequence": [

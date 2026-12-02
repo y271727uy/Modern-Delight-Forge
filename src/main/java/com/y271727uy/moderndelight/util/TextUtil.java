@@ -14,8 +14,10 @@ import java.util.List;
 public class TextUtil {
     public static final int MAX_TOOLTIP_WIDTH = 250;
 
-    public static final String SHIFT_FRONT = "moderndelight.tooltips.shift_front";
+    public static final String HOLD_A_KEY = "moderndelight.tooltips.hold_a_key";
+    public static final String SHIFT_FRONT = HOLD_A_KEY;
     public static final String SHIFT_END = "moderndelight.tooltips.shift_end";
+    public static final String CTRL_END = "moderndelight.tooltips.ctrl_end";
     public static final String ALT_END = "moderndelight.tooltips.alt_end";
     public static final String WHISK = "moderndelight.tooltips.whisk";
     public static final String BUTTER = "moderndelight.tooltips.butter";
@@ -72,6 +74,23 @@ public class TextUtil {
     public static final String PUN = "moderndelight.tooltips.prohibit_unlimited_nesting";
     public static final String WOODEN_PLATE = "moderndelight.tooltips.wooden_plate";
 
+    public static final String INDUSTRIAL_FERMENTER = "moderndelight.tooltips.industrial_fermenter";
+    public static final String FERMENTING_QUALITY = "moderndelight.tooltips.fermenting_quality";
+    public static final String QUALITY_NEG_1 = "moderndelight.tooltips.quality_negative_1";
+    public static final String QUALITY_0 = "moderndelight.tooltips.quality_0";
+    public static final String QUALITY_1 = "moderndelight.tooltips.quality_1";
+    public static final String QUALITY_2 = "moderndelight.tooltips.quality_2";
+    public static final String FERMENTATION_SHIFT = "moderndelight.tooltip.fermentation.shift";
+    public static final String FERMENTATION_TIME = "moderndelight.tooltip.fermentation.time";
+    public static final String FERMENTATION_LIGHT = "moderndelight.tooltip.fermentation.light";
+    public static final String FERMENTATION_TEMP = "moderndelight.tooltip.fermentation.temperature";
+    public static final String NO_BACTRIA = "moderndelight.tooltip.fermentation.no_bactria";
+    public static final String FERMENTATION_TANK = "moderndelight.tooltip.fermentation_tank";
+    public static final String TRAWLER = "moderndelight.tooltips.trawler";
+    public static final String TRAWLER_BAIT = "moderndelight.tooltips.trawler_bait";
+    public static final String GET_EXP = "tooltips.moderndelight.tooltip.get_exp";
+    public static final String STONE_MORTAR = "tooltips.moderndelight.tooltip.stone_mortar";
+
     public static List<Component> generateToolTip(Component text, Style style){
         List<Component> result = new ArrayList<>();
         Minecraft client = Minecraft.getInstance();
@@ -122,6 +141,35 @@ public class TextUtil {
         }
         mutableText.append(Component.literal("]").withStyle(ChatFormatting.DARK_GRAY));
         mutableText.append(Component.translatable(ALT_END).withStyle(ChatFormatting.DARK_GRAY));
+        return mutableText;
+    }
+
+    public static MutableComponent getCtrlText(boolean hasDown){
+        MutableComponent mutableText = Component.translatable(HOLD_A_KEY).withStyle(ChatFormatting.DARK_GRAY);
+        mutableText.append(Component.literal("[").withStyle(ChatFormatting.DARK_GRAY));
+        mutableText.append(Component.literal("Ctrl").withStyle(hasDown ? ChatFormatting.WHITE : ChatFormatting.GRAY));
+        mutableText.append(Component.literal("]").withStyle(ChatFormatting.DARK_GRAY));
+        mutableText.append(Component.translatable(CTRL_END).withStyle(ChatFormatting.DARK_GRAY));
+        return mutableText;
+    }
+
+    public static MutableComponent getFluidInfoText(FluidStack fluidStack, int maxCapacityMB) {
+        String translationKey = fluidStack.getFluid().defaultFluidState().createLegacyBlock().getBlock().getDescriptionId();
+        MutableComponent mutableText = Component.translatable(translationKey).withStyle(ChatFormatting.GRAY);
+        mutableText.append(Component.literal(": ").withStyle(ChatFormatting.GRAY));
+        long mb = FluidStack.convertDropletsToMb(fluidStack.getAmount());
+        ChatFormatting color;
+        if (mb < maxCapacityMB / 4) {
+            color = ChatFormatting.GREEN;
+        } else if (mb < maxCapacityMB / 2) {
+            color = ChatFormatting.YELLOW;
+        } else if (mb < maxCapacityMB * 3L / 4) {
+            color = ChatFormatting.GOLD;
+        } else {
+            color = ChatFormatting.RED;
+        }
+        mutableText.append(Component.literal(String.valueOf(mb)).withStyle(color));
+        mutableText.append(Component.literal(" mB").withStyle(ChatFormatting.GRAY));
         return mutableText;
     }
 

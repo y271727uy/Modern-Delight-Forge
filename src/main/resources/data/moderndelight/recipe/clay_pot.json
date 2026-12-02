@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:brick",
+    "C": "minecraft:clay"
+  },
+  "pattern": [
+    "C C",
+    "A A",
+    "CAC"
+  ],
+  "result": {
+    "id": "moderndelight:clay_pot"
+  },
+  "show_notification": true
+}

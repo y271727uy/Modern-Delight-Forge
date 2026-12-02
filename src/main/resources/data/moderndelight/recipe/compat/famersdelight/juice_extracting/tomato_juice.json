@@ -4,10 +4,10 @@
   "container": "minecraft:glass_bottle",
   "ingredients": [
     {
-      "tag": "forge:vegetables/tomato"
+      "tag": "c:vegetables/tomato"
     },
     {
-      "tag": "forge:vegetables/tomato"
+      "tag": "c:vegetables/tomato"
     },
     {
       "item": "minecraft:sugar"

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "moderndelight:wooden_plate",
+    "D": "moderndelight:mixed_dough",
+    "M": "#c:foods/raw_meats"
+  },
+  "pattern": [
+    " D ",
+    "DMD",
+    "BBB"
+  ],
+  "result": {
+    "id": "moderndelight:steamed_stuffed_bun_wip",
+    "count": 3
+  },
+  "show_notification": true
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:cream_bucket",
+    "moderndelight:jar",
+    "moderndelight:jar",
+    "moderndelight:jar",
+    "moderndelight:jar",
+    "moderndelight:jar"
+  ],
+  "result": {
+    "id": "moderndelight:whipping_cream",
+    "count": 5
+  }
+}

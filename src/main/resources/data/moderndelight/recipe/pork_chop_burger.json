@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:crops/cabbage"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:vegetables/onion"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:bread",
+    "#c:cooked_pork",
+    "#c:crops/cabbage",
+    "#c:vegetables/onion",
+    "moderndelight:cheese"
+  ],
+  "result": {
+    "id": "moderndelight:pork_chop_burger"
+  }
+}

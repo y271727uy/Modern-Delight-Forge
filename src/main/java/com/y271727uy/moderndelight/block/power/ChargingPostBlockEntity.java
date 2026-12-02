@@ -27,8 +27,10 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import com.y271727uy.moderndelight.util.block_util.ItemSyncable;
+import net.minecraft.world.Container;
 
-public class ChargingPostBlockEntity extends BlockEntity implements net.minecraft.world.Container, MenuProvider {
+public class ChargingPostBlockEntity extends BlockEntity implements Container, MenuProvider, ItemSyncable {
     public ChargingPostBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CHARGING_POST_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
@@ -59,15 +61,7 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
     private boolean dir = false;
 
     public float getEfficiency() {
-        try {
-            float efficiency = (float) ModConfig.getChargingPostEfficiency();
-            if (efficiency > 0 && efficiency < 1) {
-                return efficiency;
-            }
-            return 0.9f;
-        } catch (Throwable ignored) {
-            return 0.9f;
-        }
+        return (float) ModConfig.getChargingPostEfficiency();
     }
 
     public int getContainerSize() {
@@ -101,7 +95,7 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
     }
 
     public boolean stillValid(Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     public void clearContent() {
@@ -158,6 +152,7 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
         return this.getItem(2);
     }
 
+    @Override
     public NonNullList<ItemStack> getItems() {
         return inventory;
     }
@@ -271,4 +266,6 @@ public class ChargingPostBlockEntity extends BlockEntity implements net.minecraf
         }
         return false;
     }
+
+
 }

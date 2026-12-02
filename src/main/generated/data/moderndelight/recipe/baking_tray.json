@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:brick",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "B B",
+    "III"
+  ],
+  "result": {
+    "id": "moderndelight:baking_tray"
+  },
+  "show_notification": true
+}

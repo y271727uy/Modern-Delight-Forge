@@ -1,7 +1,7 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "farmersdelight"
     }
   ],
@@ -9,24 +9,14 @@
   "cookingtime": 250,
   "experience": 1.5,
   "ingredients": [
-    {
-      "tag": "forge:creams_without_plain"
-    },
-    {
-      "tag": "forge:milk"
-    },
-    {
-      "tag": "forge:flour/wheat"
-    },
-    {
-      "item": "forge:vegetables/onion"
-    },
-    {
-      "item": "minecraft:brown_mushroom"
-    }
+    "#c:creams_without_plain",
+    "#c:milk",
+    "#c:flour/wheat",
+    "#c:vegetables/onion",
+    "minecraft:brown_mushroom"
   ],
   "recipe_book_tab": "meals",
   "result": {
-    "item": "moderndelight:cream_of_mushroom_soup"
+    "id": "moderndelight:cream_of_mushroom_soup"
   }
 }

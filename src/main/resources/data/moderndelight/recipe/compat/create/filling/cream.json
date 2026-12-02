@@ -1,15 +1,13 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:filling",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
+    "minecraft:bowl",
     {
       "amount": 27000,
       "fluid": "moderndelight:still_cream"
@@ -17,7 +15,7 @@
   ],
   "results": [
     {
-      "item": "moderndelight:cream"
+      "id": "moderndelight:cream"
     }
   ]
 }

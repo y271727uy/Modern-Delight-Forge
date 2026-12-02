@@ -1,6 +1,40 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "moderndelight:item/cooked_portable_pot"
+    "type": "minecraft:range_dispatch",
+    "property": "moderndelight:noodle_type",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "moderndelight:item/cooked_portable_pot"
+    },
+    "entries": [
+      {
+        "threshold": 0.1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "moderndelight:item/stewed_chicken_noodle_with_mushroom"
+        }
+      },
+      {
+        "threshold": 0.2,
+        "model": {
+          "type": "minecraft:model",
+          "model": "moderndelight:item/braised_beef_noodle_soup"
+        }
+      },
+      {
+        "threshold": 0.3,
+        "model": {
+          "type": "minecraft:model",
+          "model": "moderndelight:item/tonkotsu_ramen"
+        }
+      },
+      {
+        "threshold": 0.9,
+        "model": {
+          "type": "minecraft:model",
+          "model": "moderndelight:item/unhealthy_noodles"
+        }
+      }
+    ]
   }
 }

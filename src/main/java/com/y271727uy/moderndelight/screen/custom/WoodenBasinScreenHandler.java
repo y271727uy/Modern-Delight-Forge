@@ -12,6 +12,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.core.BlockPos;
+import com.y271727uy.moderndelight.item.ModItems;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class WoodenBasinScreenHandler extends AbstractContainerMenu {
     private final Container inventory;
@@ -19,7 +21,7 @@ public class WoodenBasinScreenHandler extends AbstractContainerMenu {
     public WoodenBasinScreenHandler(int syncId, Inventory inventory, FriendlyByteBuf buf){
         this(syncId, inventory, (WoodenBasinBlockEntity) inventory.player.level().getBlockEntity(buf.readBlockPos()));
     }
-    public WoodenBasinScreenHandler(int syncId, Inventory playerInventory, net.minecraft.world.level.block.entity.BlockEntity blockEntity){
+    public WoodenBasinScreenHandler(int syncId, Inventory playerInventory, BlockEntity blockEntity){
         super(ModScreenHandlers.WOODEN_BASIN_SCREEN_HANDLER.get(),syncId);
         checkContainerSize(((Container) blockEntity),5);
         this.inventory = ((Container) blockEntity);
@@ -28,7 +30,7 @@ public class WoodenBasinScreenHandler extends AbstractContainerMenu {
 
         this.addSlot(new Slot(inventory,0,20,21) {
             public boolean mayPlace(ItemStack stack) {
-                return stack.getItem() == Items.BUCKET || stack.getItem() == Items.GLASS_BOTTLE;
+                return stack.getItem() == Items.BUCKET || stack.getItem() == ModItems.JAR.get();
             }
         });
         this.addSlot(new OnlyExtractSlot( inventory,1,20,52));
@@ -40,7 +42,7 @@ public class WoodenBasinScreenHandler extends AbstractContainerMenu {
         this.addSlot(new Slot(inventory,3,95,21) {
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() != Items.BUCKET
-                        && stack.getItem() != Items.GLASS_BOTTLE
+                        && stack.getItem() != ModItems.JAR.get()
                         && !WoodenBasinBlockEntity.isFilter(stack.getItem());
             }
         });
@@ -61,7 +63,7 @@ public class WoodenBasinScreenHandler extends AbstractContainerMenu {
                     return ItemStack.EMPTY;
                 }
             } else if (originalStack.getItem() == Items.BUCKET ||
-            originalStack.getItem() == Items.GLASS_BOTTLE) {
+            originalStack.getItem() == ModItems.JAR.get()) {
                 if (!this.moveItemStackTo(originalStack, 0, 1, false)) {
                     return ItemStack.EMPTY;
                 }

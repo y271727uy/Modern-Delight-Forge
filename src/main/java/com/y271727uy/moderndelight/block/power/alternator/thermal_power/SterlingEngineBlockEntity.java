@@ -15,6 +15,9 @@ import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
 import com.geckolib.util.RenderUtil;
+import net.minecraft.world.level.block.BlastFurnaceBlock;
+import net.minecraft.world.level.block.FurnaceBlock;
+import net.minecraft.world.level.block.SmokerBlock;
 
 public class SterlingEngineBlockEntity extends BlockEntity implements GeoBlockEntity {
     public SterlingEngineBlockEntity(BlockPos pos, BlockState state) {
@@ -29,18 +32,18 @@ public class SterlingEngineBlockEntity extends BlockEntity implements GeoBlockEn
     private int ticker = 30;
     
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> {
+        controllers.add(new AnimationController<SterlingEngineBlockEntity>("main", state -> {
             Level world1 = this.getLevel();
             BlockPos pos1 = this.getBlockPos().below();
             if (world1 != null){
-                if (world1.getBlockState(pos1).getBlock() instanceof net.minecraft.world.level.block.FurnaceBlock
-                        && world1.getBlockState(pos1).getValue(net.minecraft.world.level.block.FurnaceBlock.LIT)){
+                if (world1.getBlockState(pos1).getBlock() instanceof FurnaceBlock
+                        && world1.getBlockState(pos1).getValue(FurnaceBlock.LIT)){
                     return state.setAndContinue(IDLE);
-                } else if (world1.getBlockState(pos1).getBlock() instanceof net.minecraft.world.level.block.BlastFurnaceBlock &&
-                        world1.getBlockState(pos1).getValue(net.minecraft.world.level.block.BlastFurnaceBlock.LIT)) {
+                } else if (world1.getBlockState(pos1).getBlock() instanceof BlastFurnaceBlock &&
+                        world1.getBlockState(pos1).getValue(BlastFurnaceBlock.LIT)) {
                     return state.setAndContinue(IDLE);
-                } else if (world1.getBlockState(pos1).getBlock() instanceof net.minecraft.world.level.block.SmokerBlock &&
-                        world1.getBlockState(pos1).getValue(net.minecraft.world.level.block.SmokerBlock.LIT)) {
+                } else if (world1.getBlockState(pos1).getBlock() instanceof SmokerBlock &&
+                        world1.getBlockState(pos1).getValue(SmokerBlock.LIT)) {
                     return state.setAndContinue(IDLE);
                 } else if (world1.getBlockState(pos1).getBlock() instanceof OvenBlock &&
                         world1.getBlockState(pos1).getValue(OvenBlock.OVEN_BURNING)) {
@@ -112,12 +115,12 @@ public class SterlingEngineBlockEntity extends BlockEntity implements GeoBlockEn
 
     private static boolean isHeatSourceWorking(Level world, BlockPos pos) {
         BlockState state = world.getBlockState(pos);
-        if (state.getBlock() instanceof net.minecraft.world.level.block.FurnaceBlock) {
-            return state.getValue(net.minecraft.world.level.block.FurnaceBlock.LIT);
-        } else if (state.getBlock() instanceof net.minecraft.world.level.block.BlastFurnaceBlock) {
-            return state.getValue(net.minecraft.world.level.block.BlastFurnaceBlock.LIT);
-        } else if (state.getBlock() instanceof net.minecraft.world.level.block.SmokerBlock) {
-            return state.getValue(net.minecraft.world.level.block.SmokerBlock.LIT);
+        if (state.getBlock() instanceof FurnaceBlock) {
+            return state.getValue(FurnaceBlock.LIT);
+        } else if (state.getBlock() instanceof BlastFurnaceBlock) {
+            return state.getValue(BlastFurnaceBlock.LIT);
+        } else if (state.getBlock() instanceof SmokerBlock) {
+            return state.getValue(SmokerBlock.LIT);
         } else if (state.getBlock() instanceof OvenBlock) {
             return state.getValue(OvenBlock.OVEN_BURNING);
         } else if (state.getBlock() instanceof AdvanceFurnaceBlock) {

@@ -1,19 +1,16 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "moderndelight:wheat_dough"
-    }
+    "moderndelight:wheat_dough"
   ],
   "result": {
-    "item": "create:dough",
-    "count": 1
+    "id": "create:dough"
   }
 }

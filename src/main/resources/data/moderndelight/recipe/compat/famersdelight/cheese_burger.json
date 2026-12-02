@@ -1,34 +1,21 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "farmersdelight"
     }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "forge:bread"
-    },
-    {
-      "item": "farmersdelight:beef_patty"
-    },
-    {
-      "tag": "forge:crops/cabbage"
-    },
-    {
-      "item": "farmersdelight:tomato"
-    },
-    {
-      "item": "forge:vegetables/onion"
-    },
-    {
-      "item": "moderndelight:cheese"
-    }
+    "#c:bread",
+    "farmersdelight:beef_patty",
+    "#c:crops/cabbage",
+    "farmersdelight:tomato",
+    "#c:vegetables/onion",
+    "moderndelight:cheese"
   ],
   "result": {
-    "item": "moderndelight:cheese_burger",
-    "count": 1
+    "id": "moderndelight:cheese_burger"
   }
 }

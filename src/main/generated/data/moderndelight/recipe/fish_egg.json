@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:egg_bowl",
+    "#c:foods/raw_fishes"
+  ],
+  "result": {
+    "id": "moderndelight:fish_egg"
+  }
+}

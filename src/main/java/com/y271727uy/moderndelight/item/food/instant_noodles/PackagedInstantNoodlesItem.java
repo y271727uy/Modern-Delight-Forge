@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.world.SimpleContainer;
 
 public class PackagedInstantNoodlesItem extends Item {
     public PackagedInstantNoodlesItem() {
@@ -29,7 +30,7 @@ public class PackagedInstantNoodlesItem extends Item {
             return null;
         }
 
-        net.minecraft.world.SimpleContainer inventory = new net.minecraft.world.SimpleContainer(items.size());
+        SimpleContainer inventory = new SimpleContainer(items.size());
         for (int i = 0; i < items.size(); i++) {
             inventory.setItem(i, new ItemStack(items.get(i)));
         }

@@ -1,19 +1,17 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:haunting",
   "ingredients": [
-    {
-      "item": "moderndelight:black_truffle"
-    }
+    "moderndelight:black_truffle"
   ],
   "results": [
     {
-      "item": "moderndelight:white_truffle"
+      "id": "moderndelight:white_truffle"
     }
   ]
 }

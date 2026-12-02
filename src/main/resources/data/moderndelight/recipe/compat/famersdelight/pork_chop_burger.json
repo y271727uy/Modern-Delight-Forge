@@ -1,34 +1,21 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "farmersdelight"
     }
   ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "forge:bread"
-    },
-    {
-      "tag": "forge:cooked_pork"
-    },
-    {
-      "tag": "forge:crops/cabbage"
-    },
-    {
-      "tag": "forge:cooked_pork"
-    },
-    {
-      "item": "forge:vegetables/onion"
-    },
-    {
-      "item": "moderndelight:cheese"
-    }
+    "#c:bread",
+    "#c:cooked_pork",
+    "#c:crops/cabbage",
+    "#c:cooked_pork",
+    "#c:vegetables/onion",
+    "moderndelight:cheese"
   ],
   "result": {
-    "item": "moderndelight:pork_chop_burger",
-    "count": 1
+    "id": "moderndelight:pork_chop_burger"
   }
 }

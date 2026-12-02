@@ -1,29 +1,27 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "item": "moderndelight:wild_garlic"
-    }
+    "moderndelight:wild_garlic"
   ],
   "processingTime": 50,
   "results": [
     {
-      "count": 2,
-      "item": "moderndelight:garlic"
+      "id": "moderndelight:garlic",
+      "count": 2
     },
     {
-      "chance": 0.6,
-      "item": "minecraft:magenta_dye"
+      "id": "minecraft:magenta_dye",
+      "chance": 0.6
     },
     {
-      "chance": 0.2,
-      "item": "minecraft:lime_dye"
+      "id": "minecraft:lime_dye",
+      "chance": 0.2
     }
   ]
 }

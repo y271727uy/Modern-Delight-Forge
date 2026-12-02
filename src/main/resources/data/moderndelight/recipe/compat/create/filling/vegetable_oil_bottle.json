@@ -1,15 +1,13 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:filling",
   "ingredients": [
-    {
-      "item": "minecraft:glass_bottle"
-    },
+    "minecraft:glass_bottle",
     {
       "amount": 27000,
       "fluid": "moderndelight:still_vegetable_oil"
@@ -17,7 +15,7 @@
   ],
   "results": [
     {
-      "item": "moderndelight:vegetable_oil_bottle"
+      "id": "moderndelight:vegetable_oil_bottle"
     }
   ]
 }

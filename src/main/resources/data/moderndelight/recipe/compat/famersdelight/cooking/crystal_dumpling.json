@@ -1,7 +1,7 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "farmersdelight"
     }
   ],
@@ -12,21 +12,13 @@
     "item": "moderndelight:wooden_plate"
   },
   "ingredients": [
-    {
-      "tag": "forge:raw_beef"
-    },
-    {
-      "tag": "forge:raw_fishes"
-    },
-    {
-      "tag": "forge:raw_mutton"
-    },
-    {
-      "item": "moderndelight:mixed_dough"
-    }
+    "#c:raw_beef",
+    "#c:raw_fishes",
+    "#c:raw_mutton",
+    "moderndelight:mixed_dough"
   ],
   "recipe_book_tab": "meals",
   "result": {
-    "item": "moderndelight:crystal_dumpling"
+    "id": "moderndelight:crystal_dumpling"
   }
 }

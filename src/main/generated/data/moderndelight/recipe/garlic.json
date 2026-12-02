@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:garlic_petal",
+    "moderndelight:garlic_petal",
+    "moderndelight:garlic_petal"
+  ],
+  "result": {
+    "id": "moderndelight:garlic"
+  }
+}

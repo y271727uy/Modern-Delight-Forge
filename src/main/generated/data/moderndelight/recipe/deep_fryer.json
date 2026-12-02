@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "K": "moderndelight:deep_fry_basket"
+  },
+  "pattern": [
+    "  I",
+    "IKI",
+    "III"
+  ],
+  "result": {
+    "id": "moderndelight:deep_fryer"
+  },
+  "show_notification": true
+}

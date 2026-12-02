@@ -51,7 +51,8 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
         return super.getDrops(state, builder);
     }
 
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, net.minecraft.world.level.LevelReader level, BlockPos pos, Player player) {
+    @Override
+    public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
         ItemStack stack = new ItemStack(getBlock().asItem());
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof BatteryBlockEntity batteryBlockEntity) {
@@ -68,7 +69,7 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
         tag.putInt(BATTERY_ENERGY_TAG, energy);
         tag.putLong(BATTERY_POWER_TAG, energy / 10L);
         tag.putLong(BATTERY_MAX_POWER_TAG, batteryBlock.getMaxPower());
-        /* setBlockEntityData removed for 26.1.2 */;
+        com.y271727uy.moderndelight.util.ItemNbt.setBlockEntityData(stack, blockEntity.getType(), tag);
     }
 
     public static int getBatteryEnergy(ItemStack batteryItem) {
@@ -103,7 +104,7 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
             nbtCompound.putInt(BATTERY_ENERGY_TAG, clampedEnergy);
             nbtCompound.putLong(BATTERY_POWER_TAG, clampedEnergy / 10L);
             nbtCompound.putLong(BATTERY_MAX_POWER_TAG, batteryBlock.getMaxPower());
-            /* setBlockEntityData removed for 26.1.2 */;
+            com.y271727uy.moderndelight.util.ItemNbt.setBlockEntityData(batteryItem, ModBlockEntities.BATTERY_BLOCK_ENTITY.get(), nbtCompound);
         }
     }
 
@@ -184,7 +185,7 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
         CompoundTag nbtCompound = com.y271727uy.moderndelight.util.ItemNbt.getBlockEntityData(batteryItem);
         if (nbtCompound == null) {
             nbtCompound = initNbtCompound(blockItem);
-            /* setBlockEntityData removed for 26.1.2 */;
+            com.y271727uy.moderndelight.util.ItemNbt.setBlockEntityData(batteryItem, ModBlockEntities.BATTERY_BLOCK_ENTITY.get(), nbtCompound);
         } else if (!nbtCompound.contains(BATTERY_MAX_POWER_TAG)) {
             nbtCompound.putLong(BATTERY_MAX_POWER_TAG, batteryBlock.getMaxPower());
         }

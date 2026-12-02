@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.kitchenware.steaming;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -40,8 +39,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 
-public class ElectricSteamerBlock extends BaseEntityBlock {
+public class ElectricSteamerBlock extends BaseEntityBlock implements com.y271727uy.moderndelight.util.block_util.BlockTooltipProvider {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
         return com.mojang.serialization.MapCodec.unit(this);
     }
@@ -111,7 +113,7 @@ public class ElectricSteamerBlock extends BaseEntityBlock {
         if (world.isClientSide()){
             return InteractionResult.SUCCESS;
         }
-        if (MiscUtil.isPlayerHoldingCrowbar(player)){
+        if (CrowbarItem.isPlayerHoldingCrowbar(player)){
             Direction dir = state.getValue(FACING);
             switch (dir){
                 case EAST -> world.setBlock(pos,state.setValue(FACING,Direction.SOUTH), 3);

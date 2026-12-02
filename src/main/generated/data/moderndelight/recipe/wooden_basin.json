@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "#minecraft:planks",
+    "S": "#minecraft:wooden_slabs"
+  },
+  "pattern": [
+    "P P",
+    "PSP"
+  ],
+  "result": {
+    "id": "moderndelight:wooden_basin"
+  },
+  "show_notification": true
+}

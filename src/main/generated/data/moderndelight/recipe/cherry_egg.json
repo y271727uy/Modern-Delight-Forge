@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:egg_bowl",
+    "moderndelight:cherry"
+  ],
+  "result": {
+    "id": "moderndelight:cherry_egg"
+  }
+}

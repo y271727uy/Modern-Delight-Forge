@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "cookingtime": 260,
+  "experience": 1.5,
+  "container": {
+    "item": "moderndelight:clay_pot"
+  },
+  "ingredients": [
+    "#c:crops/cabbage",
+    "#c:raw_beef",
+    "minecraft:egg",
+    "#c:crops/rice",
+    "moderndelight:black_pepper_dust",
+    "moderndelight:black_pepper_dust"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "moderndelight:pepper_beef_rice"
+  }
+}

@@ -21,6 +21,10 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import javax.annotation.Nullable;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public abstract class AbstractGasCookingStoveBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
@@ -32,7 +36,7 @@ public abstract class AbstractGasCookingStoveBlock extends BaseEntityBlock imple
         registerDefaultState(this.getStateDefinition().any()
                 .setValue(WATERLOGGED,false).setValue(HAS_BRACKET, false));
     }
-    private static final net.minecraft.world.phys.shapes.VoxelShape SHAPED = Block.box(2,0,2,14,16,14);
+    private static final VoxelShape SHAPED = Block.box(2,0,2,14,16,14);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty HAS_BRACKET = BooleanProperty.create("has_bracket");
 

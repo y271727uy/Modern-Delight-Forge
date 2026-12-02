@@ -33,8 +33,11 @@ import net.minecraft.world.level.gamerules.GameRules;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.TooltipFlag;
 
-public class GlassCupBlock extends Block {
+public class GlassCupBlock extends Block implements com.y271727uy.moderndelight.util.block_util.BlockTooltipProvider {
     public static final IntegerProperty CUPS = IntegerProperty.create("cups", 1, 4);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     protected static final VoxelShape ONE_CUP_SHAPE = Block.box(5.0, 0.0, 5.0, 11.0, 10.0, 11.0);

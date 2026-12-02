@@ -3,7 +3,7 @@
   "maxProgress": 6,
   "ingredients": [
     {
-      "tag": "forge:dough"
+      "tag": "c:dough"
     }
   ],
   "output": {

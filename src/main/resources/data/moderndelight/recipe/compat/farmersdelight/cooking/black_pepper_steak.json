@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "cookingtime": 220,
+  "experience": 1.0,
+  "container": {
+    "item": "moderndelight:wooden_plate"
+  },
+  "ingredients": [
+    "minecraft:beef",
+    "#c:vegetables/onion",
+    "#c:vegetables/onion",
+    "moderndelight:black_pepper_dust",
+    "moderndelight:sea_salt"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "moderndelight:black_pepper_steak"
+  }
+}

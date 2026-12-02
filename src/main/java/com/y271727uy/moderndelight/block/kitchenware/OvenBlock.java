@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.kitchenware;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -34,6 +33,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 import javax.annotation.Nullable;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
 
 public class OvenBlock extends Block implements EntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -75,7 +75,7 @@ public class OvenBlock extends Block implements EntityBlock {
         if (!world.isClientSide()){
             BlockEntity be = world.getBlockEntity(pos);
             if (be instanceof OvenBlockEntity ovenBE) {
-                if (MiscUtil.isPlayerHoldingCrowbar(player)){
+                if (CrowbarItem.isPlayerHoldingCrowbar(player)){
                     ovenBE.use(state, world);
                     return InteractionResult.SUCCESS;
                 } else if (player instanceof ServerPlayer serverPlayer) {

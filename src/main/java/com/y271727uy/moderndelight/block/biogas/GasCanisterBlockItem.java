@@ -1,70 +1,69 @@
 package com.y271727uy.moderndelight.block.biogas;
 
 import com.y271727uy.moderndelight.util.FluidStack;
+import com.y271727uy.moderndelight.util.ItemNbt;
+import com.y271727uy.moderndelight.util.TextUtil;
 import com.y271727uy.moderndelight.util.fluid.FluidVariant;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.Block;
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
 
-import java.util.List;
-import java.util.Optional;
+import javax.annotation.Nonnull;
+import java.util.function.Consumer;
 
 public class GasCanisterBlockItem extends BlockItem {
     public GasCanisterBlockItem(Block block) {
         super(block, com.y271727uy.moderndelight.util.RegistryIds.itemProps().stacksTo(16));
     }
 
+    private static long getFluidAmount(ItemStack stack) {
+        CompoundTag nbt = ItemNbt.getBlockEntityData(stack);
+        return nbt != null ? nbt.getLongOr("gas_canister.fluid_amount", 0L) : 0L;
+    }
+
+    private static FluidVariant getFluidVariant(ItemStack stack) {
+        CompoundTag nbt = ItemNbt.getBlockEntityData(stack);
+        if (nbt != null && nbt.contains("gas_canister.fluid_variant")) {
+            return FluidVariant.fromNbt(nbt.getCompoundOrEmpty("gas_canister.fluid_variant"));
+        }
+        return FluidVariant.blank();
+    }
+
+    @Override
     public boolean isBarVisible(@Nonnull ItemStack stack) {
-        return true;
+        return getFluidAmount(stack) > 0;
     }
 
+    @Override
     public int getBarWidth(@Nonnull ItemStack stack) {
-        CompoundTag nbtCompound = Optional.ofNullable(stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA)).map(d -> d.copyTagWithoutId()).orElse(null);
-        if (nbtCompound != null && nbtCompound.contains("gas_canister.fluid_amount")) {
-            long fluidAmount = nbtCompound.getLongOr("gas_canister.fluid_amount", 0L);
-            return (int) Math.min(13.0f * (float) FluidStack.convertDropletsToMb(fluidAmount) / (float) GasCanisterBlockEntity.getMaxCapacity(), 13);
-        }
-        return 0;
+        long fluidAmount = getFluidAmount(stack);
+        return (int) Math.min(13.0f * (float) FluidStack.convertDropletsToMb(fluidAmount) / (float) GasCanisterBlockEntity.getMaxCapacity(), 13);
     }
 
+    @Override
     public int getBarColor(@Nonnull ItemStack stack) {
-        CompoundTag nbtCompound = Optional.ofNullable(stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA)).map(d -> d.copyTagWithoutId()).orElse(null);
-        if (nbtCompound != null && nbtCompound.contains("gas_canister.fluid_amount")) {
-            long fluidAmount = nbtCompound.getLongOr("gas_canister.fluid_amount", 0L);
-            float f = (float) FluidStack.convertDropletsToMb(fluidAmount) / (float) GasCanisterBlockEntity.getMaxCapacity();
-            return 0x00FF00;
+        FluidVariant variant = getFluidVariant(stack);
+        if (variant.isBlank() || FMLEnvironment.getDist() != Dist.CLIENT) {
+            return 0xFFFFFF;
         }
-        return 0x00ff00;
+        return com.y271727uy.moderndelight.screen.util.FluidStackRenderer.tint(new net.neoforged.neoforge.fluids.FluidStack(variant.getFluid(), 1000)) & 0xFFFFFF;
     }
 
-    public void appendHoverText(@Nonnull ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, @Nonnull TooltipFlag flag) {
+    @Override
+    public void appendHoverText(@Nonnull ItemStack stack, Item.TooltipContext level, TooltipDisplay display, Consumer<Component> tooltip, @Nonnull TooltipFlag flag) {
         super.appendHoverText(stack, level, display, tooltip, flag);
-        CompoundTag nbtCompound = Optional.ofNullable(stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA)).map(d -> d.copyTagWithoutId()).orElse(null);
-        if (nbtCompound != null && nbtCompound.contains("gas_canister.fluid_amount")) {
-            long mb = FluidStack.convertDropletsToMb(nbtCompound.getLongOr("gas_canister.fluid_amount", 0L));
-            Component fluidName = getFluidName(nbtCompound);
-            tooltip.accept(Component.literal("Fluid: ").append(fluidName.copy().withStyle(net.minecraft.ChatFormatting.GRAY))
-                    .append(Component.literal(" ").withStyle(net.minecraft.ChatFormatting.GRAY))
-                    .append(Component.literal(String.valueOf(mb)).withStyle(net.minecraft.ChatFormatting.GRAY))
-                    .append(Component.literal("mB").withStyle(net.minecraft.ChatFormatting.GRAY)));
+        long amount = getFluidAmount(stack);
+        FluidVariant variant = getFluidVariant(stack);
+        if (amount > 0 && !variant.isBlank()) {
+            tooltip.accept(TextUtil.getFluidInfoText(new FluidStack(variant, amount),
+                    GasCanisterBlockEntity.getMaxCapacity()));
         }
-    }
-
-    private static Component getFluidName(CompoundTag nbtCompound) {
-        if (nbtCompound.contains("gas_canister.fluid_variant")) {
-            FluidVariant variant = FluidVariant.fromNbt(nbtCompound.getCompoundOrEmpty("gas_canister.fluid_variant"));
-            if (!variant.isBlank()) {
-                return Component.translatable(variant.getFluid().getFluidType().getDescriptionId());
-            }
-        }
-        return Component.translatable("block.minecraft.air");
     }
 }

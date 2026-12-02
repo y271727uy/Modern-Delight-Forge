@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:wooden_plate",
+    "moderndelight:fried_cod_nugget",
+    "moderndelight:fried_cod_nugget",
+    "moderndelight:deep_fried_potato_chips",
+    "moderndelight:deep_fried_potato_chips"
+  ],
+  "result": {
+    "id": "moderndelight:fish_and_chips"
+  }
+}

@@ -1,7 +1,7 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "farmersdelight"
     }
   ],
@@ -9,18 +9,12 @@
   "cookingtime": 180,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "moderndelight:sausage"
-    },
-    {
-      "tag": "forge:crops/cabbage"
-    },
-    {
-      "item": "moderndelight:sausage"
-    }
+    "moderndelight:sausage",
+    "#c:crops/cabbage",
+    "moderndelight:sausage"
   ],
   "recipe_book_tab": "misc",
   "result": {
-    "item": "moderndelight:little_octopus_sausage"
+    "id": "moderndelight:little_octopus_sausage"
   }
 }

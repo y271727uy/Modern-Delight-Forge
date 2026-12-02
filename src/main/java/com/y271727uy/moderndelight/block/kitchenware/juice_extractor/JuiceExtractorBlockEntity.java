@@ -28,7 +28,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import net.minecraft.world.Containers;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -41,6 +40,11 @@ import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
 
 import java.util.Optional;
+import com.y271727uy.moderndelight.advancement.ModCriteria;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.ContainerHelper;
 
 public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEntity, WorldlyContainer, ACConsumer {
     public JuiceExtractorBlockEntity(BlockPos pos, BlockState state) {
@@ -81,7 +85,7 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
     }
 
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> {
+        controllers.add(new AnimationController<JuiceExtractorBlockEntity>("main", state -> {
             if (this.getBlockState().getValue(JuiceExtractorBlock.IS_WORKING)) {
                 return state.setAndContinue(WORK);
             } else if (this.getBlockState().getValue(JuiceExtractorBlock.IS_FULL)){
@@ -95,9 +99,29 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
     }
+    @Override
     protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
         super.saveAdditional(output);
+        ContainerHelper.saveAllItems(output, inventory);
+        output.putInt("juice_extractor.progress", progress);
+        output.store("juice_extractor.tempOutput", ItemStack.OPTIONAL_CODEC, tempOutput);
+        output.putString("juice_extractor.tempContainer", BuiltInRegistries.ITEM.getKey(tempContainer).toString());
+        output.putBoolean("juice_extractor.hasRecipe", hasRecipe);
     }
+
+    @Override
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+        this.inventory.clear();
+        ContainerHelper.loadAllItems(input, inventory);
+        progress = input.getIntOr("juice_extractor.progress", 0);
+        tempOutput = input.read("juice_extractor.tempOutput", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+        input.getString("juice_extractor.tempContainer").map(net.minecraft.resources.Identifier::tryParse)
+                .ifPresent(id -> tempContainer = BuiltInRegistries.ITEM.getValue(id));
+        hasRecipe = input.getBooleanOr("juice_extractor.hasRecipe", false);
+    }
+
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
@@ -128,6 +152,9 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
             if (world.getBlockState(bPos).getValue(JuiceExtractorBlock.IS_FULL)){
                 if (player.getMainHandItem().is(tempContainer)){
                     ItemStack out = getItem(OUTPUT).copyWithCount(1);
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        ModCriteria.JUICE_EXTRACT.trigger(serverPlayer, out);
+                    }
                     if (player.getMainHandItem().getCount() == 1){
                         player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, out);
                     } else {
@@ -305,12 +332,12 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
 
     @Nonnull
     public ItemStack removeItem(int slot, int amount) {
-        return net.minecraft.world.ContainerHelper.removeItem(inventory, slot, amount);
+        return ContainerHelper.removeItem(inventory, slot, amount);
     }
 
     @Nonnull
     public ItemStack removeItemNoUpdate(int slot) {
-        return net.minecraft.world.ContainerHelper.takeItem(inventory, slot);
+        return ContainerHelper.takeItem(inventory, slot);
     }
 
     public void setItem(int slot, @Nonnull ItemStack stack) {
@@ -319,7 +346,7 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
     }
 
     public boolean stillValid(@Nonnull Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     public void clearContent() {
@@ -334,6 +361,15 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
             level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_ALL);
         }
     }
+
+
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public int getCachedPower() {
+        return cachedPower;
+    }
+
 }
-
-

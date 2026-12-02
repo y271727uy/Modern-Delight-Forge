@@ -9,7 +9,6 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 import java.util.function.Consumer;
 
@@ -21,20 +20,23 @@ public class JuiceExtractorBlockItem extends BlockItem implements GeoItem {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
 
-    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        consumer.accept(new IClientItemExtensions() {
+    @Override
+    public void createGeoRenderer(Consumer<com.geckolib.animatable.client.GeoRenderProvider> consumer) {
+        consumer.accept(new com.geckolib.animatable.client.GeoRenderProvider() {
             private JuiceExtractorBlockItemRenderer renderer;
 
-            public JuiceExtractorBlockItemRenderer getCustomRenderer() {
-                if (this.renderer == null)
+            @Override
+            public com.geckolib.renderer.GeoItemRenderer<?> getGeoItemRenderer() {
+                if (this.renderer == null) {
                     this.renderer = new JuiceExtractorBlockItemRenderer();
+                }
                 return this.renderer;
             }
         });
     }
 
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> state.setAndContinue(IDLE)));
+        controllers.add(new AnimationController<JuiceExtractorBlockItem>("main", state -> state.setAndContinue(IDLE)));
     }
 
     public AnimatableInstanceCache getAnimatableInstanceCache() {

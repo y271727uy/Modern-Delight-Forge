@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.kitchenware.gas_cooking.deep_frying;
 
 import com.y271727uy.moderndelight.block.ModBlocks;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -35,8 +34,18 @@ import javax.annotation.Nullable;
 
 import java.util.List;
 import java.util.Optional;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
+import net.minecraft.core.NonNullList;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
-public class DeepFryBasketBlock extends BaseEntityBlock {
+public class DeepFryBasketBlock extends BaseEntityBlock implements com.y271727uy.moderndelight.util.block_util.BlockTooltipProvider {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
         return com.mojang.serialization.MapCodec.unit(this);
     }
@@ -82,7 +91,7 @@ public class DeepFryBasketBlock extends BaseEntityBlock {
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
     
-    public BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
@@ -90,8 +99,8 @@ public class DeepFryBasketBlock extends BaseEntityBlock {
         CompoundTag nbtCompound = Optional.ofNullable(stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA)).map(d -> d.copyTagWithoutId()).orElse(null);
         if (nbtCompound != null) {
             if (nbtCompound.contains("Items")) {
-                net.minecraft.core.NonNullList<ItemStack> defaultedList = net.minecraft.core.NonNullList.withSize(4, ItemStack.EMPTY);
-                
+                NonNullList<ItemStack> defaultedList = NonNullList.withSize(4, ItemStack.EMPTY);
+                com.y271727uy.moderndelight.util.ItemNbt.loadItems(nbtCompound, defaultedList, java.util.Objects.requireNonNullElseGet(world.registries(), com.y271727uy.moderndelight.util.RegistryAccessUtil::get));
                 for (ItemStack itemStack : defaultedList) {
                     if (!itemStack.isEmpty()) {
                         Component mutableText = itemStack.getHoverName().copy();
@@ -103,7 +112,7 @@ public class DeepFryBasketBlock extends BaseEntityBlock {
     }
 
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-        net.minecraft.world.level.block.entity.BlockEntity blockEntity = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
+        BlockEntity blockEntity = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (blockEntity instanceof DeepFryBasketBlockEntity deepFryBasketBlockEntity) {
             ItemStack itemStack = new ItemStack(ModBlocks.DEEP_FRY_BASKET_ITEM.get());
             ;
@@ -112,7 +121,8 @@ public class DeepFryBasketBlock extends BaseEntityBlock {
         return super.getDrops(state, builder);
     }
 
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, net.minecraft.world.level.LevelReader level, BlockPos pos, Player player) {
+    @Override
+    public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
         ItemStack itemStack = new ItemStack(ModBlocks.DEEP_FRY_BASKET_ITEM.get());
         if (level.getBlockEntity(pos) instanceof DeepFryBasketBlockEntity blockEntity) {
             ;
@@ -124,7 +134,7 @@ public class DeepFryBasketBlock extends BaseEntityBlock {
         builder.add(FACING);
     }
     
-    public BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING,rotation.rotate(state.getValue(FACING)));
     }
     
@@ -136,7 +146,7 @@ public class DeepFryBasketBlock extends BaseEntityBlock {
         if (world.isClientSide()){
             return InteractionResult.SUCCESS;
         }
-        if (MiscUtil.isPlayerHoldingCrowbar(player)){
+        if (CrowbarItem.isPlayerHoldingCrowbar(player)){
             Direction dir = state.getValue(FACING);
             switch (dir){
                 case EAST -> world.setBlock(pos,state.setValue(FACING,Direction.SOUTH), 3);
@@ -144,7 +154,7 @@ public class DeepFryBasketBlock extends BaseEntityBlock {
                 case WEST -> world.setBlock(pos,state.setValue(FACING,Direction.NORTH), 3);
                 case NORTH -> world.setBlock(pos,state.setValue(FACING,Direction.EAST), 3);
             }
-            world.playSound(null,pos, net.minecraft.sounds.SoundEvents.WOODEN_TRAPDOOR_OPEN, net.minecraft.sounds.SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat()+0.8f);
+            world.playSound(null,pos, SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS,1.0f,world.getRandom().nextFloat()+0.8f);
         } else {
             if (world.getBlockEntity(pos) instanceof DeepFryBasketBlockEntity blockEntity){
                 blockEntity.use(world,player,InteractionHand.MAIN_HAND);
@@ -154,7 +164,7 @@ public class DeepFryBasketBlock extends BaseEntityBlock {
     }
 
     @Nullable
-    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new DeepFryBasketBlockEntity(pos,state);
     }
 }

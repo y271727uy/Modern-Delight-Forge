@@ -2,15 +2,11 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "moderndelight:potato_starch"
-    },
-    {
-      "tag": "forge:dough/wheat"
-    }
+    "moderndelight:potato_starch",
+    "#c:dough/wheat"
   ],
   "result": {
-    "item": "moderndelight:mixed_dough",
+    "id": "moderndelight:mixed_dough",
     "count": 2
   }
 }

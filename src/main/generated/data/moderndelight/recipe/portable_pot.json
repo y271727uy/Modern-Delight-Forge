@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:bucket",
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:heavy_weighted_pressure_plate"
+  },
+  "pattern": [
+    " P ",
+    "IBI",
+    "IPI"
+  ],
+  "result": {
+    "id": "moderndelight:portable_pot"
+  },
+  "show_notification": true
+}

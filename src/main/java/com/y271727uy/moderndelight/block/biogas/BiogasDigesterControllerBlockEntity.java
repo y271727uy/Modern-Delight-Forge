@@ -299,6 +299,8 @@ public class BiogasDigesterControllerBlockEntity extends BlockEntity implements 
         minXCounter = 0;
         minZCounter = 0;
     }
+
+    public int getMaxGasValue() {
+        return maxGasValue;
+    }
 }
-
-

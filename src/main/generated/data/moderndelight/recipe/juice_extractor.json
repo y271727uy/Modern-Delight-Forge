@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "minecraft:glass_pane",
+    "I": "minecraft:iron_ingot",
+    "R": "moderndelight:redstone_component",
+    "S": "minecraft:heavy_weighted_pressure_plate"
+  },
+  "pattern": [
+    "ISI",
+    "IGI",
+    "SRS"
+  ],
+  "result": {
+    "id": "moderndelight:juice_extractor"
+  },
+  "show_notification": true
+}

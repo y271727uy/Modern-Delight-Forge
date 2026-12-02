@@ -31,7 +31,6 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 import java.util.List;
 import java.util.Optional;
@@ -39,6 +38,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
 
 public class ElectricWhiskItem extends Item implements GeoItem {
     private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
@@ -82,10 +85,9 @@ public class ElectricWhiskItem extends Item implements GeoItem {
             int migratedEnergy = Math.max(0, Math.min((int) Math.min(Integer.MAX_VALUE, tag.getLongOr("power", 0L) * 10L), MAX_ENERGY));
             tag.putInt("energy", migratedEnergy);
             tag.putLong("power", migratedEnergy / 10L);
+            com.y271727uy.moderndelight.util.ItemNbt.set(itemStack, tag);
             return migratedEnergy;
         }
-        tag.putInt("energy", 0);
-        tag.putLong("power", 0);
         return 0;
     }
 
@@ -97,6 +99,7 @@ public class ElectricWhiskItem extends Item implements GeoItem {
         int clampedEnergy = Math.max(0, Math.min(energy, MAX_ENERGY));
         tag.putInt("energy", clampedEnergy);
         tag.putLong("power", clampedEnergy / 10L);
+        com.y271727uy.moderndelight.util.ItemNbt.set(itemStack, tag);
     }
 
     public void appendHoverText(ItemStack stack, Item.TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag context) {
@@ -128,7 +131,7 @@ public class ElectricWhiskItem extends Item implements GeoItem {
         Vec3 eyePosition = player.getEyePosition();
         Vec3 lookDirection = player.getLookAngle().normalize();
         Vec3 endVec = eyePosition.add(lookDirection.scale(5.0));
-        if (level.clip(new net.minecraft.world.level.ClipContext(eyePosition, endVec, net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, player)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+        if (level.clip(new ClipContext(eyePosition, endVec, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS) {
             return;
         }
 
@@ -153,7 +156,7 @@ public class ElectricWhiskItem extends Item implements GeoItem {
             return;
         }
         BlockPos blockPos = itemEntity.blockPosition();
-        net.minecraft.world.SimpleContainer inventory = new net.minecraft.world.SimpleContainer(1);
+        SimpleContainer inventory = new SimpleContainer(1);
         inventory.setItem(0, oldStack);
         Optional<WhiskingRecipe> match = level.getServer().getRecipeManager().getRecipeFor(WhiskingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inventory), level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         if (match.isPresent()){
@@ -218,20 +221,23 @@ public class ElectricWhiskItem extends Item implements GeoItem {
         return true;
     }
 
-    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        consumer.accept(new IClientItemExtensions() {
+    @Override
+    public void createGeoRenderer(Consumer<com.geckolib.animatable.client.GeoRenderProvider> consumer) {
+        consumer.accept(new com.geckolib.animatable.client.GeoRenderProvider() {
             private ElectricWhiskItemRenderer renderer;
 
-            public ElectricWhiskItemRenderer getCustomRenderer() {
-                if (this.renderer == null)
+            @Override
+            public com.geckolib.renderer.GeoItemRenderer<?> getGeoItemRenderer() {
+                if (this.renderer == null) {
                     this.renderer = new ElectricWhiskItemRenderer();
+                }
                 return this.renderer;
             }
         });
     }
 
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> {
+        controllers.add(new AnimationController<ElectricWhiskItem>("main", state -> {
             if (isWorking) {
                 return state.setAndContinue(WORKING);
             }

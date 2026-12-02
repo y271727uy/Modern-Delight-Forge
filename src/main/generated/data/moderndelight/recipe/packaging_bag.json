@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:multifunctional_wrapping_paper",
+    "moderndelight:multifunctional_wrapping_paper",
+    "moderndelight:multifunctional_wrapping_paper",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "moderndelight:packaging_bag",
+    "count": 6
+  }
+}

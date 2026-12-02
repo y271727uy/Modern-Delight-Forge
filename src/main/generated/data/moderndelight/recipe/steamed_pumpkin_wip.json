@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "moderndelight:wooden_plate",
+    "E": "minecraft:egg",
+    "M": "#c:foods/raw_meats",
+    "P": "minecraft:pumpkin",
+    "S": "minecraft:sugar",
+    "W": "minecraft:sweet_berries"
+  },
+  "pattern": [
+    "SWS",
+    "EPE",
+    "MBM"
+  ],
+  "result": {
+    "id": "moderndelight:steamed_pumpkin_wip"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:white_tulip",
+    "minecraft:sugar",
+    "moderndelight:empty_cake"
+  ],
+  "result": {
+    "id": "moderndelight:white_tulip_cake"
+  }
+}

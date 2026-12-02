@@ -14,6 +14,7 @@ import javax.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.world.item.crafting.Ingredient;
 
 public class EMICuisineRecipe implements EmiRecipe {
     public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/gui/compats/cuisine.png");
@@ -29,7 +30,7 @@ public class EMICuisineRecipe implements EmiRecipe {
         CuisineRecipe recipe = holder.value();
         this.id = holder.id();
         List<EmiIngredient> inputs = new ArrayList<>();
-        for (net.minecraft.world.item.crafting.Ingredient ingredient : recipe.getIngredients()){
+        for (Ingredient ingredient : recipe.getIngredients()){
             inputs.add(EmiIngredient.of(ingredient));
         }
         this.input = inputs;

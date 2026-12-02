@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "moderndelight:prawn",
+  "result": {
+    "id": "moderndelight:cooked_prawn"
+  }
+}

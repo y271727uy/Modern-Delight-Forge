@@ -1,19 +1,17 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "farmersdelight"
     }
   ],
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "moderndelight:garlic"
-    }
+    "moderndelight:garlic"
   ],
   "tool": {
     "type": "farmersdelight:tool",
-    "tag": "forge:tools/knives"
+    "tag": "c:tools/knife"
   },
   "result": [
     {

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:cream",
+    "minecraft:cocoa_beans",
+    "minecraft:cocoa_beans"
+  ],
+  "result": {
+    "id": "moderndelight:chocolate_cream"
+  }
+}

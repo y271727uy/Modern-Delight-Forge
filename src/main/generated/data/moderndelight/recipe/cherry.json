@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:boxed_cherries"
+  ],
+  "result": {
+    "id": "moderndelight:cherry",
+    "count": 9
+  }
+}

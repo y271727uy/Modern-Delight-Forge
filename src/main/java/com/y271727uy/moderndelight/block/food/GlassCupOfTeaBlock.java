@@ -31,10 +31,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.Arrays;
 import java.util.List;
+import net.minecraft.world.effect.MobEffectInstance;
 
 public class GlassCupOfTeaBlock extends Block implements Drinkable {
     private static final VoxelShape SHAPE = Block.box(5.0, 0.0, 5.0, 11.0, 10.0, 11.0);
-    public List<net.minecraft.world.effect.MobEffectInstance> effects = null;
+    public List<MobEffectInstance> effects = null;
     public int hunger;
     public float saturationModifier;
 
@@ -96,7 +97,7 @@ public class GlassCupOfTeaBlock extends Block implements Drinkable {
         return saturationModifier;
     }
 
-    public List<net.minecraft.world.effect.MobEffectInstance> getEffects() {
+    public List<MobEffectInstance> getEffects() {
         return effects;
     }
 

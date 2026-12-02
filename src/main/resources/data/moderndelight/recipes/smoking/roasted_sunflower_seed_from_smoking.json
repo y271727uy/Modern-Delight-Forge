@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smoking",
-  "cookingtime": 100,
-  "experience": 0.35,
-  "ingredient": {
-    "item": "moderndelight:sunflower_seed_pulp"
-  },
-  "result": "moderndelight:roasted_sunflower_seed"
-}

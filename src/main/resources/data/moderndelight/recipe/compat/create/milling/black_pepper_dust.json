@@ -1,24 +1,22 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "item": "moderndelight:black_pepper_corn"
-    }
+    "moderndelight:black_pepper_corn"
   ],
   "processingTime": 30,
   "results": [
     {
-      "count": 1,
-      "item": "moderndelight:black_pepper_dust"
-    },{
-      "chance": 0.3,
-      "item": "moderndelight:black_pepper_dust"
+      "id": "moderndelight:black_pepper_dust"
+    },
+    {
+      "id": "moderndelight:black_pepper_dust",
+      "chance": 0.3
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "farmersdelight"
     }
   ],
@@ -13,7 +13,7 @@
       "item": "minecraft:glow_berries"
     },
     {
-      "tag": "forge:milk"
+      "tag": "c:milk"
     },
     {
       "item": "minecraft:egg"

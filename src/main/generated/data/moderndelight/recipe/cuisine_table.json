@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:polished_andesite",
+    "C": "minecraft:trapped_chest",
+    "P": "#minecraft:planks",
+    "Q": "minecraft:quartz",
+    "S": "#minecraft:wooden_slabs"
+  },
+  "pattern": [
+    "SAQ",
+    "PCP",
+    "SSS"
+  ],
+  "result": {
+    "id": "moderndelight:cuisine_table"
+  },
+  "show_notification": true
+}

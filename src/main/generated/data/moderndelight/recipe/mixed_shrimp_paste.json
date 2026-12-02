@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:carrot",
+    "moderndelight:black_pepper_corn",
+    "moderndelight:mixed_dough",
+    "moderndelight:shrimp_paste"
+  ],
+  "result": {
+    "id": "moderndelight:mixed_shrimp_paste"
+  }
+}

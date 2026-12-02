@@ -40,8 +40,9 @@ import net.minecraft.world.level.material.PushReaction;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
-public class BiogasDigesterIOBlock extends BaseEntityBlock {
+public class BiogasDigesterIOBlock extends BaseEntityBlock implements com.y271727uy.moderndelight.util.block_util.BlockTooltipProvider {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
         return com.mojang.serialization.MapCodec.unit(this);
     }

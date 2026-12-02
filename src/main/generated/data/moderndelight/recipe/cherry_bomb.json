@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "moderndelight:cherry",
+    "G": "minecraft:gunpowder"
+  },
+  "pattern": [
+    " G ",
+    "GCG",
+    " G "
+  ],
+  "result": {
+    "id": "moderndelight:cherry_bomb"
+  },
+  "show_notification": true
+}

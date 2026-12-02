@@ -1,6 +1,19 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "moderndelight:item/portable_pot"
+    "type": "minecraft:range_dispatch",
+    "property": "moderndelight:pot_state",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "moderndelight:item/portable_pot"
+    },
+    "entries": [
+      {
+        "threshold": 0.1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "moderndelight:item/portable_pot_at_work"
+        }
+      }
+    ]
   }
 }

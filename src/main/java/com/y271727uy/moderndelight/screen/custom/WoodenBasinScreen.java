@@ -3,6 +3,8 @@ package com.y271727uy.moderndelight.screen.custom;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.kitchenware.gas_cooking.deep_frying.WoodenBasinBlockEntity;
 import com.y271727uy.moderndelight.screen.util.FluidStackRenderer;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -16,15 +18,46 @@ public class WoodenBasinScreen extends AbstractContainerScreen<WoodenBasinScreen
         super(menu, inventory, title);
     }
     private FluidStackRenderer fluidStackRenderer;
+    @Override
     protected void init() {
         super.init();
         titleLabelX = (imageWidth - font.width(title)) / 2;
         assignFluidStackRenderer();
     }
     boolean b;
+    @Override
+    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+        super.extractBackground(guiGraphics, mouseX, mouseY, delta);
+        int x = (width - imageWidth) / 2;
+        int y = (height - imageHeight) / 2;
 
+        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+
+        renderFluid(guiGraphics, x, y);
+        b = mouseX >= x + 46 && mouseX <= x + 65 && mouseY >= y + 20 && mouseY <= y + 68;
+        if (mouseX >= x + 161 && mouseX <= x + 171 && mouseY >= y + 5 && mouseY <= y + 15){
+            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x+161, y+5, 194, 13, 11, 11, 256, 256);
+        }
+    }
+
+    @Override
+    protected void extractTooltip(GuiGraphicsExtractor guiGraphics, int x, int y) {
+        if (b){
+            guiGraphics.setComponentTooltipForNextFrame(font,fluidStackRenderer.getTooltip(menu.blockEntity.getFluidStackCopy()),
+                    x,y);
+        }
+        super.extractTooltip(guiGraphics, x, y);
+    }
     private void assignFluidStackRenderer(){
         fluidStackRenderer = new FluidStackRenderer(WoodenBasinBlockEntity.MAX_FLUID_LEVEL,18,47);
     }
+    private void renderFluid(GuiGraphicsExtractor guiGraphics, int x, int y) {
+        fluidStackRenderer.drawFluid(guiGraphics,menu.blockEntity.getFluidStackCopy(),
+                x+47,y+21,18,47);
+    }
 
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+        super.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+    }
 }

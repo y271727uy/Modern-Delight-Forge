@@ -8,7 +8,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -26,12 +25,23 @@ public class BatteryBlockEntity extends BlockEntity {
     
     public final ModEnergyStorage energyStorage;
 
-    public IEnergyStorage getEnergyStorage() {
-        return this.energyStorage;
-    }
+    @Override
     protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
         super.saveAdditional(output);
+        output.putLong("battery.maxPower", getMaxPowerFromState(getBlockState()));
+        output.putLong("battery.power", this.energyStorage.getEnergyStored() / 10L);
+        output.putInt("battery.energy", this.energyStorage.getEnergyStored());
     }
+
+    @Override
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+        int energy = input.getInt("battery.energy")
+                .orElseGet(() -> (int) Math.min(Integer.MAX_VALUE, input.getLongOr("battery.power", 0L) * 10L));
+        this.energyStorage.setEnergyStored(energy);
+    }
+
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
@@ -62,4 +72,6 @@ public class BatteryBlockEntity extends BlockEntity {
     private static int toEnergy(long power) {
         return (int) Math.min(Integer.MAX_VALUE, Math.max(0L, power * 10L));
     }
+
+
 }

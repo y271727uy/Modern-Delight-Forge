@@ -25,6 +25,9 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.fluids.FluidType;
 
 public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
     public Fluid getFlowing() {
@@ -35,7 +38,7 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
         return ModFluid.STILL_LIQUEFIED_BIOGAS.get();
     }
 
-    public net.neoforged.neoforge.fluids.FluidType getFluidType() {
+    public FluidType getFluidType() {
         return ModFluidTypes.LIQUEFIED_BIOGAS_FLUID_TYPE.get();
     }
 
@@ -48,7 +51,7 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
     }
 
     protected BlockState createLegacyBlock(FluidState state) {
-        return ModBlocks.LIQUEFIED_BIOGAS_FLUID_BLOCK.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LEVEL, getLegacyLevel(state));
+        return ModBlocks.LIQUEFIED_BIOGAS_FLUID_BLOCK.get().defaultBlockState().setValue(BlockStateProperties.LEVEL, getLegacyLevel(state));
     }
 
     public Fluid getSource() {
@@ -63,7 +66,7 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
         return 2.0F;
     }
 
-    public void tick(Level level, BlockPos pos, FluidState state) {
+    public void tick(net.minecraft.server.level.ServerLevel level, BlockPos pos, net.minecraft.world.level.block.state.BlockState blockState, FluidState state) {
         AABB box = new AABB(pos).inflate(1.2);
         List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, box);
         for (LivingEntity entity : entities) {
@@ -72,13 +75,13 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
                 entity.addEffect(new MobEffectInstance(MobEffects.POISON, 30 * 20, 0));
             }
         }
-        if (false) {
+        if (level.environmentAttributes().getDimensionValue(net.minecraft.world.attribute.EnvironmentAttributes.WATER_EVAPORATES)) {
             createExplode(level, pos);
         }
-        /* super.tick skipped */;
+        super.tick(level, pos, blockState, state);
     }
 
-    public void randomTick(Level level, BlockPos pos, FluidState state, RandomSource random) {
+    protected void randomTick(net.minecraft.server.level.ServerLevel level, BlockPos pos, FluidState state, RandomSource random) {
         if (!level.isClientSide()) {
             for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
                 BlockPos offsetPos = pos.relative(dir);
@@ -86,9 +89,9 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
                     createExplode(level, offsetPos);
                 }
             }
-            this.tick(level, pos, state);
+            this.tick(level, pos, level.getBlockState(pos), state);
         }
-        /* super.randomTick skipped */
+        super.randomTick(level, pos, state, random);
     }
 
     private static void createExplode(Level level, BlockPos pos) {
@@ -131,7 +134,7 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
             return 3;
         }
 
-        public void randomTick(Level level, BlockPos pos, FluidState state, RandomSource random) {
+        protected void randomTick(net.minecraft.server.level.ServerLevel level, BlockPos pos, FluidState state, RandomSource random) {
             if (!level.isClientSide()) {
                 level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.0f, 0.5f + random.nextFloat());
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);

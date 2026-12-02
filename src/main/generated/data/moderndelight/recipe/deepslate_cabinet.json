@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:barrel",
+    "D": "minecraft:polished_deepslate_slab",
+    "Q": "minecraft:quartz_block"
+  },
+  "pattern": [
+    "DDD",
+    "QCQ",
+    "DDD"
+  ],
+  "result": {
+    "id": "moderndelight:deepslate_cabinet"
+  },
+  "show_notification": true
+}

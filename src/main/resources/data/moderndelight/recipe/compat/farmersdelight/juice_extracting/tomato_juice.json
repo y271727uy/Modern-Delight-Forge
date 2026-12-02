@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:vegetables/tomato"
+      }
+    }
+  ],
+  "type": "moderndelight:juice_extracting",
+  "progress": 150,
+  "container": "minecraft:glass_bottle",
+  "ingredients": [
+    {
+      "tag": "c:vegetables/tomato"
+    },
+    {
+      "tag": "c:vegetables/tomato"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "output": {
+    "item": "moderndelight:tomato_juice",
+    "count": 3
+  }
+}

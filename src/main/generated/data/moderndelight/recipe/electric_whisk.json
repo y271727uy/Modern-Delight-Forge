@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "moderndelight:redstone_component",
+    "W": "moderndelight:iron_whisk"
+  },
+  "pattern": [
+    "IRI",
+    "  W"
+  ],
+  "result": {
+    "id": "moderndelight:electric_whisk"
+  },
+  "show_notification": true
+}

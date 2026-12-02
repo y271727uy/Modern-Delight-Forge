@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:shears",
+    "W": "minecraft:stick"
+  },
+  "pattern": [
+    "SI ",
+    "IWW",
+    " W "
+  ],
+  "result": {
+    "id": "moderndelight:holder"
+  },
+  "show_notification": true
+}

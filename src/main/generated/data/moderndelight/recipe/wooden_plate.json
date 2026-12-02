@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "#minecraft:logs",
+    "S": "#minecraft:wooden_slabs"
+  },
+  "pattern": [
+    "GSG"
+  ],
+  "result": {
+    "id": "moderndelight:wooden_plate",
+    "count": 16
+  },
+  "show_notification": true
+}

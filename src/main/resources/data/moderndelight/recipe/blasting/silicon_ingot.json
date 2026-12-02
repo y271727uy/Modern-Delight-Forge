@@ -2,8 +2,8 @@
   "type": "minecraft:blasting",
   "cookingtime": 600,
   "experience": 0.3,
-  "ingredient": {
-    "item": "minecraft:quartz"
-  },
-  "result": "moderndelight:silicon_ingot"
+  "ingredient": "minecraft:quartz",
+  "result": {
+    "id": "moderndelight:silicon_ingot"
+  }
 }

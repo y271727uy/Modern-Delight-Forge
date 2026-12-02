@@ -47,7 +47,7 @@ import javax.annotation.Nullable;
 
 import java.util.List;
 
-public class GlassBowlBlock extends BaseEntityBlock implements SimpleWaterloggedBlock{
+public class GlassBowlBlock extends BaseEntityBlock implements SimpleWaterloggedBlock, com.y271727uy.moderndelight.util.block_util.BlockTooltipProvider {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
         return com.mojang.serialization.MapCodec.unit(this);
     }

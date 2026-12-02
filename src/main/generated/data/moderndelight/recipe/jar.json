@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:glass",
+    "P": "minecraft:glass_pane",
+    "W": "#minecraft:wooden_slabs"
+  },
+  "pattern": [
+    "GWG",
+    "GPG",
+    "GGG"
+  ],
+  "result": {
+    "id": "moderndelight:jar",
+    "count": 6
+  },
+  "show_notification": true
+}

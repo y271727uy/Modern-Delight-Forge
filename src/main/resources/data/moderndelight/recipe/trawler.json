@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "moderndelight:filter",
+    "N": "minecraft:iron_nugget",
+    "P": "#minecraft:planks",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "PNP",
+    "FPF",
+    "WFW"
+  ],
+  "result": {
+    "id": "moderndelight:trawler"
+  },
+  "show_notification": true
+}

@@ -27,6 +27,12 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
 import java.util.UUID;
+import com.y271727uy.moderndelight.advancement.ModCriteria;
+import java.util.Set;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 
 public class CrowbarItem extends Item {
     private static final UUID BASE_ATTACK_DAMAGE_UUID = UUID.fromString("FA233E1C-4180-4865-B01B-BCCE9785ACA3");
@@ -46,6 +52,10 @@ public class CrowbarItem extends Item {
                 .add(Attributes.ATTACK_SPEED, new AttributeModifier(net.minecraft.resources.Identifier.fromNamespaceAndPath("moderndelight", "attack_speed"), attackSpeed, AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
                 .build()));
         this.attributeModifiers = ImmutableMultimap.of();
+    }
+
+    public static boolean isPlayerHoldingCrowbar(Player player) {
+        return player != null && player.getMainHandItem().is(TagKeys.CROWBARS);
     }
 
     public boolean canApplyAtEnchantingTable(ItemStack stack, net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment> enchantment) {
@@ -90,6 +100,9 @@ public class CrowbarItem extends Item {
                         SoundSource.BLOCKS,
                         0.3f, level.getRandom().nextFloat()+2.0f);
                 level.destroyBlock(blockPos, true, context.getPlayer());
+                if (context.getPlayer() instanceof ServerPlayer serverPlayer) {
+                    ModCriteria.CROWBAR_PRY.trigger(serverPlayer);
+                }
             } else {
                 level.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(),
                         ModSounds.ITEM_CROWBAR_HIT.get(),

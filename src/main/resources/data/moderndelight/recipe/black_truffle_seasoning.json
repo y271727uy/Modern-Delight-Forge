@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:seasoning_bottle",
+    "moderndelight:seasoning_bottle",
+    "moderndelight:black_truffle",
+    "moderndelight:black_truffle",
+    "moderndelight:black_truffle"
+  ],
+  "result": {
+    "id": "moderndelight:black_truffle_seasoning",
+    "count": 2
+  }
+}

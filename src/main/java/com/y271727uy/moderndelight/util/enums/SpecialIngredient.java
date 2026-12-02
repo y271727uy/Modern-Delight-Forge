@@ -13,54 +13,56 @@ import java.util.List;
 
 public enum SpecialIngredient{
     BRAISED_BEEF_NOODLE_SOUP("braised_beef_noodle_soup",
-            Ingredient.of(net.minecraft.world.item.Items.AIR),
-            Ingredient.of(Items.CARROT),
-            Ingredient.of(net.minecraft.world.item.Items.AIR)),
+            tag(TagKeys.RAW_BEEF),
+            item(Items.CARROT),
+            tag(TagKeys.CROP_CABBAGE)),
     STEW_CHICKEN_NOODLE_WITH_MUSHROOM("stewed_chicken_noodle_with_mushroom",
-            Ingredient.of(Items.BROWN_MUSHROOM),
-            Ingredient.of(Items.CHICKEN),
-            Ingredient.of(net.minecraft.world.item.Items.AIR)),
+            item(Items.BROWN_MUSHROOM),
+            item(Items.CHICKEN),
+            tag(TagKeys.CROP_CABBAGE)),
     TONKOTSU_RAMEN("tonkotsu_ramen",
-            Ingredient.of(net.minecraft.world.item.Items.AIR),
-            Ingredient.of(Items.DRIED_KELP),
-            Ingredient.of(Items.EGG));
+            tag(TagKeys.RAW_PORK),
+            item(Items.DRIED_KELP),
+            item(Items.EGG));
     final String id;
-    final List<Ingredient> ingredients;
-    SpecialIngredient(String id, Ingredient... ingredients) {
+    // Built lazily: item tags are only bound once data packs load.
+    private final List<java.util.function.Supplier<Ingredient>> ingredientSuppliers;
+    private List<Ingredient> ingredients;
+
+    @SafeVarargs
+    SpecialIngredient(String id, java.util.function.Supplier<Ingredient>... ingredients) {
         this.id = id;
-        this.ingredients = Arrays.asList(ingredients);
+        this.ingredientSuppliers = Arrays.asList(ingredients);
+    }
+
+    private static java.util.function.Supplier<Ingredient> item(Item item) {
+        return () -> Ingredient.of(item);
+    }
+
+    private static java.util.function.Supplier<Ingredient> tag(net.minecraft.tags.TagKey<Item> tag) {
+        return () -> Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.getOrThrow(tag));
     }
 
     public String getId() {
         return id;
     }
     public List<Ingredient> getIngredients() {
+        if (ingredients == null) {
+            ingredients = ingredientSuppliers.stream().map(java.util.function.Supplier::get).toList();
+        }
         return ingredients;
     }
     public String toTranslationKey(){
         return "items." + ModernDelightMain.MOD_ID + ".packaged_instant_noodles." + id;
     }
     public boolean match(SimpleContainer match){
-        for (Ingredient ingredient : ingredients) {
-            boolean foundMatchForIngredient = false;
-            ItemStack[] ingredientItems = new ItemStack[0];
-            for (int i = 0; i < match.getContainerSize(); i++) {
+        for (Ingredient ingredient : getIngredients()) {
+            boolean found = false;
+            for (int i = 0; i < match.getContainerSize() && !found; i++) {
                 ItemStack stack = match.getItem(i);
-                if (stack.isEmpty()) {
-                    continue;
-                }
-                Item item = stack.getItem();
-                for (ItemStack ingredientItem : ingredientItems) {
-                    if (item == ingredientItem.getItem()) {
-                        foundMatchForIngredient = true;
-                        break;
-                    }
-                }
-                if (foundMatchForIngredient) {
-                    break;
-                }
+                found = !stack.isEmpty() && ingredient.test(stack);
             }
-            if (!foundMatchForIngredient) {
+            if (!found) {
                 return false;
             }
         }

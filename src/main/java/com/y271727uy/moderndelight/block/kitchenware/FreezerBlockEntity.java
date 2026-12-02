@@ -28,9 +28,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import com.y271727uy.moderndelight.util.block_util.ExperienceHolder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import net.minecraft.core.registries.BuiltInRegistries;
 import javax.annotation.Nullable;
@@ -40,8 +40,12 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import net.minecraft.core.Holder;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.level.ItemLike;
 
-public class FreezerBlockEntity extends BlockEntity implements MenuProvider, WorldlyContainer, ACConsumer {
+public class FreezerBlockEntity extends BlockEntity implements ExperienceHolder, MenuProvider, WorldlyContainer, ACConsumer {
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(20, ItemStack.EMPTY);
     private static final int INPUT_SLOT_1 = 0;
     private static final int INPUT_SLOT_2 = 1;
@@ -54,6 +58,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     private int maxProgress = 400;
     private int coolTime = 0;
     private int maxCoolTime = 1;
+    private int cachedPower = 0;
     private int experiences = 0;
 
     public FreezerBlockEntity(BlockPos pos, BlockState state) {
@@ -86,15 +91,18 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         };
     }
 
+    @Override
     protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
         super.loadAdditional(input);
         this.inventory.clear();
-        
+        net.minecraft.world.ContainerHelper.loadAllItems(input, this.inventory);
+        progress = input.getIntOr("freezer.progress", 0);
         coolTime = input.getIntOr("freezer.coolTime", 0);
         maxCoolTime = input.getIntOr("freezer.maxCoolTime", 0);
         experiences = input.getIntOr("freezer.experiences", 0);
     }
 
+    @Override
     protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
         super.saveAdditional(output);
         net.minecraft.world.ContainerHelper.saveAllItems(output, this.inventory);
@@ -117,6 +125,13 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         if (world.isClientSide()){
             return;
         }
+        // AC power keeps the freezer cold for as long as it keeps arriving.
+        if (entity.isPowered()){
+            if (!entity.isCool()){
+                entity.coolTime = 60;
+            }
+            entity.cachedPower--;
+        }
         if (entity.isCool()){
             --entity.coolTime;
             if (world.getGameTime() % 100L == 0L){
@@ -129,7 +144,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
                     if (entity.hasCraftingFinished()){
                         entity.craftItem();
                         for (int i = 0; i < 3; i++){
-                            ItemStack remainder = entity.getItem(i).copy();
+                            ItemStack remainder = com.y271727uy.moderndelight.util.ItemRemainders.craftingRemainder(entity.getItem(i));
                             if (!remainder.isEmpty()){
                                 Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), remainder.copy());
                             }
@@ -167,7 +182,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         }
     }
 
-    public void playSound(net.minecraft.sounds.SoundEvent sound, float volume, float pitch) {
+    public void playSound(SoundEvent sound, float volume, float pitch) {
         Objects.requireNonNull(level).playSound(null, worldPosition, sound, SoundSource.BLOCKS, volume, pitch);
     }
 
@@ -184,12 +199,12 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     }
 
     private static void addIce(Map<Item, Integer> coolTimes, TagKey<Item> tag, int coolTime) {
-        for (net.minecraft.core.Holder<Item> holder : BuiltInRegistries.ITEM.getTagOrEmpty(tag)) {
+        for (Holder<Item> holder : BuiltInRegistries.ITEM.getTagOrEmpty(tag)) {
             coolTimes.put(holder.value(), coolTime);
         }
     }
 
-    private static void addIce(Map<Item, Integer> coolTimes, net.minecraft.world.level.ItemLike item, int coolTime) {
+    private static void addIce(Map<Item, Integer> coolTimes, ItemLike item, int coolTime) {
         coolTimes.put(item.asItem(), coolTime);
     }
 
@@ -284,6 +299,14 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         return experiences;
     }
 
+    public int takeExperience() {
+        int result = experiences;
+        experiences = 0;
+        setChanged();
+        return result;
+    }
+
+    @Override
     public int getContainerSize() {
         return inventory.size();
     }
@@ -300,11 +323,11 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     }
 
     public ItemStack removeItem(int slot, int amount) {
-        return net.minecraft.world.ContainerHelper.removeItem(inventory, slot, amount);
+        return ContainerHelper.removeItem(inventory, slot, amount);
     }
 
     public ItemStack removeItemNoUpdate(int slot) {
-        return net.minecraft.world.ContainerHelper.takeItem(inventory, slot);
+        return ContainerHelper.takeItem(inventory, slot);
     }
 
     public void setItem(int slot, ItemStack stack) {
@@ -324,6 +347,9 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         setChanged();
     }
 
+
+
+    @Override
     public long getConsumedValue() {
         return 15;
     }
@@ -333,10 +359,23 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     }
 
     public void energize() {
-        if (!this.isCool()){
-            this.coolTime = 60;
-        }
+        cachedPower = 60;
     }
+
+    public boolean isPowered() {
+        return cachedPower > 0;
+    }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public int getMaxProgress() {
+        return maxProgress;
+    }
+
+    public int getCoolTime() {
+        return Math.max(coolTime, 0);
+    }
+
 }
-
-

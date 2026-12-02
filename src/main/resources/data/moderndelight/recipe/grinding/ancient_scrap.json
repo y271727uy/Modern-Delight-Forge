@@ -2,7 +2,7 @@
   "type": "moderndelight:grinding",
   "ingredients": [
     {
-      "tag": "forge:ores/netherite_scrap"
+      "tag": "c:ores/netherite_scrap"
     }
   ],
   "output": {

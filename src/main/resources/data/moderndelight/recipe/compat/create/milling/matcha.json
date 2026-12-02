@@ -1,21 +1,19 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "tag": "minecraft:leaves"
-    }
+    "#minecraft:leaves"
   ],
   "processingTime": 30,
   "results": [
     {
-      "chance": 0.4,
-      "item": "moderndelight:matcha"
+      "id": "moderndelight:matcha",
+      "chance": 0.4
     }
   ]
 }

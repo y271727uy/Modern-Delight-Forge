@@ -24,6 +24,7 @@ import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
+import net.minecraft.world.item.crafting.Ingredient;
 
 public class CookedPortablePotItem extends Item {
     public CookedPortablePotItem() {
@@ -105,25 +106,19 @@ public class CookedPortablePotItem extends Item {
         return false;
     }
 
-    public static ItemStack createCookedPot(List<net.minecraft.world.item.crafting.Ingredient> ingredients) {
+    public static ItemStack createCookedPot(List<Ingredient> ingredients) {
         ItemStack noodles = new ItemStack(ModItems.PACKAGED_INSTANT_NOODLES.get());
         CompoundTag noodleIngredients = new CompoundTag();
         for (int i = 1; i <= ingredients.size(); i++) {
-            try {
-                ItemStack[] stacks = new ItemStack[0];
-                if (stacks.length == 0) {
-                    continue;
-                }
-                Identifier name = BuiltInRegistries.ITEM.getKey(stacks[0].getItem());
-                noodleIngredients.putString("ingredients_" + i, name.toString());
-            } catch (Exception ignored) {
+            java.util.Optional<net.minecraft.core.Holder<net.minecraft.world.item.Item>> first = ingredients.get(i - 1).items().findFirst();
+            if (first.isPresent()) {
+                noodleIngredients.putString("ingredients_" + i, BuiltInRegistries.ITEM.getKey(first.get().value()).toString());
             }
         }
-        com.y271727uy.moderndelight.util.ItemNbt.getOrCreate(noodles).put("instant_noodles_ingredients", noodleIngredients);
+        com.y271727uy.moderndelight.util.ItemNbt.update(noodles, tag -> tag.put("instant_noodles_ingredients", noodleIngredients));
 
         ItemStack cookedPot = new ItemStack(ModItems.COOKED_PORTABLE_POT.get());
-        CompoundTag potTag = com.y271727uy.moderndelight.util.ItemNbt.getOrCreate(cookedPot);
-        potTag.put("noodles_data", new CompoundTag());
+        com.y271727uy.moderndelight.util.ItemNbt.update(cookedPot, potTag -> potTag.put("noodles_data", com.y271727uy.moderndelight.util.ItemNbt.saveStack(noodles)));
         return cookedPot;
     }
 }

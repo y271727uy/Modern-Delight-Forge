@@ -92,14 +92,10 @@ public class HolderItem extends Item {
 
     public static ItemStack getHoldingStack(ItemStack holder) {
         CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.getElement(holder, "holding_stack");
-        if (nbt != null){
-            return net.minecraft.world.item.ItemStack.EMPTY;
-        }
-        return ItemStack.EMPTY;
+        return com.y271727uy.moderndelight.util.ItemNbt.loadStack(nbt);
     }
     public static void setHoldingStack(ItemStack holdingStack, ItemStack holder){
-        CompoundTag nbt = com.y271727uy.moderndelight.util.ItemNbt.getOrCreateElement(holder, "holding_stack");
-        ;
+        com.y271727uy.moderndelight.util.ItemNbt.update(holder, tag -> tag.put("holding_stack", com.y271727uy.moderndelight.util.ItemNbt.saveStack(holdingStack)));
     }
     public static void removeHoldingStack(ItemStack holder){
         com.y271727uy.moderndelight.util.ItemNbt.update(holder, tag -> tag.remove("holding_stack"));

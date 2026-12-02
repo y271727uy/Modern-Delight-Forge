@@ -3,7 +3,7 @@ package com.y271727uy.moderndelight.effects;
 
 import net.minecraft.core.registries.Registries;
 import com.y271727uy.moderndelight.ModernDelightMain;
-import com.y271727uy.moderndelight.effects.custom.StickyEffect;
+import com.y271727uy.moderndelight.effects.custom.*;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -21,7 +21,19 @@ public class ModEffectsAndPotions {
             DeferredRegister.create(Registries.POTION, ModernDelightMain.MOD_ID);
     
     public static final DeferredHolder<MobEffect, MobEffect> STICKY = EFFECTS.register("sticky", StickyEffect::new);
-    
+    public static final DeferredHolder<MobEffect, MobEffect> UMAMI = EFFECTS.register("umami", UmamiEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> MOUTH_AFIRE = EFFECTS.register("mouth_afire", MouthAfireEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> CREAM_COAT = EFFECTS.register("cream_coat", CreamCoatEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> FROST_COAT = EFFECTS.register("frost_coat", FrostCoatEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> WARM_BELLY = EFFECTS.register("warm_belly", WarmBellyEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> VITAMIN_C = EFFECTS.register("vitamin_c", VitaminCEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> CRUNCH = EFFECTS.register("crunch", CrunchEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> WELL_FED = EFFECTS.register("well_fed", WellFedEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> FOOD_COMA = EFFECTS.register("food_coma", FoodComaEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> GUT_FLORA = EFFECTS.register("gut_flora", GutFloraEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> BRAIN_FREEZE = EFFECTS.register("brain_freeze", BrainFreezeEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> MAGNETIC = EFFECTS.register("magnetic", MagneticEffect::new);
+
     public static final DeferredHolder<Potion, Potion> STICKY_POTION = POTIONS.register("sticky_potion",
             () -> new Potion("moderndelight", new MobEffectInstance(STICKY, 22 * 20, 0)));
     

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:egg",
+    "#c:flour",
+    "#c:foods/sausage",
+    "moderndelight:wooden_plate"
+  ],
+  "result": {
+    "id": "moderndelight:scotch_egg_wip"
+  }
+}

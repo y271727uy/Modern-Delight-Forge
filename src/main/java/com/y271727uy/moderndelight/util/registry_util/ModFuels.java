@@ -32,6 +32,10 @@ public class ModFuels {
             event.setBurnTime(100);
         } else if (event.getItemStack().is(ModItems.DIRTY_WRAPPING_PAPER.get())) {
             event.setBurnTime(80);
+        } else if (event.getItemStack().is(ModBlocks.WOODEN_PLATE.get().asItem())) {
+            event.setBurnTime(60);
+        } else if (event.getItemStack().is(ModItems.PINECONE.get())) {
+            event.setBurnTime(200);
         }
     }
 }

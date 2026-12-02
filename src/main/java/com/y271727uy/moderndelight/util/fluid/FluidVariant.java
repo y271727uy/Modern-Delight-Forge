@@ -44,6 +44,14 @@ public final class FluidVariant {
         return nbt;
     }
 
+    public void save(net.minecraft.world.level.storage.ValueOutput output, String key) {
+        output.store(key, CompoundTag.CODEC, toNbt());
+    }
+
+    public static FluidVariant load(net.minecraft.world.level.storage.ValueInput input, String key) {
+        return input.read(key, CompoundTag.CODEC).map(FluidVariant::fromNbt).orElseGet(FluidVariant::blank);
+    }
+
     public boolean isBlank() {
         return fluid == Fluids.EMPTY;
     }

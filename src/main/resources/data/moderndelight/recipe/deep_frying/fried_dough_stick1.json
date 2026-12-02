@@ -2,7 +2,7 @@
   "type": "moderndelight:deep_frying",
   "ingredients": [
     {
-      "tag": "forge:dough"
+      "tag": "c:dough"
     }
   ],
   "output": {

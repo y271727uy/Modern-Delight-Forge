@@ -1,7 +1,7 @@
 {
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "farmersdelight"
     }
   ],
@@ -12,27 +12,15 @@
   "cookingtime": 300,
   "experience": 2.0,
   "ingredients": [
-    {
-      "tag": "forge:bread"
-    },
-    {
-      "item": "moderndelight:black_pepper_dust"
-    },
-    {
-      "item": "moderndelight:cheese"
-    },
-    {
-      "item": "minecraft:carrot"
-    },
-    {
-      "item": "forge:vegetables/onion"
-    },
-    {
-      "item": "forge:vegetables/onion"
-    }
+    "#c:bread",
+    "moderndelight:black_pepper_dust",
+    "moderndelight:cheese",
+    "minecraft:carrot",
+    "#c:vegetables/onion",
+    "#c:vegetables/onion"
   ],
   "recipe_book_tab": "meals",
   "result": {
-    "item": "moderndelight:french_onion_soup"
+    "id": "moderndelight:french_onion_soup"
   }
 }

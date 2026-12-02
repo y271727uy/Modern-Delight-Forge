@@ -9,7 +9,6 @@ import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
 import com.geckolib.animation.AnimationController;
 import com.geckolib.animation.RawAnimation;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 import java.util.function.Consumer;
 
@@ -21,20 +20,23 @@ public class SterlingEngineBlockItem extends BlockItem implements GeoItem {
     
     private final AnimatableInstanceCache cache = com.geckolib.util.GeckoLibUtil.createInstanceCache(this);
 
-    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        consumer.accept(new IClientItemExtensions() {
+    @Override
+    public void createGeoRenderer(Consumer<com.geckolib.animatable.client.GeoRenderProvider> consumer) {
+        consumer.accept(new com.geckolib.animatable.client.GeoRenderProvider() {
             private SterlingEngineBlockItemRenderer renderer;
 
-            public SterlingEngineBlockItemRenderer getCustomRenderer() {
-                if (this.renderer == null)
+            @Override
+            public com.geckolib.renderer.GeoItemRenderer<?> getGeoItemRenderer() {
+                if (this.renderer == null) {
                     this.renderer = new SterlingEngineBlockItemRenderer();
+                }
                 return this.renderer;
             }
         });
     }
 
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>("main", state -> state.setAndContinue(RawAnimation.begin())));
+        controllers.add(new AnimationController<SterlingEngineBlockItem>("main", state -> state.setAndContinue(RawAnimation.begin())));
     }
 
     public AnimatableInstanceCache getAnimatableInstanceCache() {

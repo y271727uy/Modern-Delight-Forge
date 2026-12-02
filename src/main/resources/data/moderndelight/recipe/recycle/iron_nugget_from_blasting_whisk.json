@@ -2,8 +2,8 @@
   "type": "minecraft:blasting",
   "cookingtime": 100,
   "experience": 0.1,
-  "ingredient": {
-    "item": "moderndelight:iron_whisk"
-  },
-  "result": "minecraft:iron_nugget"
+  "ingredient": "moderndelight:iron_whisk",
+  "result": {
+    "id": "minecraft:iron_nugget"
+  }
 }

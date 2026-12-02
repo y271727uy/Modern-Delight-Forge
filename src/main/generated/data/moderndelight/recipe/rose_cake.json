@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:rose_bush",
+    "minecraft:sugar",
+    "moderndelight:empty_cake"
+  ],
+  "result": {
+    "id": "moderndelight:rose_cake"
+  }
+}

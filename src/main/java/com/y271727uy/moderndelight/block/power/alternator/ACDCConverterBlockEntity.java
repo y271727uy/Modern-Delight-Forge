@@ -31,8 +31,9 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.world.Container;
 
-public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvider, net.minecraft.world.Container, ACGenerateAble, ACConsumer {
+public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvider, Container, ACGenerateAble, ACConsumer {
     public ACDCConverterBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.AC_DC_CONVERTER_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
@@ -82,15 +83,7 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
     }
 
     public int getMaxWorkSpeed() {
-        try {
-            int maxSpeed = ModConfig.getAcDcConverterMaxWorkSpeed();
-            if (maxSpeed >= 1) {
-                return maxSpeed;
-            }
-            return 20;
-        } catch (Throwable ignored) {
-            return 20;
-        }
+        return ModConfig.getAcDcConverterMaxWorkSpeed();
     }
 
     public void addWorkSpeed(int value) {
@@ -276,7 +269,9 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
     }
 
     public void energize() {
-        long generated = (long) ((double) getWorkSpeed() * 10 * (1.0 - (double) getWorkSpeed() / ((double) getMaxWorkSpeed() * 3.0))) * 3L;
+        long generated = (long) ((double) getWorkSpeed() * 10 * (1.0 - (double) getWorkSpeed() / ((double) getMaxWorkSpeed() * 3.0))) * 9L;
         this.energyStorage.receiveEnergy((int) Math.min(Integer.MAX_VALUE, Math.max(0L, generated)), false);
     }
+
+
 }

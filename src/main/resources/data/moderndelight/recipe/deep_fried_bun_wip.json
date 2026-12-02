@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:steamed_bun",
+    "moderndelight:steamed_bun",
+    "moderndelight:steamed_bun",
+    "moderndelight:whipping_cream",
+    "moderndelight:wooden_plate"
+  ],
+  "result": {
+    "id": "moderndelight:deep_fried_bun_wip"
+  }
+}

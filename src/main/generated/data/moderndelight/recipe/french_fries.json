@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moderndelight:packaging_bag",
+    "moderndelight:deep_fried_potato_chips",
+    "moderndelight:black_pepper_dust",
+    "moderndelight:black_pepper_dust"
+  ],
+  "result": {
+    "id": "moderndelight:french_fries"
+  }
+}

@@ -11,7 +11,7 @@
       "item": "minecraft:dried_kelp"
     },
     {
-      "tag": "forge:crops/rice"
+      "tag": "c:crops/rice"
     }
   ],
   "output": {

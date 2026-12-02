@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:stick",
+    "moderndelight:squid_tentacle",
+    "moderndelight:squid_tentacle",
+    "moderndelight:cuttlebone",
+    "moderndelight:black_pepper_dust"
+  ],
+  "result": {
+    "id": "moderndelight:raw_squid_tentacle_kebabs"
+  }
+}
