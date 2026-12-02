@@ -81,13 +81,15 @@ public class WindTurbineControllerBlockEntity extends BlockEntity implements Men
         this.efficiency = 0;
     }
     
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
         nbt.putInt("wind_turbine_controller.isWorking", this.isWorking);
         nbt.putInt("wind_turbine_controller.efficiency", this.efficiency);
     }
 
-    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(nbt, registries);
         this.isWorking = nbt.getInt("wind_turbine_controller.isWorking");
         this.efficiency = nbt.getInt("wind_turbine_controller.efficiency");
@@ -103,13 +105,6 @@ public class WindTurbineControllerBlockEntity extends BlockEntity implements Men
     }
     
     public static float getMultiplier(){
-        try {
-            float value = (float) ModConfig.getWindTurbineMultiplier();
-            if (value > 0){
-                return value;
-            } else return 3.0f;
-        } catch (Throwable e){
-            return 3.0f;
-        }
+        return (float) ModConfig.getWindTurbineMultiplier();
     }
 }

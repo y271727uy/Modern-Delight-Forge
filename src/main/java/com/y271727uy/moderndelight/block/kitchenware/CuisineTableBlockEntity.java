@@ -15,8 +15,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
+import com.y271727uy.moderndelight.screen.custom.CuisineTableScreenHandler;
+import net.minecraft.world.Container;
 
-public class CuisineTableBlockEntity extends BlockEntity implements net.minecraft.world.Container, MenuProvider {
+public class CuisineTableBlockEntity extends BlockEntity implements Container, MenuProvider {
     public static final String CUISINE_TABLE_NAME = "display_name.moderndelight.cuisine_table_name";
     private boolean canOpen = true;
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(3, ItemStack.EMPTY);
@@ -57,7 +59,7 @@ public class CuisineTableBlockEntity extends BlockEntity implements net.minecraf
     }
 
     public boolean stillValid(Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     public void clearContent() {
@@ -85,20 +87,23 @@ public class CuisineTableBlockEntity extends BlockEntity implements net.minecraf
 
     @Nullable
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
-        return new com.y271727uy.moderndelight.screen.custom.CuisineTableScreenHandler(syncId, playerInventory, this);
+        return new CuisineTableScreenHandler(syncId, playerInventory, this);
     }
 
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
         ContainerHelper.saveAllItems(nbt, inventory, registries);
     }
 
-    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(nbt, registries);
         this.inventory.clear();
         ContainerHelper.loadAllItems(nbt, inventory, registries);
     }
 
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }

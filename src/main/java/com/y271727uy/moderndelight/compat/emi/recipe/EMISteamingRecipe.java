@@ -39,32 +39,39 @@ public class EMISteamingRecipe implements EmiRecipe {
         inputs.add(EmiIngredient.of(Ingredient.of(ModBlocks.GAS_COOKING_STOVE.get())));
         inputs.add(EmiIngredient.of(Ingredient.of(ModBlocks.GAS_CANISTER.get())));
         this.input = inputs;
-        this.output = List.of(EmiStack.of(recipe.getOutput()));
+        this.output = List.of(EmiStack.of(recipe.getResultItem(null)));
     }
+    @Override
     public EmiRecipeCategory getCategory() {
         return CATEGORY;
     }
 
+    @Override
     public @Nullable ResourceLocation getId() {
         return id;
     }
 
+    @Override
     public List<EmiIngredient> getInputs() {
         return input;
     }
 
+    @Override
     public List<EmiStack> getOutputs() {
         return output;
     }
 
+    @Override
     public int getDisplayWidth() {
         return 150;
     }
 
+    @Override
     public int getDisplayHeight() {
         return 95;
     }
 
+    @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.addTexture(TEXTURE,5,5,142,87,4,4);
         widgets.addSlot(input.get(0), 52, 15);

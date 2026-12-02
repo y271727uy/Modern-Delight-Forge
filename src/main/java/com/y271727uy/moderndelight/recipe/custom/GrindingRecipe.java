@@ -1,49 +1,40 @@
 package com.y271727uy.moderndelight.recipe.custom;
-
-import com.mojang.serialization.MapCodec;
-
-
-import net.minecraft.core.registries.Registries;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
-import com.google.gson.JsonSyntaxException;
-import com.y271727uy.moderndelight.item.ModItems;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.GsonHelper;
-import net.minecraft.world.Container;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
+import com.google.gson.JsonSyntaxException;
+import com.mojang.serialization.MapCodec;
+import com.y271727uy.moderndelight.item.ModItems;
+import com.y271727uy.moderndelight.recipe.RecipeCodecs;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class GrindingRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
-    private final ResourceLocation id;
+public class GrindingRecipe implements Recipe<RecipeInput> {
     private final ItemStack output;
     private final ItemStack chancedOutput;
     private final float chance;
     private final NonNullList<Ingredient> recipeItems;
-    public GrindingRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack output, ItemStack chancedOutput, float chance){
-        this.id = id;
+
+    public GrindingRecipe(NonNullList<Ingredient> ingredients, ItemStack output, ItemStack chancedOutput, float chance) {
         this.output = output;
         this.recipeItems = ingredients;
         this.chancedOutput = chancedOutput;
         this.chance = chance;
-    }
-
-    public GrindingRecipe(NonNullList<Ingredient> ingredients, ItemStack output) {
-        this(ResourceLocation.parse("moderndelight:generated"), ingredients, output, ItemStack.EMPTY, 0.0f);
     }
 
     public ItemStack getOutput() {
@@ -58,64 +49,104 @@ public class GrindingRecipe implements Recipe<net.minecraft.world.item.crafting.
         return chancedOutput.copy();
     }
 
-    public boolean matches(net.minecraft.world.item.crafting.RecipeInput inventory, Level level) {
-        return recipeItems.get(0).test(inventory.getItem(0));
+    @Override
+    public boolean matches(RecipeInput inventory, Level level) {
+        return inventory.size() > 0 && recipeItems.get(0).test(inventory.getItem(0));
     }
 
-    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    public ItemStack assemble(RecipeInput inventory, HolderLookup.Provider registries) {
         return output.copy();
     }
 
+    @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
     }
 
-    public ItemStack getResultItem(net.minecraft.core.HolderLookup.Provider registryAccess) {
+    @Override
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
         return output.copy();
     }
 
+    @Override
     public ItemStack getToastSymbol() {
         return ModItems.STONE_MORTAR.get().getDefaultInstance();
     }
 
-
-    public List<ItemStack> getOutputs(){
+    public List<ItemStack> getOutputs() {
         List<ItemStack> list = new ArrayList<>(2);
         list.add(output.copy());
         list.add(chancedOutput.copy());
         return list;
     }
+
+    @Override
     public NonNullList<Ingredient> getIngredients() {
         return recipeItems;
     }
 
-
-    public RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getSerializer() {
-        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) Serializer.INSTANCE;
+    @Override
+    public boolean isSpecial() {
+        return true;
     }
 
-    public RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getType() {
+    @Override
+    public RecipeSerializer<?> getSerializer() {
+        return Serializer.INSTANCE;
+    }
+
+    @Override
+    public RecipeType<?> getType() {
         return Type.INSTANCE;
     }
 
-    public boolean showNotification() {
-        return true;
-    }
-    public static class Type implements RecipeType<GrindingRecipe>{
+    public static class Type implements RecipeType<GrindingRecipe> {
         private Type() {}
         public static final Type INSTANCE = new Type();
-        public static final String ID  = "grinding";
+        public static final String ID = "grinding";
     }
-    public static class Serializer implements net.minecraft.world.item.crafting.RecipeSerializer<GrindingRecipe> {
-        public static final com.mojang.serialization.MapCodec<GrindingRecipe> CODEC = com.y271727uy.moderndelight.recipe.RecipeCodecs.ingredientsAndOutput(
-                GrindingRecipe::getIngredients, GrindingRecipe::getOutput, GrindingRecipe::new);
-        public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, GrindingRecipe> STREAM_CODEC =
-                com.y271727uy.moderndelight.recipe.RecipeCodecs.stream(
-                        GrindingRecipe::getIngredients, GrindingRecipe::getOutput, GrindingRecipe::new);
-        public MapCodec<GrindingRecipe> codec() { return CODEC; }
-        public net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, GrindingRecipe> streamCodec() { return STREAM_CODEC; }
+
+    public static class Serializer implements RecipeSerializer<GrindingRecipe> {
         public static final Serializer INSTANCE = new Serializer();
-        public static final String ID = "GrindingRecipe";
+        public static final String ID = "grinding";
+
+        private static final MapCodec<GrindingRecipe> CODEC = RecipeCodecs.json(json -> new GrindingRecipe(
+                RecipeCodecs.ingredients(json, "ingredients", 1),
+                outputFromJson(GsonHelper.getAsJsonObject(json, "output")),
+                outputFromJson(GsonHelper.getAsJsonObject(json, "extra")),
+                GsonHelper.getAsFloat(json, "chance")));
+        private static final StreamCodec<RegistryFriendlyByteBuf, GrindingRecipe> STREAM_CODEC = RecipeCodecs.stream(
+                (buf, recipe) -> {
+                    RecipeCodecs.writeIngredients(buf, recipe.recipeItems);
+                    RecipeCodecs.writeItem(buf, recipe.output);
+                    RecipeCodecs.writeItem(buf, recipe.chancedOutput);
+                    buf.writeFloat(recipe.chance);
+                },
+                buf -> new GrindingRecipe(RecipeCodecs.readIngredients(buf), RecipeCodecs.readItem(buf),
+                        RecipeCodecs.readItem(buf), buf.readFloat()));
+
+        /** Like {@link RecipeCodecs#itemStack} but {@code minecraft:air} yields an empty stack instead of failing. */
+        public static ItemStack outputFromJson(JsonObject json) {
+            if (json.has("data")) {
+                throw new JsonParseException("Disallowed data tag found");
+            }
+            Item item = RecipeCodecs.item(GsonHelper.getAsString(json, json.has("item") ? "item" : "id"));
+            int count = GsonHelper.getAsInt(json, "count", 1);
+            if (count < 1) {
+                throw new JsonSyntaxException("Invalid output count: " + count);
+            }
+            return item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item, count);
+        }
+
+        @Override
+        public MapCodec<GrindingRecipe> codec() {
+            return CODEC;
+        }
+
+        @Override
+        public StreamCodec<RegistryFriendlyByteBuf, GrindingRecipe> streamCodec() {
+            return STREAM_CODEC;
+        }
     }
 }
-

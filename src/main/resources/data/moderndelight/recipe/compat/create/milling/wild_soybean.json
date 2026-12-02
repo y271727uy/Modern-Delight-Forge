@@ -1,0 +1,28 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "moderndelight:wild_soybean"
+    }
+  ],
+  "processing_time": 35,
+  "results": [
+    {
+      "id": "moderndelight:soybean"
+    },
+    {
+      "id": "moderndelight:soybean",
+      "chance": 0.7
+    },
+    {
+      "id": "moderndelight:soybean",
+      "chance": 0.2
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

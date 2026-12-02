@@ -1,6 +1,7 @@
 package com.y271727uy.moderndelight;
 import java.util.Optional;
 
+import com.y271727uy.moderndelight.advancement.ModCriteria;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.block.biogas.GasCanisterBlock;
@@ -23,7 +24,6 @@ import com.y271727uy.moderndelight.util.registry_util.ModBrewingRecipe;
 import com.y271727uy.moderndelight.util.registry_util.ModCompostingChances;
 import com.y271727uy.moderndelight.util.registry_util.ModFuels;
 import com.y271727uy.moderndelight.util.registry_util.ModLootTableModifies;
-import com.y271727uy.moderndelight.world.gen.ModWorldGeneration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
@@ -58,8 +58,10 @@ public class ModernDelightMain {
 		// Register all mod components
 		ModFluidTypes.FLUID_TYPES.register(EVENT_BUS);
 		ModFluid.registerModFluid(EVENT_BUS);
-		ModItems.registerModItems();
+		// Block items first: ModItems uses them (e.g. wooden plate / clay pot) as crafting remainders.
 		ModBlocks.register(EVENT_BUS);
+		ModItems.registerModItems();
+		ModCriteria.register(EVENT_BUS);
 		ModItemGroups.registerCreativeModeTabs();
 		ModBlockEntities.register(EVENT_BUS);
 		ModEntities.registerModEntities(EVENT_BUS);
@@ -68,7 +70,6 @@ public class ModernDelightMain {
 		ModRecipes.register(EVENT_BUS);
 		ModEnchantments.registerModEnchantments();
 		ModEffectsAndPotions.register(EVENT_BUS);
-		ModWorldGeneration.generateModWorldGen();
 		NetworkHandler.registerC2SPacket();
 		
 		// Register config
@@ -141,7 +142,7 @@ public class ModernDelightMain {
 						if (world.getBlockEntity(pos) instanceof GasCanisterBlockEntity blockEntity) {
 							CompoundTag nbtCompound = Optional.ofNullable(stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA)).map(d -> d.copyTag()).orElse(null);
 							if (nbtCompound != null) {
-								/* loadWithComponents skipped */;
+								blockEntity.loadCustomOnly(nbtCompound, world.registryAccess());
 							}
 						}
 						stack.shrink(1);

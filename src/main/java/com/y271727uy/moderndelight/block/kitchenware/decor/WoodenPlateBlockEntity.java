@@ -34,11 +34,22 @@ public class WoodenPlateBlockEntity extends BlockEntity implements ImplementedIn
     public NonNullList<ItemStack> getItems() {
         return inventory;
     }
-    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(nbt, registries);
+        for (int i = 0; i < inventory.size(); i++) {
+            inventory.set(i, ItemStack.parseOptional(registries, nbt.getCompound("Item" + i)));
+        }
+        rotate = nbt.getInt("wooden_plate_rotate");
+        updateShowingState();
     }
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
+        for (int i = 0; i < inventory.size(); i++) {
+            nbt.put("Item" + i, inventory.get(i).saveOptional(registries));
+        }
+        nbt.putInt("wooden_plate_rotate", rotate);
     }
     public int getRotate() {
         return rotate;
@@ -74,6 +85,7 @@ public class WoodenPlateBlockEntity extends BlockEntity implements ImplementedIn
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }

@@ -32,14 +32,16 @@ public abstract class AbstractPizzaBlockEntity extends BlockEntity implements Im
         return pizzaInv;
     }
 
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
-        super.saveAdditional(nbt, registries);
-        ContainerHelper.saveAllItems(nbt, pizzaInv, registries);
+    @Override
+    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        ContainerHelper.saveAllItems(tag, pizzaInv, registries);
     }
 
-    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
-        super.loadAdditional(nbt, registries);
-        ContainerHelper.loadAllItems(nbt, pizzaInv, registries);
+    @Override
+    protected void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        ContainerHelper.loadAllItems(tag, pizzaInv, registries);
     }
 
     public void setChanged() {
@@ -53,6 +55,7 @@ public abstract class AbstractPizzaBlockEntity extends BlockEntity implements Im
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }

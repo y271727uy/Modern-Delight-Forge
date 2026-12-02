@@ -1,32 +1,35 @@
 package com.y271727uy.moderndelight.gen;
 
 
-
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import com.google.gson.JsonArray;
+import net.minecraft.core.registries.Registries;import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 @ParametersAreNonnullByDefault
 public final class ModBlockTagGenerator implements DataProvider {
 
-	private static final Path OUTPUT_ROOT = Paths.get("src", "generated", "resources", "data");
+	private final PackOutput packOutput;
+
+	public ModBlockTagGenerator(PackOutput packOutput) {
+		this.packOutput = packOutput;
+	}
 
 	public CompletableFuture<?> run(CachedOutput cachedOutput) {
 		List<CompletableFuture<?>> futures = List.of(
@@ -161,18 +164,23 @@ public final class ModBlockTagGenerator implements DataProvider {
 		tag.addProperty("replace", false);
 		JsonArray values = new JsonArray();
 		for (Block block : blocks) {
-			ResourceLocation blockId = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block);
+			ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(block);
 			if (blockId != null) {
 				values.add(blockId.toString());
 			}
 		}
 		tag.add("values", values);
 
-		Path file = OUTPUT_ROOT.resolve(namespace).resolve("tags").resolve("blocks").resolve(path + ".json");
+		Path file = packOutput.getOutputFolder(PackOutput.Target.DATA_PACK).resolve(namespace).resolve("tags").resolve("blocks").resolve(path + ".json");
 		try {
 			Files.createDirectories(file.getParent());
+			// The output folder also holds the tags synced from upstream: keep an existing file as-is
+			// (re-saving it so the datagen cache doesn't purge it) instead of replacing it with this list.
+			if (Files.isRegularFile(file)) {
+				return DataProvider.saveStable(cachedOutput, JsonParser.parseString(Files.readString(file)), file);
+			}
 		} catch (IOException exception) {
-			throw new UncheckedIOException("Failed to create tag output directory", exception);
+			throw new UncheckedIOException("Failed to prepare tag output " + file, exception);
 		}
 		return DataProvider.saveStable(cachedOutput, tag, file);
 	}

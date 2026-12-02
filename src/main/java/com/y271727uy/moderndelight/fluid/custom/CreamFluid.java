@@ -15,6 +15,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.fluids.FluidType;
 
 public abstract class CreamFluid extends ModAbstractFluid {
     public Fluid getFlowing() {
@@ -25,7 +27,7 @@ public abstract class CreamFluid extends ModAbstractFluid {
         return ModFluid.STILL_CREAM.get();
     }
 
-    public net.neoforged.neoforge.fluids.FluidType getFluidType() {
+    public FluidType getFluidType() {
         return ModFluidTypes.CREAM_FLUID_TYPE.get();
     }
 
@@ -38,7 +40,7 @@ public abstract class CreamFluid extends ModAbstractFluid {
     }
 
     protected BlockState createLegacyBlock(FluidState state) {
-        return ModBlocks.CREAM_FLUID_BLOCK.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LEVEL, getLegacyLevel(state));
+        return ModBlocks.CREAM_FLUID_BLOCK.get().defaultBlockState().setValue(BlockStateProperties.LEVEL, getLegacyLevel(state));
     }
 
     public Fluid getSource() {

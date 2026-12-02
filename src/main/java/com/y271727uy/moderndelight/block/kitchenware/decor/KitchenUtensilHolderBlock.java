@@ -25,6 +25,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import javax.annotation.Nullable;
+import net.minecraft.world.Containers;
+import net.minecraft.world.level.block.Rotation;
 
 public class KitchenUtensilHolderBlock extends BaseEntityBlock {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
@@ -95,7 +97,7 @@ public class KitchenUtensilHolderBlock extends BaseEntityBlock {
         builder.add(FACING);
     }
 
-    public BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
@@ -113,8 +115,17 @@ public class KitchenUtensilHolderBlock extends BaseEntityBlock {
         }
         return InteractionResult.CONSUME;
     }
-    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        super.onRemove(state, level, pos, newState, movedByPiston);
+
+    @Override
+    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
+        if (state.getBlock() != newState.getBlock()){
+            BlockEntity blockEntity = world.getBlockEntity(pos);
+            if (blockEntity instanceof KitchenUtensilHolderBlockEntity){
+                Containers.dropContents(world, pos, (KitchenUtensilHolderBlockEntity)blockEntity);
+                world.updateNeighbourForOutputSignal(pos, this);
+            }
+        }
+        super.onRemove(state, world, pos, newState, moved);
     }
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;

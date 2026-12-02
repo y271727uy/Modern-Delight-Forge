@@ -2,10 +2,10 @@
   "type": "moderndelight:cuisine",
   "ingredients": [
     {
-      "tag": "forge:dough"
+      "tag": "c:dough"
     },
     {
-      "tag": "forge:tools/knives"
+      "tag": "c:tools/knife"
     }
   ],
   "output": {

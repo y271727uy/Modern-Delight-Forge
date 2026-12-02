@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.kitchenware;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -34,6 +33,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 import javax.annotation.Nullable;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
 
 public class OvenBlock extends Block implements EntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -68,14 +68,29 @@ public class OvenBlock extends Block implements EntityBlock {
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new OvenBlockEntity(pos, state);
     }
-    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        super.onRemove(state, level, pos, newState, movedByPiston);
+
+    @Override
+    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
+        if (state.getBlock() != newState.getBlock()){
+            BlockEntity blockEntity = world.getBlockEntity(pos);
+            if (blockEntity instanceof OvenBlockEntity ovenBE){
+                if (ovenBE.getExperience() != 0){
+                    ExperienceOrb xp =
+                            new ExperienceOrb(world,pos.getX(),pos.getY(),pos.getZ(),
+                                    ovenBE.getExperience());
+                    world.addFreshEntity(xp);
+                }
+                Containers.dropContents(world, pos, ovenBE);
+                world.updateNeighbourForOutputSignal(pos,this);
+            }
+        }
+        super.onRemove(state, world, pos, newState, moved);
     }
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (!world.isClientSide){
             BlockEntity be = world.getBlockEntity(pos);
             if (be instanceof OvenBlockEntity ovenBE) {
-                if (MiscUtil.isPlayerHoldingCrowbar(player)){
+                if (CrowbarItem.isPlayerHoldingCrowbar(player)){
                     ovenBE.use(state, world);
                     return InteractionResult.SUCCESS;
                 } else if (player instanceof ServerPlayer serverPlayer) {

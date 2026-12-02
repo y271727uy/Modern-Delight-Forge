@@ -1,13 +1,7 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "create"
-    }
-  ],
   "type": "moderndelight:assembly",
   "mini_game_type": 2,
-  "goal": 4,
+  "goal": 3,
   "ingredients": [
     {
       "item": "create:golden_sheet"
@@ -30,5 +24,11 @@
   ],
   "output": {
     "item": "create:precision_mechanism"
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
 }

@@ -12,6 +12,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -32,9 +33,10 @@ public class SteamingRecipeCategory implements IRecipeCategory<SteamingRecipe> {
 
     @Override public RecipeType<SteamingRecipe> getRecipeType() { return TYPE; }
     @Override public Component getTitle() { return Component.translatable("emi.category.moderndelight.steaming"); }
-    public IDrawable getBackground() { return background; }
+    @Override public IDrawable getBackground() { return background; }
     @Override public IDrawable getIcon() { return icon; }
 
+    @Override
     public void setRecipe(IRecipeLayoutBuilder builder, SteamingRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 53, 16)
                 .addIngredients(recipe.getIngredients().get(0));
@@ -51,10 +53,11 @@ public class SteamingRecipeCategory implements IRecipeCategory<SteamingRecipe> {
         builder.addSlot(RecipeIngredientRole.INPUT, 62, 56)
                 .addFluidStack(Fluids.WATER, 81000);
         builder.addSlot(RecipeIngredientRole.OUTPUT, 107, 16)
-                .addItemStack(recipe.getOutput());
+                .addItemStack(recipe.getResultItem(null));
     }
 
-
-    @Override public int getWidth() { return 150; }
-    @Override public int getHeight() { return 55; }
+    @Override
+    public void draw(SteamingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+        guiGraphics.blit(TEXTURE, 5, 5, 4, 4, 142, 87);
+    }
 }

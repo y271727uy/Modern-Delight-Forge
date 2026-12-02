@@ -11,6 +11,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.fluids.FluidType;
 
 public abstract class VegetableOilFluid extends ModAbstractFluid {
     public Fluid getFlowing() {
@@ -21,7 +23,7 @@ public abstract class VegetableOilFluid extends ModAbstractFluid {
         return ModFluid.STILL_VEGETABLE_OIL.get();
     }
 
-    public net.neoforged.neoforge.fluids.FluidType getFluidType() {
+    public FluidType getFluidType() {
         return ModFluidTypes.VEGETABLE_OIL_FLUID_TYPE.get();
     }
 
@@ -34,7 +36,7 @@ public abstract class VegetableOilFluid extends ModAbstractFluid {
     }
 
     protected BlockState createLegacyBlock(FluidState state) {
-        return ModBlocks.VEGETABLE_OIL_FLUID_BLOCK.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LEVEL, getLegacyLevel(state));
+        return ModBlocks.VEGETABLE_OIL_FLUID_BLOCK.get().defaultBlockState().setValue(BlockStateProperties.LEVEL, getLegacyLevel(state));
     }
 
     public Fluid getSource() {

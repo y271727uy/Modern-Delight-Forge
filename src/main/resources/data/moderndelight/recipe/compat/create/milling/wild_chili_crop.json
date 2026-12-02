@@ -1,0 +1,24 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "moderndelight:wild_chili_crop"
+    }
+  ],
+  "processing_time": 35,
+  "results": [
+    {
+      "id": "moderndelight:chili_pepper"
+    },
+    {
+      "id": "moderndelight:chili_seeds",
+      "count": 2
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

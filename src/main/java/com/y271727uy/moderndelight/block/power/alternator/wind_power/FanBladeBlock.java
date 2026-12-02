@@ -30,6 +30,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class FanBladeBlock extends BaseEntityBlock {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
@@ -122,7 +123,7 @@ public class FanBladeBlock extends BaseEntityBlock {
     }
     
     @Nullable
-    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new FanBladeBlockEntity(pos, state);
     }
 }

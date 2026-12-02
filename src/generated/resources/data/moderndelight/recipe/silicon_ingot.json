@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "moderndelight:silicon_block"
+    }
+  ],
+  "result": {
+    "id": "moderndelight:silicon_ingot",
+    "count": 9
+  }
+}

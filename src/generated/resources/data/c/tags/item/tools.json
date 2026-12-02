@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#moderndelight:whisks",
+      "required": false
+    },
+    {
+      "id": "#moderndelight:spatulas",
+      "required": false
+    },
+    {
+      "id": "#moderndelight:kneading_sticks",
+      "required": false
+    },
+    {
+      "id": "#moderndelight:crowbars",
+      "required": false
+    },
+    {
+      "id": "#c:tools/knives",
+      "required": false
+    }
+  ]
+}

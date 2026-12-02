@@ -1,6 +1,5 @@
 package com.y271727uy.moderndelight.block.kitchenware.steaming;
 
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -22,6 +21,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
 
 public class BambooCoverBlock extends Block {
     public BambooCoverBlock() {
@@ -48,7 +48,7 @@ public class BambooCoverBlock extends Block {
     }
 
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
-        if (MiscUtil.isPlayerHoldingCrowbar(player)){
+        if (CrowbarItem.isPlayerHoldingCrowbar(player)){
             if (!world.isClientSide){
                 world.destroyBlock(pos,true);
             }

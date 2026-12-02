@@ -13,6 +13,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -40,12 +41,13 @@ public class IceCreamRecipeCategory implements IRecipeCategory<IceCreamRecipeCat
 
     @Override public RecipeType<IceCreamRecipe> getRecipeType() { return TYPE; }
     @Override public Component getTitle() { return Component.translatable("emi.category.moderndelight.ice_cream_making"); }
-    public IDrawable getBackground() { return background; }
+    @Override public IDrawable getBackground() { return background; }
     @Override public IDrawable getIcon() { return icon; }
 
+    @Override
     public void setRecipe(IRecipeLayoutBuilder builder, IceCreamRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 45, 10)
-                .addIngredients(Ingredient.of(net.minecraft.world.item.Items.AIR));
+                .addIngredients(Ingredient.of(TagKeys.CREAMS));
         builder.addSlot(RecipeIngredientRole.INPUT, 45, 28)
                 .addItemStack(new ItemStack(Items.SUGAR));
         builder.addSlot(RecipeIngredientRole.INPUT, 45, 46)
@@ -58,7 +60,8 @@ public class IceCreamRecipeCategory implements IRecipeCategory<IceCreamRecipeCat
                 .addItemStack(new ItemStack(ModItems.ICE_CREAM.get()));
     }
 
-
-    @Override public int getWidth() { return 150; }
-    @Override public int getHeight() { return 55; }
+    @Override
+    public void draw(IceCreamRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+        guiGraphics.blit(TEXTURE, 5, 5, 4, 4, 142, 83);
+    }
 }

@@ -68,7 +68,7 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
         tag.putInt(BATTERY_ENERGY_TAG, energy);
         tag.putLong(BATTERY_POWER_TAG, energy / 10L);
         tag.putLong(BATTERY_MAX_POWER_TAG, batteryBlock.getMaxPower());
-        /* setBlockEntityData removed for 26.1.2 */;
+        net.minecraft.world.item.BlockItem.setBlockEntityData(stack, com.y271727uy.moderndelight.block.ModBlockEntities.BATTERY_BLOCK_ENTITY.get(), tag);
     }
 
     public static int getBatteryEnergy(ItemStack batteryItem) {
@@ -103,7 +103,7 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
             nbtCompound.putInt(BATTERY_ENERGY_TAG, clampedEnergy);
             nbtCompound.putLong(BATTERY_POWER_TAG, clampedEnergy / 10L);
             nbtCompound.putLong(BATTERY_MAX_POWER_TAG, batteryBlock.getMaxPower());
-            /* setBlockEntityData removed for 26.1.2 */;
+            net.minecraft.world.item.BlockItem.setBlockEntityData(batteryItem, com.y271727uy.moderndelight.block.ModBlockEntities.BATTERY_BLOCK_ENTITY.get(), nbtCompound);
         }
     }
 
@@ -184,7 +184,7 @@ public abstract class AbstractBatteryBlock extends BaseEntityBlock {
         CompoundTag nbtCompound = com.y271727uy.moderndelight.util.ItemNbt.getBlockEntityData(batteryItem);
         if (nbtCompound == null) {
             nbtCompound = initNbtCompound(blockItem);
-            /* setBlockEntityData removed for 26.1.2 */;
+            net.minecraft.world.item.BlockItem.setBlockEntityData(batteryItem, com.y271727uy.moderndelight.block.ModBlockEntities.BATTERY_BLOCK_ENTITY.get(), nbtCompound);
         } else if (!nbtCompound.contains(BATTERY_MAX_POWER_TAG)) {
             nbtCompound.putLong(BATTERY_MAX_POWER_TAG, batteryBlock.getMaxPower());
         }

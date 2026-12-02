@@ -1,10 +1,4 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "brewinandchewin"
-    }
-  ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
@@ -21,11 +15,16 @@
       "item": "moderndelight:cheese"
     },
     {
-      "tag": "forge:mushrooms"
+      "tag": "c:mushrooms"
     }
   ],
   "result": {
-    "item": "brewinandchewin:flaxen_cheese_wedge",
-    "count": 1
-  }
+    "id": "brewinandchewin:flaxen_cheese_wedge"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    }
+  ]
 }

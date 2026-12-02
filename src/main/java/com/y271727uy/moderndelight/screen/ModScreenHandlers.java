@@ -12,6 +12,7 @@ import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.minecraft.world.item.ItemStack;
 
 public class ModScreenHandlers {
     public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, ModernDelightMain.MOD_ID);
@@ -25,8 +26,8 @@ public class ModScreenHandlers {
             return true;
         }
 
-        public net.minecraft.world.item.ItemStack quickMoveStack(Player player, int index) {
-            return net.minecraft.world.item.ItemStack.EMPTY;
+        public ItemStack quickMoveStack(Player player, int index) {
+            return ItemStack.EMPTY;
         }
     }
 
@@ -70,6 +71,10 @@ public class ModScreenHandlers {
             MENU_TYPES.register("ice_cream_maker_screen", () -> IMenuTypeExtension.create(IceCreamMakerScreenHandler::new));
     public static final DeferredHolder<MenuType<?>, MenuType<ChargingPostScreenHandler>> CHARGING_POST_SCREEN_HANDLER =
             MENU_TYPES.register("charging_post_screen", () -> IMenuTypeExtension.create(ChargingPostScreenHandler::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<IndustrialFermenterScreenHandler>> INDUSTRIAL_FERMENTER_SCREEN_HANDLER =
+            MENU_TYPES.register("industrial_fermenter_screen", () -> IMenuTypeExtension.create(IndustrialFermenterScreenHandler::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<TrawlerScreenHandler>> TRAWLER_SCREEN_HANDLER =
+            MENU_TYPES.register("trawler_screen", () -> IMenuTypeExtension.create(TrawlerScreenHandler::new));
 
     public static void registerScreenHandlers(){
         ModernDelightMain.LOGGER.info("Registering Screen Handlers for " + ModernDelightMain.MOD_ID);

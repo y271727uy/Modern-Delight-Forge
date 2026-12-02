@@ -28,40 +28,47 @@ public class EMIIceCreamRecipe implements EmiRecipe {
 
     public EMIIceCreamRecipe() {
         List<EmiIngredient> inputs = new ArrayList<>();
-        inputs.add(EmiIngredient.of(net.minecraft.world.item.Items.AIR));
+        inputs.add(EmiIngredient.of(TagKeys.CREAMS));
         inputs.add(EmiIngredient.of(Ingredient.of(Items.SUGAR)));
         inputs.add(EmiIngredient.of(Ingredient.of(Items.EGG)));
         inputs.add(EmiIngredient.of(Ingredient.of(ModItems.ICE_CREAM_CONE.get())));
         this.input = inputs;
         this.output = List.of(EmiStack.of(ModItems.ICE_CREAM.get()));
     }
+    @Override
     public EmiRecipeCategory getCategory() {
         return CATEGORY;
     }
 
+    @Override
     public @Nullable ResourceLocation getId() {
         return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "ice_cream_making");
     }
 
+    @Override
     public List<EmiIngredient> getInputs() {
         return input;
     }
 
+    @Override
     public List<EmiStack> getOutputs() {
         return output;
     }
 
+    @Override
     public int getDisplayWidth() {
         return 150;
     }
 
+    @Override
     public int getDisplayHeight() {
         return 90;
     }
 
+    @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.addTexture(TEXTURE,5,5,142,83,4,4);
-        widgets.addSlot(EmiIngredient.of(net.minecraft.world.item.Items.AIR), 44, 9);
+        widgets.addSlot(EmiIngredient.of(TagKeys.CREAMS), 44, 9);
         widgets.addSlot(EmiIngredient.of(Ingredient.of(Items.SUGAR)), 44, 27);
         widgets.addSlot(EmiIngredient.of(Ingredient.of(Items.EGG)), 44, 45);
         widgets.addSlot(EmiIngredient.of(Ingredient.of(ModItems.ICE_CREAM_CONE.get())), 33, 69);

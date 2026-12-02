@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "moderndelight:lemon",
+    {
+      "id": "#c:fruits/lemon",
+      "required": false
+    }
+  ]
+}

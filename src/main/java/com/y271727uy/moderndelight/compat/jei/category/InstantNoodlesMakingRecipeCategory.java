@@ -13,6 +13,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -41,9 +42,10 @@ public class InstantNoodlesMakingRecipeCategory implements IRecipeCategory<Insta
 
     @Override public RecipeType<InstantNoodlesRecipe> getRecipeType() { return TYPE; }
     @Override public Component getTitle() { return Component.translatable("emi.category.moderndelight.instant_noodles_making"); }
-    public IDrawable getBackground() { return background; }
+    @Override public IDrawable getBackground() { return background; }
     @Override public IDrawable getIcon() { return icon; }
 
+    @Override
     public void setRecipe(IRecipeLayoutBuilder builder, InstantNoodlesRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 13, 8)
                 .addItemStack(new ItemStack(ModItems.MULTIFUNCTIONAL_WRAPPING_PAPER.get()));
@@ -73,7 +75,8 @@ public class InstantNoodlesMakingRecipeCategory implements IRecipeCategory<Insta
                 .addItemStack(new ItemStack(ModItems.COOKED_PORTABLE_POT.get()));
     }
 
-
-    @Override public int getWidth() { return 150; }
-    @Override public int getHeight() { return 55; }
+    @Override
+    public void draw(InstantNoodlesRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+        guiGraphics.blit(TEXTURE, 5, 5, 4, 4, 143, 109);
+    }
 }

@@ -16,6 +16,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class BambooSteamerScreenHandler extends AbstractContainerMenu {
     private final Container inventory;
@@ -28,7 +29,7 @@ public class BambooSteamerScreenHandler extends AbstractContainerMenu {
     }
     
     public BambooSteamerScreenHandler(int syncId, Inventory playerInventory,
-                                      net.minecraft.world.level.block.entity.BlockEntity blockEntity, int currentLayer, ContainerData containerData){
+                                      BlockEntity blockEntity, int currentLayer, ContainerData containerData){
         super(ModScreenHandlers.BAMBOO_STEAMER_SCREEN_HANDLER.get(), syncId);
         this.currentLayer = currentLayer;
         checkContainerSize(((Container) blockEntity), 16);

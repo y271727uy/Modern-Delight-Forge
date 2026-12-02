@@ -1,6 +1,5 @@
 package com.y271727uy.moderndelight.block.biogas;
 
-import com.y271727uy.moderndelight.util.MiscUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.entity.player.Player;
@@ -36,6 +35,11 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.server.level.ServerPlayer;
 import javax.annotation.Nullable;
 import java.util.List;
+import com.y271727uy.moderndelight.block.ModBlockEntities;
+import com.y271727uy.moderndelight.block.ModBlocks;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 public class GasCanisterBlock extends BaseEntityBlock {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
@@ -55,11 +59,11 @@ public class GasCanisterBlock extends BaseEntityBlock {
         builder.add(FACING, WATERLOGGED);
     }
 
-    public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
 
-    public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPED;
     }
 
@@ -71,7 +75,7 @@ public class GasCanisterBlock extends BaseEntityBlock {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
-        if (MiscUtil.isPlayerHoldingCrowbar(player)) {
+        if (CrowbarItem.isPlayerHoldingCrowbar(player)) {
             Direction dir = state.getValue(FACING);
             level.setBlock(pos, state.setValue(FACING, switch (dir) {
                 case EAST -> Direction.SOUTH;
@@ -97,13 +101,13 @@ public class GasCanisterBlock extends BaseEntityBlock {
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState()
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
-                .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == net.minecraft.world.level.material.Fluids.WATER);
+                .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
     }
 
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
         BlockEntity blockEntity = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (blockEntity instanceof GasCanisterBlockEntity gasCanisterBlockEntity) {
-            ItemStack stack = new ItemStack(com.y271727uy.moderndelight.block.ModBlocks.GAS_CANISTER_ITEM.get());
+            ItemStack stack = new ItemStack(ModBlocks.GAS_CANISTER_ITEM.get());
             writeBlockEntityData(stack, gasCanisterBlockEntity);
             return List.of(stack);
         }
@@ -111,7 +115,7 @@ public class GasCanisterBlock extends BaseEntityBlock {
     }
 
     public ItemStack getCloneItemStack(BlockState state, HitResult target, net.minecraft.world.level.LevelReader level, BlockPos pos, Player player) {
-        ItemStack stack = new ItemStack(com.y271727uy.moderndelight.block.ModBlocks.GAS_CANISTER_ITEM.get());
+        ItemStack stack = new ItemStack(ModBlocks.GAS_CANISTER_ITEM.get());
         if (level.getBlockEntity(pos) instanceof GasCanisterBlockEntity blockEntity) {
             writeBlockEntityData(stack, blockEntity);
         }
@@ -119,10 +123,8 @@ public class GasCanisterBlock extends BaseEntityBlock {
     }
 
     private static void writeBlockEntityData(ItemStack stack, GasCanisterBlockEntity blockEntity) {
-        CompoundTag tag = blockEntity.saveWithoutMetadata(blockEntity.getLevel() != null
-                ? blockEntity.getLevel().registryAccess()
-                : net.minecraft.core.RegistryAccess.EMPTY);
-        /* setBlockEntityData removed for 26.1.2 */;
+        CompoundTag tag = blockEntity.saveWithoutMetadata(blockEntity.getLevel().registryAccess());
+        BlockItem.setBlockEntityData(stack, ModBlockEntities.GAS_CANISTER_BLOCK_ENTITY.get(), tag);
     }
 
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -131,7 +133,7 @@ public class GasCanisterBlock extends BaseEntityBlock {
 
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return createTickerHelper(type, com.y271727uy.moderndelight.block.ModBlockEntities.GAS_CANISTER_BLOCK_ENTITY.get(),
+        return createTickerHelper(type, ModBlockEntities.GAS_CANISTER_BLOCK_ENTITY.get(),
                 (world1, pos1, state1, be) -> be.tick(world1, pos1, state1, be));
     }
 }

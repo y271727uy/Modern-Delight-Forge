@@ -2,13 +2,13 @@
   "type": "moderndelight:freezing",
   "ingredients": [
     {
-      "tag": "forge:vegetables/pumpkin"
+      "tag": "c:crops/pumpkin"
     },
     {
       "item": "moderndelight:mousse_wip"
     },
     {
-      "tag": "forge:vegetables/pumpkin"
+      "tag": "c:crops/pumpkin"
     }
   ],
   "output": {

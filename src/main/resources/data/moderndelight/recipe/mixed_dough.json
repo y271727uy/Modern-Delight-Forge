@@ -6,11 +6,11 @@
       "item": "moderndelight:potato_starch"
     },
     {
-      "tag": "forge:dough/wheat"
+      "tag": "c:dough/wheat"
     }
   ],
   "result": {
-    "item": "moderndelight:mixed_dough",
+    "id": "moderndelight:mixed_dough",
     "count": 2
   }
 }

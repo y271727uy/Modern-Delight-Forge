@@ -1,55 +1,52 @@
 package com.y271727uy.moderndelight.recipe.custom;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-import com.y271727uy.moderndelight.block.ModBlocks;
-import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.Container;
-import net.minecraft.world.item.ItemStack;
 import com.mojang.serialization.MapCodec;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.network.FriendlyByteBuf;
+import com.y271727uy.moderndelight.recipe.RecipeCodecs;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.GsonHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.Level;
 
-public class AssemblyRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
-    private final ResourceLocation id;
+public class AssemblyRecipe implements Recipe<RecipeInput> {
     private final ItemStack output;
-    private final Ingredient[] recipeItems;
+    private final NonNullList<Ingredient> recipeItems;
     private final int mini_game_type;
     private final int goal;
-    
-    public AssemblyRecipe(ResourceLocation id, Ingredient[] ingredients, ItemStack output, int mini_game_type, int goal){
-        this.id = id;
+
+    public AssemblyRecipe(NonNullList<Ingredient> ingredients, ItemStack output, int mini_game_type, int goal) {
         this.output = output;
         this.recipeItems = ingredients;
         this.mini_game_type = mini_game_type;
         this.goal = goal;
     }
 
-    public AssemblyRecipe(NonNullList<Ingredient> ingredients, ItemStack output) {
-        this(ResourceLocation.parse("moderndelight:generated"), ingredients.toArray(Ingredient[]::new), output, 0, 0);
-    }
-
     public ItemStack getOutput() {
         return output;
     }
-    
-    public boolean matches(net.minecraft.world.item.crafting.RecipeInput inventory, net.minecraft.world.level.Level level) {
-        return recipeItems.length >= 6 &&
-                recipeItems[0].test(inventory.getItem(0)) &&
-                recipeItems[1].test(inventory.getItem(1)) &&
-                recipeItems[2].test(inventory.getItem(2)) &&
-                recipeItems[3].test(inventory.getItem(3)) &&
-                recipeItems[4].test(inventory.getItem(4)) &&
-                recipeItems[5].test(inventory.getItem(5));
+
+    @Override
+    public boolean matches(RecipeInput inventory, Level level) {
+        if (recipeItems.size() < 6 || inventory.size() < 6) {
+            return false;
+        }
+        for (int i = 0; i < 6; i++) {
+            if (!recipeItems.get(i).test(inventory.getItem(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    public ItemStack assemble(RecipeInput inventory, HolderLookup.Provider registries) {
         return output.copy();
     }
-    
+
+    @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
     }
@@ -57,56 +54,69 @@ public class AssemblyRecipe implements Recipe<net.minecraft.world.item.crafting.
     public int getMiniGameType() {
         return mini_game_type;
     }
-    
+
     public int getGoal() {
         return goal;
     }
 
-    public ItemStack getResultItem(net.minecraft.core.HolderLookup.Provider registryManager) {
+    @Override
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
         return output;
     }
 
+    @Override
     public NonNullList<Ingredient> getIngredients() {
-        NonNullList<Ingredient> list = NonNullList.create();
-        for (Ingredient ingredient : recipeItems) {
-            list.add(ingredient);
-        }
-        return list;
+        return recipeItems;
     }
 
+    @Override
     public boolean isSpecial() {
         return true;
     }
 
-
-    public RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getSerializer() {
-        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) AssemblyRecipe.Serializer.INSTANCE;
+    @Override
+    public RecipeSerializer<?> getSerializer() {
+        return Serializer.INSTANCE;
     }
 
-    public RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getType() {
-        return AssemblyRecipe.Type.INSTANCE;
+    @Override
+    public RecipeType<?> getType() {
+        return Type.INSTANCE;
     }
-    
 
-    public boolean showNotification() {
-        return true;
-    }
-    public static class Type implements RecipeType<AssemblyRecipe>{
+    public static class Type implements RecipeType<AssemblyRecipe> {
         private Type() {}
-        public static final AssemblyRecipe.Type INSTANCE = new AssemblyRecipe.Type();
-        public static final String ID  = "assembly";
+        public static final Type INSTANCE = new Type();
+        public static final String ID = "assembly";
     }
-    
-    public static class Serializer implements net.minecraft.world.item.crafting.RecipeSerializer<AssemblyRecipe> {
-        public static final com.mojang.serialization.MapCodec<AssemblyRecipe> CODEC = com.y271727uy.moderndelight.recipe.RecipeCodecs.ingredientsAndOutput(
-                AssemblyRecipe::getIngredients, AssemblyRecipe::getOutput, AssemblyRecipe::new);
-        public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, AssemblyRecipe> STREAM_CODEC =
-                com.y271727uy.moderndelight.recipe.RecipeCodecs.stream(
-                        AssemblyRecipe::getIngredients, AssemblyRecipe::getOutput, AssemblyRecipe::new);
-        public MapCodec<AssemblyRecipe> codec() { return CODEC; }
-        public net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, AssemblyRecipe> streamCodec() { return STREAM_CODEC; }
+
+    public static class Serializer implements RecipeSerializer<AssemblyRecipe> {
         public static final Serializer INSTANCE = new Serializer();
-        public static final String ID = "AssemblyRecipe";
+        public static final String ID = "assembly";
+
+        private static final MapCodec<AssemblyRecipe> CODEC = RecipeCodecs.json(json -> new AssemblyRecipe(
+                RecipeCodecs.ingredients(json, "ingredients", 6),
+                RecipeCodecs.itemStack(GsonHelper.getAsJsonObject(json, "output")),
+                GsonHelper.getAsInt(json, "mini_game_type", 0),
+                GsonHelper.getAsInt(json, "goal", 0)));
+        private static final StreamCodec<RegistryFriendlyByteBuf, AssemblyRecipe> STREAM_CODEC = RecipeCodecs.stream(
+                (buf, recipe) -> {
+                    RecipeCodecs.writeIngredients(buf, recipe.recipeItems);
+                    RecipeCodecs.writeItem(buf, recipe.output);
+                    buf.writeVarInt(recipe.mini_game_type);
+                    buf.writeVarInt(recipe.goal);
+                },
+                buf -> new AssemblyRecipe(RecipeCodecs.readIngredients(buf), RecipeCodecs.readItem(buf),
+                        buf.readVarInt(), buf.readVarInt()));
+
+        @Override
+        public MapCodec<AssemblyRecipe> codec() {
+            return CODEC;
+        }
+
+        @Override
+        public StreamCodec<RegistryFriendlyByteBuf, AssemblyRecipe> streamCodec() {
+            return STREAM_CODEC;
+        }
     }
 }
-

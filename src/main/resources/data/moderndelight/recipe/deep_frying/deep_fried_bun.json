@@ -2,7 +2,7 @@
   "type": "moderndelight:deep_frying",
   "ingredients": [
     {
-      "item": "moderndelight:steamed_bun"
+      "item": "moderndelight:deep_fried_bun_wip"
     }
   ],
   "output": {

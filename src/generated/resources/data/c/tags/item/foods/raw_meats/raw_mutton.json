@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:mutton",
+    {
+      "id": "#c:raw_mutton",
+      "required": false
+    }
+  ]
+}

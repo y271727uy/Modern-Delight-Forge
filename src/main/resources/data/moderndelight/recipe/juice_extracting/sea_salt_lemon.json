@@ -10,10 +10,10 @@
       "item": "minecraft:sugar"
     },
     {
-      "item": "moderndelight:ice_brick"
+      "item": "minecraft:ice"
     },
     {
-      "tag": "forge:fruits"
+      "tag": "c:fruits"
     }
   ],
   "output": {

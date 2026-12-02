@@ -4,13 +4,13 @@
   "container": "moderndelight:glass_cup",
   "ingredients": [
     {
-      "item": "moderndelight:ice_brick"
+      "item": "minecraft:ice"
     },
     {
       "item": "minecraft:honey_bottle"
     },
     {
-      "tag": "forge:milk"
+      "tag": "c:drinks/milk"
     },
     {
       "item": "minecraft:cherry_leaves"

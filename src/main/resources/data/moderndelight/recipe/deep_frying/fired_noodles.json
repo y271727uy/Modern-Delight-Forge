@@ -2,7 +2,7 @@
   "type": "moderndelight:deep_frying",
   "ingredients": [
     {
-      "tag": "forge:pasta"
+      "tag": "c:pasta"
     }
   ],
   "output": {

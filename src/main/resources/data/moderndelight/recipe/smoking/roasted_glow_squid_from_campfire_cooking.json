@@ -5,5 +5,7 @@
   "ingredient": {
     "item": "moderndelight:glow_squid"
   },
-  "result": "moderndelight:roasted_glow_squid"
+  "result": {
+    "id": "moderndelight:roasted_glow_squid"
+  }
 }

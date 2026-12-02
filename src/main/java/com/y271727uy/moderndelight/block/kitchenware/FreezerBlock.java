@@ -3,7 +3,6 @@ package com.y271727uy.moderndelight.block.kitchenware;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.sound.ModSounds;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -45,6 +44,7 @@ import javax.annotation.Nullable;
 
 import java.util.List;
 import java.util.Objects;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
 
 public class FreezerBlock extends BaseEntityBlock {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
@@ -132,8 +132,23 @@ public class FreezerBlock extends BaseEntityBlock {
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new FreezerBlockEntity(pos, state);
     }
-    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        super.onRemove(state, level, pos, newState, movedByPiston);
+
+    @Override
+    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
+        if (state.getBlock() != newState.getBlock()){
+            BlockEntity blockEntity = world.getBlockEntity(pos);
+            if (blockEntity instanceof FreezerBlockEntity){
+                if (((FreezerBlockEntity) blockEntity).getExperience() != 0){
+                    ExperienceOrb xp =
+                            new ExperienceOrb(world, pos.getX(), pos.getY(), pos.getZ(),
+                                    ((FreezerBlockEntity) blockEntity).getExperience());
+                    world.addFreshEntity(xp);
+                }
+                Containers.dropContents(world, pos, (FreezerBlockEntity)blockEntity);
+                world.updateNeighbourForOutputSignal(pos, this);
+            }
+        }
+        super.onRemove(state, world, pos, newState, moved);
     }
     public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
         world.setBlock(pos, state.setValue(IS_OPEN, false), 3);
@@ -148,7 +163,7 @@ public class FreezerBlock extends BaseEntityBlock {
 
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (!world.isClientSide){
-            if (MiscUtil.isPlayerHoldingCrowbar(player)){
+            if (CrowbarItem.isPlayerHoldingCrowbar(player)){
                 Direction dir = state.getValue(FACING);
                 switch (dir){
                     case EAST -> world.setBlock(pos, state.setValue(FACING, Direction.SOUTH), 3);

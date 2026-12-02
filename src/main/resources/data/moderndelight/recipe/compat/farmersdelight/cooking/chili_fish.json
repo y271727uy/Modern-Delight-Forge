@@ -1,0 +1,32 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 260,
+  "experience": 1.5,
+  "container": {
+    "id": "moderndelight:clay_pot"
+  },
+  "ingredients": [
+    {
+      "tag": "c:crops/chili_pepper"
+    },
+    {
+      "tag": "c:raw_fishes"
+    },
+    {
+      "tag": "c:crops/garlic"
+    },
+    {
+      "item": "moderndelight:sea_salt"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "moderndelight:chili_fish"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

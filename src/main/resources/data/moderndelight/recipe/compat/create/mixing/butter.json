@@ -1,20 +1,21 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "create"
-    }
-  ],
   "type": "create:mixing",
   "ingredients": [
     {
-      "amount": 27000,
-      "fluid": "moderndelight:still_cream"
+      "type": "neoforge:single",
+      "fluid": "moderndelight:still_cream",
+      "amount": 333
     }
   ],
   "results": [
     {
-      "item": "moderndelight:butter"
+      "id": "moderndelight:butter"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
     }
   ]
 }

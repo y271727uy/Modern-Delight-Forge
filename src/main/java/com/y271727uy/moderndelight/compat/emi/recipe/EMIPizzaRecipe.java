@@ -28,44 +28,51 @@ public class EMIPizzaRecipe implements EmiRecipe {
     public EMIPizzaRecipe() {
         List<EmiIngredient> inputs = new ArrayList<>();
         inputs.add(EmiIngredient.of(Ingredient.of(ModBlocks.WHEAT_DOUGH_ITEM.get())));
-        inputs.add(EmiIngredient.of(net.minecraft.world.item.Items.AIR));
-        inputs.add(EmiIngredient.of(net.minecraft.world.item.Items.AIR));
+        inputs.add(EmiIngredient.of(TagKeys.KNEADING_STICKS));
+        inputs.add(EmiIngredient.of(TagKeys.PIZZA_INGREDIENTS));
         inputs.add(EmiIngredient.of(Ingredient.of(ModItems.CHEESE.get())));
         inputs.add(EmiIngredient.of(Ingredient.of(ModBlocks.PIZZA_WIP.get())));
         this.input = inputs;
         this.output = List.of(EmiStack.of(ModBlocks.RAW_PIZZA.get()),EmiStack.of(ModBlocks.PIZZA_WIP.get()));
     }
+    @Override
     public EmiRecipeCategory getCategory() {
         return CATEGORY;
     }
 
+    @Override
     public @Nullable ResourceLocation getId() {
         return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "pizza_making");
     }
 
+    @Override
     public List<EmiIngredient> getInputs() {
         return input;
     }
 
+    @Override
     public List<EmiStack> getOutputs() {
         return output;
     }
 
+    @Override
     public int getDisplayWidth() {
         return 150;
     }
 
+    @Override
     public int getDisplayHeight() {
         return 55;
     }
 
+    @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.addTexture(TEXTURE,5,5,142,47,4,4);
         widgets.addSlot(EmiIngredient.of(Ingredient.of(ModBlocks.WHEAT_DOUGH.get())), 5, 10);
-        widgets.addSlot(EmiIngredient.of(net.minecraft.world.item.Items.AIR), 24, 29);
+        widgets.addSlot(EmiIngredient.of(TagKeys.KNEADING_STICKS), 24, 29);
         widgets.addSlot(EmiIngredient.of(Ingredient.of(ModItems.CHEESE.get())), 44, 29);
         widgets.addSlot(EmiIngredient.of(Ingredient.of(ModBlocks.PIZZA_WIP.get())), 67, 10);
-        widgets.addSlot(EmiIngredient.of(net.minecraft.world.item.Items.AIR), 86, 29);
+        widgets.addSlot(EmiIngredient.of(TagKeys.PIZZA_INGREDIENTS), 86, 29);
         widgets.addSlot(EmiIngredient.of(Ingredient.of(ModItems.CHEESE.get())), 106, 29);
 
 

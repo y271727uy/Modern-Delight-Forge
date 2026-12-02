@@ -29,6 +29,7 @@ import javax.annotation.Nullable;
 
 import java.util.List;
 import java.util.Optional;
+import net.minecraft.world.level.material.MapColor;
 
 @SuppressWarnings("deprecation")
 public abstract class AbstractPizzaBlock extends BaseEntityBlock {
@@ -39,7 +40,7 @@ public abstract class AbstractPizzaBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 1, 15);
 
     public AbstractPizzaBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER).sound(SoundType.HONEY_BLOCK).jumpFactor(0.5f).mapColor(net.minecraft.world.level.material.MapColor.COLOR_YELLOW).noOcclusion());
+        super(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER).sound(SoundType.HONEY_BLOCK).jumpFactor(0.5f).mapColor(MapColor.COLOR_YELLOW).noOcclusion());
     }
 
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
@@ -63,7 +64,20 @@ public abstract class AbstractPizzaBlock extends BaseEntityBlock {
                 : super.updateShape(state, direction, neighborState, world, pos, neighborPos);
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
+    @Override
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext world, List<Component> tooltip, TooltipFlag options) {
+        CompoundTag nbtCompound = com.y271727uy.moderndelight.util.ItemNbt.getBlockEntityData(stack);
+        if (nbtCompound != null && nbtCompound.contains("Items", 9)) {
+            NonNullList<ItemStack> stacks = NonNullList.withSize(5, ItemStack.EMPTY);
+            ContainerHelper.loadAllItems(nbtCompound, stacks, java.util.Objects.requireNonNullElse(world.registries(), net.minecraft.core.RegistryAccess.EMPTY));
+            for (ItemStack ingredient : stacks) {
+                if (!ingredient.isEmpty()) {
+                    tooltip.add(Component.literal(ingredient.getCount() + "x ")
+                            .append(ingredient.getHoverName())
+                            .withStyle(ChatFormatting.GRAY));
+                }
+            }
+        }
         tooltip.add(Component.translatable(TextUtil.CAN_PLACE).withStyle(ChatFormatting.GRAY));
     }
 

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "moderndelight:seasoning_bottle"
+    },
+    {
+      "item": "moderndelight:seasoning_bottle"
+    },
+    {
+      "item": "moderndelight:black_pepper_dust"
+    },
+    {
+      "item": "moderndelight:black_pepper_dust"
+    },
+    {
+      "item": "moderndelight:black_pepper_dust"
+    }
+  ],
+  "result": {
+    "id": "moderndelight:black_pepper_seasoning",
+    "count": 2
+  }
+}

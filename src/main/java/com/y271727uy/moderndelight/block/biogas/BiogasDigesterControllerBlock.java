@@ -40,8 +40,18 @@ public class BiogasDigesterControllerBlock extends BaseEntityBlock {
     public BiogasDigesterControllerBlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BiogasDigesterControllerBlockEntity(pos,state);
     }
-    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        super.onRemove(state, level, pos, newState, movedByPiston);
+    @Override
+    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
+        if (state.getBlock() != newState.getBlock()) {
+            if (world.getBlockEntity(pos) instanceof BiogasDigesterControllerBlockEntity blockEntity){
+                if (blockEntity.getGasValue() > 1000){
+                    blockEntity.createExplode(world);
+                } else if (blockEntity.getGasValue() > 500){
+                    world.setBlock(pos.below(), ModBlocks.LIQUEFIED_BIOGAS_FLUID_BLOCK.get().defaultBlockState(), 3);
+                }
+            }
+        }
+        super.onRemove(state, world, pos, newState, moved);
     }
     public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
         if (net.minecraft.client.gui.screens.Screen.hasShiftDown()){

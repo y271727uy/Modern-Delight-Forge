@@ -20,6 +20,7 @@ import software.bernie.geckolib.animation.RawAnimation;
 
 import java.util.List;
 import java.util.function.Consumer;
+import net.minecraft.world.item.TooltipFlag;
 
 public class IceCreamMakerBlockItem extends BlockItem implements GeoItem {
     public IceCreamMakerBlockItem(Block block) {
@@ -29,8 +30,9 @@ public class IceCreamMakerBlockItem extends BlockItem implements GeoItem {
     private final AnimatableInstanceCache cache = software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     private static final RawAnimation START = RawAnimation.begin().thenLoop("idle");
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag context) {
-        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+    @Override
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext world, List<Component> tooltip, TooltipFlag context) {
+        if(Screen.hasShiftDown()){
             tooltip.add(TextUtil.getShiftText(true));
             tooltip.add(TextUtil.getAltText(false));
             tooltip.add(Component.literal(" "));

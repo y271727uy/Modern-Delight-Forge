@@ -27,38 +27,45 @@ public class EMIWoodenBasinRecipe implements EmiRecipe {
         SqueezeRecipe recipe = holder.value();
         this.input = List.of(EmiIngredient.of(recipe.getIngredients().get(0)));
         this.output = List.of(
-                EmiStack.of(recipe.getOutput()),
+                EmiStack.of(recipe.getResultItem(null)),
                 EmiStack.of(recipe.getOutputFluid().getFluid(), (int) recipe.getOutputFluid().getAmount()));
         this.id = holder.id();
     }
+    @Override
     public EmiRecipeCategory getCategory() {
         return CATEGORY;
     }
 
+    @Override
     public @Nullable ResourceLocation getId() {
         return id;
     }
 
+    @Override
     public List<EmiIngredient> getInputs() {
         return input;
     }
 
+    @Override
     public List<EmiStack> getOutputs() {
         return output;
     }
 
+    @Override
     public int getDisplayWidth() {
         return 150;
     }
 
+    @Override
     public int getDisplayHeight() {
         return 75;
     }
 
+    @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.addTexture(TEXTURE,5,5,142,67,4,4);
         widgets.addSlot(input.get(0), 84, 4);
-        widgets.addSlot(EmiIngredient.of(net.minecraft.world.item.Items.AIR), 84, 36);
+        widgets.addSlot(EmiIngredient.of(TagKeys.FILTERS), 84, 36);
         widgets.addSlot(output.get(0), 129, 36).recipeContext(this);
         widgets.addSlot(output.get(1), 39, 36).recipeContext(this);
     }

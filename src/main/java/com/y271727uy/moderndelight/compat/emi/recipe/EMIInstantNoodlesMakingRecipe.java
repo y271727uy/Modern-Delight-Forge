@@ -45,30 +45,37 @@ public class EMIInstantNoodlesMakingRecipe implements EmiRecipe {
         this.input = inputs;
         this.output = new ArrayList<>(List.of(EmiStack.of(ModItems.COOKED_PORTABLE_POT.get()),EmiStack.of(ModItems.PACKAGED_INSTANT_NOODLES.get())));
     }
+    @Override
     public EmiRecipeCategory getCategory() {
         return CATEGORY;
     }
 
+    @Override
     public @Nullable ResourceLocation getId() {
         return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "instant_noodles_making");
     }
 
+    @Override
     public List<EmiIngredient> getInputs() {
         return input;
     }
 
+    @Override
     public List<EmiStack> getOutputs() {
         return output;
     }
 
+    @Override
     public int getDisplayWidth() {
         return 150;
     }
 
+    @Override
     public int getDisplayHeight() {
         return 116;
     }
 
+    @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.addTexture(TEXTURE,5,5,143,109,4,4);
 

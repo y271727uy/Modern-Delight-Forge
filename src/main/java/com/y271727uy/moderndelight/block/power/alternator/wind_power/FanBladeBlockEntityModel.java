@@ -16,4 +16,9 @@ public class FanBladeBlockEntityModel extends DefaultedBlockGeoModel<FanBladeBlo
     public ResourceLocation getAnimationResource(FanBladeBlockEntity animatable) {
         return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "animations/fan_blade.animation.json");
     }
+
+    @Override
+    public ResourceLocation getTextureResource(FanBladeBlockEntity animatable) {
+        return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/block/fan_blade.png");
+    }
 }

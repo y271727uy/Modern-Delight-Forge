@@ -188,14 +188,53 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
                 this.getItem(1).getItem() == Items.SUGAR &&
                 this.getItem(2).getItem() == Items.EGG;
     }
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
+        // Save inventory items
+        for (int i = 0; i < inventory.size(); i++) {
+            nbt.put("Item" + i, inventory.get(i).saveOptional(registries));
+        }
+        nbt.putInt("ice_cream_maker.progress",this.progress);
+
+        nbt.putInt("ice_cream_maker.ice_cream1.flavor",this.iceCream1.getFlavor().getId());
+        nbt.putInt("ice_cream_maker.ice_cream1.amount",this.iceCream1.getAmount());
+        nbt.putBoolean("ice_cream_maker.ice_cream1.selected",this.iceCream1.isSelected());
+
+        nbt.putInt("ice_cream_maker.ice_cream2.flavor",this.iceCream2.getFlavor().getId());
+        nbt.putInt("ice_cream_maker.ice_cream2.amount",this.iceCream2.getAmount());
+        nbt.putBoolean("ice_cream_maker.ice_cream2.selected",this.iceCream2.isSelected());
+
+        nbt.putInt("ice_cream_maker.ice_cream3.flavor",this.iceCream3.getFlavor().getId());
+        nbt.putInt("ice_cream_maker.ice_cream3.amount",this.iceCream3.getAmount());
+        nbt.putBoolean("ice_cream_maker.ice_cream3.selected",this.iceCream3.isSelected());
     }
-    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(nbt, registries);
+        // Load inventory items
+        for (int i = 0; i < inventory.size(); i++) {
+            if (nbt.contains("Item" + i)) {
+                inventory.set(i, ItemStack.parseOptional(registries, nbt.getCompound("Item" + i)));
+            }
+        }
+        this.progress = nbt.getInt("ice_cream_maker.progress");
+
+        this.iceCream1.setFlavor(CreamFlavor.getFlavorByID(nbt.getInt("ice_cream_maker.ice_cream1.flavor")));
+        this.iceCream1.setAmount(nbt.getInt("ice_cream_maker.ice_cream1.amount"));
+        this.iceCream1.setSelected(nbt.getBoolean("ice_cream_maker.ice_cream1.selected"));
+
+        this.iceCream2.setFlavor(CreamFlavor.getFlavorByID(nbt.getInt("ice_cream_maker.ice_cream2.flavor")));
+        this.iceCream2.setAmount(nbt.getInt("ice_cream_maker.ice_cream2.amount"));
+        this.iceCream2.setSelected(nbt.getBoolean("ice_cream_maker.ice_cream2.selected"));
+
+        this.iceCream3.setFlavor(CreamFlavor.getFlavorByID(nbt.getInt("ice_cream_maker.ice_cream3.flavor")));
+        this.iceCream3.setAmount(nbt.getInt("ice_cream_maker.ice_cream3.amount"));
+        this.iceCream3.setSelected(nbt.getBoolean("ice_cream_maker.ice_cream3.selected"));
     }
     public long getConsumedValue() {
         return 20;
@@ -336,7 +375,31 @@ public class IceCreamMakerBlockEntity extends BlockEntity implements GeoBlockEnt
         private final int MAX_AMOUNT = 1000;
         private boolean isSelected = false;
     }
+
+    public boolean isPowered() {
+        return isPowered > 0;
+    }
+
+    public int getProgress() {
+        return 10 - progress;
+    }
+
+    public CreamFlavor getSelectedFlavor(int index) {
+        IceCream cream = getIceCream(index);
+        return cream != null && cream.isSelected() ? cream.getFlavor() : CreamFlavor.NULL;
+    }
+
+    public int getSelectedFlavorAmount(int index) {
+        IceCream cream = getIceCream(index);
+        return cream != null && cream.isSelected() ? cream.getAmount() : 0;
+    }
+
+    private IceCream getIceCream(int index) {
+        return switch (index) {
+            case 0 -> iceCream1;
+            case 1 -> iceCream2;
+            case 2 -> iceCream3;
+            default -> null;
+        };
+    }
 }
-
-
-

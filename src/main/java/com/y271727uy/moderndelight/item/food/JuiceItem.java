@@ -14,6 +14,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.Arrays;
 import java.util.List;
+import net.minecraft.stats.Stats;
 
 public class JuiceItem extends Item {
     public List<MobEffectInstance> effects = null;
@@ -54,7 +55,7 @@ public class JuiceItem extends Item {
                     stack.shrink(1);
                 }
             }
-            player.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
+            player.awardStat(Stats.ITEM_USED.get(this));
         }
         return stack;
     }

@@ -50,11 +50,11 @@ public class PizzaWIPBlockEntity extends AbstractPizzaBlockEntity {
             heldStack.shrink(1);
             ItemStack rawPizza = new ItemStack(ModBlocks.RAW_PIZZA_ITEM.get());
             CompoundTag nbt = saveWithoutMetadata(this.level != null ? this.level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY);
-            /* setBlockEntityData removed for 26.1.2 */;
+            net.minecraft.world.item.BlockItem.setBlockEntityData(rawPizza, com.y271727uy.moderndelight.block.ModBlockEntities.RAW_PIZZA_BLOCK_ENTITY.get(), nbt);
             playSound(SoundEvents.HONEY_BLOCK_PLACE, 1.0f, level.getRandom().nextFloat() + 0.1f);
             level.setBlock(worldPosition, ModBlocks.RAW_PIZZA.get().defaultBlockState(), 3);
             if (level.getBlockEntity(worldPosition) instanceof RawPizzaBlockEntity rawPizzaBlockEntity) {
-                /* loadWithComponents skipped */;
+                rawPizzaBlockEntity.loadWithComponents(nbt, level.registryAccess());
                 rawPizzaBlockEntity.setChanged();
             } else {
                 Block.popResource(level, worldPosition, rawPizza);

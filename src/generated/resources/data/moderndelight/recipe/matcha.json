@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "moderndelight:seasoning_bottle"
+    },
+    {
+      "item": "moderndelight:seasoning_bottle"
+    },
+    {
+      "item": "moderndelight:seasoning_bottle"
+    },
+    {
+      "item": "moderndelight:grinded_leaves"
+    },
+    {
+      "item": "moderndelight:grinded_leaves"
+    }
+  ],
+  "result": {
+    "id": "moderndelight:matcha",
+    "count": 3
+  }
+}

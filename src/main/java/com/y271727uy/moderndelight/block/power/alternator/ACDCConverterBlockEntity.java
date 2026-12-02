@@ -31,8 +31,9 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.world.Container;
 
-public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvider, net.minecraft.world.Container, ACGenerateAble, ACConsumer {
+public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvider, Container, ACGenerateAble, ACConsumer {
     public ACDCConverterBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.AC_DC_CONVERTER_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
@@ -82,15 +83,7 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
     }
 
     public int getMaxWorkSpeed() {
-        try {
-            int maxSpeed = ModConfig.getAcDcConverterMaxWorkSpeed();
-            if (maxSpeed >= 1) {
-                return maxSpeed;
-            }
-            return 20;
-        } catch (Throwable ignored) {
-            return 20;
-        }
+        return ModConfig.getAcDcConverterMaxWorkSpeed();
     }
 
     public void addWorkSpeed(int value) {
@@ -184,16 +177,45 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
         }
         return false;
     }
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
+        for (int i = 0; i < inventory.size(); i++) {
+            nbt.put("Item" + i, inventory.get(i).saveOptional(registries));
+        }
+        nbt.putInt("acdcc.energy", this.energyStorage.getEnergyStored());
+        nbt.putLong("acdcc.power", this.energyStorage.getEnergyStored() / 10L);
+        nbt.putInt("acdcc.isOpen", this.isACMode);
+        nbt.putInt("acdcc.workSpeed", this.workSpeed);
     }
-    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(nbt, registries);
+        for (int i = 0; i < inventory.size(); i++) {
+            String key = "Item" + i;
+            if (nbt.contains(key)) {
+                inventory.set(i, ItemStack.parseOptional(registries, nbt.getCompound(key)));
+            }
+        }
+        if (nbt.contains("acdcc.energy")) {
+            this.energyStorage.setEnergyStored(nbt.getInt("acdcc.energy"));
+        } else if (nbt.contains("acdcc.power")) {
+            this.energyStorage.setEnergyStored((int) Math.min(Integer.MAX_VALUE, nbt.getLong("acdcc.power") * 10L));
+        } else {
+            this.energyStorage.setEnergyStored(0);
+        }
+        this.workSpeed = nbt.getInt("acdcc.workSpeed");
+        this.isACMode = nbt.getInt("acdcc.isOpen");
+        setChanged();
     }
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 
+
+
+    @Override
     public Component getDisplayName() {
         return ModBlocks.AC_DC_CONVERTER.get().getName();
     }
@@ -259,10 +281,12 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
     }
 
 
+    @Override
     public void setRemoved() {
         super.setRemoved();
     }
 
+    @Override
     public long getEfficiency() {
         return this.efficiency;
     }
@@ -276,7 +300,12 @@ public class ACDCConverterBlockEntity extends BlockEntity implements MenuProvide
     }
 
     public void energize() {
-        long generated = (long) ((double) getWorkSpeed() * 10 * (1.0 - (double) getWorkSpeed() / ((double) getMaxWorkSpeed() * 3.0))) * 3L;
+        long generated = (long) ((double) getWorkSpeed() * 10 * (1.0 - (double) getWorkSpeed() / ((double) getMaxWorkSpeed() * 3.0))) * 9L;
         this.energyStorage.receiveEnergy((int) Math.min(Integer.MAX_VALUE, Math.max(0L, generated)), false);
+    }
+
+    /** Exposed through {@code Capabilities.EnergyStorage.BLOCK} in {@code ModCapabilities}. */
+    public IEnergyStorage getEnergyStorage(@Nullable Direction side) {
+        return energyStorage;
     }
 }

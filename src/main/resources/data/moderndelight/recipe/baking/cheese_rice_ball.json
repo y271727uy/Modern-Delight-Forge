@@ -11,11 +11,20 @@
       "item": "minecraft:dried_kelp"
     },
     {
-      "tag": "forge:crops/rice"
+      "tag": "c:crops/rice"
     }
   ],
   "output": {
     "item": "moderndelight:cheese_rice_ball",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:crops/rice"
+      }
+    }
+  ]
 }

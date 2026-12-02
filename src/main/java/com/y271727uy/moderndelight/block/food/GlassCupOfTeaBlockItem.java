@@ -23,10 +23,11 @@ import net.minecraft.world.level.block.Block;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import net.minecraft.stats.Stats;
 
 public class GlassCupOfTeaBlockItem extends BlockItem implements Drinkable {
     public GlassCupOfTeaBlockItem(Block block) {
-        super(block, new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3f).build()));
+        super(block, new Item.Properties().stacksTo(16).food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3f).build()));
     }
 
     public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag context) {
@@ -46,7 +47,7 @@ public class GlassCupOfTeaBlockItem extends BlockItem implements Drinkable {
         if (user instanceof Player player && !level.isClientSide) {
             drink(level, player);
             player.getInventory().add(new ItemStack(ModBlocks.GLASS_CUP.get().asItem()));
-            player.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
+            player.awardStat(Stats.ITEM_USED.get(this));
             if (!player.getAbilities().instabuild) {
                 stack.shrink(1);
             }

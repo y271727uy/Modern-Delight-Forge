@@ -13,6 +13,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -31,11 +32,16 @@ public class FreezingRecipeCategory implements IRecipeCategory<FreezingRecipe> {
         this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(ModBlocks.FREEZER.get()));
     }
 
+    @Override
     public RecipeType<FreezingRecipe> getRecipeType() { return TYPE; }
+    @Override
     public Component getTitle() { return Component.translatable("emi.category.moderndelight.freezing"); }
+    @Override
     public IDrawable getBackground() { return background; }
+    @Override
     public IDrawable getIcon() { return icon; }
 
+    @Override
     public void setRecipe(IRecipeLayoutBuilder builder, FreezingRecipe recipe, IFocusGroup focuses) {
         List<Ingredient> ingredients = recipe.getIngredients();
         int[][] inputPos = {{48, 10}, {66, 10}, {84, 10}};
@@ -45,13 +51,14 @@ public class FreezingRecipeCategory implements IRecipeCategory<FreezingRecipe> {
         }
         List<ItemStack> coolStacks = FreezerBlockEntity.createCoolTimeMap().keySet().stream()
                 .map(ItemStack::new).toList();
-        builder.addSlot(RecipeIngredientRole.INPUT, 30, 46)
+        builder.addSlot(RecipeIngredientRole.CATALYST, 30, 46)
                 .addItemStacks(coolStacks);
         builder.addSlot(RecipeIngredientRole.OUTPUT, 66, 46)
-                .addItemStack(recipe.getOutput());
+                .addItemStack(recipe.getResultItem(null));
     }
 
-
-    @Override public int getWidth() { return 150; }
-    @Override public int getHeight() { return 55; }
+    @Override
+    public void draw(FreezingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+        guiGraphics.blit(TEXTURE, 4, 26, 3, 25, 144, 42);
+    }
 }
