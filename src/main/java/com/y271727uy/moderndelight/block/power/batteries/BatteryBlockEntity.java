@@ -29,9 +29,27 @@ public class BatteryBlockEntity extends BlockEntity {
     public IEnergyStorage getEnergyStorage() {
         return this.energyStorage;
     }
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
+        nbt.putLong("battery.maxPower", getMaxPowerFromState(getBlockState()));
+        nbt.putLong("battery.power", this.energyStorage.getEnergyStored() / 10L);
+        nbt.putInt("battery.energy", this.energyStorage.getEnergyStored());
     }
+
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
+        if (nbt.contains("battery.energy")) {
+            this.energyStorage.setEnergyStored(nbt.getInt("battery.energy"));
+        } else if (nbt.contains("battery.power")) {
+            this.energyStorage.setEnergyStored((int) Math.min(Integer.MAX_VALUE, nbt.getLong("battery.power") * 10L));
+        } else {
+            this.energyStorage.setEnergyStored(0);
+        }
+    }
+
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
@@ -61,5 +79,10 @@ public class BatteryBlockEntity extends BlockEntity {
 
     private static int toEnergy(long power) {
         return (int) Math.min(Integer.MAX_VALUE, Math.max(0L, power * 10L));
+    }
+
+    /** Exposed through {@code Capabilities.EnergyStorage.BLOCK} in {@code ModCapabilities}. */
+    public IEnergyStorage getEnergyStorage(@Nullable Direction side) {
+        return energyStorage;
     }
 }

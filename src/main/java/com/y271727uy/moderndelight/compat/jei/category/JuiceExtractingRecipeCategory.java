@@ -12,6 +12,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -29,9 +30,10 @@ public class JuiceExtractingRecipeCategory implements IRecipeCategory<JuiceExtra
 
     @Override public RecipeType<JuiceExtractingRecipe> getRecipeType() { return TYPE; }
     @Override public Component getTitle() { return Component.translatable("emi.category.moderndelight.juice_extracting"); }
-    public IDrawable getBackground() { return background; }
+    @Override public IDrawable getBackground() { return background; }
     @Override public IDrawable getIcon() { return icon; }
 
+    @Override
     public void setRecipe(IRecipeLayoutBuilder builder, JuiceExtractingRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 13, 10)
                 .addIngredients(recipe.getIngredients().get(0));
@@ -42,10 +44,11 @@ public class JuiceExtractingRecipeCategory implements IRecipeCategory<JuiceExtra
         builder.addSlot(RecipeIngredientRole.INPUT, 31, 28)
                 .addIngredients(recipe.getIngredients().get(3));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 116, 19)
-                .addItemStack(recipe.getOutput());
+                .addItemStack(recipe.getResultItem(null));
     }
 
-
-    @Override public int getWidth() { return 150; }
-    @Override public int getHeight() { return 55; }
+    @Override
+    public void draw(JuiceExtractingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+        guiGraphics.blit(TEXTURE, 50, 11, 49, 10, 63, 26);
+    }
 }

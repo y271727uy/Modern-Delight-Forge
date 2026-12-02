@@ -71,7 +71,8 @@ public class BiogasDigesterIOBlockEntity extends BlockEntity implements Implemen
         return inventory;
     }
 
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
         ContainerHelper.saveAllItems(nbt, inventory, registries);
         nbt.putInt("biogas_digester_io.progress", progress);
@@ -81,15 +82,18 @@ public class BiogasDigesterIOBlockEntity extends BlockEntity implements Implemen
         nbt.putInt("biogas_digester_io.counter", counter);
     }
 
-    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(nbt, registries);
-        
+        ContainerHelper.loadAllItems(nbt, inventory, registries);
+        progress = nbt.getInt("biogas_digester_io.progress");
         maxProgress = nbt.getInt("biogas_digester_io.maxProgress");
         isCrafting = nbt.getBoolean("biogas_digester_io.isCrafting");
         tempGasValue = nbt.getInt("biogas_digester_io.tempGasValue");
         counter = nbt.getInt("biogas_digester_io.counter");
     }
 
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
@@ -190,15 +194,28 @@ public class BiogasDigesterIOBlockEntity extends BlockEntity implements Implemen
 
 
     public static Item getDigestate() {
-        try {
-            String value = ModConfig.getDigestate();
-            ResourceLocation id = ResourceLocation.tryParse(value);
-            return id != null ? BuiltInRegistries.ITEM.get(id) : Items.BONE_MEAL;
-        } catch (Throwable ignored) {
-            return Items.BONE_MEAL;
-        }
+        ResourceLocation id = ResourceLocation.tryParse(ModConfig.getDigestate());
+        Item item = id != null ? BuiltInRegistries.ITEM.get(id) : null;
+        return item == null || item == Items.AIR ? Items.BONE_MEAL : item;
+    }
+
+    public boolean isChecked() {
+        return checked != 0;
+    }
+
+    public int getGasValue() {
+        return gasValue;
+    }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public int getMaxProgress() {
+        return maxProgress;
+    }
+
+    public boolean isCrafting() {
+        return isCrafting;
     }
 }
-
-
-

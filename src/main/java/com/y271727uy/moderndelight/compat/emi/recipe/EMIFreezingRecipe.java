@@ -40,32 +40,39 @@ public class EMIFreezingRecipe implements EmiRecipe {
             coolItems.add(EmiIngredient.of(Ingredient.of(item)));
         }
         this.input = inputs;
-        this.output = List.of(EmiStack.of(recipe.getOutput()));
+        this.output = List.of(EmiStack.of(recipe.getResultItem(null)));
     }
+    @Override
     public EmiRecipeCategory getCategory() {
         return CATEGORY;
     }
 
+    @Override
     public @Nullable ResourceLocation getId() {
         return id;
     }
 
+    @Override
     public List<EmiIngredient> getInputs() {
         return input;
     }
 
+    @Override
     public List<EmiStack> getOutputs() {
         return output;
     }
 
+    @Override
     public int getDisplayWidth() {
         return 150;
     }
 
+    @Override
     public int getDisplayHeight() {
         return 70;
     }
 
+    @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.addTexture(TEXTURE,4,26,144,42,3,25);
         widgets.addSlot(input.get(0), 47, 9);

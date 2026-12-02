@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": {
+    "type": "neoforge:or",
+    "values": [
+      "#minecraft:is_savanna",
+      "minecraft:wooded_badlands"
+    ]
+  },
+  "features": "moderndelight:wild_chili_p",
+  "step": "vegetal_decoration"
+}

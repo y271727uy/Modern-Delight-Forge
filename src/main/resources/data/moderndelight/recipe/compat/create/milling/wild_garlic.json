@@ -1,21 +1,21 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "create"
-    }
-  ],
   "type": "create:milling",
   "ingredients": [
     {
       "item": "moderndelight:wild_garlic"
     }
   ],
-  "processingTime": 35,
+  "processing_time": 35,
   "results": [
     {
-      "count": 2,
-      "item": "moderndelight:garlic"
+      "id": "moderndelight:garlic",
+      "count": 2
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
     }
   ]
 }

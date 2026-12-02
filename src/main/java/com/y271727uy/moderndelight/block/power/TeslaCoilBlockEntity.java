@@ -26,6 +26,8 @@ import net.minecraft.world.phys.AABB;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundSource;
 
 public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
     protected final ContainerData propertyDelegate;
@@ -66,6 +68,7 @@ public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
     
     private int showPractical = 0;
     private int efficiency = 0;
+    private int availableDevices = 0;
     private final List<BlockEntity> confinedBlockEntities = new ArrayList<>();
     private BlockEntity powerSupply = null;
     private int ticker = 60;
@@ -94,13 +97,13 @@ public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
                         entity.hurt(ModDamageTypes.of(world, ModDamageTypes.ELECTROSHOCK),
                                 (float) ((float) this.efficiency / 100.0) * 2);
                         for (int j = 0; j < 4; j++){
-                            world.addParticle(net.minecraft.core.particles.ParticleTypes.WAX_OFF,
+                            world.addParticle(ParticleTypes.WAX_OFF,
                                     pos.getX() + 0.3 + world.getRandom().nextFloat()/3,
                                     pos.getY() + 0.5, pos.getZ() + 0.3 + world.getRandom().nextFloat()/3,
                                     0, 0, 0);
                         }
                         world.playLocalSound(pos.getX(), pos.getY(), pos.getZ(),
-                                ModSounds.BLOCK_TESLA_COIL.get(), net.minecraft.sounds.SoundSource.BLOCKS,
+                                ModSounds.BLOCK_TESLA_COIL.get(), SoundSource.BLOCKS,
                                 1.0f, 0.8f + world.getRandom().nextFloat(), false);
                     }
                 }
@@ -109,6 +112,7 @@ public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
         
         // 每秒更新一次
         if (this.ticker % 60 == 0){
+            availableDevices = 0;
             // 电源判定
             switch (state.getValue(TeslaCoilBlock.FACING)){
                 case UP -> this.powerSupply = this.getPowerSupply(world, pos.above());
@@ -166,6 +170,7 @@ public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
                     if (entity instanceof ACConsumer consumer){
                         if (consumer.isWorking()){
                             consumer.energize();
+                            availableDevices++;
                         }
                     }
                 }
@@ -178,28 +183,24 @@ public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     public static float getConversionEfficiency() {
-        try {
-            float value = (float) ModConfig.getTeslaCoilConversionEfficiency();
-            if (value > 0 && value <= 1){
-                return value;
-            } else return 0.8f;
-        } catch (Throwable e){
-            return 0.8f;
-        }
+        return (float) ModConfig.getTeslaCoilConversionEfficiency();
     }
 
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
         nbt.putInt("tesla_coil.showParticle", this.showPractical);
         nbt.putInt("tesla_coil.ticker", this.ticker);
     }
 
-    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(nbt, registries);
         this.showPractical = nbt.getInt("tesla_coil.showParticle");
         this.ticker = nbt.getInt("tesla_coil.ticker");
     }
 
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
@@ -215,6 +216,10 @@ public class TeslaCoilBlockEntity extends BlockEntity implements MenuProvider {
     
     public int getEfficiency() {
         return this.efficiency;
+    }
+    
+    public int getAvailableDevices() {
+        return availableDevices;
     }
     
     private boolean isOnPowerSupply(){

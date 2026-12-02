@@ -37,6 +37,9 @@ import java.util.List;
 import java.util.Objects;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.Containers;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.MapColor;
 
 public class WoodenPlateBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
@@ -44,11 +47,11 @@ public class WoodenPlateBlock extends BaseEntityBlock implements SimpleWaterlogg
     }
 
     public static final VoxelShape SHAPED = Block.box(1, 0, 1, 15, 1, 15);
-    public static final BooleanProperty WATERLOGGED = net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final EnumProperty<ShowAbleItems> SHOWING_ITEM = EnumProperty.create("showing_item", ShowAbleItems.class);
     
     public WoodenPlateBlock() {
-        super(Properties.of().mapColor(net.minecraft.world.level.material.MapColor.WOOD).sound(SoundType.WOOD).noOcclusion());
+        super(Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).noOcclusion());
         this.registerDefaultState(this.getStateDefinition().any().setValue(WATERLOGGED, false).setValue(SHOWING_ITEM, ShowAbleItems.EMPTY));
     }
     
@@ -104,8 +107,17 @@ public class WoodenPlateBlock extends BaseEntityBlock implements SimpleWaterlogg
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
-    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        super.onRemove(state, level, pos, newState, movedByPiston);
+    
+    @Override
+    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
+        if (state.getBlock() != newState.getBlock()){
+            BlockEntity blockEntity = world.getBlockEntity(pos);
+            if (blockEntity instanceof WoodenPlateBlockEntity){
+                Containers.dropContents(world, pos, (WoodenPlateBlockEntity)blockEntity);
+                world.updateNeighbourForOutputSignal(pos, this);
+            }
+        }
+        super.onRemove(state, world, pos, newState, moved);
     }
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (!world.isClientSide){

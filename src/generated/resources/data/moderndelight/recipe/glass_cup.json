@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "S": {
+      "item": "minecraft:glass"
+    }
+  },
+  "pattern": [
+    "G G",
+    "GGG",
+    " S "
+  ],
+  "result": {
+    "id": "moderndelight:glass_cup",
+    "count": 6
+  },
+  "show_notification": true
+}

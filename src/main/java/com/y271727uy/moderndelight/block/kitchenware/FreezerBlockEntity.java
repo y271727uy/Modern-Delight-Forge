@@ -28,6 +28,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import com.y271727uy.moderndelight.util.block_util.ExperienceHolder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -40,8 +41,12 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import net.minecraft.core.Holder;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.level.ItemLike;
 
-public class FreezerBlockEntity extends BlockEntity implements MenuProvider, WorldlyContainer, ACConsumer {
+public class FreezerBlockEntity extends BlockEntity implements ExperienceHolder, MenuProvider, WorldlyContainer, ACConsumer {
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(20, ItemStack.EMPTY);
     private static final int INPUT_SLOT_1 = 0;
     private static final int INPUT_SLOT_2 = 1;
@@ -54,6 +59,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     private int maxProgress = 400;
     private int coolTime = 0;
     private int maxCoolTime = 1;
+    private int cachedPower = 0;
     private int experiences = 0;
 
     public FreezerBlockEntity(BlockPos pos, BlockState state) {
@@ -86,18 +92,21 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         };
     }
 
-    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(nbt, registries);
         this.inventory.clear();
-        
+        ContainerHelper.loadAllItems(nbt, this.inventory, registries);
+        progress = nbt.getInt("freezer.progress");
         coolTime = nbt.getInt("freezer.coolTime");
         maxCoolTime = nbt.getInt("freezer.maxCoolTime");
         experiences = nbt.getInt("freezer.experiences");
     }
 
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
-        net.minecraft.world.ContainerHelper.saveAllItems(nbt, this.inventory, registries);
+        ContainerHelper.saveAllItems(nbt, this.inventory, registries);
         nbt.putInt("freezer.progress", progress);
         nbt.putInt("freezer.coolTime", coolTime);
         nbt.putInt("freezer.maxCoolTime", maxCoolTime);
@@ -117,6 +126,13 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         if (world.isClientSide){
             return;
         }
+        // AC power keeps the freezer cold for as long as it keeps arriving.
+        if (entity.isPowered()){
+            if (!entity.isCool()){
+                entity.coolTime = 60;
+            }
+            entity.cachedPower--;
+        }
         if (entity.isCool()){
             --entity.coolTime;
             if (world.getGameTime() % 100L == 0L){
@@ -129,7 +145,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
                     if (entity.hasCraftingFinished()){
                         entity.craftItem();
                         for (int i = 0; i < 3; i++){
-                            ItemStack remainder = entity.getItem(i).copy();
+                            ItemStack remainder = entity.getItem(i).getCraftingRemainingItem();
                             if (!remainder.isEmpty()){
                                 Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), remainder.copy());
                             }
@@ -167,7 +183,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         }
     }
 
-    public void playSound(net.minecraft.sounds.SoundEvent sound, float volume, float pitch) {
+    public void playSound(SoundEvent sound, float volume, float pitch) {
         Objects.requireNonNull(level).playSound(null, worldPosition, sound, SoundSource.BLOCKS, volume, pitch);
     }
 
@@ -184,12 +200,12 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     }
 
     private static void addIce(Map<Item, Integer> coolTimes, TagKey<Item> tag, int coolTime) {
-        for (net.minecraft.core.Holder<Item> holder : BuiltInRegistries.ITEM.getTagOrEmpty(tag)) {
+        for (Holder<Item> holder : BuiltInRegistries.ITEM.getTagOrEmpty(tag)) {
             coolTimes.put(holder.value(), coolTime);
         }
     }
 
-    private static void addIce(Map<Item, Integer> coolTimes, net.minecraft.world.level.ItemLike item, int coolTime) {
+    private static void addIce(Map<Item, Integer> coolTimes, ItemLike item, int coolTime) {
         coolTimes.put(item.asItem(), coolTime);
     }
 
@@ -213,7 +229,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     }
 
     private void craftItem() {
-        Optional<FreezingRecipe> match = Objects.requireNonNull(level).getServer().getRecipeManager()
+        Optional<FreezingRecipe> match = Objects.requireNonNull(level).getRecipeManager()
                 .getRecipeFor(FreezingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(this), level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         experiences += 3;
         ItemStack output = match.get().getResultItem(level.registryAccess());
@@ -234,7 +250,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     }
 
     private boolean hasRecipe() {
-        Optional<FreezingRecipe> match = Objects.requireNonNull(level).getServer().getRecipeManager()
+        Optional<FreezingRecipe> match = Objects.requireNonNull(level).getRecipeManager()
                 .getRecipeFor(FreezingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(this), level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
 
         if (match.isPresent()) {
@@ -284,6 +300,14 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         return experiences;
     }
 
+    public int takeExperience() {
+        int result = experiences;
+        experiences = 0;
+        setChanged();
+        return result;
+    }
+
+    @Override
     public int getContainerSize() {
         return inventory.size();
     }
@@ -300,11 +324,11 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     }
 
     public ItemStack removeItem(int slot, int amount) {
-        return net.minecraft.world.ContainerHelper.removeItem(inventory, slot, amount);
+        return ContainerHelper.removeItem(inventory, slot, amount);
     }
 
     public ItemStack removeItemNoUpdate(int slot) {
-        return net.minecraft.world.ContainerHelper.takeItem(inventory, slot);
+        return ContainerHelper.takeItem(inventory, slot);
     }
 
     public void setItem(int slot, ItemStack stack) {
@@ -324,6 +348,9 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
         setChanged();
     }
 
+
+
+    @Override
     public long getConsumedValue() {
         return 15;
     }
@@ -333,10 +360,27 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Wor
     }
 
     public void energize() {
-        if (!this.isCool()){
-            this.coolTime = 60;
-        }
+        cachedPower = 60;
+    }
+
+    public boolean isPowered() {
+        return cachedPower > 0;
+    }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public int getMaxProgress() {
+        return maxProgress;
+    }
+
+    public int getCoolTime() {
+        return Math.max(coolTime, 0);
+    }
+
+    /** Exposed through {@code Capabilities.ItemHandler.BLOCK} in {@code ModCapabilities}. */
+    public IItemHandler getItemHandler(@Nullable Direction side) {
+        return new SidedInvWrapper(this, side == null ? Direction.DOWN : side);
     }
 }
-
-

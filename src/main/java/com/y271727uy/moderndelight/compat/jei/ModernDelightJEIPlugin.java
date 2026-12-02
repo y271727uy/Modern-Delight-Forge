@@ -17,6 +17,9 @@ import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
+import com.y271727uy.moderndelight.block.ModBlocks;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
+import net.minecraft.world.item.ItemStack;
 
 @JeiPlugin
 public class ModernDelightJEIPlugin implements IModPlugin {
@@ -47,13 +50,42 @@ public class ModernDelightJEIPlugin implements IModPlugin {
         registration.addRecipeCategories(new JuiceExtractingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
         registration.addRecipeCategories(new InstantNoodlesMakingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
         registration.addRecipeCategories(new GrindingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
+        registration.addRecipeCategories(new FermentingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
     }
 
     public void registerRecipes(IRecipeRegistration registration) {
+        RecipeManager manager = Minecraft.getInstance().level.getRecipeManager();
+
+        registration.addRecipes(MixWithWaterRecipeCategory.TYPE, unwrap(manager.getAllRecipesFor(MixWithWaterRecipe.Type.INSTANCE)));
+        registration.addRecipes(WhiskingRecipeCategory.TYPE, unwrap(manager.getAllRecipesFor(WhiskingRecipe.Type.INSTANCE)));
+        registration.addRecipes(AssemblyRecipeCategory.TYPE, unwrap(manager.getAllRecipesFor(AssemblyRecipe.Type.INSTANCE)));
+        registration.addRecipes(BakingTrayRecipeCategory.TYPE, unwrap(manager.getAllRecipesFor(RecipeType.CAMPFIRE_COOKING)));
+        registration.addRecipes(BiogasFermentationRecipeCategory.TYPE, BiogasFermentationRecipeCategory.getRecipes());
+        registration.addRecipes(CuisineRecipeCategory.TYPE, unwrap(manager.getAllRecipesFor(CuisineRecipe.Type.INSTANCE)));
+        registration.addRecipes(DeepFryingRecipeCategory.TYPE, unwrap(manager.getAllRecipesFor(DeepFryingRecipe.Type.INSTANCE)));
+        registration.addRecipes(FreezingRecipeCategory.TYPE, unwrap(manager.getAllRecipesFor(FreezingRecipe.Type.INSTANCE)));
+        registration.addRecipes(BakingRecipeCategory.TYPE, unwrap(manager.getAllRecipesFor(BakingRecipe.Type.INSTANCE)));
+        registration.addRecipes(PizzaRecipeCategory.TYPE, PizzaRecipeCategory.getRecipes());
+        registration.addRecipes(SteamingRecipeCategory.TYPE, unwrap(manager.getAllRecipesFor(SteamingRecipe.Type.INSTANCE)));
+        registration.addRecipes(SteamingElectricRecipeCategory.TYPE, unwrap(manager.getAllRecipesFor(SteamingRecipe.Type.INSTANCE)));
+        registration.addRecipes(AdvanceFurnaceRecipeCategory.TYPE, AdvanceFurnaceRecipeCategory.getRecipes());
+        registration.addRecipes(OvenRecipeCategory.TYPE, OvenRecipeCategory.getRecipes());
+        registration.addRecipes(WoodenBasinRecipeCategory.TYPE, unwrap(manager.getAllRecipesFor(SqueezeRecipe.Type.INSTANCE)));
+        registration.addRecipes(IceCreamRecipeCategory.TYPE, IceCreamRecipeCategory.getRecipes());
+        registration.addRecipes(JuiceExtractingRecipeCategory.TYPE, unwrap(manager.getAllRecipesFor(JuiceExtractingRecipe.Type.INSTANCE)));
+        registration.addRecipes(InstantNoodlesMakingRecipeCategory.TYPE, InstantNoodlesMakingRecipeCategory.getRecipes());
+        registration.addRecipes(GrindingRecipeCategory.TYPE, unwrap(manager.getAllRecipesFor(GrindingRecipe.Type.INSTANCE)));
+        registration.addRecipes(FermentingRecipeCategory.TYPE, unwrap(manager.getAllRecipesFor(FermentingRecipe.Type.INSTANCE)));
+    }
+
+    @Override
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.INDUSTRIAL_FERMENTER_ITEM.get()),
+                FermentingRecipeCategory.TYPE);
     }
 
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
-        registration.addRecipeClickArea(ElectriciansDeskScreen.class, 112, 24, 20, 20, AssemblyRecipeCategory.TYPE);
+        registration.addRecipeClickArea(ElectriciansDeskScreen.class, 84, 26, 22, 15, AssemblyRecipeCategory.TYPE);
         registration.addRecipeClickArea(CuisineTableScreen.class, 75, 31, 24, 17, CuisineRecipeCategory.TYPE);
         registration.addRecipeClickArea(FreezerScreen.class, 154, 34, 12, 16, FreezingRecipeCategory.TYPE);
         registration.addRecipeClickArea(OvenScreen.class, 95, 21, 24, 17, BakingRecipeCategory.TYPE);
@@ -64,6 +96,7 @@ public class ModernDelightJEIPlugin implements IModPlugin {
         registration.addRecipeClickArea(WoodenBasinScreen.class, 46, 20, 20, 49, WoodenBasinRecipeCategory.TYPE);
         registration.addRecipeClickArea(DeepFryerScreen.class, 54, 40, 72, 8, DeepFryingRecipeCategory.TYPE);
         registration.addRecipeClickArea(BiogasDigesterIOScreen.class, 64, 36, 18, 18, BiogasFermentationRecipeCategory.TYPE);
+        registration.addRecipeClickArea(IndustrialFermenterScreen.class, 61, 61, 34, 7, FermentingRecipeCategory.TYPE);
     }
 
     public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
@@ -73,6 +106,12 @@ public class ModernDelightJEIPlugin implements IModPlugin {
         registration.addRecipeTransferHandler(FreezerScreenHandler.class, ModScreenHandlers.FREEZER_SCREEN_HANDLER.get(), FreezingRecipeCategory.TYPE, 0, 3, 5, 36);
         registration.addRecipeTransferHandler(OvenScreenHandler.class, ModScreenHandlers.OVEN_SCREEN_HANDLER.get(), BakingRecipeCategory.TYPE, 0, 4, 6, 36);
         registration.addRecipeTransferHandler(ElectricSteamerScreenHandler.class, ModScreenHandlers.ELECTRIC_STEAMER_SCREEN_HANDLER.get(), SteamingElectricRecipeCategory.TYPE, 0, 12, 13, 36);
+        registration.addRecipeTransferHandler(IndustrialFermenterScreenHandler.class, ModScreenHandlers.INDUSTRIAL_FERMENTER_SCREEN_HANDLER.get(), FermentingRecipeCategory.TYPE, 0, 4, 7, 36);
         registration.addRecipeTransferHandler(BambooSteamerScreenHandler.class, ModScreenHandlers.BAMBOO_STEAMER_SCREEN_HANDLER.get(), SteamingRecipeCategory.TYPE, 0, 16, 16, 36);
+    }
+
+    private static <T extends net.minecraft.world.item.crafting.Recipe<?>> java.util.List<T> unwrap(
+            java.util.List<net.minecraft.world.item.crafting.RecipeHolder<T>> holders) {
+        return holders.stream().map(net.minecraft.world.item.crafting.RecipeHolder::value).toList();
     }
 }

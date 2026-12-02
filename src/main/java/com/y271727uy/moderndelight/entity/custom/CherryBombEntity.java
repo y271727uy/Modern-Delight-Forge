@@ -14,9 +14,12 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.level.Level;
+import com.y271727uy.moderndelight.advancement.ModCriteria;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
 
 public class CherryBombEntity extends ThrowableItemProjectile {
-    public CherryBombEntity(net.minecraft.world.entity.EntityType<? extends CherryBombEntity> entityType, Level level) {
+    public CherryBombEntity(EntityType<? extends CherryBombEntity> entityType, Level level) {
         super(entityType, level);
     }
 
@@ -48,6 +51,9 @@ public class CherryBombEntity extends ThrowableItemProjectile {
     protected void onHit(HitResult hitResult) {
         if (!this.level().isClientSide) {
             this.level().explode(this, this.getX(), this.getY(), this.getZ(), 1.2f, Level.ExplosionInteraction.MOB);
+            if (this.getOwner() instanceof ServerPlayer serverPlayer) {
+                ModCriteria.CHERRY_BOMB_EXPLODE.trigger(serverPlayer);
+            }
             this.playSound(ModSounds.ENTITY_CHERRY_BOMB_EXPLOSION.get(), 4.0f, (this.random.nextFloat() - this.random.nextFloat()) * 2.f + 1.f);
             this.discard();
         }

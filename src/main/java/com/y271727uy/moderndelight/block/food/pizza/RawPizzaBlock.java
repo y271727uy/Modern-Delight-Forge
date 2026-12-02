@@ -12,6 +12,9 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import javax.annotation.Nullable;
 import java.util.List;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.phys.HitResult;
 
 public class RawPizzaBlock extends AbstractPizzaBlock {
     @Nullable
@@ -26,19 +29,20 @@ public class RawPizzaBlock extends AbstractPizzaBlock {
             CompoundTag tag = rawPizzaBlockEntity.saveWithoutMetadata(rawPizzaBlockEntity.getLevel() != null
                     ? rawPizzaBlockEntity.getLevel().registryAccess()
                     : net.minecraft.core.RegistryAccess.EMPTY);
-            /* setBlockEntityData removed for 26.1.2 */;
+            net.minecraft.world.item.BlockItem.setBlockEntityData(itemStack, com.y271727uy.moderndelight.block.ModBlockEntities.RAW_PIZZA_BLOCK_ENTITY.get(), tag);
             return List.of(itemStack);
         }
         return super.getDrops(state, builder);
     }
 
-    public ItemStack getCloneItemStack(BlockState state, net.minecraft.world.phys.HitResult target, net.minecraft.world.level.LevelReader level, BlockPos pos, net.minecraft.world.entity.player.Player player) {
+    @Override
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, net.minecraft.world.level.LevelReader level, BlockPos pos, Player player) {
         ItemStack itemStack = new ItemStack(ModBlocks.RAW_PIZZA_ITEM.get());
         if (level.getBlockEntity(pos) instanceof RawPizzaBlockEntity blockEntity) {
             CompoundTag tag = blockEntity.saveWithoutMetadata(level instanceof net.minecraft.world.level.Level l
                     ? l.registryAccess()
                     : net.minecraft.core.RegistryAccess.EMPTY);
-            /* setBlockEntityData removed for 26.1.2 */;
+            net.minecraft.world.item.BlockItem.setBlockEntityData(itemStack, com.y271727uy.moderndelight.block.ModBlockEntities.RAW_PIZZA_BLOCK_ENTITY.get(), tag);
         }
         return itemStack;
     }

@@ -5,5 +5,7 @@
   "ingredient": {
     "item": "minecraft:quartz"
   },
-  "result": "moderndelight:silicon_ingot"
+  "result": {
+    "id": "moderndelight:silicon_ingot"
+  }
 }

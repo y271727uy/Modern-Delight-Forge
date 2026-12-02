@@ -40,6 +40,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.Containers;
 
 public class BakingTrayBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
@@ -75,8 +76,17 @@ public class BakingTrayBlock extends BaseEntityBlock implements SimpleWaterlogge
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
-    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        super.onRemove(state, level, pos, newState, movedByPiston);
+    
+    @Override
+    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
+        if (state.getBlock() != newState.getBlock()){
+            BlockEntity blockEntity = world.getBlockEntity(pos);
+            if (blockEntity instanceof BakingTrayBlockEntity){
+                Containers.dropContents(world, pos, (BakingTrayBlockEntity)blockEntity);
+                world.updateNeighbourForOutputSignal(pos, this);
+            }
+        }
+        super.onRemove(state, world, pos, newState, moved);
     }
     public FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);

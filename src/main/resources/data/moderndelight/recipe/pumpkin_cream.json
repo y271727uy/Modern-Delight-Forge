@@ -6,13 +6,13 @@
       "item": "moderndelight:cream"
     },
     {
-      "tag": "forge:vegetables/pumpkin"
+      "tag": "c:crops/pumpkin"
     },
     {
-      "tag": "forge:vegetables/pumpkin"
+      "tag": "c:crops/pumpkin"
     }
   ],
   "result": {
-    "item": "moderndelight:pumpkin_cream"
+    "id": "moderndelight:pumpkin_cream"
   }
 }

@@ -30,30 +30,37 @@ public class EMIAdvanceFurnaceRecipe implements EmiRecipe {
         this.input = inputs;
         this.output = List.of(EmiStack.of(ModBlocks.OVEN.get()));
     }
+    @Override
     public EmiRecipeCategory getCategory() {
         return CATEGORY;
     }
 
+    @Override
     public @Nullable ResourceLocation getId() {
         return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "advance_furnace_transforming");
     }
 
+    @Override
     public List<EmiIngredient> getInputs() {
         return input;
     }
 
+    @Override
     public List<EmiStack> getOutputs() {
         return output;
     }
 
+    @Override
     public int getDisplayWidth() {
         return 150;
     }
 
+    @Override
     public int getDisplayHeight() {
         return 52;
     }
 
+    @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.addTexture(TEXTURE,5,5,142,44,4,4);
         widgets.addSlot(EmiIngredient.of(Ingredient.of(ModBlocks.ADVANCE_FURNACE.get())), 22, 18);

@@ -16,4 +16,9 @@ public class ElectricWhiskItemModel extends DefaultedItemGeoModel<ElectricWhiskI
     public ResourceLocation getAnimationResource(ElectricWhiskItem animatable) {
         return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "animations/electric_whisk.animation.json");
     }
+
+    @Override
+    public ResourceLocation getTextureResource(ElectricWhiskItem animatable) {
+        return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/item/electric_whisk.png");
+    }
 }

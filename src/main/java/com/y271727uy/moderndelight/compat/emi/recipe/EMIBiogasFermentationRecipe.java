@@ -39,30 +39,37 @@ public class EMIBiogasFermentationRecipe implements EmiRecipe {
         lists.add(EmiStack.of(ModFluid.STILL_LIQUEFIED_BIOGAS.get()));
         this.output = lists;
     }
+    @Override
     public EmiRecipeCategory getCategory() {
         return CATEGORY;
     }
 
+    @Override
     public @Nullable ResourceLocation getId() {
         return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "biogas_fermentation");
     }
 
+    @Override
     public List<EmiIngredient> getInputs() {
         return input;
     }
 
+    @Override
     public List<EmiStack> getOutputs() {
         return output;
     }
 
+    @Override
     public int getDisplayWidth() {
         return 150;
     }
 
+    @Override
     public int getDisplayHeight() {
         return 122;
     }
 
+    @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.addTexture(TEXTURE,5,5,142,114,4,4);
         widgets.addSlot(EmiIngredient.of(Ingredient.of(ModBlocks.GAS_CANISTER.get())), 85, 34).recipeContext(this);

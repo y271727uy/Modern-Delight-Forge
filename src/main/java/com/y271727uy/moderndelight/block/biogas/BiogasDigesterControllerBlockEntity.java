@@ -50,7 +50,8 @@ public class BiogasDigesterControllerBlockEntity extends BlockEntity implements 
         };
     }
 
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
         nbt.putInt("biogas_digester_controller.gasValue", gasValue);
         nbt.putInt("biogas_digester_controller.maxGasValue", maxGasValue);
@@ -80,12 +81,14 @@ public class BiogasDigesterControllerBlockEntity extends BlockEntity implements 
         return size;
     }
 
-    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(nbt, registries);
         gasValue = nbt.getInt("biogas_digester_controller.gasValue");
         maxGasValue = nbt.getInt("biogas_digester_controller.maxGasValue");
     }
 
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
@@ -299,6 +302,8 @@ public class BiogasDigesterControllerBlockEntity extends BlockEntity implements 
         minXCounter = 0;
         minZCounter = 0;
     }
+
+    public int getMaxGasValue() {
+        return maxGasValue;
+    }
 }
-
-

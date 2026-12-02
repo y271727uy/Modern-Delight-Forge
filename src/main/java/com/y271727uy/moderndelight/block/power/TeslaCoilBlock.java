@@ -2,7 +2,6 @@ package com.y271727uy.moderndelight.block.power;
 
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -47,6 +46,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class TeslaCoilBlock extends BaseEntityBlock {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
@@ -58,12 +62,12 @@ public class TeslaCoilBlock extends BaseEntityBlock {
     public static final BooleanProperty SHOW_PARTICLE = BooleanProperty.create("show_particle");
     public static final BooleanProperty IS_OVERLOADED = BooleanProperty.create("is_overloaded");
     
-    private static final VoxelShape UP = Block.box(5,2,5,11,16,11);
-    private static final VoxelShape DOWN = Block.box(5,0,5,11,14,11);
-    private static final VoxelShape EAST = Block.box(0,5,5,14,11,11);
-    private static final VoxelShape WEST = Block.box(2,5,5,16,11,11);
-    private static final VoxelShape SOUTH = Block.box(5,5,0,11,11,14);
-    private static final VoxelShape NORTH = Block.box(5,5,2,11,11,16);
+    private static final VoxelShape UP = Block.box(5,0,5,11,16,11);
+    private static final VoxelShape DOWN = Block.box(5,0,5,11,16,11);
+    private static final VoxelShape EAST = Block.box(0,5,5,16,11,11);
+    private static final VoxelShape WEST = Block.box(0,5,5,16,11,11);
+    private static final VoxelShape SOUTH = Block.box(5,5,0,11,11,16);
+    private static final VoxelShape NORTH = Block.box(5,5,0,11,11,16);
 
     public TeslaCoilBlock() {
         super(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).sound(SoundType.NETHERITE_BLOCK).lightLevel(state -> state.getValue(IS_OVERLOADED) ? 0 : 7));
@@ -96,7 +100,7 @@ public class TeslaCoilBlock extends BaseEntityBlock {
         };
     }
 
-    public void animateTick(BlockState state, Level world, BlockPos pos, net.minecraft.util.RandomSource random) {
+    public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         double x = pos.getX() + 0.5;
         double y = pos.getY() + 0.5;
         double z = pos.getZ() + 0.5;
@@ -195,13 +199,13 @@ public class TeslaCoilBlock extends BaseEntityBlock {
     }
     
     @Nullable
-    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new TeslaCoilBlockEntity(pos, state);
     }
     
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (!world.isClientSide){
-            if (MiscUtil.isPlayerHoldingCrowbar(player)){
+            if (CrowbarItem.isPlayerHoldingCrowbar(player)){
                 Direction dir = state.getValue(FACING);
                 switch (dir){
                     case DOWN -> {
@@ -263,7 +267,7 @@ public class TeslaCoilBlock extends BaseEntityBlock {
     }
     
     @Nullable
-    public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level world, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.TESLA_COIL_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, pos, state1));
     }

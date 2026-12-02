@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.block.kitchenware.steaming;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
+import net.neoforged.neoforge.capabilities.Capabilities;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.networking.packet.ItemStackSyncS2CPacket;
 import com.y271727uy.moderndelight.recipe.custom.SteamingRecipe;
@@ -32,8 +34,11 @@ import com.y271727uy.moderndelight.util.block_util.power_util.ACConsumer;
 import javax.annotation.Nullable;
 import java.util.Objects;
 import java.util.Optional;
+import com.y271727uy.moderndelight.util.block_util.ItemSyncable;
+import net.minecraft.world.Container;
+import net.minecraft.world.level.material.Fluids;
 
-public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvider, net.minecraft.world.Container, ACConsumer {
+public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvider, Container, ACConsumer, ItemSyncable {
     public ElectricSteamerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ELECTRIC_STEAMER_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
@@ -68,7 +73,7 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
     private int steamProgress = 0;
     public final SingleVariantStorage<FluidVariant> fluidStorage = new SingleVariantStorage<>() {
         protected FluidVariant getBlankVariant() {
-            return FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER);
+            return FluidVariant.of(Fluids.WATER);
         }
 
         protected long getCapacity(FluidVariant variant) {
@@ -110,16 +115,44 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
     }
 
     public boolean stillValid(Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     public void clearContent() {
         inventory.clear();
         setChanged();
     }
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
+        ContainerHelper.saveAllItems(nbt, inventory, registries);
+        nbt.putInt("electric_steamer.cachedPower",cachedPower);
+        nbt.putIntArray("electric_steamer.progresses",progresses);
+        nbt.put("electric_steamer.fluid_variant",fluidStorage.variant.toNbt());
+        nbt.putLong("electric_steamer.fluid_amount",fluidStorage.amount);
+        nbt.putInt("electric_steamer.steam",steam);
+        nbt.putInt("electric_steamer.steamProgress",steamProgress);
     }
+    
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
+        this.inventory.clear();
+        ContainerHelper.loadAllItems(nbt, inventory, registries);
+        cachedPower = nbt.getInt("electric_steamer.cachedPower");
+        int[] temp = nbt.getIntArray("electric_steamer.progresses");
+        int max = progresses.length;
+        if (temp.length < max){
+            max = temp.length;
+        }
+        System.arraycopy(temp, 0, progresses, 0, max);
+        fluidStorage.variant = FluidVariant.fromNbt((CompoundTag) nbt.get("electric_steamer.fluid_variant"));
+        fluidStorage.amount = nbt.getLong("electric_steamer.fluid_amount");
+        steam = nbt.getInt("electric_steamer.steam");
+        steamProgress = nbt.getInt("electric_steamer.steamProgress");
+    }
+    
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
@@ -128,7 +161,7 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
         if (world.isClientSide){
             return;
         }
-        if (fluidStorage.variant.getFluid() == net.minecraft.world.level.material.Fluids.WATER){
+        if (fluidStorage.variant.getFluid() == Fluids.WATER){
             water = (int) FluidStack.convertDropletsToMb(fluidStorage.amount);
         } else water = 0;
         if (cachedPower > 0){
@@ -136,7 +169,7 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
             world.setBlock(pos,state.setValue(ElectricSteamerBlock.IS_WORKING,true), 3);
             if (fluidStorage.amount > FluidStack.convertMbToDroplets(50) &&
                     steam < MAX_WATER_OR_STEAM &&
-                    fluidStorage.variant.getFluid() == net.minecraft.world.level.material.Fluids.WATER){
+                    fluidStorage.variant.getFluid() == Fluids.WATER){
                 steamProgress++;
                 if (steamProgress >= MAX_STEAM_PROGRESS){
                     steamProgress = 0;
@@ -160,7 +193,7 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
             if (steam > 5){
                 for (int i = 0; i < 12; i++){
                     SimpleContainer inventory = new SimpleContainer(this.getItem(i));
-                    Optional<SteamingRecipe> match = Objects.requireNonNull(this.getLevel()).getServer().getRecipeManager()
+                    Optional<SteamingRecipe> match = Objects.requireNonNull(this.getLevel()).getRecipeManager()
                             .getRecipeFor(SteamingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inventory), this.getLevel()).map(net.minecraft.world.item.crafting.RecipeHolder::value);
                     if (match.isPresent()){
                         int maxProgress = match.get().getMaxProgress();
@@ -196,9 +229,9 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
     public boolean fillWater(Level world, BlockPos pos) {
         if (fluidStorage.variant.isBlank() ||
                 (fluidStorage.amount < fluidStorage.getCapacity() &&
-                        fluidStorage.variant.getFluid() == net.minecraft.world.level.material.Fluids.WATER)){
+                        fluidStorage.variant.getFluid() == Fluids.WATER)){
             world.playSound(null,pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS,1.0f,1.0f);
-            fluidStorage.variant = FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER);
+            fluidStorage.variant = FluidVariant.of(Fluids.WATER);
             fluidStorage.amount = fluidStorage.getCapacity();
             return true;
         } else return false;
@@ -227,5 +260,22 @@ public class ElectricSteamerBlockEntity extends BlockEntity implements MenuProvi
     @Nullable
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         return new ElectricSteamerScreenHandler(syncId,playerInventory,this,propertyDelegate);
+    }
+
+    public int getSteam() {
+        return steam;
+    }
+
+    public int getActiveCookingSlots() {
+        int activeSlots = 0;
+        for (int maxProgress : maxProgresses) {
+            if (maxProgress > 0) activeSlots++;
+        }
+        return activeSlots;
+    }
+
+    /** Exposed through {@code Capabilities.FluidHandler.BLOCK} in {@code ModCapabilities}. */
+    public IFluidHandler getFluidHandler(@Nullable Direction side) {
+        return fluidStorage;
     }
 }

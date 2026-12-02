@@ -2,13 +2,13 @@
   "type": "moderndelight:freezing",
   "ingredients": [
     {
-      "item": "moderndelight:ice_brick"
+      "item": "minecraft:ice"
     },
     {
       "item": "minecraft:stick"
     },
     {
-      "item": "moderndelight:cherry"
+      "tag": "c:foods/fruits/cherry"
     }
   ],
   "output": {

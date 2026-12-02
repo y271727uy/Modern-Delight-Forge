@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.power.alternator;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -38,6 +37,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
+import net.minecraft.world.Containers;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class PhotovoltaicGeneratorBlock extends BaseEntityBlock {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
@@ -81,15 +85,24 @@ public class PhotovoltaicGeneratorBlock extends BaseEntityBlock {
     }
     
     @Nullable
-    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new PhotovoltaicGeneratorBlockEntity(pos, state);
     }
-    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        super.onRemove(state, level, pos, newState, movedByPiston);
+    
+    @Override
+    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
+        if (state.getBlock() != newState.getBlock()){
+            BlockEntity blockEntity = world.getBlockEntity(pos);
+            if (blockEntity instanceof PhotovoltaicGeneratorBlockEntity){
+                Containers.dropContents(world, pos, (PhotovoltaicGeneratorBlockEntity)blockEntity);
+                world.updateNeighbourForOutputSignal(pos, this);
+            }
+        }
+        super.onRemove(state, world, pos, newState, moved);
     }
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (!world.isClientSide){
-            if (MiscUtil.isPlayerHoldingCrowbar(player)){
+            if (CrowbarItem.isPlayerHoldingCrowbar(player)){
                 Direction dir = state.getValue(FACING);
                 switch (dir){
                     case EAST -> world.setBlock(pos, state.setValue(FACING, Direction.SOUTH), 3);
@@ -125,8 +138,8 @@ public class PhotovoltaicGeneratorBlock extends BaseEntityBlock {
     }
     
     @Nullable
-    public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level world, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.PHOTOVOLTAIC_GENERATOR_BLOCK_ENTITY.get(),
-                (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, blockEntity));
+                (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, state1, blockEntity));
     }
 }

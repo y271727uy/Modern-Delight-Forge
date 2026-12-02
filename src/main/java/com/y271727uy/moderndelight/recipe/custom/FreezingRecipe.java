@@ -1,93 +1,111 @@
 package com.y271727uy.moderndelight.recipe.custom;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-import com.y271727uy.moderndelight.block.ModBlocks;
-import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.GsonHelper;
-import net.minecraft.world.Container;
-import net.minecraft.world.item.ItemStack;
 import com.mojang.serialization.MapCodec;
+import com.y271727uy.moderndelight.recipe.RecipeCodecs;
+import com.y271727uy.moderndelight.block.ModBlocks;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
-import javax.annotation.Nullable;
 
-public class FreezingRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
-    private final ResourceLocation id;
+public class FreezingRecipe implements Recipe<RecipeInput> {
     private final ItemStack output;
     private final NonNullList<Ingredient> recipeItems;
-        public ItemStack getOutput() { return output; }
 
-    public FreezingRecipe(NonNullList<Ingredient> ingredients, ItemStack itemStack){
-        this(net.minecraft.resources.ResourceLocation.parse("moderndelight:generated"), ingredients, itemStack);
-    }
-
-    public FreezingRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack itemStack){
-        this.id = id;
+    public FreezingRecipe(NonNullList<Ingredient> ingredients, ItemStack itemStack) {
         this.output = itemStack;
         this.recipeItems = ingredients;
     }
 
-    public boolean matches(net.minecraft.world.item.crafting.RecipeInput inventory, Level world) {
-        if (world.isClientSide){
-            return false;
-        }
-
-        return recipeItems.get(0).test(inventory.getItem(0))&&
-                recipeItems.get(1).test(inventory.getItem(1))&&
-                recipeItems.get(2).test(inventory.getItem(2));
+    public ItemStack getOutput() {
+        return output;
     }
 
-    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    public boolean matches(RecipeInput inventory, Level level) {
+        if (level.isClientSide || inventory.size() < 3) {
+            return false;
+        }
+        for (int i = 0; i < 3; i++) {
+            if (!recipeItems.get(i).test(inventory.getItem(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public ItemStack assemble(RecipeInput inventory, HolderLookup.Provider registries) {
         return output.copy();
     }
 
-    public ItemStack getToastSymbol() {
-        return ModBlocks.FREEZER.get().asItem().getDefaultInstance();
-    }
-
+    @Override
     public boolean canCraftInDimensions(int width, int height) {
         return true;
     }
 
-    public ItemStack getResultItem(net.minecraft.core.HolderLookup.Provider registryManager) {
+    @Override
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
         return output;
     }
 
+    @Override
     public NonNullList<Ingredient> getIngredients() {
         return recipeItems;
     }
 
-
-    public RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getSerializer() {
-        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) Serializer.INSTANCE;
+    @Override
+    public ItemStack getToastSymbol() {
+        return ModBlocks.FREEZER.get().asItem().getDefaultInstance();
     }
 
-    public RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getType() {
+    @Override
+    public boolean isSpecial() {
+        return true;
+    }
+
+    @Override
+    public RecipeSerializer<?> getSerializer() {
+        return Serializer.INSTANCE;
+    }
+
+    @Override
+    public RecipeType<?> getType() {
         return Type.INSTANCE;
     }
 
-    public boolean showNotification() {
-        return true;
-    }
-    public static class Type implements RecipeType<FreezingRecipe>{
+    public static class Type implements RecipeType<FreezingRecipe> {
         private Type() {}
         public static final Type INSTANCE = new Type();
-        public static final String ID  = "freezing";
+        public static final String ID = "freezing";
     }
-    public static class Serializer implements net.minecraft.world.item.crafting.RecipeSerializer<FreezingRecipe> {
-        public static final com.mojang.serialization.MapCodec<FreezingRecipe> CODEC = com.y271727uy.moderndelight.recipe.RecipeCodecs.ingredientsAndOutput(
-                FreezingRecipe::getIngredients, FreezingRecipe::getOutput, FreezingRecipe::new);
-        public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, FreezingRecipe> STREAM_CODEC =
-                com.y271727uy.moderndelight.recipe.RecipeCodecs.stream(
-                        FreezingRecipe::getIngredients, FreezingRecipe::getOutput, FreezingRecipe::new);
-        public MapCodec<FreezingRecipe> codec() { return CODEC; }
-        public net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, FreezingRecipe> streamCodec() { return STREAM_CODEC; }
+
+    public static class Serializer implements RecipeSerializer<FreezingRecipe> {
         public static final Serializer INSTANCE = new Serializer();
-        public static final String ID = "FreezingRecipe";
+        public static final String ID = "freezing";
+
+        private static final MapCodec<FreezingRecipe> CODEC = RecipeCodecs.json(json -> new FreezingRecipe(
+                RecipeCodecs.ingredients(json, "ingredients", 3),
+                RecipeCodecs.itemStack(GsonHelper.getAsJsonObject(json, "output"))));
+        private static final StreamCodec<RegistryFriendlyByteBuf, FreezingRecipe> STREAM_CODEC = RecipeCodecs.stream(
+                (buf, recipe) -> {
+                    RecipeCodecs.writeIngredients(buf, recipe.recipeItems);
+                    RecipeCodecs.writeItem(buf, recipe.output);
+                },
+                buf -> new FreezingRecipe(RecipeCodecs.readIngredients(buf), RecipeCodecs.readItem(buf)));
+
+        @Override
+        public MapCodec<FreezingRecipe> codec() {
+            return CODEC;
+        }
+
+        @Override
+        public StreamCodec<RegistryFriendlyByteBuf, FreezingRecipe> streamCodec() {
+            return STREAM_CODEC;
+        }
     }
 }
-

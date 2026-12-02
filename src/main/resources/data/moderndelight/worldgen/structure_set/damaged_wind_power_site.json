@@ -6,8 +6,10 @@
     "salt": 654224759,
     "spread_type": "triangular"
   },
-  "structures": [{
-    "structure": "moderndelight:damaged_wind_power_site",
-    "weight": 1
-  }]
+  "structures": [
+    {
+      "structure": "moderndelight:damaged_wind_power_site",
+      "weight": 1
+    }
+  ]
 }

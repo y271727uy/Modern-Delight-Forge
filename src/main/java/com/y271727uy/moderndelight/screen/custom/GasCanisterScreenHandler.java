@@ -12,6 +12,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class GasCanisterScreenHandler extends AbstractContainerMenu {
     private final ContainerData propertyDelegate;
@@ -23,7 +24,7 @@ public class GasCanisterScreenHandler extends AbstractContainerMenu {
     }
 
     public GasCanisterScreenHandler(int syncId, Inventory playerInventory,
-                                    net.minecraft.world.level.block.entity.BlockEntity blockEntity, ContainerData containerData){
+                                    BlockEntity blockEntity, ContainerData containerData){
         super(ModScreenHandlers.GAS_CANISTER_SCREEN_HANDLER.get(), syncId);
         this.propertyDelegate = containerData;
         this.blockEntity = ((GasCanisterBlockEntity) blockEntity);

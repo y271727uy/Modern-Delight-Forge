@@ -22,22 +22,26 @@ import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import com.y271727uy.moderndelight.effects.ModEffectsAndPotions;
+import net.minecraft.ChatFormatting;
+import net.minecraft.world.item.TooltipFlag;
 
 public class IceCreamItem extends Item {
     public IceCreamItem() {
         super(new Item.Properties().food((new FoodProperties.Builder()).nutrition(2).saturationModifier(0.3f).build()));
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag context) {
+    @Override
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext level, List<Component> tooltip, TooltipFlag context) {
         var nbt = com.y271727uy.moderndelight.util.ItemNbt.get(stack);
         if(nbt != null && nbt.contains("flavor")){
             MutableComponent text = Component.translatable(CreamFlavor.TRANSLATION_KEY);
             text.append(Component.literal(":"));
-            text.withStyle(net.minecraft.ChatFormatting.DARK_GRAY);
+            text.withStyle(ChatFormatting.DARK_GRAY);
             tooltip.add(text);
             int[] array = nbt.getIntArray("flavor");
             for (int i : array){
-                tooltip.add(Component.translatable(CreamFlavor.getFlavorByID(i).getTranslationKey()).withStyle(net.minecraft.ChatFormatting.GRAY));
+                tooltip.add(Component.translatable(CreamFlavor.getFlavorByID(i).getTranslationKey()).withStyle(ChatFormatting.GRAY));
             }
         }
         super.appendHoverText(stack, level, tooltip, context);
@@ -60,6 +64,12 @@ public class IceCreamItem extends Item {
                 int hunger = CreamFlavor.getHungerFromFlavorNBT(nbt);
                 if (nbt != null && nbt.contains("flavor")){
                     int[] array = nbt.getIntArray("flavor");
+                    // Each scoop strengthens Frost Coat. Seasonings/tag effects come from the use-item Finish event.
+                    int scoops = array.length;
+                    if (scoops > 0) {
+                        player.addEffect(new MobEffectInstance(ModEffectsAndPotions.FROST_COAT,
+                                40 * 20 + (scoops * 20) * 20, scoops - 1));
+                    }
                     for(int i : array){
                         CreamFlavor creamFlavor = CreamFlavor.getFlavorByID(i);
                         if (creamFlavor == CreamFlavor.GOLDEN_APPLE){

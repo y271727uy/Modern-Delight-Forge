@@ -1,0 +1,35 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 260,
+  "experience": 1.5,
+  "container": {
+    "id": "moderndelight:clay_pot"
+  },
+  "ingredients": [
+    {
+      "item": "moderndelight:black_pepper_dust"
+    },
+    {
+      "tag": "c:flour"
+    },
+    {
+      "item": "moderndelight:cheese"
+    },
+    {
+      "tag": "c:crops/onion"
+    },
+    {
+      "tag": "c:crops/onion"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "moderndelight:french_onion_soup"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

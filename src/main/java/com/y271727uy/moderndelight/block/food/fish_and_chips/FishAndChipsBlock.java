@@ -36,6 +36,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.material.MapColor;
 
 @SuppressWarnings("deprecation")
 public class FishAndChipsBlock extends BaseEntityBlock {
@@ -47,7 +49,7 @@ public class FishAndChipsBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPED = Block.box(1, 0, 1, 15, 2, 15);
 
     public FishAndChipsBlock() {
-        super(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_CARPET).sound(SoundType.WOOD).mapColor(net.minecraft.world.level.material.MapColor.COLOR_BROWN).noOcclusion());
+        super(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_CARPET).sound(SoundType.WOOD).mapColor(MapColor.COLOR_BROWN).noOcclusion());
         registerDefaultState(stateDefinition.any().setValue(BITES, 0));
     }
 
@@ -108,7 +110,7 @@ public class FishAndChipsBlock extends BaseEntityBlock {
     }
 
     @Nullable
-    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new FishAndChipsBlockEntity(pos, state);
     }
 }

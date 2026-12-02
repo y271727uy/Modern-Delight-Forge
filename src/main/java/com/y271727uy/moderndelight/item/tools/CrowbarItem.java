@@ -27,29 +27,46 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
 import java.util.UUID;
+import com.y271727uy.moderndelight.advancement.ModCriteria;
+import java.util.Set;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 
 public class CrowbarItem extends Item {
-    private static final UUID BASE_ATTACK_DAMAGE_UUID = UUID.fromString("FA233E1C-4180-4865-B01B-BCCE9785ACA3");
-    private static final UUID BASE_ATTACK_SPEED_UUID = UUID.fromString("22653B89-116E-49DC-9B6B-9971489B5BE5");
-    private final Multimap<Attribute, AttributeModifier> attributeModifiers;
-    public static final java.util.Set<net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment>> ALLOWED_ENCHANTMENTS = java.util.Set.of(
-            net.minecraft.world.item.enchantment.Enchantments.SHARPNESS,
-            net.minecraft.world.item.enchantment.Enchantments.SMITE,
-            net.minecraft.world.item.enchantment.Enchantments.BANE_OF_ARTHROPODS,
-            net.minecraft.world.item.enchantment.Enchantments.KNOCKBACK,
-            net.minecraft.world.item.enchantment.Enchantments.FIRE_ASPECT,
-            net.minecraft.world.item.enchantment.Enchantments.LOOTING,
-            net.minecraft.world.item.enchantment.Enchantments.UNBREAKING);
+    public static final java.util.Set<net.minecraft.resources.ResourceKey<Enchantment>> ALLOWED_ENCHANTMENTS = java.util.Set.of(
+            Enchantments.SHARPNESS,
+            Enchantments.SMITE,
+            Enchantments.BANE_OF_ARTHROPODS,
+            Enchantments.KNOCKBACK,
+            Enchantments.FIRE_ASPECT,
+            Enchantments.LOOTING,
+            Enchantments.UNBREAKING);
+
     public CrowbarItem(Tier material, float attackDamage, float attackSpeed) {
         super(new Item.Properties().durability(material.getUses()).attributes(net.minecraft.world.item.component.ItemAttributeModifiers.builder()
-                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("moderndelight", "attack_damage"), attackDamage + material.getAttackDamageBonus(), AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
-                .add(Attributes.ATTACK_SPEED, new AttributeModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("moderndelight", "attack_speed"), attackSpeed, AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID,
+                        attackDamage + material.getAttackDamageBonus(), AttributeModifier.Operation.ADD_VALUE),
+                        net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID,
+                        attackSpeed, AttributeModifier.Operation.ADD_VALUE),
+                        net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
                 .build()));
-        this.attributeModifiers = ImmutableMultimap.of();
     }
 
-    public boolean canApplyAtEnchantingTable(ItemStack stack, net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment> enchantment) {
+    public static boolean isPlayerHoldingCrowbar(Player player) {
+        return player != null && player.getMainHandItem().is(TagKeys.CROWBARS);
+    }
+
+    @Override
+    public boolean supportsEnchantment(ItemStack stack, net.minecraft.core.Holder<Enchantment> enchantment) {
         return enchantment.unwrapKey().map(ALLOWED_ENCHANTMENTS::contains).orElse(false);
+    }
+
+    @Override
+    public boolean isPrimaryItemFor(ItemStack stack, net.minecraft.core.Holder<Enchantment> enchantment) {
+        return supportsEnchantment(stack, enchantment);
     }
 
     public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag context){
@@ -90,6 +107,9 @@ public class CrowbarItem extends Item {
                         SoundSource.BLOCKS,
                         0.3f, level.getRandom().nextFloat()+2.0f);
                 level.destroyBlock(blockPos, true, context.getPlayer());
+                if (context.getPlayer() instanceof ServerPlayer serverPlayer) {
+                    ModCriteria.CROWBAR_PRY.trigger(serverPlayer);
+                }
             } else {
                 level.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(),
                         ModSounds.ITEM_CROWBAR_HIT.get(),
@@ -111,5 +131,4 @@ public class CrowbarItem extends Item {
         }
         return true;
     }
-
 }

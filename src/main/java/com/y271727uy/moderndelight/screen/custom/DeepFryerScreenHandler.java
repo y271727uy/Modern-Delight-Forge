@@ -12,9 +12,11 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.Container;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class DeepFryerScreenHandler extends AbstractContainerMenu {
-    private final net.minecraft.world.Container inventory;
+    private final Container inventory;
     private final ContainerData propertyDelegate;
     public final DeepFryerBlockEntity blockEntity;
     public DeepFryerScreenHandler(int syncId, Inventory inventory, FriendlyByteBuf buf){
@@ -22,11 +24,11 @@ public class DeepFryerScreenHandler extends AbstractContainerMenu {
                 new SimpleContainerData(6));
     }
     public DeepFryerScreenHandler(int syncId, Inventory playerInventory,
-                                  net.minecraft.world.level.block.entity.BlockEntity blockEntity, ContainerData containerData){
+                                  BlockEntity blockEntity, ContainerData containerData){
         super(ModScreenHandlers.DEEP_FRYER_SCREEN_HANDLER.get(), syncId);
-        checkContainerSize(((net.minecraft.world.Container) blockEntity),4);
-        this.inventory = ((net.minecraft.world.Container) blockEntity);
-        ((net.minecraft.world.Container) blockEntity).startOpen(playerInventory.player);
+        checkContainerSize(((Container) blockEntity),4);
+        this.inventory = ((Container) blockEntity);
+        ((Container) blockEntity).startOpen(playerInventory.player);
         this.propertyDelegate = containerData;
         this.blockEntity = ((DeepFryerBlockEntity) blockEntity);
 

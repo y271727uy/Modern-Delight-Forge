@@ -20,18 +20,22 @@ final class StandardMenuRecipeHandler<T extends AbstractContainerMenu> implement
         this.outputSlot = outputSlot;
     }
 
+    @Override
     public List<Slot> getInputSources(T menu) {
         return menu.slots.subList(menu.slots.size() - 36, menu.slots.size());
     }
 
+    @Override
     public List<Slot> getCraftingSlots(T menu) {
         return Arrays.stream(craftingSlots).mapToObj(menu.slots::get).toList();
     }
 
+    @Override
     public Slot getOutputSlot(T menu) {
         return menu.slots.get(outputSlot);
     }
 
+    @Override
     public boolean supportsRecipe(EmiRecipe recipe) {
         return recipe.getCategory().equals(category);
     }

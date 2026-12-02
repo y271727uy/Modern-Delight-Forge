@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "item": "moderndelight:mixed_dough"
+    },
+    {
+      "item": "moderndelight:mixed_dough"
+    }
+  ],
+  "result": {
+    "id": "moderndelight:raw_ice_cream_cone",
+    "count": 4
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dough/wheat"
+    }
+  ],
+  "result": {
+    "id": "moderndelight:wheat_dough"
+  }
+}

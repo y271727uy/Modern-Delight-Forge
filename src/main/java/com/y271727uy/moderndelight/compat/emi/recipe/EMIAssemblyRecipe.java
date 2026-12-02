@@ -38,32 +38,39 @@ public class EMIAssemblyRecipe implements EmiRecipe {
         inputs.add(EmiIngredient.of(Ingredient.of(Items.PAPER)));
         inputs.add(EmiIngredient.of(Ingredient.of(Items.INK_SAC,Items.GLOW_INK_SAC,Items.BLACK_DYE)));
         this.input = inputs;
-        this.output = List.of(EmiStack.of(recipe.getOutput()));
+        this.output = List.of(EmiStack.of(recipe.getResultItem(null)));
     }
+    @Override
     public EmiRecipeCategory getCategory() {
         return CATEGORY;
     }
 
+    @Override
     public @Nullable ResourceLocation getId() {
         return id;
     }
 
+    @Override
     public List<EmiIngredient> getInputs() {
         return input;
     }
 
+    @Override
     public List<EmiStack> getOutputs() {
         return output;
     }
 
+    @Override
     public int getDisplayWidth() {
         return 150;
     }
 
+    @Override
     public int getDisplayHeight() {
         return 53;
     }
 
+    @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.addTexture(EmiTexture.EMPTY_ARROW, 72,18);
         widgets.addSlot(input.get(0), 12, 9);
@@ -73,7 +80,7 @@ public class EMIAssemblyRecipe implements EmiRecipe {
         widgets.addSlot(input.get(4), 30, 27);
         widgets.addSlot(input.get(5), 48, 27);
         widgets.addSlot(EmiIngredient.of(Ingredient.of(Items.PAPER)), 123, 9);
-        widgets.addSlot(EmiIngredient.of(net.minecraft.world.item.Items.AIR), 123, 27);
+        widgets.addSlot(EmiIngredient.of(TagKeys.INKS), 123, 27);
 
         widgets.addSlot(output.get(0), 102, 18).recipeContext(this);
     }

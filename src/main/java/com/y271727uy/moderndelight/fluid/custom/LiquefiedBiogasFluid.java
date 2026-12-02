@@ -25,6 +25,9 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.fluids.FluidType;
 
 public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
     public Fluid getFlowing() {
@@ -35,7 +38,7 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
         return ModFluid.STILL_LIQUEFIED_BIOGAS.get();
     }
 
-    public net.neoforged.neoforge.fluids.FluidType getFluidType() {
+    public FluidType getFluidType() {
         return ModFluidTypes.LIQUEFIED_BIOGAS_FLUID_TYPE.get();
     }
 
@@ -48,7 +51,7 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
     }
 
     protected BlockState createLegacyBlock(FluidState state) {
-        return ModBlocks.LIQUEFIED_BIOGAS_FLUID_BLOCK.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LEVEL, getLegacyLevel(state));
+        return ModBlocks.LIQUEFIED_BIOGAS_FLUID_BLOCK.get().defaultBlockState().setValue(BlockStateProperties.LEVEL, getLegacyLevel(state));
     }
 
     public Fluid getSource() {
@@ -72,15 +75,15 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
                 entity.addEffect(new MobEffectInstance(MobEffects.POISON, 30 * 20, 0));
             }
         }
-        if (false) {
+        if (level.dimensionType().ultraWarm()) {
             createExplode(level, pos);
         }
-        /* super.tick skipped */;
+        super.tick(level, pos, state);
     }
 
     public void randomTick(Level level, BlockPos pos, FluidState state, RandomSource random) {
         if (!level.isClientSide) {
-            for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
+            for (Direction dir : Direction.values()) {
                 BlockPos offsetPos = pos.relative(dir);
                 if (GasCanisterBlockEntity.isDangerBlock(level.getBlockState(offsetPos).getBlock())) {
                     createExplode(level, offsetPos);
@@ -88,7 +91,7 @@ public abstract class LiquefiedBiogasFluid extends ModAbstractFluid {
             }
             this.tick(level, pos, state);
         }
-        /* super.randomTick skipped */
+        super.randomTick(level, pos, state, random);
     }
 
     private static void createExplode(Level level, BlockPos pos) {

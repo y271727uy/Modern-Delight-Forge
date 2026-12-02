@@ -1,70 +1,64 @@
 package com.y271727uy.moderndelight.recipe.custom;
 
-
-import net.minecraft.core.registries.Registries;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
+import com.mojang.serialization.MapCodec;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
+import com.y271727uy.moderndelight.recipe.RecipeCodecs;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.GsonHelper;
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
-public class JuiceExtractingRecipe implements Recipe<net.minecraft.world.item.crafting.RecipeInput> {
-    private final ResourceLocation id;
+public class JuiceExtractingRecipe implements Recipe<RecipeInput> {
     final int progress;
     final ItemStack output;
     final NonNullList<Ingredient> input;
     final Item container;
-    public JuiceExtractingRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack itemStack, int progress, Item container){
-        this.id = id;
+
+    public JuiceExtractingRecipe(NonNullList<Ingredient> ingredients, ItemStack itemStack, int progress, Item container) {
         this.output = itemStack;
         this.input = ingredients;
         this.progress = progress;
         this.container = container;
     }
 
-    public JuiceExtractingRecipe(NonNullList<Ingredient> ingredients, ItemStack itemStack) {
-        this(ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "juice_extracting"), ingredients, itemStack, 200, Items.GLASS_BOTTLE);
-    }
-
     public ItemStack getOutput() {
         return output;
     }
-    public boolean matches(net.minecraft.world.item.crafting.RecipeInput inventory, Level world) {
+
+    @Override
+    public boolean matches(RecipeInput inventory, Level world) {
         StackedContents recipeMatcher = new StackedContents();
         int i = 0;
-        for(int j = 0; j < inventory.size(); ++j) {
+        for (int j = 0; j < inventory.size(); ++j) {
             ItemStack itemStack = inventory.getItem(j);
             if (!itemStack.isEmpty()) {
                 ++i;
+                recipeMatcher.accountStack(itemStack, 1);
             }
         }
-        return i == this.input.size();
+        return i == this.input.size() && recipeMatcher.canCraft(this, null);
     }
-    public ItemStack assemble(net.minecraft.world.item.crafting.RecipeInput inventory, net.minecraft.core.HolderLookup.Provider registries) {
+
+    @Override
+    public ItemStack assemble(RecipeInput inventory, HolderLookup.Provider registries) {
         return output.copy();
     }
 
+    @Override
     public ItemStack getToastSymbol() {
         return ModBlocks.JUICE_EXTRACTOR.get().asItem().getDefaultInstance();
     }
 
-    public boolean canCraftInDimensions(int width, int height) {
-        return true;
-    }
-    public int getProgress(){
+    public int getProgress() {
         return progress;
     }
 
@@ -72,40 +66,78 @@ public class JuiceExtractingRecipe implements Recipe<net.minecraft.world.item.cr
         return container;
     }
 
-    public ItemStack getResultItem(net.minecraft.core.HolderLookup.Provider registryManager) {
+    @Override
+    public boolean canCraftInDimensions(int width, int height) {
+        return true;
+    }
+
+    @Override
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
         return output;
     }
+
+    @Override
     public NonNullList<Ingredient> getIngredients() {
         return input;
     }
 
-
-    public RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getSerializer() {
-        return (RecipeSerializer<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>>) (RecipeSerializer<?>) Serializer.INSTANCE;
+    @Override
+    public boolean isSpecial() {
+        return true;
     }
 
-    public RecipeType<? extends Recipe<net.minecraft.world.item.crafting.RecipeInput>> getType() {
+    @Override
+    public RecipeSerializer<?> getSerializer() {
+        return Serializer.INSTANCE;
+    }
+
+    @Override
+    public RecipeType<?> getType() {
         return Type.INSTANCE;
     }
 
-    public boolean showNotification() {
-        return true;
-    }
-    public static class Type implements RecipeType<JuiceExtractingRecipe>{
+    public static class Type implements RecipeType<JuiceExtractingRecipe> {
         private Type() {}
-        public static final JuiceExtractingRecipe.Type INSTANCE = new JuiceExtractingRecipe.Type();
-        public static final String ID  = "juice_extracting";
+        public static final Type INSTANCE = new Type();
+        public static final String ID = "juice_extracting";
     }
-    public static class Serializer implements net.minecraft.world.item.crafting.RecipeSerializer<JuiceExtractingRecipe> {
-        public static final com.mojang.serialization.MapCodec<JuiceExtractingRecipe> CODEC = com.y271727uy.moderndelight.recipe.RecipeCodecs.ingredientsAndOutput(
-                JuiceExtractingRecipe::getIngredients, JuiceExtractingRecipe::getOutput, JuiceExtractingRecipe::new);
-        public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, JuiceExtractingRecipe> STREAM_CODEC =
-                com.y271727uy.moderndelight.recipe.RecipeCodecs.stream(
-                        JuiceExtractingRecipe::getIngredients, JuiceExtractingRecipe::getOutput, JuiceExtractingRecipe::new);
-        public MapCodec<JuiceExtractingRecipe> codec() { return CODEC; }
-        public net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, JuiceExtractingRecipe> streamCodec() { return STREAM_CODEC; }
+
+    public static class Serializer implements RecipeSerializer<JuiceExtractingRecipe> {
         public static final Serializer INSTANCE = new Serializer();
-        public static final String ID = "JuiceExtractingRecipe";
+        public static final String ID = "juice_extracting";
+
+        private static final MapCodec<JuiceExtractingRecipe> CODEC = RecipeCodecs.json(json -> new JuiceExtractingRecipe(
+                RecipeCodecs.ingredients(json, "ingredients", 4),
+                RecipeCodecs.itemStack(GsonHelper.getAsJsonObject(json, "output")),
+                GsonHelper.getAsInt(json, "progress", 200),
+                getItemFromString(GsonHelper.getAsString(json, "container"))));
+        private static final StreamCodec<RegistryFriendlyByteBuf, JuiceExtractingRecipe> STREAM_CODEC = RecipeCodecs.stream(
+                (buf, recipe) -> {
+                    RecipeCodecs.writeIngredients(buf, recipe.input);
+                    RecipeCodecs.writeItem(buf, recipe.output);
+                    buf.writeVarInt(recipe.progress);
+                    buf.writeUtf(BuiltInRegistries.ITEM.getKey(recipe.container).toString());
+                },
+                buf -> new JuiceExtractingRecipe(RecipeCodecs.readIngredients(buf), RecipeCodecs.readItem(buf),
+                        buf.readVarInt(), getItemFromString(buf.readUtf())));
+
+        public static Item getItemFromString(String string) {
+            Item item = RecipeCodecs.item(string);
+            if (item == Items.AIR) {
+                ModernDelightMain.LOGGER.error("Unknown item '{}'", string);
+                return Items.GLASS_BOTTLE;
+            }
+            return item;
+        }
+
+        @Override
+        public MapCodec<JuiceExtractingRecipe> codec() {
+            return CODEC;
+        }
+
+        @Override
+        public StreamCodec<RegistryFriendlyByteBuf, JuiceExtractingRecipe> streamCodec() {
+            return STREAM_CODEC;
+        }
     }
 }
-

@@ -2,7 +2,6 @@ package com.y271727uy.moderndelight.block.kitchenware;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.ModBlocks;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -31,6 +30,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 import javax.annotation.Nullable;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
 
 public class AdvanceFurnaceBlock extends BaseEntityBlock {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
@@ -74,8 +74,23 @@ public class AdvanceFurnaceBlock extends BaseEntityBlock {
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new AdvanceFurnaceBlockEntity(pos, state);
     }
-    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        super.onRemove(state, level, pos, newState, movedByPiston);
+
+    @Override
+    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
+        if (state.getBlock() != newState.getBlock()){
+            BlockEntity blockEntity = world.getBlockEntity(pos);
+            if (blockEntity instanceof AdvanceFurnaceBlockEntity furnaceBE){
+                Containers.dropContents(world ,pos, furnaceBE);
+                if (furnaceBE.getExperience() != 0){
+                    ExperienceOrb xp =
+                            new ExperienceOrb(world,pos.getX(),pos.getY(),pos.getZ(),
+                                    furnaceBE.getExperience());
+                    world.addFreshEntity(xp);
+                    world.updateNeighbourForOutputSignal(pos,this);
+                }
+            }
+        }
+        super.onRemove(state, world, pos, newState, moved);
     }
     public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         if (state.getValue(BURNING)){
@@ -104,7 +119,7 @@ public class AdvanceFurnaceBlock extends BaseEntityBlock {
                 if (isBakingTrayBlock(player)){
                     furnaceBE.useFurnace(world, state);
                     return InteractionResult.SUCCESS;
-                } else if (MiscUtil.isPlayerHoldingCrowbar(player)){
+                } else if (CrowbarItem.isPlayerHoldingCrowbar(player)){
                     Direction dir = state.getValue(FACING);
                     world.setBlock(pos, state.setValue(FACING, dir.getClockWise()), 3);
                     world.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0f, world.getRandom().nextFloat() + 0.8f, false);

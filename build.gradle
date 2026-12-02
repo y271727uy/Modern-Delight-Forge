@@ -13,9 +13,6 @@ version = mod_version
 group = mod_group_id
 
 sourceSets.main {
-    java {
-        exclude 'com/y271727uy/moderndelight/compat/emi/**'
-    }
     resources {
         srcDir('src/generated/resources')
         srcDir('src/main/generated')
@@ -95,8 +92,12 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
-    // EMI maven (repo.sleeping.town) currently times out; plugin sources are excluded from compileJava.
-    // compileOnly "dev.emi:emi-neoforge:${emi_version}"
+    // Jade (optional at runtime; JadePlugin is only loaded by Jade itself)
+    compileOnly "maven.modrinth:jade:15.10.0+neoforge"
+    localRuntime "maven.modrinth:jade:15.10.0+neoforge"
+
+    // EMI (optional at runtime); resolved from the Modrinth maven since repo.sleeping.town times out.
+    compileOnly "maven.modrinth:emi:1.1.22+1.21.1+neoforge"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -135,7 +136,7 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.compilerArgs += ['-Xmaxerrs', '400', '-Xmaxwarns', '400']
+    options.compilerArgs += ['-Xmaxerrs', '5000', '-Xmaxwarns', '400']
 }
 
 tasks.named('processResources', ProcessResources).configure {

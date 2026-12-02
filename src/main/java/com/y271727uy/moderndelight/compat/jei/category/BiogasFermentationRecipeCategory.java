@@ -13,6 +13,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -40,11 +41,12 @@ public class BiogasFermentationRecipeCategory implements IRecipeCategory<BiogasF
 
     @Override public RecipeType<BiogasRecipe> getRecipeType() { return TYPE; }
     @Override public Component getTitle() { return Component.translatable("emi.category.moderndelight.biogas_fermentation"); }
-    public IDrawable getBackground() { return background; }
+    @Override public IDrawable getBackground() { return background; }
     @Override public IDrawable getIcon() { return icon; }
 
+    @Override
     public void setRecipe(IRecipeLayoutBuilder builder, BiogasRecipe recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 86, 35)
+        builder.addSlot(RecipeIngredientRole.CATALYST, 86, 35)
                 .addIngredients(Ingredient.of(ModBlocks.GAS_CANISTER.get()));
         builder.addSlot(RecipeIngredientRole.INPUT, 68, 35)
                 .addIngredients(Ingredient.of(ModBlocks.BIOGAS_DIGESTER_IO.get()));
@@ -60,7 +62,8 @@ public class BiogasFermentationRecipeCategory implements IRecipeCategory<BiogasF
                 .addFluidStack(ModFluid.STILL_LIQUEFIED_BIOGAS.get(), 1000);
     }
 
-
-    @Override public int getWidth() { return 150; }
-    @Override public int getHeight() { return 55; }
+    @Override
+    public void draw(BiogasRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+        guiGraphics.blit(TEXTURE, 5, 5, 4, 4, 142, 114);
+    }
 }

@@ -1,0 +1,38 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 260,
+  "experience": 1.5,
+  "container": {
+    "id": "moderndelight:clay_pot"
+  },
+  "ingredients": [
+    {
+      "item": "moderndelight:black_pepper_dust"
+    },
+    {
+      "tag": "c:dough"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "moderndelight:cheese"
+    },
+    {
+      "item": "moderndelight:cheese"
+    },
+    {
+      "item": "moderndelight:cheese"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "moderndelight:marshala_cheese_ball"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

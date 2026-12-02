@@ -25,6 +25,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import javax.annotation.Nullable;
+import net.minecraft.world.Containers;
+import net.minecraft.world.level.material.MapColor;
 
 public class CabinetBlock extends BaseEntityBlock {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
@@ -34,7 +36,7 @@ public class CabinetBlock extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     
     public CabinetBlock() {
-        super(Properties.of().mapColor(net.minecraft.world.level.material.MapColor.DEEPSLATE).sound(SoundType.STONE).noOcclusion());
+        super(Properties.of().mapColor(MapColor.DEEPSLATE).sound(SoundType.STONE).noOcclusion());
     }
     
     public CabinetBlock(Properties settings) {
@@ -49,8 +51,17 @@ public class CabinetBlock extends BaseEntityBlock {
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
-    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        super.onRemove(state, level, pos, newState, movedByPiston);
+    
+    @Override
+    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
+        if (state.getBlock() != newState.getBlock()){
+            BlockEntity blockEntity = world.getBlockEntity(pos);
+            if (blockEntity instanceof CabinetBlockEntity entity){
+                Containers.dropContents(world, pos, entity);
+                world.updateNeighbourForOutputSignal(pos, this);
+            }
+        }
+        super.onRemove(state, world, pos, newState, moved);
     }
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);

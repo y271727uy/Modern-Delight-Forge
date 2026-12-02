@@ -1,7 +1,8 @@
 package com.y271727uy.moderndelight.block.kitchenware.gas_cooking.deep_frying;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 
-import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.fluid.ModFluid;
 import com.y271727uy.moderndelight.item.ModItems;
@@ -48,6 +49,7 @@ import javax.annotation.Nullable;
 
 import java.util.Objects;
 import java.util.Optional;
+import net.minecraft.nbt.StringTag;
 
 public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedInventory, MenuProvider, FluidStorageAble {
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(5, ItemStack.EMPTY);
@@ -83,11 +85,23 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     public WoodenBasinBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.WOODEN_BASIN_BLOCK_ENTITY.get(), pos, state);
     }
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
+        for (int i = 0; i < inventory.size(); i++) {
+            nbt.put("Item" + i, inventory.get(i).saveOptional(registries));
+        }
+        nbt.putLong("wooden_basin.fluid_amount", fluidStorage.amount);
+        nbt.put("wooden_basin.fluid_variant",fluidStorage.variant.toNbt());
     }
-    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(nbt, registries);
+        for (int i = 0; i < inventory.size(); i++) {
+            inventory.set(i, ItemStack.parseOptional(registries, nbt.getCompound("Item" + i)));
+        }
+        fluidStorage.variant = FluidVariant.fromNbt((CompoundTag) nbt.get("wooden_basin.fluid_variant"));
+        fluidStorage.amount = nbt.getLong("wooden_basin.fluid_amount");
     }
     public void playSound(SoundEvent sound, float volume, boolean isRandom) {
         if (isRandom){
@@ -105,15 +119,25 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
 
     @Nullable
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
-        return new WoodenBasinScreenHandler(syncId, (net.minecraft.world.entity.player.Inventory)playerInventory,this);
+        return new WoodenBasinScreenHandler(syncId, (Inventory)playerInventory,this);
     }
     
     public static boolean isFilter(Item item){
-        return new ItemStack(item).is(TagKeys.FILTERS);
+        for (var registryEntry : com.y271727uy.moderndelight.util.TagValues.of(BuiltInRegistries.ITEM, TagKeys.FILTERS)){
+            if (item == registryEntry){
+                return true;
+            }
+        }
+        return false;
     }
     
     private boolean isOil(Fluid fluid){
-        return fluid.defaultFluidState().is(TagKeys.OIL);
+        for (var registryEntry : com.y271727uy.moderndelight.util.TagValues.of(BuiltInRegistries.FLUID, TagKeys.OIL)){
+            if (fluid == registryEntry){
+                return true;
+            }
+        }
+        return false;
     }
     
     public boolean onLandedUpon(Level world, LivingEntity entity) {
@@ -122,7 +146,7 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
         }
         SimpleContainer inv = new SimpleContainer(1);
         inv.setItem(0,getItem(INGREDIENT_SLOT));
-        Optional<SqueezeRecipe> match = Objects.requireNonNull(this.level).getServer().getRecipeManager()
+        Optional<SqueezeRecipe> match = Objects.requireNonNull(this.level).getRecipeManager()
                 .getRecipeFor(SqueezeRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inv), this.level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         if (match.isPresent()){
             FluidStack outputFluid = match.get().getOutputFluid();
@@ -148,14 +172,16 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
                 }
                 playSound(SoundEvents.HONEY_BLOCK_BREAK,1.8f,true);
                 removeItem(INGREDIENT_SLOT,1);
-                if (getItem(IMPURITIES_SLOT).isEmpty()){
-                    setItem(IMPURITIES_SLOT,outputStack);
-                } else if (getItem(IMPURITIES_SLOT).getItem().equals(outputStack.getItem()) &&
-                        getItem(IMPURITIES_SLOT).getCount()+outputStack.getCount()<=getItem(IMPURITIES_SLOT).getMaxStackSize()) {
-                    int count = getItem(IMPURITIES_SLOT).getCount() + outputStack.getCount();
-                    setItem(IMPURITIES_SLOT, new ItemStack(outputStack.getItem(),count));
-                } else {
-                    Containers.dropItemStack(world,worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),outputStack.copy());
+                if (world.random.nextFloat() < match.get().getChance()) {
+                    if (getItem(IMPURITIES_SLOT).isEmpty()){
+                        setItem(IMPURITIES_SLOT,outputStack);
+                    } else if (getItem(IMPURITIES_SLOT).getItem().equals(outputStack.getItem()) &&
+                            (getItem(IMPURITIES_SLOT).isEmpty() || getItem(IMPURITIES_SLOT).getCount()+outputStack.getCount()<=getItem(IMPURITIES_SLOT).getMaxStackSize())) {
+                        int count = getItem(IMPURITIES_SLOT).getCount() + outputStack.getCount();
+                        setItem(IMPURITIES_SLOT, new ItemStack(outputStack.getItem(),count));
+                    } else {
+                        Containers.dropItemStack(world,worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),outputStack.copy());
+                    }
                 }
                 if (match.get().isDanger()){
                     entity.hurt(world.damageSources().cactus(),1.5f);
@@ -183,11 +209,11 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     }
     
     private boolean hasBlock(Level world, BlockPos pos) {
-        return (pos.getY() < -64 || pos.getY() >= 320 || world.hasChunkAt(pos)) && !world.getBlockState(pos).isAir();
+        return (pos.getY() < world.getMinBuildHeight() || pos.getY() >= world.getMaxBuildHeight() || world.hasChunkAt(pos)) && !world.getBlockState(pos).isAir();
     }
     
     private void createFire(Level world){
-        if (true) {
+        if (world.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOFIRETICK)) {
             BlockPos blockPos = worldPosition;
             for(int j = 0; j < 5; ++j) {
                 blockPos = blockPos.offset(world.getRandom().nextInt(3) - 1, 1, world.getRandom().nextInt(3) - 1);
@@ -252,16 +278,15 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
                 fluidStorage.variant = FluidVariant.blank();
             }
             removeItem(INPUT_SLOT,1);
-            ItemStack waterBottle = new ItemStack(Items.POTION);
-            waterBottle.set(net.minecraft.core.component.DataComponents.POTION_CONTENTS,
-                    new net.minecraft.world.item.alchemy.PotionContents(net.minecraft.world.item.alchemy.Potions.WATER));
+            ItemStack waterBottle = net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION,
+                    net.minecraft.world.item.alchemy.Potions.WATER);
             setItem(OUTPUT_SLOT,waterBottle);
             setChanged();
         }
     }
 
     private boolean isVegetableOil() {
-        return getItem(INPUT_SLOT).getItem().equals(Items.GLASS_BOTTLE)
+        return getItem(INPUT_SLOT).getItem().equals(ModItems.JAR.get())
                 && fluidStorage.amount >= 27000
                 && fluidStorage.variant.isOf(ModFluid.STILL_VEGETABLE_OIL.get())
                 && (getItem(OUTPUT_SLOT).isEmpty()
@@ -272,7 +297,7 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     }
     
     private boolean isWater() {
-        return getItem(INPUT_SLOT).getItem().equals(Items.GLASS_BOTTLE)
+        return getItem(INPUT_SLOT).getItem().equals(ModItems.JAR.get())
                 && fluidStorage.amount >= 27000
                 && fluidStorage.variant.isOf(Fluids.WATER)
                 && getItem(OUTPUT_SLOT).isEmpty();
@@ -288,5 +313,10 @@ public class WoodenBasinBlockEntity extends BlockEntity implements ImplementedIn
     
     public FluidStack getFluidStackCopy(){
         return new FluidStack(fluidStorage.variant,fluidStorage.amount);
+    }
+
+    /** Exposed through {@code Capabilities.FluidHandler.BLOCK} in {@code ModCapabilities}. */
+    public IFluidHandler getFluidHandler(@Nullable Direction side) {
+        return fluidStorage;
     }
 }

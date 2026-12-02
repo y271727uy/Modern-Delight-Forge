@@ -16,4 +16,9 @@ public class IceCreamMakerBlockEntityModel extends DefaultedBlockGeoModel<IceCre
     public ResourceLocation getAnimationResource(IceCreamMakerBlockEntity animatable) {
         return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "animations/ice_cream_maker.animation.json");
     }
+
+    @Override
+    public ResourceLocation getTextureResource(IceCreamMakerBlockEntity animatable) {
+        return ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "textures/block/ice_cream_maker.png");
+    }
 }

@@ -13,6 +13,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -29,21 +30,27 @@ public class WhiskingRecipeCategory implements IRecipeCategory<WhiskingRecipe> {
         this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(ModBlocks.GLASS_BOWL.get()));
     }
 
+    @Override
     public RecipeType<WhiskingRecipe> getRecipeType() { return TYPE; }
+    @Override
     public Component getTitle() { return Component.translatable("emi.category.moderndelight.whisking"); }
+    @Override
     public IDrawable getBackground() { return background; }
+    @Override
     public IDrawable getIcon() { return icon; }
 
+    @Override
     public void setRecipe(IRecipeLayoutBuilder builder, WhiskingRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 28, 6)
-                .addIngredients(Ingredient.of(net.minecraft.world.item.Items.AIR));
+                .addIngredients(Ingredient.of(TagKeys.WHISKS));
         builder.addSlot(RecipeIngredientRole.INPUT, 47, 24)
                 .addIngredients(recipe.getIngredients().get(0));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 102, 21)
-                .addItemStack(recipe.getOutput());
+                .addItemStack(recipe.getResultItem(null));
     }
 
-
-    @Override public int getWidth() { return 150; }
-    @Override public int getHeight() { return 55; }
+    @Override
+    public void draw(WhiskingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+        guiGraphics.blit(TEXTURE, 27, 5, 26, 4, 69, 47);
+    }
 }

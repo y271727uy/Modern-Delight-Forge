@@ -40,7 +40,12 @@ public class PizzaWIPBlock extends AbstractPizzaBlock {
         }
         return InteractionResult.SUCCESS;
     }
-    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        super.onRemove(state, level, pos, newState, movedByPiston);
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (state.getBlock() != newState.getBlock() && newState.getBlock() != ModBlocks.RAW_PIZZA.get() && level.getBlockEntity(pos) instanceof Container container) {
+            Containers.dropContents(level, pos, container);
+            level.updateNeighbourForOutputSignal(pos, this);
+        }
+        super.onRemove(state, level, pos, newState, moved);
     }
 }

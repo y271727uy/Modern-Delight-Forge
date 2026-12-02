@@ -1,10 +1,4 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "create"
-    }
-  ],
   "type": "create:sequenced_assembly",
   "ingredient": {
     "item": "moderndelight:ac_dc_converter"
@@ -12,19 +6,18 @@
   "loops": 1,
   "results": [
     {
-      "item": "moderndelight:ac_dc_converter",
-      "chance": 80.0,
-      "count": 2
+      "id": "moderndelight:ac_dc_converter",
+      "count": 2,
+      "chance": 80.0
     },
     {
-      "item": "moderndelight:silicon_component",
-      "chance": 2.0,
-      "count": 6
+      "id": "moderndelight:silicon_component",
+      "count": 6,
+      "chance": 2.0
     },
     {
-      "item": "moderndelight:ac_dc_converter",
-      "chance": 18.0,
-      "count": 1
+      "id": "moderndelight:ac_dc_converter",
+      "chance": 18.0
     }
   ],
   "sequence": [
@@ -35,12 +28,12 @@
           "item": "moderndelight:ac_dc_converter"
         },
         {
-          "tag": "forge:plates/iron"
+          "tag": "c:plates/iron"
         }
       ],
       "results": [
         {
-          "item": "moderndelight:ac_dc_converter"
+          "id": "moderndelight:ac_dc_converter"
         }
       ]
     },
@@ -56,7 +49,7 @@
       ],
       "results": [
         {
-          "item": "moderndelight:ac_dc_converter"
+          "id": "moderndelight:ac_dc_converter"
         }
       ]
     },
@@ -72,7 +65,7 @@
       ],
       "results": [
         {
-          "item": "moderndelight:ac_dc_converter"
+          "id": "moderndelight:ac_dc_converter"
         }
       ]
     },
@@ -83,17 +76,23 @@
           "item": "moderndelight:ac_dc_converter"
         },
         {
-          "tag": "forge:plates/iron"
+          "tag": "c:plates/iron"
         }
       ],
       "results": [
         {
-          "item": "moderndelight:ac_dc_converter"
+          "id": "moderndelight:ac_dc_converter"
         }
       ]
     }
   ],
-  "transitionalItem": {
-    "item": "moderndelight:ac_dc_converter"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "transitional_item": {
+    "id": "moderndelight:ac_dc_converter"
   }
 }

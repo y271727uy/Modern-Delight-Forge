@@ -1,7 +1,6 @@
 package com.y271727uy.moderndelight.block.power;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -31,6 +30,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
 
 public class ChargingPostBlock extends BaseEntityBlock {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
@@ -64,7 +64,7 @@ public class ChargingPostBlock extends BaseEntityBlock {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
-        if (MiscUtil.isPlayerHoldingCrowbar(player)) {
+        if (CrowbarItem.isPlayerHoldingCrowbar(player)) {
             Direction dir = state.getValue(FACING);
             level.setBlock(pos, state.setValue(FACING, switch (dir) {
                 case EAST -> Direction.SOUTH;
@@ -97,7 +97,7 @@ public class ChargingPostBlock extends BaseEntityBlock {
     }
 
     @Nullable
-    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ChargingPostBlockEntity(pos, state);
     }
 

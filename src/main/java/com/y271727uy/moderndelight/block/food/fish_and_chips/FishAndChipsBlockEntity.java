@@ -19,8 +19,9 @@ public class FishAndChipsBlockEntity extends BlockEntity implements GeoBlockEnti
     private static final RawAnimation STATE_2 = RawAnimation.begin().thenLoop("state2");
     private static final RawAnimation STATE_3 = RawAnimation.begin().thenLoop("state3");
     private static final RawAnimation STATE_4 = RawAnimation.begin().thenLoop("state4");
+    @Override
     public double getTick(Object blockEntity) {
-        return 0;
+        return software.bernie.geckolib.util.RenderUtil.getCurrentTick();
     }
     private final AnimatableInstanceCache cache = software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {

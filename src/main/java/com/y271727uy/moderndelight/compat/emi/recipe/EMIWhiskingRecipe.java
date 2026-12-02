@@ -28,34 +28,41 @@ public class EMIWhiskingRecipe implements EmiRecipe {
         WhiskingRecipe recipe = holder.value();
         this.id = holder.id();
         List<EmiIngredient> lists = new ArrayList<>(List.of(EmiIngredient.of(recipe.getIngredients().get(0))));
-        lists.add(EmiIngredient.of(net.minecraft.world.item.Items.AIR));
+        lists.add(EmiIngredient.of(TagKeys.WHISKS));
         this.input = lists;
-        this.output = List.of(EmiStack.of(recipe.getOutput()));
+        this.output = List.of(EmiStack.of(recipe.getResultItem(null)));
     }
+    @Override
     public EmiRecipeCategory getCategory() {
         return CATEGORY;
     }
 
+    @Override
     public @Nullable ResourceLocation getId() {
         return id;
     }
 
+    @Override
     public List<EmiIngredient> getInputs() {
         return input;
     }
 
+    @Override
     public List<EmiStack> getOutputs() {
         return output;
     }
 
+    @Override
     public int getDisplayWidth() {
         return 150;
     }
 
+    @Override
     public int getDisplayHeight() {
         return 55;
     }
 
+    @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.addTexture(TEXTURE, 27, 5 ,69,47,26,4);
 

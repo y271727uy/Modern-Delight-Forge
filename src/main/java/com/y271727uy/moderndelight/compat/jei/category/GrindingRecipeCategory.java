@@ -12,6 +12,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -30,13 +31,14 @@ public class GrindingRecipeCategory implements IRecipeCategory<GrindingRecipe> {
 
     @Override public RecipeType<GrindingRecipe> getRecipeType() { return TYPE; }
     @Override public Component getTitle() { return Component.translatable("emi.category.moderndelight.grinding"); }
-    public IDrawable getBackground() { return background; }
+    @Override public IDrawable getBackground() { return background; }
     @Override public IDrawable getIcon() { return icon; }
 
+    @Override
     public void setRecipe(IRecipeLayoutBuilder builder, GrindingRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 16, 18)
                 .addIngredients(recipe.getIngredients().get(0));
-        builder.addSlot(RecipeIngredientRole.INPUT, 58, 29)
+        builder.addSlot(RecipeIngredientRole.CATALYST, 58, 29)
                 .addIngredients(Ingredient.of(ModItems.STONE_MORTAR.get()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 101, 18)
                 .addItemStack(recipe.getOutputs().get(0));
@@ -44,7 +46,8 @@ public class GrindingRecipeCategory implements IRecipeCategory<GrindingRecipe> {
                 .addItemStack(recipe.getOutputs().get(1));
     }
 
-
-    @Override public int getWidth() { return 150; }
-    @Override public int getHeight() { return 55; }
+    @Override
+    public void draw(GrindingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+        guiGraphics.blit(TEXTURE, 5, 5, 4, 4, 142, 45);
+    }
 }

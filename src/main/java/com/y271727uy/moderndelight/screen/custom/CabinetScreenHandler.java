@@ -86,7 +86,7 @@ public class CabinetScreenHandler extends AbstractContainerMenu {
 
     public void removed(Player player) {
         if (!player.level().isClientSide){
-            player.level().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.WOODEN_DOOR_CLOSE, net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 1.0f);
+            player.level().playSound(null, player.blockPosition(), SoundEvents.WOODEN_DOOR_CLOSE, SoundSource.BLOCKS, 1.0f, 1.0f);
         }
         super.removed(player);
     }

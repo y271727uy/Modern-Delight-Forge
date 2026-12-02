@@ -5,5 +5,7 @@
   "ingredient": {
     "item": "moderndelight:crowbar"
   },
-  "result": "minecraft:iron_nugget"
+  "result": {
+    "id": "minecraft:iron_nugget"
+  }
 }

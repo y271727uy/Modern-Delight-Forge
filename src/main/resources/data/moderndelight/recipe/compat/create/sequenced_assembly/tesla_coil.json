@@ -1,10 +1,4 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "create"
-    }
-  ],
   "type": "create:sequenced_assembly",
   "ingredient": {
     "item": "moderndelight:tesla_coil"
@@ -12,19 +6,18 @@
   "loops": 1,
   "results": [
     {
-      "item": "moderndelight:tesla_coil",
-      "chance": 80.0,
-      "count": 2
+      "id": "moderndelight:tesla_coil",
+      "count": 2,
+      "chance": 80.0
     },
     {
-      "item": "create:copper_sheet",
-      "chance": 2.0,
-      "count": 12
+      "id": "create:copper_sheet",
+      "count": 12,
+      "chance": 2.0
     },
     {
-      "item": "moderndelight:tesla_coil",
-      "chance": 18.0,
-      "count": 1
+      "id": "moderndelight:tesla_coil",
+      "chance": 18.0
     }
   ],
   "sequence": [
@@ -35,12 +28,12 @@
           "item": "moderndelight:tesla_coil"
         },
         {
-          "tag": "forge:plates/iron"
+          "tag": "c:plates/iron"
         }
       ],
       "results": [
         {
-          "item": "moderndelight:tesla_coil"
+          "id": "moderndelight:tesla_coil"
         }
       ]
     },
@@ -51,12 +44,12 @@
           "item": "moderndelight:tesla_coil"
         },
         {
-          "tag": "forge:ingots/iron"
+          "tag": "c:ingots/iron"
         }
       ],
       "results": [
         {
-          "item": "moderndelight:tesla_coil"
+          "id": "moderndelight:tesla_coil"
         }
       ]
     },
@@ -67,12 +60,12 @@
           "item": "moderndelight:tesla_coil"
         },
         {
-          "tag": "forge:plates/copper"
+          "tag": "c:plates/copper"
         }
       ],
       "results": [
         {
-          "item": "moderndelight:tesla_coil"
+          "id": "moderndelight:tesla_coil"
         }
       ]
     },
@@ -83,12 +76,12 @@
           "item": "moderndelight:tesla_coil"
         },
         {
-          "tag": "forge:plates/copper"
+          "tag": "c:plates/copper"
         }
       ],
       "results": [
         {
-          "item": "moderndelight:tesla_coil"
+          "id": "moderndelight:tesla_coil"
         }
       ]
     },
@@ -99,12 +92,12 @@
           "item": "moderndelight:tesla_coil"
         },
         {
-          "tag": "forge:plates/copper"
+          "tag": "c:plates/copper"
         }
       ],
       "results": [
         {
-          "item": "moderndelight:tesla_coil"
+          "id": "moderndelight:tesla_coil"
         }
       ]
     },
@@ -115,17 +108,23 @@
           "item": "moderndelight:tesla_coil"
         },
         {
-          "tag": "forge:plates/copper"
+          "tag": "c:plates/copper"
         }
       ],
       "results": [
         {
-          "item": "moderndelight:tesla_coil"
+          "id": "moderndelight:tesla_coil"
         }
       ]
     }
   ],
-  "transitionalItem": {
-    "item": "moderndelight:tesla_coil"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "transitional_item": {
+    "id": "moderndelight:tesla_coil"
   }
 }

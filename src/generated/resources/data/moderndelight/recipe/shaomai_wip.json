@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "moderndelight:wooden_plate"
+    },
+    "D": {
+      "item": "moderndelight:mixed_dough"
+    },
+    "H": {
+      "tag": "c:crops/black_pepper"
+    },
+    "K": {
+      "tag": "c:crops/cabbage"
+    },
+    "M": {
+      "tag": "c:foods/raw_meats"
+    }
+  },
+  "pattern": [
+    "KMH",
+    "DMD",
+    "BBB"
+  ],
+  "result": {
+    "id": "moderndelight:shaomai_wip",
+    "count": 3
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:crops/cabbage"
+      }
+    }
+  ]
+}

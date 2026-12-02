@@ -2,13 +2,13 @@
   "type": "moderndelight:oven_baking",
   "ingredients": [
     {
-      "tag": "forge:vegetables/tomato"
+      "tag": "c:crops/tomato"
     },
     {
       "item": "moderndelight:cheese"
     },
     {
-      "tag": "forge:raw_beef"
+      "tag": "c:raw_beef"
     },
     {
       "item": "moderndelight:wooden_plate"
@@ -17,5 +17,14 @@
   "output": {
     "item": "moderndelight:beef_tomato_cup",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:crops/tomato"
+      }
+    }
+  ]
 }

@@ -20,9 +20,10 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 
 import java.util.List;
+import net.minecraft.world.entity.EntityType;
 
 public class ButterEntity extends ThrowableItemProjectile {
-    public ButterEntity(net.minecraft.world.entity.EntityType<? extends ButterEntity> entityType, Level level) {
+    public ButterEntity(EntityType<? extends ButterEntity> entityType, Level level) {
         super(entityType, level);
     }
 

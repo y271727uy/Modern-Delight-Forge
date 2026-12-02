@@ -31,6 +31,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import net.minecraft.world.Containers;
+import net.minecraft.world.SimpleContainer;
 
 public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInventory {
     public BakingTrayBlockEntity(BlockPos pos, BlockState state) {
@@ -114,14 +116,19 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
     }
 
     private boolean isSpatulaItem(Player player) {
-        return player.getMainHandItem().is(TagKeys.SPATULAS);
+        for (var registryEntry : com.y271727uy.moderndelight.util.TagValues.of(BuiltInRegistries.ITEM, TagKeys.SPATULAS)){
+            if (player.getMainHandItem().getItem() == registryEntry){
+                return true;
+            }
+        }
+        return false;
     }
 
     private void spawnItem(Level world, int slot){
         if (world.isClientSide){
             return;
         }
-        net.minecraft.world.Containers.dropItemStack(world, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), this.getItem(slot));
+        Containers.dropItemStack(world, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), this.getItem(slot));
         this.setItem(slot, ItemStack.EMPTY);
         playSound(SoundEvents.ITEM_PICKUP, 1.0f, true);
         setChanged();
@@ -139,11 +146,21 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
             playSound(SoundEvents.ITEM_PICKUP, 1.0f, true);
         }
     }
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
+        for (int i = 0; i < INV.size(); i++) {
+            nbt.put("Item" + i, INV.get(i).saveOptional(registries));
+        }
+        nbt.putInt("baking_tray.stir_fry_times", stir_fry_times);
     }
-    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(nbt, registries);
+        for (int i = 0; i < INV.size(); i++) {
+            INV.set(i, ItemStack.parseOptional(registries, nbt.getCompound("Item" + i)));
+        }
+        stir_fry_times = nbt.getInt("baking_tray.stir_fry_times");
     }
     public void setChanged() {
         if (level != null) {
@@ -171,7 +188,11 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
     }
     
     private boolean isFlat(Item item) {
-        return new ItemStack(item).is(TagKeys.FLAT_ON_BAKING_TRAY);
+        List<Item> items = new ArrayList<>();
+        for (var registryEntry : com.y271727uy.moderndelight.util.TagValues.of(BuiltInRegistries.ITEM, TagKeys.FLAT_ON_BAKING_TRAY)){
+            items.add(registryEntry);
+        }
+        return items.contains(item);
     }
     
     public void tick(Level world, BlockPos pos) {
@@ -203,15 +224,15 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
     }
 
     private void craftCampfireItem(ItemStack stack, int slot, Level world) {
-        net.minecraft.world.SimpleContainer inventory = new net.minecraft.world.SimpleContainer(1);
+        SimpleContainer inventory = new SimpleContainer(1);
         inventory.setItem(0, stack);
-        Optional<CampfireCookingRecipe> match = Objects.requireNonNull(this.level).getServer().getRecipeManager()
+        Optional<CampfireCookingRecipe> match = Objects.requireNonNull(this.level).getRecipeManager()
                 .getRecipeFor(RecipeType.CAMPFIRE_COOKING, new net.minecraft.world.item.crafting.SingleRecipeInput(stack), world).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         if (match.isPresent()) {
-            net.minecraft.world.Containers.dropItemStack(world, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
-                    ItemStack.EMPTY);
+            Containers.dropItemStack(world, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
+                    new ItemStack(match.get().getResultItem(world.registryAccess()).getItem()));
             this.getItem(slot).shrink(1);
-            int exp = 1;
+            int exp = (int) match.get().getExperience();
             if (exp == 0) exp = 1;
             ExperienceOrb xp = new ExperienceOrb(world, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), exp);
             world.addFreshEntity(xp);
@@ -220,10 +241,18 @@ public class BakingTrayBlockEntity extends BlockEntity implements ImplementedInv
     }
     
     private boolean hasCampfireRecipe(ItemStack stack) {
-        net.minecraft.world.SimpleContainer inventory = new net.minecraft.world.SimpleContainer(1);
+        SimpleContainer inventory = new SimpleContainer(1);
         inventory.setItem(0, stack);
-        Optional<CampfireCookingRecipe> match = Objects.requireNonNull(this.level).getServer().getRecipeManager()
+        Optional<CampfireCookingRecipe> match = Objects.requireNonNull(this.level).getRecipeManager()
                 .getRecipeFor(RecipeType.CAMPFIRE_COOKING, new net.minecraft.world.item.crafting.SingleRecipeInput(stack), level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         return match.isPresent();
+    }
+
+    public int getStirFryTimes() {
+        return stir_fry_times;
+    }
+
+    public boolean isHeated() {
+        return level != null && isHeated(level, worldPosition);
     }
 }

@@ -1,4 +1,5 @@
 package com.y271727uy.moderndelight.item.tools;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import com.y271727uy.moderndelight.block.power.batteries.BatteryBlockItem;
 import com.y271727uy.moderndelight.item.ModItems;
@@ -6,7 +7,6 @@ import com.y271727uy.moderndelight.item.food.PackagedItem;
 import com.y271727uy.moderndelight.recipe.custom.WhiskingRecipe;
 import com.y271727uy.moderndelight.sound.ModSounds;
 import com.y271727uy.moderndelight.util.TextUtil;
-import com.y271727uy.moderndelight.util.energy.ItemStackEnergyCapabilityProvider;
 import com.y271727uy.moderndelight.util.energy.StackEnergyStorage;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
@@ -40,6 +40,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
 
 public class ElectricWhiskItem extends Item implements GeoItem {
     private final AnimatableInstanceCache cache = software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
@@ -82,11 +86,15 @@ public class ElectricWhiskItem extends Item implements GeoItem {
         if (tag.contains("power")) {
             int migratedEnergy = Math.max(0, Math.min((int) Math.min(Integer.MAX_VALUE, tag.getLong("power") * 10L), MAX_ENERGY));
             tag.putInt("energy", migratedEnergy);
+            com.y271727uy.moderndelight.util.ItemNbt.set(itemStack, tag);
             tag.putLong("power", migratedEnergy / 10L);
+            com.y271727uy.moderndelight.util.ItemNbt.set(itemStack, tag);
             return migratedEnergy;
         }
         tag.putInt("energy", 0);
+        com.y271727uy.moderndelight.util.ItemNbt.set(itemStack, tag);
         tag.putLong("power", 0);
+        com.y271727uy.moderndelight.util.ItemNbt.set(itemStack, tag);
         return 0;
     }
 
@@ -97,10 +105,13 @@ public class ElectricWhiskItem extends Item implements GeoItem {
         CompoundTag tag = com.y271727uy.moderndelight.util.ItemNbt.getOrCreate(itemStack);
         int clampedEnergy = Math.max(0, Math.min(energy, MAX_ENERGY));
         tag.putInt("energy", clampedEnergy);
+        com.y271727uy.moderndelight.util.ItemNbt.set(itemStack, tag);
         tag.putLong("power", clampedEnergy / 10L);
+        com.y271727uy.moderndelight.util.ItemNbt.set(itemStack, tag);
     }
 
-    public void appendHoverText(ItemStack stack, Item.TooltipContext level, java.util.List<Component> tooltip, TooltipFlag context) {
+    @Override
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext level, List<Component> tooltip, TooltipFlag context) {
         tooltip.add(Component.translatable(BatteryBlockItem.TOOLTIP_TEXT).withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.literal(getStoredEnergy(stack) + "/" + MAX_ENERGY + " FE").withStyle(ChatFormatting.GRAY));
         if (net.minecraft.client.gui.screens.Screen.hasShiftDown()) {
@@ -129,7 +140,7 @@ public class ElectricWhiskItem extends Item implements GeoItem {
         Vec3 eyePosition = player.getEyePosition();
         Vec3 lookDirection = player.getLookAngle().normalize();
         Vec3 endVec = eyePosition.add(lookDirection.scale(5.0));
-        if (level.clip(new net.minecraft.world.level.ClipContext(eyePosition, endVec, net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, player)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+        if (level.clip(new ClipContext(eyePosition, endVec, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player)).getType() == HitResult.Type.MISS) {
             return;
         }
 
@@ -154,9 +165,9 @@ public class ElectricWhiskItem extends Item implements GeoItem {
             return;
         }
         BlockPos blockPos = itemEntity.blockPosition();
-        net.minecraft.world.SimpleContainer inventory = new net.minecraft.world.SimpleContainer(1);
+        SimpleContainer inventory = new SimpleContainer(1);
         inventory.setItem(0, oldStack);
-        Optional<WhiskingRecipe> match = level.getServer().getRecipeManager().getRecipeFor(WhiskingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inventory), level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
+        Optional<WhiskingRecipe> match = level.getRecipeManager().getRecipeFor(WhiskingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inventory), level).map(net.minecraft.world.item.crafting.RecipeHolder::value);
         if (match.isPresent()){
             ItemStack result = match.get().getResultItem(level.registryAccess());
             ItemStack newStack = new ItemStack(result.getItem(), count);
@@ -203,6 +214,23 @@ public class ElectricWhiskItem extends Item implements GeoItem {
         isWorking = working;
     }
 
+    /** Registered as the item energy capability in {@code ModCapabilities}. */
+    public static IEnergyStorage createEnergyStorage(ItemStack stack) {
+        return new StackEnergyStorage(stack, MAX_ENERGY, MAX_ENERGY, MAX_ENERGY) {
+            @Override
+            protected int readEnergy() {
+                return getStoredEnergy(stack);
+            }
+
+            @Override
+            protected void writeEnergy(int energy) {
+                setStoredEnergy(stack, energy);
+            }
+        };
+    }
+
+
+    @Override
     public int getBarWidth(ItemStack stack) {
         if (getStoredEnergy(stack) == 0){
             return 0;

@@ -1,12 +1,12 @@
 package com.y271727uy.moderndelight;
 
 
-
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.block.food.fish_and_chips.FishAndChipsBlockEntityRender;
+import com.y271727uy.moderndelight.block.geo.SimpleGeoBlockEntityRenderer;
+import com.y271727uy.moderndelight.block.geo.StaticGeoBlockEntityRenderer;
 import com.y271727uy.moderndelight.block.kitchenware.GlassBowlBlockEntityRenderer;
 import com.y271727uy.moderndelight.block.kitchenware.decor.KitchenUtensilHolderBlockEntityRender;
 import com.y271727uy.moderndelight.block.kitchenware.decor.WoodenPlateBlockEntityRenderer;
@@ -44,6 +44,17 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import com.y271727uy.moderndelight.item.tools.FermentationTankItem;
+import com.y271727uy.moderndelight.tag.TagKeys;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 
 @EventBusSubscriber(modid = ModernDelightMain.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 @SuppressWarnings("unused")
@@ -79,12 +90,36 @@ public class ModernDelightClient {
         event.register(ModScreenHandlers.ELECTRIC_STEAMER_SCREEN_HANDLER.get(), ElectricSteamerScreen::new);
         event.register(ModScreenHandlers.ICE_CREAM_MAKER_SCREEN_HANDLER.get(), IceCreamMakerScreen::new);
         event.register(ModScreenHandlers.CHARGING_POST_SCREEN_HANDLER.get(), ChargingPostScreen::new);
+        event.register(ModScreenHandlers.INDUSTRIAL_FERMENTER_SCREEN_HANDLER.get(), IndustrialFermenterScreen::new);
+        event.register(ModScreenHandlers.TRAWLER_SCREEN_HANDLER.get(), TrawlerScreen::new);
+    }
+
+    @SubscribeEvent
+    public static void registerClientExtensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
+        for (com.y271727uy.moderndelight.fluid.ModFluidTypes.ClientInfo info : com.y271727uy.moderndelight.fluid.ModFluidTypes.clientInfo()) {
+            event.registerFluidType(new net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions() {
+                @Override
+                public ResourceLocation getStillTexture() {
+                    return info.still();
+                }
+
+                @Override
+                public ResourceLocation getFlowingTexture() {
+                    return info.flow();
+                }
+
+                @Override
+                public int getTintColor() {
+                    return info.tint();
+                }
+            }, info.type().get());
+        }
     }
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.BUTTER.get(), context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context));
-        event.registerEntityRenderer(ModEntities.CHERRY_BOMB.get(), context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context));
+        event.registerEntityRenderer(ModEntities.BUTTER.get(), context -> new ThrownItemRenderer<>(context));
+        event.registerEntityRenderer(ModEntities.CHERRY_BOMB.get(), context -> new ThrownItemRenderer<>(context));
         event.registerBlockEntityRenderer(ModBlockEntities.GLASS_BOWL_ENTITY.get(), GlassBowlBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.FREEZER_ENTITY.get(), FreezerBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BAKING_TRAY_BLOCK_ENTITY.get(), BakingTrayBlockEntityRenderer::new);
@@ -101,12 +136,53 @@ public class ModernDelightClient {
         event.registerBlockEntityRenderer(ModBlockEntities.JUICE_EXTRACTOR_BLOCK_ENTITY.get(), JuiceExtractorBlockEntityRender::new);
         event.registerBlockEntityRenderer(ModBlockEntities.DEEP_FRY_BASKET_BLOCK_ENTITY.get(), DeepFryBasketBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.WOODEN_PLATE_BLOCK_ENTITY.get(), WoodenPlateBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.INDUSTRIAL_FERMENTER_BLOCK_ENTITY.get(),
+                context -> new SimpleGeoBlockEntityRenderer<>("industrial_fermenter", true));
+        event.registerBlockEntityRenderer(ModBlockEntities.TRAWLER_BLOCK_ENTITY.get(),
+                context -> new SimpleGeoBlockEntityRenderer<>("trawler", true));
+        event.registerBlockEntityRenderer(ModBlockEntities.FOOD_DISPLAY_BLOCK_ENTITY.get(), StaticGeoBlockEntityRenderer::new);
     }
 
     private static void registerRenderLayers() {
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.GLASS_BOWL.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.DEEP_FRYER.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.WOODEN_PLATE.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.BLACK_PEPPER_CROP.get(), RenderType.cutout());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.WILD_PEPPER_CROP.get(), RenderType.cutout());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.GARLIC_CROP.get(), RenderType.cutout());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.WILD_GARLIC.get(), RenderType.cutout());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.CHILI_CROP.get(), RenderType.cutout());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.WILD_CHILI_CROP.get(), RenderType.cutout());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.SOYBEAN_CROP.get(), RenderType.cutout());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.WILD_SOYBEAN.get(), RenderType.cutout());
+        ItemBlockRenderTypes.setRenderLayer(ModFluid.STILL_ALCOHOL.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModFluid.FLOWING_ALCOHOL.get(), RenderType.translucent());
     }
 
     public static void registerModelPredicateProviders() {
+        ItemProperties.register(ModItems.FERMENTATION_TANK.get(), ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "tank_state"),
+                (itemStack, clientWorld, livingEntity, seed) ->
+                        FermentationTankItem.getFluidAmount(itemStack) != 0 ? 0.0F : 0.1F);
+        ItemProperties.register(ModItems.PORTABLE_POT.get(), ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "pot_state"), (itemStack, clientWorld, livingEntity, seed) -> {
+            if (hasNoodle(itemStack) || hasWater(itemStack) || hasQuicklime(itemStack)){
+                return 0.1F;
+            }
+            return 0.0F;
+        });
+        ItemProperties.register(ModItems.COOKED_PORTABLE_POT.get(), ResourceLocation.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "noodle_type"), (itemStack, clientWorld, livingEntity, seed) -> {
+            SpecialIngredient specialIngredient = getNoodleType(itemStack);
+            if (specialIngredient != null){
+                return switch (specialIngredient){
+                    case STEW_CHICKEN_NOODLE_WITH_MUSHROOM -> 0.1F;
+                    case BRAISED_BEEF_NOODLE_SOUP -> 0.2F;
+                    case TONKOTSU_RAMEN -> 0.3F;
+                };
+            }
+            if (isUnhealthy(itemStack)){
+                return 0.9F;
+            }
+            return 0.0F;
+        });
     }
 
     private static boolean hasNoodle(ItemStack stack) {
@@ -122,17 +198,17 @@ public class ModernDelightClient {
     }
 
     private static SpecialIngredient getNoodleType(ItemStack stack) {
-        java.util.List<Item> ingredients = getWorldNoodleItems(stack);
+        List<Item> ingredients = getWorldNoodleItems(stack);
         if (ingredients == null) {
             return null;
         }
-        if (containsAnyTagged(ingredients, com.y271727uy.moderndelight.tag.TagKeys.RAW_BEEF) && containsAnyItem(ingredients, Items.CARROT) && containsAnyTagged(ingredients, com.y271727uy.moderndelight.tag.TagKeys.CABBAGE)) {
+        if (containsAnyTagged(ingredients, TagKeys.RAW_BEEF) && containsAnyItem(ingredients, Items.CARROT) && containsAnyTagged(ingredients, TagKeys.CROP_CABBAGE)) {
             return SpecialIngredient.BRAISED_BEEF_NOODLE_SOUP;
         }
-        if (containsAnyItem(ingredients, Items.BROWN_MUSHROOM) && containsAnyItem(ingredients, Items.CHICKEN) && containsAnyTagged(ingredients, com.y271727uy.moderndelight.tag.TagKeys.CABBAGE)) {
+        if (containsAnyItem(ingredients, Items.BROWN_MUSHROOM) && containsAnyItem(ingredients, Items.CHICKEN) && containsAnyTagged(ingredients, TagKeys.CROP_CABBAGE)) {
             return SpecialIngredient.STEW_CHICKEN_NOODLE_WITH_MUSHROOM;
         }
-        if (containsAnyTagged(ingredients, com.y271727uy.moderndelight.tag.TagKeys.RAW_PORK) && containsAnyItem(ingredients, Items.DRIED_KELP) && containsAnyItem(ingredients, Items.EGG)) {
+        if (containsAnyTagged(ingredients, TagKeys.RAW_PORK) && containsAnyItem(ingredients, Items.DRIED_KELP) && containsAnyItem(ingredients, Items.EGG)) {
             return SpecialIngredient.TONKOTSU_RAMEN;
         }
         return null;
@@ -142,7 +218,7 @@ public class ModernDelightClient {
         if (getNoodleType(stack) != null) {
             return false;
         }
-        java.util.List<Item> ingredients = getWorldNoodleItems(stack);
+        List<Item> ingredients = getWorldNoodleItems(stack);
         if (ingredients != null) {
             for (Item item : ingredients) {
                 if (!new net.minecraft.world.item.ItemStack(item).has(net.minecraft.core.component.DataComponents.FOOD)) {
@@ -153,24 +229,28 @@ public class ModernDelightClient {
         return false;
     }
 
-    private static java.util.List<Item> getWorldNoodleItems(ItemStack stack) {
+    private static List<Item> getWorldNoodleItems(ItemStack stack) {
         if (!com.y271727uy.moderndelight.util.ItemNbt.has(stack) || !com.y271727uy.moderndelight.util.ItemNbt.get(stack).contains("noodles_data")) {
             return null;
         }
-        net.minecraft.nbt.CompoundTag noodleTag = com.y271727uy.moderndelight.util.ItemNbt.get(stack).getCompound("noodles_data");
-        ItemStack noodles = net.minecraft.world.item.ItemStack.EMPTY;
-        if (com.y271727uy.moderndelight.util.ItemNbt.get(noodles) == null || !com.y271727uy.moderndelight.util.ItemNbt.get(noodles).contains("instant_noodles_ingredients")) {
+        CompoundTag noodleTag = com.y271727uy.moderndelight.util.ItemNbt.get(stack).getCompound("noodles_data");
+        if (Minecraft.getInstance().level == null) {
             return null;
         }
-        net.minecraft.nbt.CompoundTag ingredientTag = com.y271727uy.moderndelight.util.ItemNbt.get(noodles).getCompound("instant_noodles_ingredients");
-        java.util.List<Item> items = new java.util.ArrayList<>();
+        ItemStack noodles = ItemStack.parseOptional(Minecraft.getInstance().level.registryAccess(), noodleTag);
+        CompoundTag noodlesData = com.y271727uy.moderndelight.util.ItemNbt.get(noodles);
+        if (noodlesData == null || !noodlesData.contains("instant_noodles_ingredients")) {
+            return null;
+        }
+        CompoundTag ingredientTag = noodlesData.getCompound("instant_noodles_ingredients");
+        List<Item> items = new ArrayList<>();
         for (int i = 1; i <= 7; i++) {
             if (ingredientTag.contains("ingredients_" + i)) {
                 String registerKey = ingredientTag.getString("ingredients_" + i);
                 if (!registerKey.isEmpty()) {
                     ResourceLocation id = ResourceLocation.tryParse(registerKey);
                     if (id != null) {
-                        Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+                        Item item = BuiltInRegistries.ITEM.get(id);
                         if (item != Items.AIR) {
                             items.add(item);
                         }
@@ -181,7 +261,7 @@ public class ModernDelightClient {
         return items.isEmpty() ? null : items;
     }
 
-    private static boolean containsAnyItem(java.util.List<Item> items, Item required) {
+    private static boolean containsAnyItem(List<Item> items, Item required) {
         for (Item item : items) {
             if (item == required) {
                 return true;
@@ -190,7 +270,7 @@ public class ModernDelightClient {
         return false;
     }
 
-    private static boolean containsAnyTagged(java.util.List<Item> items, TagKey<Item> tag) {
+    private static boolean containsAnyTagged(List<Item> items, TagKey<Item> tag) {
         for (Item item : items) {
             if (new ItemStack(item).is(tag)) {
                 return true;

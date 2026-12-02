@@ -11,12 +11,13 @@ import net.minecraft.world.item.ItemStack;
  *
  * Originally by Juuz
  */
-public interface ImplementedInventory extends Container {
+public interface ImplementedInventory extends Container, ItemSyncable {
 
     /**
      * Retrieves the item list of this inventory.
      * Must return the same instance every time it's called.
      */
+    @Override
     NonNullList<ItemStack> getItems();
     
     /**

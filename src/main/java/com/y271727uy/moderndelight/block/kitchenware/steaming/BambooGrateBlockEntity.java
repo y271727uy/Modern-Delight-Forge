@@ -25,8 +25,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import javax.annotation.Nullable;
 import java.util.Objects;
 import java.util.Optional;
+import com.y271727uy.moderndelight.util.block_util.ItemSyncable;
+import net.minecraft.world.Container;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.SimpleContainer;
 
-public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft.world.Container, net.minecraft.world.MenuProvider {
+public class BambooGrateBlockEntity extends BlockEntity implements Container, MenuProvider, ItemSyncable {
     public BambooGrateBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.BAMBOO_GRATE_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
@@ -89,16 +93,40 @@ public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft
     }
 
     public boolean stillValid(Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     public void clearContent() {
         inventory.clear();
         setChanged();
     }
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
+        ContainerHelper.saveAllItems(nbt, inventory, registries);
+        nbt.putInt("bamboo_grate.currentLayer",currentLayer);
+        nbt.putInt("bamboo_grate.isHeated",isHeated);
+        nbt.putInt("bamboo_grate.isCovered",isCovered);
+        nbt.putIntArray("bamboo_grate.progresses",progresses);
     }
+    
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
+        this.inventory.clear();
+        ContainerHelper.loadAllItems(nbt, inventory, registries);
+        this.currentLayer = nbt.getInt("bamboo_grate.currentLayer");
+        this.isHeated = nbt.getInt("bamboo_grate.isHeated");
+        this.isCovered = nbt.getInt("bamboo_grate.isCovered");
+        int[] temp = nbt.getIntArray("bamboo_grate.progresses");
+        int max = progresses.length;
+        if (temp.length < max){
+            max = temp.length;
+        }
+        System.arraycopy(temp, 0, progresses, 0, max);
+    }
+
+    @Override
     public Component getDisplayName() {
         return Component.translatable(NAME);
     }
@@ -118,8 +146,8 @@ public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft
             this.availableSlots = state.getValue(BambooGrateBlock.LAYER) * 4;
             if (this.isHeated !=0 && this.isCovered !=0){
                 for (int i = 0;i < availableSlots;i++){
-                    net.minecraft.world.SimpleContainer inventory = new net.minecraft.world.SimpleContainer(this.getItem(i));
-                    Optional<SteamingRecipe> match = Objects.requireNonNull(this.getLevel()).getServer().getRecipeManager()
+                    SimpleContainer inventory = new SimpleContainer(this.getItem(i));
+                    Optional<SteamingRecipe> match = Objects.requireNonNull(this.getLevel()).getRecipeManager()
                             .getRecipeFor(SteamingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(inventory), this.getLevel()).map(net.minecraft.world.item.crafting.RecipeHolder::value);
                     if (match.isPresent()){
                         int maxProgress = match.get().getMaxProgress();
@@ -194,5 +222,25 @@ public class BambooGrateBlockEntity extends BlockEntity implements net.minecraft
     
     public NonNullList<ItemStack> getItems() {
         return inventory;
+    }
+
+    public boolean isCovered() {
+        return isCovered != 0;
+    }
+
+    public boolean isHeated() {
+        return isHeated != 0;
+    }
+
+    public int getCurrentLayer() {
+        return currentLayer;
+    }
+
+    public int getActiveCookingSlots() {
+        int activeSlots = 0;
+        for (int i = 0; i < Math.min(availableSlots, progresses.length); i++) {
+            if (progresses[i] > 0) activeSlots++;
+        }
+        return activeSlots;
     }
 }

@@ -39,6 +39,10 @@ import net.minecraft.server.level.ServerPlayer;
 import javax.annotation.Nullable;
 
 import java.util.List;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterloggedBlock{
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
@@ -77,22 +81,33 @@ public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterlogg
         builder.add(WATERLOGGED);
     }
     
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState newState, net.minecraft.world.level.LevelAccessor world, BlockPos pos, BlockPos posFrom) {
+    @Override
+    public BlockState updateShape(BlockState state, Direction direction, BlockState newState, LevelAccessor world, BlockPos pos,
+                                                BlockPos posFrom) {
         if (Boolean.TRUE.equals(state.getValue(WATERLOGGED))) {
             world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
         }
         return direction == Direction.DOWN && !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState()
                 : super.updateShape(state, direction, newState, world, pos, posFrom);
     }
-    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        super.onRemove(state, level, pos, newState, movedByPiston);
+    
+    @Override
+    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
+        if (state.getBlock() != newState.getBlock()){
+            BlockEntity blockEntity = world.getBlockEntity(pos);
+            if (blockEntity instanceof WoodenBasinBlockEntity){
+                Containers.dropContents(world, pos, (WoodenBasinBlockEntity)blockEntity);
+                world.updateNeighbourForOutputSignal(pos,this);
+            }
+        }
+        super.onRemove(state, world, pos, newState, moved);
     }
     public FluidState getFluidState(BlockState state) {
         return Boolean.TRUE.equals(state.getValue(WATERLOGGED)) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
     
     @Nullable
-    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new WoodenBasinBlockEntity(pos, state);
     }
     
@@ -107,7 +122,7 @@ public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterlogg
     }
     
     public void fallOn(Level world, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
-        if (!world.isClientSide && world.getRandom().nextFloat() < fallDistance - 0.5f && entity instanceof LivingEntity && (entity instanceof Player || true) && entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight() > 0.512f) {
+        if (!world.isClientSide && world.getRandom().nextFloat() < fallDistance - 0.5f && entity instanceof LivingEntity && (entity instanceof Player || world.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING)) && entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight() > 0.512f) {
             if (world.getBlockEntity(pos) instanceof WoodenBasinBlockEntity blockEntity) {
                 blockEntity.onLandedUpon(world, (LivingEntity) entity);
             }
@@ -129,12 +144,13 @@ public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterlogg
 
     private boolean canPress(Level world, Entity entity) {
         return entity instanceof LivingEntity
-                && (entity instanceof Player || true)
+                && (entity instanceof Player || world.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING))
                 && entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight() > 0.512f;
     }
     
-    public void appendHoverText(ItemStack stack, Item.TooltipContext world, java.util.List<Component> tooltip, TooltipFlag options) {
-        if(net.minecraft.client.gui.screens.Screen.hasShiftDown()){
+    @Override
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext world, List<Component> tooltip, TooltipFlag options) {
+        if(Screen.hasShiftDown()){
             tooltip.add(TextUtil.getShiftText(true));
             tooltip.add(Component.literal(" "));
             TextUtil.generateToolTip(Component.translatable(TextUtil.WOODEN_BASIN)).forEach(tooltip::add);
@@ -144,7 +160,7 @@ public class WoodenBasinBlock extends BaseEntityBlock implements SimpleWaterlogg
     }
     
     @Nullable
-    public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level world, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.WOODEN_BASIN_BLOCK_ENTITY.get(),
                 (world1, pos, state1, blockEntity) -> ((WoodenBasinBlockEntity)blockEntity).tick(world1, pos, state1));
     }

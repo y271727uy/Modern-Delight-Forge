@@ -1,10 +1,4 @@
 {
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "create"
-    }
-  ],
   "type": "moderndelight:juice_extracting",
   "progress": 180,
   "container": "minecraft:glass_bottle",
@@ -13,10 +7,10 @@
       "tag": "minecraft:leaves"
     },
     {
-      "tag": "forge:milk"
+      "tag": "c:drinks/milk"
     },
     {
-      "tag": "forge:milk"
+      "tag": "c:drinks/milk"
     },
     {
       "item": "minecraft:sugar"
@@ -25,5 +19,11 @@
   "output": {
     "item": "create:builders_tea",
     "count": 4
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
 }

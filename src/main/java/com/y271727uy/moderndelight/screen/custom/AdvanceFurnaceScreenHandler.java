@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class AdvanceFurnaceScreenHandler extends AbstractContainerMenu {
     private final Container inventory;
@@ -28,7 +29,7 @@ public class AdvanceFurnaceScreenHandler extends AbstractContainerMenu {
     }
 
     public AdvanceFurnaceScreenHandler(int syncId, Inventory playerInventory,
-                                       net.minecraft.world.level.block.entity.BlockEntity blockEntity, ContainerData arrayPropertyDelegate){
+                                       BlockEntity blockEntity, ContainerData arrayPropertyDelegate){
         super(ModScreenHandlers.ADVANCE_FURNACE_SCREEN_HANDLER.get(),syncId);
         checkContainerSize((Container) blockEntity,9);
         this.inventory = (Container) blockEntity;

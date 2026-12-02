@@ -1,5 +1,7 @@
 package com.y271727uy.moderndelight.block.biogas;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
+import net.neoforged.neoforge.capabilities.Capabilities;
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.fluid.ModFluid;
@@ -10,7 +12,6 @@ import com.y271727uy.moderndelight.util.FluidStack;
 import com.y271727uy.moderndelight.util.ModConfig;
 import com.y271727uy.moderndelight.util.fluid.FluidVariant;
 import com.y271727uy.moderndelight.util.fluid.SingleVariantStorage;
-import com.y271727uy.moderndelight.util.fluid.Transaction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
@@ -114,7 +115,7 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
                     isDangerBlock(world.getBlockState(worldPosition.west()).getBlock()) ||
                     isDangerBlock(world.getBlockState(worldPosition.east()).getBlock())) {
                 randomExplode(world);
-            } else if (false && !allowNether()) {
+            } else if (world.dimensionType().ultraWarm() && !allowNether()) {
                 randomExplode(world);
             } else if (fluidStorage.amount >= FluidStack.convertMbToDroplets(getMaxCapacity())) {
                 world.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), 3);
@@ -151,20 +152,12 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
                 if (entity.getGasValue() >= 5) {
                     playSound(ModSounds.BLOCK_GAS_CANISTER_FILLING.get(), 0.5f, 0.8f);
                     entity.reduceGas(5);
-                    try (Transaction transaction = Transaction.openOuter()) {
-                        fluidStorage.insert(FluidVariant.of(ModFluid.STILL_LIQUEFIED_BIOGAS.get()),
-                                FluidStack.convertMbToDroplets(5), transaction);
-                        transaction.commit();
-                    }
+                    fluidStorage.insert(FluidVariant.of(ModFluid.STILL_LIQUEFIED_BIOGAS.get()), FluidStack.convertMbToDroplets(5));
                     setChanged();
                 } else if (entity.getGasValue() > 0) {
                     playSound(ModSounds.BLOCK_GAS_CANISTER_FILLING.get(), 0.5f, 0.8f);
                     entity.reduceGas(1);
-                    try (Transaction transaction = Transaction.openOuter()) {
-                        fluidStorage.insert(FluidVariant.of(ModFluid.STILL_LIQUEFIED_BIOGAS.get()),
-                                FluidStack.convertMbToDroplets(1), transaction);
-                        transaction.commit();
-                    }
+                    fluidStorage.insert(FluidVariant.of(ModFluid.STILL_LIQUEFIED_BIOGAS.get()), FluidStack.convertMbToDroplets(1));
                     setChanged();
                 }
             }
@@ -236,24 +229,56 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
                     sound, SoundSource.BLOCKS, volume, pitch);
         }
     }
+
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(nbt, registries);
+        nbt.putLong("gas_canister.fluid_amount", fluidStorage.amount);
+        nbt.put("gas_canister.fluid_variant", fluidStorage.variant.toNbt());
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
+        fluidStorage.variant = FluidVariant.fromNbt(nbt.getCompound("gas_canister.fluid_variant"));
+        fluidStorage.amount = nbt.getLong("gas_canister.fluid_amount");
+        gasValue = (int) FluidStack.convertDropletsToMb(fluidStorage.amount);
+        setChanged();
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return Component.translatable(GAS_CANISTER_NAME);
+    }
+
+    @Nullable
+    @Override
+    public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
+        return new GasCanisterScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
+    }
+
     public int getGasValue() {
-        return 0;
+        return gasValue;
     }
 
     public boolean reduceGas() {
-        return false;
+        if (gasValue != 0 && fluidIsGas()) {
+            fluidStorage.amount -= 27;
+            setChanged();
+            return true;
+        } else return false;
     }
 
-    public net.minecraft.network.chat.Component getDisplayName() {
-        return net.minecraft.network.chat.Component.literal("Gas Canister");
-    }
-
-    public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int syncId, net.minecraft.world.entity.player.Inventory playerInventory, net.minecraft.world.entity.player.Player player) {
-        return new GasCanisterScreenHandler(syncId, playerInventory, this, new net.minecraft.world.inventory.SimpleContainerData(2));
-    }
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
-        super.saveAdditional(nbt, registries);
-    }
     public void setChanged() {
         if (level != null) {
             level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
@@ -265,34 +290,19 @@ public class GasCanisterBlockEntity extends BlockEntity implements MenuProvider 
     }
 
     public static int getMaxCapacity() {
-        try {
-            int value = ModConfig.getGasCanisterVolume();
-            if (value > 0) {
-                return value;
-            } else return 6000;
-        } catch (Throwable e) {
-            return 6000;
-        }
+        return ModConfig.getGasCanisterVolume();
     }
 
     public static boolean allowExplode() {
-        try {
-            return ModConfig.isAllowGasCanisterExplode();
-        } catch (Throwable e) {
-            return true;
-        }
+        return ModConfig.isAllowGasCanisterExplode();
     }
 
     public static boolean allowNether() {
-        try {
-            return ModConfig.isAllowGasCanisterInNether();
-        } catch (Throwable e) {
-            return false;
-        }
+        return ModConfig.isAllowGasCanisterInNether();
     }
 
-
+    /** Exposed through {@code Capabilities.FluidHandler.BLOCK} in {@code ModCapabilities}. */
+    public IFluidHandler getFluidHandler(@Nullable Direction side) {
+        return fluidStorage;
+    }
 }
-
-
-

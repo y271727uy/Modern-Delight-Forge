@@ -3,7 +3,6 @@ package com.y271727uy.moderndelight.block.kitchenware.steaming;
 
 import com.y271727uy.moderndelight.block.ModBlockEntities;
 import com.y271727uy.moderndelight.block.ModBlocks;
-import com.y271727uy.moderndelight.util.MiscUtil;
 import com.y271727uy.moderndelight.util.TextUtil;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -41,6 +40,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import com.y271727uy.moderndelight.item.tools.CrowbarItem;
 
 public class BambooGrateBlock extends BaseEntityBlock {
     protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
@@ -156,7 +156,7 @@ public class BambooGrateBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if(!world.isClientSide){
             if(world.getBlockEntity(pos) instanceof BambooGrateBlockEntity blockEntity){
-                if (MiscUtil.isPlayerHoldingCrowbar(player)){
+                if (CrowbarItem.isPlayerHoldingCrowbar(player)){
                     if (player.isShiftKeyDown()){
                         world.destroyBlock(pos,true);
                     } else {

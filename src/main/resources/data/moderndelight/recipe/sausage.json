@@ -6,11 +6,11 @@
       "item": "moderndelight:potato_starch"
     },
     {
-      "tag": "forge:raw_pork"
+      "tag": "c:raw_pork"
     }
   ],
   "result": {
-    "item": "moderndelight:sausage",
+    "id": "moderndelight:sausage",
     "count": 2
   }
 }

@@ -61,12 +61,19 @@ public class KitchenUtensilHolderBlockEntity extends BlockEntity implements Impl
         }
         super.setChanged();
     }
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
+        for (int i = 0; i < INV.size(); i++) {
+            nbt.put("Item" + i, INV.get(i).saveOptional(registries));
+        }
     }
-    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(nbt, registries);
-        net.minecraft.world.ContainerHelper.loadAllItems(nbt, INV, registries);
+        for (int i = 0; i < INV.size(); i++) {
+            INV.set(i, ItemStack.parseOptional(registries, nbt.getCompound("Item" + i)));
+        }
     }
 
     public NonNullList<ItemStack> getItems() {

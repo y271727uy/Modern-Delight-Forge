@@ -41,6 +41,11 @@ import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 
 import java.util.Optional;
+import com.y271727uy.moderndelight.advancement.ModCriteria;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.ContainerHelper;
 
 public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEntity, WorldlyContainer, ACConsumer {
     public JuiceExtractorBlockEntity(BlockPos pos, BlockState state) {
@@ -95,9 +100,32 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
     }
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(@Nonnull CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
+        ContainerHelper.saveAllItems(nbt, inventory, registries);
+        nbt.putInt("juice_extractor.progress", progress);
+        nbt.put("juice_extractor.tempOutput", tempOutput.saveOptional(registries));
+        nbt.putString("juice_extractor.tempContainer", BuiltInRegistries.ITEM.getKey(tempContainer).toString());
+        nbt.putBoolean("juice_extractor.hasRecipe", hasRecipe);
     }
+
+    @Override
+    protected void loadAdditional(@Nonnull CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(nbt, registries);
+        this.inventory.clear();
+        ContainerHelper.loadAllItems(nbt, inventory, registries);
+        progress = nbt.getInt("juice_extractor.progress");
+        if (nbt.contains("juice_extractor.tempOutput")) {
+            tempOutput = ItemStack.parseOptional(registries, nbt.getCompound("juice_extractor.tempOutput"));
+        }
+        if (nbt.contains("juice_extractor.tempContainer")) {
+            tempContainer = BuiltInRegistries.ITEM.get(ResourceLocation.parse(nbt.getString("juice_extractor.tempContainer")));
+        }
+        hasRecipe = nbt.getBoolean("juice_extractor.hasRecipe");
+    }
+
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
@@ -128,6 +156,9 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
             if (world.getBlockState(bPos).getValue(JuiceExtractorBlock.IS_FULL)){
                 if (player.getMainHandItem().is(tempContainer)){
                     ItemStack out = getItem(OUTPUT).copyWithCount(1);
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        ModCriteria.JUICE_EXTRACT.trigger(serverPlayer, out);
+                    }
                     if (player.getMainHandItem().getCount() == 1){
                         player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, out);
                     } else {
@@ -180,7 +211,7 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
 
     private void tryStart(Player player, Level world) {
         if (cachedPower > 0){
-            Optional<JuiceExtractingRecipe> match = world.getServer().getRecipeManager()
+            Optional<JuiceExtractingRecipe> match = world.getRecipeManager()
                     .getRecipeFor(JuiceExtractingRecipe.Type.INSTANCE, new com.y271727uy.moderndelight.recipe.ContainerRecipeInput(this), world).map(net.minecraft.world.item.crafting.RecipeHolder::value);
             if (match.isPresent()){
                 this.tempOutput = match.get().getResultItem(world.registryAccess()).copy();
@@ -305,12 +336,12 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
 
     @Nonnull
     public ItemStack removeItem(int slot, int amount) {
-        return net.minecraft.world.ContainerHelper.removeItem(inventory, slot, amount);
+        return ContainerHelper.removeItem(inventory, slot, amount);
     }
 
     @Nonnull
     public ItemStack removeItemNoUpdate(int slot) {
-        return net.minecraft.world.ContainerHelper.takeItem(inventory, slot);
+        return ContainerHelper.takeItem(inventory, slot);
     }
 
     public void setItem(int slot, @Nonnull ItemStack stack) {
@@ -319,7 +350,7 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
     }
 
     public boolean stillValid(@Nonnull Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     public void clearContent() {
@@ -334,6 +365,19 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements GeoBlockEn
             level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_ALL);
         }
     }
+
+
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public int getCachedPower() {
+        return cachedPower;
+    }
+
+    /** Exposed through {@code Capabilities.ItemHandler.BLOCK} in {@code ModCapabilities}. */
+    public IItemHandler getItemHandler(@Nullable Direction side) {
+        return new SidedInvWrapper(this, side == null ? Direction.DOWN : side);
+    }
 }
-
-

@@ -13,6 +13,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -39,21 +40,23 @@ public class OvenRecipeCategory implements IRecipeCategory<OvenRecipeCategory.Ov
 
     @Override public RecipeType<OvenRecipe> getRecipeType() { return TYPE; }
     @Override public Component getTitle() { return Component.translatable("emi.category.moderndelight.oven_transforming"); }
-    public IDrawable getBackground() { return background; }
+    @Override public IDrawable getBackground() { return background; }
     @Override public IDrawable getIcon() { return icon; }
 
+    @Override
     public void setRecipe(IRecipeLayoutBuilder builder, OvenRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 23, 19)
                 .addIngredients(Ingredient.of(ModBlocks.OVEN.get()));
         builder.addSlot(RecipeIngredientRole.INPUT, 56, 7)
-                .addIngredients(Ingredient.of(net.minecraft.world.item.Items.AIR));
+                .addIngredients(Ingredient.of(TagKeys.CROWBARS));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 102, 19)
                 .addItemStack(new ItemStack(ModBlocks.ADVANCE_FURNACE.get()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 120, 19)
                 .addItemStack(new ItemStack(ModBlocks.BAKING_TRAY.get()));
     }
 
-
-    @Override public int getWidth() { return 150; }
-    @Override public int getHeight() { return 55; }
+    @Override
+    public void draw(OvenRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+        guiGraphics.blit(TEXTURE, 5, 5, 4, 4, 142, 44);
+    }
 }

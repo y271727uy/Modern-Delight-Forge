@@ -95,8 +95,24 @@ public class GlassBowlBlock extends BaseEntityBlock implements SimpleWaterlogged
         }
         return InteractionResult.FAIL;
     }
-    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        super.onRemove(state, level, pos, newState, movedByPiston);
+    @Override
+    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
+        if (state.getBlock() != newState.getBlock()){
+            if (world.getBlockEntity(pos) instanceof GlassBowlBlockEntity blockEntity){
+                Containers.dropContents(world, pos, blockEntity);
+                if (!(blockEntity.getOutputStack().getItem() instanceof PackagedItem)) {
+                    Block.popResource(world, pos, blockEntity.getOutputStack());
+                }
+                world.updateNeighbourForOutputSignal(pos, this);
+            }
+        } else {
+            boolean wasWaterlogged = state.getValue(WATERLOGGED);
+            boolean isWaterlogged = newState.getValue(WATERLOGGED);
+            if (wasWaterlogged != isWaterlogged) {
+                updateBlock(newState, world, pos);
+            }
+        }
+        super.onRemove(state, world, pos, newState, moved);
     }
     public FluidState getFluidState(BlockState state) {
         return Boolean.TRUE.equals(state.getValue(WATERLOGGED)) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
@@ -161,7 +177,7 @@ public class GlassBowlBlock extends BaseEntityBlock implements SimpleWaterlogged
         world.destroyBlock(pos, true);
     }
     public void fallOn(Level world, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
-        if (!world.isClientSide && world.getRandom().nextFloat() < fallDistance - 0.5f && entity instanceof LivingEntity && (entity instanceof Player || true) && entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight() > 0.512f) {
+        if (!world.isClientSide && world.getRandom().nextFloat() < fallDistance - 0.5f && entity instanceof LivingEntity && (entity instanceof Player || world.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING)) && entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight() > 0.512f) {
             destroyGlassBowl(world, pos);
        }
         super.fallOn(world, state, pos, entity, fallDistance);

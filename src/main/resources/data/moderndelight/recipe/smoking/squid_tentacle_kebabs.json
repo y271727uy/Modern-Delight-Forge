@@ -5,5 +5,7 @@
   "ingredient": {
     "item": "moderndelight:raw_squid_tentacle_kebabs"
   },
-  "result": "moderndelight:squid_tentacle_kebabs"
+  "result": {
+    "id": "moderndelight:squid_tentacle_kebabs"
+  }
 }

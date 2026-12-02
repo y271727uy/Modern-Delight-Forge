@@ -18,8 +18,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
+import net.minecraft.world.Container;
 
-public class ElectriciansDeskBlockEntity extends BlockEntity implements net.minecraft.world.Container, MenuProvider {
+public class ElectriciansDeskBlockEntity extends BlockEntity implements Container, MenuProvider {
     public ElectriciansDeskBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ELECTRICIANS_DESK_BLOCK_ENTITY.get(), pos, state);
         this.propertyDelegate = new ContainerData() {
@@ -72,7 +73,7 @@ public class ElectriciansDeskBlockEntity extends BlockEntity implements net.mine
     }
 
     public boolean stillValid(Player player) {
-        return net.minecraft.world.Container.stillValidBlockEntity(this, player);
+        return Container.stillValidBlockEntity(this, player);
     }
 
     public void clearContent() {
@@ -97,18 +98,22 @@ public class ElectriciansDeskBlockEntity extends BlockEntity implements net.mine
         return new ElectriciansDeskScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
     }
 
-    protected void saveAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(nbt, registries);
         ContainerHelper.saveAllItems(nbt, inventory, registries);
         nbt.putInt("electricians_desk.canCraft", this.canCraft);
     }
 
-    protected void loadAdditional(net.minecraft.nbt.CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
+    @Override
+    protected void loadAdditional(CompoundTag nbt, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(nbt, registries);
         this.inventory.clear();
-        
+        ContainerHelper.loadAllItems(nbt, inventory, registries);
+        this.canCraft = nbt.getInt("electricians_desk.canCraft");
     }
 
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
