@@ -1,5 +1,6 @@
 package com.y271727uy.moderndelight.compat.jei.category;
 
+import net.minecraft.world.item.crafting.display.SlotDisplay;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.item.ModItems;
@@ -46,7 +47,7 @@ public class OvenRecipeCategory implements IRecipeCategory<OvenRecipeCategory.Ov
         builder.addSlot(RecipeIngredientRole.INPUT, 23, 19)
                 .addIngredients(Ingredient.of(ModBlocks.OVEN.get()));
         builder.addSlot(RecipeIngredientRole.INPUT, 56, 7)
-                .addIngredients(Ingredient.of(net.minecraft.world.item.Items.AIR));
+                .add(new SlotDisplay.TagSlotDisplay(TagKeys.CROWBARS));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 102, 19)
                 .addItemStack(new ItemStack(ModBlocks.ADVANCE_FURNACE.get()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 120, 19)

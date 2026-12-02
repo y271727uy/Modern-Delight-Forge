@@ -1,5 +1,6 @@
 package com.y271727uy.moderndelight.compat.jei.category;
 
+import net.minecraft.world.item.crafting.display.SlotDisplay;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.item.ModItems;
@@ -45,7 +46,7 @@ public class IceCreamRecipeCategory implements IRecipeCategory<IceCreamRecipeCat
 
     public void setRecipe(IRecipeLayoutBuilder builder, IceCreamRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 45, 10)
-                .addIngredients(Ingredient.of(net.minecraft.world.item.Items.AIR));
+                .add(new SlotDisplay.TagSlotDisplay(TagKeys.CREAMS));
         builder.addSlot(RecipeIngredientRole.INPUT, 45, 28)
                 .addItemStack(new ItemStack(Items.SUGAR));
         builder.addSlot(RecipeIngredientRole.INPUT, 45, 46)

@@ -142,6 +142,13 @@ public class ModernDelightClient {
         event.register(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "noodle_type"), NoodleType.MAP_CODEC);
     }
 
+    /** The tongs draw the item they hold through this model type (items/holder.json). */
+    @SubscribeEvent
+    public static void registerItemModels(net.neoforged.neoforge.client.event.RegisterItemModelsEvent event) {
+        event.register(Identifier.fromNamespaceAndPath(ModernDelightMain.MOD_ID, "holder_contents"),
+                com.y271727uy.moderndelight.client.render.HolderContentsItemModel.Unbaked.MAP_CODEC);
+    }
+
     private record TankState() implements net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty {
         static final com.mojang.serialization.MapCodec<TankState> MAP_CODEC = com.mojang.serialization.MapCodec.unit(new TankState());
 

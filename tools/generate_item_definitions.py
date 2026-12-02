@@ -62,11 +62,47 @@ GEO_ITEMS = {
     "trawler",
 }
 
+# Items drawn by a BEWLR on 1.20 that are not GeckoLib: hand-written 26.1 definitions.
+HANDWRITTEN = {
+    # holder_base, the held item (moderndelight:holder_contents, see HolderContentsItemModel), then holder_up;
+    # the offsets are those of the 1.20 ModernDelightItemRenderer
+    "holder": {
+        "model": {
+            "type": "minecraft:composite",
+            "models": [
+                model_ref("moderndelight:item/holder_base"),
+                {
+                    "type": "moderndelight:holder_contents",
+                    "transforms_from": "moderndelight:item/holder_base",
+                    "transformation": {
+                        "translation": [-0.2, 0.2, 0.015],
+                        "left_rotation": [0, 0, 0, 1],
+                        "scale": [0.75, 0.75, 0.75],
+                        "right_rotation": [0, 0, 0, 1],
+                    },
+                },
+                {
+                    "type": "minecraft:model",
+                    "model": "moderndelight:item/holder_up",
+                    "transformation": {
+                        "translation": [0, 0, 0.03],
+                        "left_rotation": [0, 0, 0, 1],
+                        "scale": [1, 1, 1],
+                        "right_rotation": [0, 0, 0, 1],
+                    },
+                },
+            ],
+        }
+    },
+}
+
 # Item model predicates (1.20 overrides) registered as range_dispatch properties in ModernDelightClient.
 CUSTOM_PROPERTIES = {"moderndelight:tank_state", "moderndelight:pot_state", "moderndelight:noodle_type"}
 
 
 def definition_for(name: str) -> dict:
+    if name in HANDWRITTEN:
+        return HANDWRITTEN[name]
     model_json, model_id = find_model(name)
     parent = str((model_json or {}).get("parent") or "")
     if name in GEO_ITEMS or "builtin/entity" in parent:

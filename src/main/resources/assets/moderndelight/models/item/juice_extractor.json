@@ -114,6 +114,6 @@
     }
   },
   "textures": {
-    "particle": "block/juice_extractor"
+    "particle": "moderndelight:block/juice_extractor"
   }
 }

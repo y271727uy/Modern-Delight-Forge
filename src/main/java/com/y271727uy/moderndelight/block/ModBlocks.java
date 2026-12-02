@@ -308,7 +308,7 @@ public class ModBlocks {
 
     private static DeferredHolder<Item, Item> registerExtraItem(String name, Supplier<? extends Item> supplier) {
         return ITEMS.register(name, () -> {
-            com.y271727uy.moderndelight.util.RegistryIds.pushItem(name);
+            com.y271727uy.moderndelight.util.RegistryIds.pushBlockItem(name);
             try {
                 return supplier.get();
             } finally {
@@ -319,7 +319,7 @@ public class ModBlocks {
 
     private static DeferredHolder<Item, Item> registerBlockItem(String name, DeferredHolder<Block, Block> block) {
         return ITEMS.register(name, () -> {
-            com.y271727uy.moderndelight.util.RegistryIds.pushItem(name);
+            com.y271727uy.moderndelight.util.RegistryIds.pushBlockItem(name);
             try {
                 return new BlockItem(block.get(), com.y271727uy.moderndelight.util.RegistryIds.itemProps());
             } finally {

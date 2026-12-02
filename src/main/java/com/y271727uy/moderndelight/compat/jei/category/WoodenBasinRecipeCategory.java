@@ -1,5 +1,6 @@
 package com.y271727uy.moderndelight.compat.jei.category;
 
+import net.minecraft.world.item.crafting.display.SlotDisplay;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.recipe.custom.SqueezeRecipe;
@@ -38,7 +39,7 @@ public class WoodenBasinRecipeCategory implements IRecipeCategory<SqueezeRecipe>
         builder.addSlot(RecipeIngredientRole.INPUT, 85, 5)
                 .addIngredients(recipe.getIngredients().get(0));
         builder.addSlot(RecipeIngredientRole.INPUT, 85, 37)
-                .addIngredients(Ingredient.of(net.minecraft.world.item.Items.AIR));
+                .add(new SlotDisplay.TagSlotDisplay(TagKeys.FILTERS));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 130, 37)
                 .addItemStack(recipe.getOutput());
         builder.addSlot(RecipeIngredientRole.OUTPUT, 40, 37)

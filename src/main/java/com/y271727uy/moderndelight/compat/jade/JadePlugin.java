@@ -85,7 +85,7 @@ public class JadePlugin implements IWailaPlugin {
     @Override
     public void register(IWailaCommonRegistration registration) {
         for (Target target : TARGETS) {
-            registration.registerBlockDataProvider(MachineDetailsComponentProvider.INSTANCE, target.blockEntity());
+            registration.registerBlockDataProvider(MachineDetailsComponentProvider.Server.INSTANCE, target.blockEntity());
         }
     }
 

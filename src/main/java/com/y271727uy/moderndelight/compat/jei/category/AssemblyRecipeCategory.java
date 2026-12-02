@@ -1,5 +1,6 @@
 package com.y271727uy.moderndelight.compat.jei.category;
 
+import net.minecraft.world.item.crafting.display.SlotDisplay;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.recipe.custom.AssemblyRecipe;
@@ -51,7 +52,7 @@ public class AssemblyRecipeCategory implements IRecipeCategory<AssemblyRecipe> {
         builder.addSlot(RecipeIngredientRole.INPUT, 124, 10)
                 .addItemStack(new ItemStack(Items.PAPER));
         builder.addSlot(RecipeIngredientRole.INPUT, 124, 28)
-                .addIngredients(Ingredient.of(net.minecraft.world.item.Items.AIR));
+                .add(new SlotDisplay.TagSlotDisplay(TagKeys.INKS));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 103, 19)
                 .addItemStack(recipe.getOutput());
     }

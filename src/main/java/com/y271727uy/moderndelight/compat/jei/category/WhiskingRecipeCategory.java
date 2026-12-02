@@ -1,5 +1,6 @@
 package com.y271727uy.moderndelight.compat.jei.category;
 
+import net.minecraft.world.item.crafting.display.SlotDisplay;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.recipe.custom.WhiskingRecipe;
@@ -36,7 +37,7 @@ public class WhiskingRecipeCategory implements IRecipeCategory<WhiskingRecipe> {
 
     public void setRecipe(IRecipeLayoutBuilder builder, WhiskingRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 28, 6)
-                .addIngredients(Ingredient.of(net.minecraft.world.item.Items.AIR));
+                .add(new SlotDisplay.TagSlotDisplay(TagKeys.WHISKS));
         builder.addSlot(RecipeIngredientRole.INPUT, 47, 24)
                 .addIngredients(recipe.getIngredients().get(0));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 102, 21)

@@ -1,5 +1,6 @@
 package com.y271727uy.moderndelight.compat.jei.category;
 
+import net.minecraft.world.item.crafting.display.SlotDisplay;
 import com.y271727uy.moderndelight.ModernDelightMain;
 import com.y271727uy.moderndelight.block.ModBlocks;
 import com.y271727uy.moderndelight.item.ModItems;
@@ -46,13 +47,13 @@ public class PizzaRecipeCategory implements IRecipeCategory<PizzaRecipeCategory.
         builder.addSlot(RecipeIngredientRole.INPUT, 6, 11)
                 .addIngredients(Ingredient.of(ModBlocks.WHEAT_DOUGH.get()));
         builder.addSlot(RecipeIngredientRole.INPUT, 25, 30)
-                .addIngredients(Ingredient.of(net.minecraft.world.item.Items.AIR));
+                .add(new SlotDisplay.TagSlotDisplay(TagKeys.KNEADING_STICKS));
         builder.addSlot(RecipeIngredientRole.INPUT, 45, 30)
                 .addIngredients(Ingredient.of(ModItems.CHEESE.get()));
         builder.addSlot(RecipeIngredientRole.INPUT, 68, 11)
                 .addIngredients(Ingredient.of(ModBlocks.PIZZA_WIP.get()));
         builder.addSlot(RecipeIngredientRole.INPUT, 87, 30)
-                .addIngredients(Ingredient.of(net.minecraft.world.item.Items.AIR));
+                .add(new SlotDisplay.TagSlotDisplay(TagKeys.PIZZA_INGREDIENTS));
         builder.addSlot(RecipeIngredientRole.INPUT, 107, 30)
                 .addIngredients(Ingredient.of(ModItems.CHEESE.get()));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 130, 11)

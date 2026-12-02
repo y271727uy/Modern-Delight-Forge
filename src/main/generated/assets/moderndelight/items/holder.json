@@ -1,9 +1,67 @@
 {
   "model": {
-    "type": "minecraft:special",
-    "base": "moderndelight:item/holder",
-    "model": {
-      "type": "geckolib:geckolib"
-    }
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "moderndelight:item/holder_base"
+      },
+      {
+        "type": "moderndelight:holder_contents",
+        "transforms_from": "moderndelight:item/holder_base",
+        "transformation": {
+          "translation": [
+            -0.2,
+            0.2,
+            0.015
+          ],
+          "left_rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.75,
+            0.75,
+            0.75
+          ],
+          "right_rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "type": "minecraft:model",
+        "model": "moderndelight:item/holder_up",
+        "transformation": {
+          "translation": [
+            0,
+            0,
+            0.03
+          ],
+          "left_rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "right_rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    ]
   }
 }
